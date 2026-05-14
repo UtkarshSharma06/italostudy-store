@@ -12,6 +12,7 @@ import Wishlist from "./pages/Wishlist";
 import { useState, useEffect } from "react";
 import { supabase } from "./integrations/supabase/client";
 import { Loader2, ShoppingBag, Clock } from "lucide-react";
+import { captureUTMParams } from '@/utils/telemetry';
 
 function MaintenanceScreen() {
   return (
@@ -53,6 +54,7 @@ function App() {
   const [isMaintenance, setIsMaintenance] = useState<boolean>(false);
 
   useEffect(() => {
+    captureUTMParams();
     async function checkMaintenance() {
       try {
         const { data } = await supabase
