@@ -24,15 +24,15 @@ const SEOHead = ({
   title,
   description,
   keywords = [],
-  image = 'https://italostudy.it/favicon.png',
+  image = 'https://store.italostudy.com/square.png',
   url = typeof window !== 'undefined' ? window.location.href : '',
   type = 'website',
   productData,
   faqs
 }: SEOProps) => {
-  const siteName = 'Italostudy Store';
-  const fullTitle = title ? `${title} | ${siteName}` : siteName;
-  const metaDescription = description || 'Premium study kits, exam resources, and digital guides for medical and university exams at Italostudy Store.';
+  const siteName = 'ItaloStudy Store';
+  const fullTitle = title ? `${title} | ${siteName}` : 'ItaloStudy Store – Digital & Physical Study Materials';
+  const metaDescription = description || 'Shop ItaloStudy for top-quality study materials, PDFs, and guides for CEnT-S, IMAT, IELTS, SAT, NEET, and other competitive exams. Learn smarter today!';
   
   const defaultKeywords = [
     'cent-s exam preparation book pdf',

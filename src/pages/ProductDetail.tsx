@@ -273,7 +273,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
     const handleAddToCart = () => {
         if (!product) return;
         
-        const maxStock = product.stock_quantity ?? 999;
+        const maxStock = (!product.stock_quantity && product.stock_quantity !== 0) ? 999 : Number(product.stock_quantity);
         
         if (maxStock < 1) {
             toast.error('Product is out of stock');

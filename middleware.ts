@@ -3,15 +3,34 @@ export default async function middleware(request: Request) {
   const userAgent = request.headers.get('user-agent')?.toLowerCase() || '';
   const isBot = /bot|whatsapp|facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|googlebot/i.test(userAgent);
 
-  // If not a bot, or not a product page, let the request proceed normally
-  if (!isBot || !url.pathname.startsWith('/product/')) {
-    return new Response(null, {
-      headers: { 'x-middleware-next': '1' },
-    });
+  // List of known static routes and assets to ignore
+  const staticPaths = [
+    'auth',
+    'products',
+    'wishlist',
+    'orders',
+    'payment',
+    'reset-password',
+    'favicon',
+    'logo',
+    'assets',
+    'payments'
+  ];
+
+  const segments = url.pathname.split('/').filter(Boolean);
+  
+  // Extract slug based on routing hierarchy (supports both /:slug and /store/:slug)
+  let slug = '';
+  if (segments[0] === 'store') {
+    slug = segments[1] || '';
+  } else {
+    slug = segments[0] || '';
   }
 
-  const slug = url.pathname.split('/').pop();
-  if (!slug) {
+  const isStaticRoute = staticPaths.some(path => slug.toLowerCase().includes(path));
+
+  // If not a bot, or it's a known static route/asset, or slug is empty, let the request proceed normally
+  if (!isBot || !slug || isStaticRoute) {
     return new Response(null, {
       headers: { 'x-middleware-next': '1' },
     });
@@ -35,6 +54,7 @@ export default async function middleware(request: Request) {
     const products = await response.json();
     const product = products?.[0];
 
+    // If product doesn't exist, proceed normally
     if (!product) {
       return new Response(null, {
         headers: { 'x-middleware-next': '1' },
@@ -43,9 +63,9 @@ export default async function middleware(request: Request) {
 
     const title = product.title || 'Italostudy Store';
     const description = (product.description || '').replace(/<[^>]*>?/gm, '').slice(0, 160);
-    const image = product.images?.[0] || 'https://store.italostudy.com/logo.webp';
+    const image = product.images?.[0] || 'https://store.italostudy.com/square.png';
 
-    // Return a minimal HTML shell with the Open Graph tags
+    // Return a minimal HTML shell with the dynamic Open Graph tags
     const html = `
 <!DOCTYPE html>
 <html lang="en">
