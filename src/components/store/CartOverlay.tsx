@@ -691,10 +691,10 @@ export default function CartOverlay({ isOpen, onClose }: { isOpen: boolean; onCl
                                             <span className="text-2xl font-black text-[#0f172a]">{formatPrice(subtotal)}</span>
                                         </div>
                                         <button
-                                            onClick={() => setStep('details')}
-                                            className="w-full h-14 rounded-2xl bg-[#0f172a] hover:bg-slate-800 text-white font-black uppercase text-xs tracking-widest flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-xl shadow-slate-200"
+                                            onClick={() => { onClose(); navigate('/checkout'); }}
+                                            className="w-full h-14 rounded-2xl bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] hover:brightness-105 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-lg shadow-purple-500/25"
                                         >
-                                            Checkout Now
+                                            Proceed to Checkout
                                             <ArrowRight className="w-4 h-4 ml-1" />
                                         </button>
                                     </div>

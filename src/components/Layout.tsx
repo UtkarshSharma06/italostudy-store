@@ -21,12 +21,14 @@ interface LayoutProps {
     children: ReactNode;
     showFooter?: boolean;
     showHeader?: boolean;
+    showAnnouncement?: boolean;
 }
 
 export default function Layout({
     children,
     showFooter = true,
-    showHeader = true
+    showHeader = true,
+    showAnnouncement = true
 }: LayoutProps) {
     const { user, signOut, profile, session } = useAuth() as any;
     const navigate = useNavigate();
@@ -44,9 +46,11 @@ export default function Layout({
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col font-sans selection:bg-indigo-100 selection:text-indigo-900 transition-colors duration-500">
             {/* Global Announcement System */}
-            <Suspense fallback={null}>
-                <AnnouncementBar />
-            </Suspense>
+            {showAnnouncement && (
+                <Suspense fallback={null}>
+                    <AnnouncementBar />
+                </Suspense>
+            )}
 
             {/* Simplified Store Header */}
             {showHeader && (
@@ -54,18 +58,18 @@ export default function Layout({
                     <div className="container mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
                         <div className="flex items-center gap-8">
                             <Link to="/" className="flex items-center gap-2">
-                                <img 
-                                    src={theme === 'dark' ? "/logo-dark-full.webp" : "/logo.webp"} 
-                                    alt="ItaloStudy" 
+                                <img
+                                    src={theme === 'dark' ? "/logo-dark-full.webp" : "/logo.webp"}
+                                    alt="ItaloStudy"
                                     className="h-8 md:h-10 w-auto object-contain"
                                 />
                             </Link>
-                            
+
                             <nav className="hidden md:flex items-center gap-6">
                                 <Link to="/products" className="text-sm font-black uppercase tracking-widest text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition-colors">Products</Link>
                                 <Link to="/orders" className="text-sm font-black uppercase tracking-widest text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition-colors">My Orders</Link>
                                 {user && (
-                                    <button 
+                                    <button
                                         onClick={() => window.open('https://app.italostudy.com/dashboard', '_blank', 'noopener,noreferrer')}
                                         className="text-sm font-black uppercase tracking-widest text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition-colors"
                                     >
@@ -97,7 +101,7 @@ export default function Layout({
                                     </div>
                                 </div>
                             ) : (
-                                <Button 
+                                <Button
                                     onClick={() => {
                                         sessionStorage.setItem('post_login_redirect', location.pathname);
                                         navigate('/auth');
@@ -129,14 +133,14 @@ export default function Layout({
                         className="md:hidden fixed inset-x-0 top-20 z-[90] bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 p-6 flex flex-col gap-4 shadow-2xl shadow-black/10"
                     >
                         {user && (
-                            <button 
+                            <button
                                 onClick={() => {
                                     setIsMobileMenuOpen(false);
-                                    const url = session 
+                                    const url = session
                                         ? `https://app.italostudy.com/#access_token=${session.access_token}&refresh_token=${session.refresh_token}&type=signup`
                                         : 'https://app.italostudy.com';
                                     window.open(url, '_blank', 'noopener,noreferrer');
-                                }} 
+                                }}
                                 className="p-4 bg-indigo-50 dark:bg-indigo-900/20 rounded-2xl font-black uppercase tracking-widest text-xs flex items-center gap-3 text-indigo-600"
                             >
                                 <LayoutDashboard className="w-4 h-4" />
@@ -165,4 +169,4 @@ export default function Layout({
             {showFooter && <StoreFooter />}
         </div>
     );
-}
+}

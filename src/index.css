@@ -646,3 +646,61 @@ input[type="number"] {
 .animate-bounce-subtle {
     animation: bounce-subtle 2s infinite ease-in-out;
 }
+
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+@keyframes badge-sweep {
+    0%, 55% { transform: translateX(-140%) skewX(-20deg); }
+    100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+.is-badge-sheen {
+    overflow: hidden;
+}
+
+.is-badge-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+    animation: badge-sweep 3.4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Auto-optimised ~125% proportional display scale across viewports */
+html {
+    font-size: clamp(16px, 4.1vw, 18px);
+}
+
+@media (min-width: 640px) {
+    html {
+        font-size: clamp(17px, 2.1vw, 19px);
+    }
+}
+
+@media (min-width: 1024px) {
+    html {
+        font-size: clamp(18px, 1.25vw, 20px);
+    }
+}
+
+@media (min-width: 1400px) {
+    html {
+        font-size: clamp(19px, 1.05vw, 22px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-badge-sheen::after {
+        animation: none !important;
+        display: none;
+    }
+}

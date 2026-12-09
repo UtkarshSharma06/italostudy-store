@@ -99,6 +99,9 @@ export default defineConfig(({ mode }) => ({
           if (id.includes('@tensorflow') ||
               id.includes('@mediapipe')) return 'chunk-ai';
 
+          // ─── PDF Reader (pdfjs-dist) ─────────────────────────────────────
+          if (id.includes('node_modules/pdfjs-dist')) return 'chunk-pdf-reader';
+
           // ─── PDF Generation / OCR ────────────────────────────────────────
           if (id.includes('jspdf') ||
               id.includes('html2canvas') ||

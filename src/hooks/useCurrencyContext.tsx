@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
 
 export interface CurrencyInfo {
     code: string;
@@ -17,8 +17,22 @@ export const SUPPORTED_CURRENCIES = [
     { code: 'INR', symbol: '₹', name: 'Indian Rupee' }
 ];
 
+const COUNTRY_TO_CURRENCY: Record<string, string> = {
+    IN: 'INR',
+};
+
+const SYMBOL_MAP: Record<string, string> = {
+    EUR: '€',
+    INR: '₹',
+};
+
+const IP_CACHE_KEY = 'userIpCountry_v1';
+const CURRENCY_CACHE_KEY = 'userCurrency_v3';
+
 interface CurrencyContextType {
     currency: CurrencyInfo;
+    detectedCountry: string;
+    isIndianIp: boolean;
     isLoading: boolean;
     formatPrice: (amount: number, fromCurrency?: string, forceCurrency?: string) => string;
     getPaymentDetails: (amountInEUR: number, targetCurrency?: string) => { amount: number, currency: string };
@@ -30,6 +44,7 @@ const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {
     const [currency, setCurrency] = useState<CurrencyInfo>(DEFAULT_CURRENCY);
+    const [detectedCountry, setDetectedCountry] = useState<string>(DEFAULT_CURRENCY.country);
     const [isLoading, setIsLoading] = useState(true);
     const [rates, setRates] = useState<Record<string, number>>({});
 
@@ -37,19 +52,158 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
         const found = SUPPORTED_CURRENCIES.find(c => c.code === code);
         const newCurrency = {
             code: code,
-            symbol: found?.symbol || '',
+            symbol: found?.symbol || SYMBOL_MAP[code] || '',
             country: 'MANUAL'
         };
         setCurrency(newCurrency);
-        localStorage.setItem('userCurrency', JSON.stringify({
+        const payload = JSON.stringify({
             data: newCurrency,
             timestamp: Date.now(),
             isManual: true
-        }));
+        });
+        localStorage.setItem(CURRENCY_CACHE_KEY, payload);
+        sessionStorage.setItem(CURRENCY_CACHE_KEY, payload);
     }, []);
 
     useEffect(() => {
-        setIsLoading(false);
+        const detectCurrencyAndIp = async () => {
+            try {
+                // 1. Check caches for manual display currency override vs IP country
+                let cachedCurrency: CurrencyInfo | null = null;
+                let cachedCountryCode: string | null = null;
+
+                const readCached = (storage: Storage, key: string) => {
+                    const raw = storage.getItem(key);
+                    if (!raw) return null;
+                    try {
+                        return JSON.parse(raw);
+                    } catch {
+                        return null;
+                    }
+                };
+
+                const sessionIp = readCached(sessionStorage, IP_CACHE_KEY);
+                if (sessionIp?.countryCode && typeof sessionIp.countryCode === 'string') {
+                    cachedCountryCode = sessionIp.countryCode;
+                } else {
+                    const localIp = readCached(localStorage, IP_CACHE_KEY);
+                    if (
+                        localIp?.countryCode &&
+                        typeof localIp.countryCode === 'string' &&
+                        Date.now() - (localIp.timestamp || 0) < 24 * 60 * 60 * 1000
+                    ) {
+                        cachedCountryCode = localIp.countryCode;
+                        sessionStorage.setItem(IP_CACHE_KEY, JSON.stringify(localIp));
+                    }
+                }
+
+                const sessionCurr = readCached(sessionStorage, CURRENCY_CACHE_KEY);
+                if (sessionCurr?.data) {
+                    cachedCurrency = sessionCurr.data;
+                } else {
+                    const localCurr = readCached(localStorage, CURRENCY_CACHE_KEY);
+                    if (
+                        localCurr?.data &&
+                        Date.now() - (localCurr.timestamp || 0) < 24 * 60 * 60 * 1000
+                    ) {
+                        cachedCurrency = localCurr.data;
+                        sessionStorage.setItem(CURRENCY_CACHE_KEY, JSON.stringify(localCurr));
+                    }
+                }
+
+                if (cachedCountryCode) {
+                    setDetectedCountry(cachedCountryCode);
+                    if (cachedCurrency) {
+                        setCurrency(cachedCurrency);
+                    } else {
+                        const code = COUNTRY_TO_CURRENCY[cachedCountryCode] || 'EUR';
+                        setCurrency({
+                            code,
+                            symbol: SYMBOL_MAP[code] || code,
+                            country: cachedCountryCode,
+                        });
+                    }
+                    return;
+                }
+
+                // 2. Sequential IP geolocation waterfall matching italostudy.com/pricing (4s timeout each)
+                const fetchWithTimeout = async (url: string): Promise<any> => {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 4000);
+                    try {
+                        const res = await fetch(url, { signal: controller.signal });
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        return await res.json();
+                    } finally {
+                        clearTimeout(timer);
+                    }
+                };
+
+                const apis: Array<{ url: string; getCode: (d: any) => string | undefined }> = [
+                    { url: 'https://api.country.is/', getCode: (d) => d?.country },
+                    { url: 'https://ipapi.co/json/', getCode: (d) => d?.country_code },
+                    { url: 'https://ipwhois.app/json/', getCode: (d) => d?.country_code },
+                ];
+
+                let countryCode: string | undefined;
+                for (const api of apis) {
+                    try {
+                        const data = await fetchWithTimeout(api.url);
+                        const code = api.getCode(data);
+                        if (code && typeof code === 'string' && code.trim().length === 2) {
+                            countryCode = code.trim().toUpperCase();
+                            break;
+                        }
+                    } catch {
+                        continue;
+                    }
+                }
+
+                const resolvedCountry =
+                    countryCode ||
+                    (navigator.language?.split('-')[1]?.trim().toUpperCase() || 'XX');
+
+                setDetectedCountry(resolvedCountry);
+                const ipPayload = JSON.stringify({
+                    countryCode: resolvedCountry,
+                    timestamp: Date.now(),
+                    source: countryCode ? 'ip' : 'navigator',
+                });
+                if (countryCode) {
+                    localStorage.setItem(IP_CACHE_KEY, ipPayload);
+                }
+                sessionStorage.setItem(IP_CACHE_KEY, ipPayload);
+
+                if (cachedCurrency) {
+                    setCurrency(cachedCurrency);
+                } else {
+                    const currencyCode = COUNTRY_TO_CURRENCY[resolvedCountry] || 'EUR';
+                    const currencyInfo: CurrencyInfo = {
+                        code: currencyCode,
+                        symbol: SYMBOL_MAP[currencyCode] || currencyCode,
+                        country: resolvedCountry,
+                    };
+                    if (countryCode) {
+                        const cachePayload = JSON.stringify({
+                            data: currencyInfo,
+                            timestamp: Date.now(),
+                            isManual: false,
+                        });
+                        localStorage.setItem(CURRENCY_CACHE_KEY, cachePayload);
+                        sessionStorage.setItem(CURRENCY_CACHE_KEY, cachePayload);
+                    }
+                    setCurrency(currencyInfo);
+                }
+            } catch (error) {
+                console.error('Currency/IP detection failed:', error);
+                setDetectedCountry(DEFAULT_CURRENCY.country);
+                setCurrency(DEFAULT_CURRENCY);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        detectCurrencyAndIp();
     }, []);
 
     useEffect(() => {
@@ -125,6 +279,8 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     return (
         <CurrencyContext.Provider value={{
             currency,
+            detectedCountry,
+            isIndianIp: detectedCountry === 'IN',
             isLoading,
             formatPrice,
             getPaymentDetails,

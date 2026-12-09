@@ -1,11 +1,11 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import {
-    ShoppingBag, Package, Monitor, Download, ExternalLink,
+    ShoppingBag, Package, Monitor, ExternalLink,
     Clock, CheckCircle2, Truck, XCircle, RefreshCw,
-    ChevronRight, LogIn, FileText, AlertCircle, Loader2
+    ChevronRight, LogIn, FileText, AlertCircle, Loader2, Lock, BookOpen
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -15,6 +15,8 @@ import CartOverlay from '@/components/store/CartOverlay';
 import { StoreGridSkeleton } from '@/components/SkeletonLoader';
 import StoreFooter from '@/components/store/StoreFooter';
 import { useCurrency } from '@/hooks/useCurrencyContext';
+
+const SecurePdfReaderModal = lazy(() => import('@/components/store/SecurePdfReaderModal'));
 
 interface OrderItem {
     id: string;
@@ -135,6 +137,19 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
     const [generatingId, setGeneratingId] = useState<string | null>(null);
     const [linkError, setLinkError] = useState<string | null>(null);
     const [bundleProducts, setBundleProducts] = useState<Record<string, any>>({});
+    const [readerState, setReaderState] = useState<{
+        isOpen: boolean;
+        title: string;
+        pdfBytes: Uint8Array | null;
+        watermarkLabel: string;
+        pdfAlreadyWatermarked: boolean;
+    }>({
+        isOpen: false,
+        title: '',
+        pdfBytes: null,
+        watermarkLabel: '',
+        pdfAlreadyWatermarked: false,
+    });
 
     const refreshCartCount = useCallback(() => {
         try {
@@ -203,39 +218,105 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
         setIsLoading(false);
     };
 
-    const handleSecureDownload = async (productId: string) => {
+    const handleSecureDownload = async (productId: string, productTitle?: string, orderId?: string) => {
         setGeneratingId(productId);
         setLinkError(null);
         try {
-            const { data, error } = await supabase.functions.invoke('store-download', {
-                body: { product_id: productId }
+            const { data: { session } } = await supabase.auth.getSession();
+            const accessToken = session?.access_token;
+            if (!accessToken) {
+                toast.error('Please sign in again to access your purchased book.');
+                return;
+            }
+
+            const fnUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/store-download`;
+            const res = await fetch(fnUrl, {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ product_id: productId, order_id: orderId }),
             });
 
-            if (error || !data?.url) {
-                let actualError = error?.message || data?.error || 'Failed to generate link';
-                
-                // Try to extract the real edge function error message
-                if (error && (error as any).context && typeof (error as any).context.json === 'function') {
-                    try {
-                        const errBody = await (error as any).context.json();
-                        if (errBody.error) actualError = errBody.error;
-                    } catch (e) { /* silent */ }
-                }
+            if (!res.ok) {
+                let actualError = 'Failed to open protected resource';
+                try {
+                    const errBody = await res.json();
+                    if (errBody?.error) actualError = errBody.error;
+                } catch { /* silent */ }
 
-                if (actualError.toLowerCase().includes('expired') || actualError.toLowerCase().includes('piracy')) {
-                    setLinkError('Link got expired due to piracy leak, mail us at contact@italostudy.com');
+                if (
+                    actualError.toLowerCase().includes('expired') ||
+                    actualError.toLowerCase().includes('piracy') ||
+                    actualError.toLowerCase().includes('suspicious')
+                ) {
+                    setLinkError('Access restricted due to security check, mail us at info@italostudy.com');
                 } else {
-                    toast.error(`Download Error: ${actualError}`);
+                    toast.error(`Access Error: ${actualError}`);
                 }
                 return;
             }
 
-            // Open the signed URL in a new tab
-            window.open(data.url, '_blank');
+            const phoneStr = profile?.phone_number || user?.phone || '';
+            const fallbackWm = `Licensed to ${user?.email || profile?.email || 'Buyer'}${phoneStr ? ` | ${phoneStr}` : ''}${orderId ? ` | Order #${orderId.slice(0, 8).toUpperCase()}` : ''}`;
+
+            const contentType = (res.headers.get('content-type') || '').toLowerCase();
+            if (contentType.includes('application/pdf')) {
+                const buffer = await res.arrayBuffer();
+                let docTitle = productTitle || 'Protected Book';
+                const hdrTitle = res.headers.get('x-document-title');
+                if (hdrTitle) {
+                    try { docTitle = decodeURIComponent(hdrTitle); } catch { docTitle = hdrTitle; }
+                }
+                let wmLabel = fallbackWm;
+                const hdrWm = res.headers.get('x-watermark-label');
+                if (hdrWm) {
+                    try { wmLabel = decodeURIComponent(hdrWm); } catch { wmLabel = hdrWm; }
+                }
+                const pdfAlreadyWatermarked = res.headers.get('x-pdf-watermarked') === 'true';
+
+                setReaderState({
+                    isOpen: true,
+                    title: docTitle,
+                    pdfBytes: new Uint8Array(buffer),
+                    watermarkLabel: wmLabel,
+                    pdfAlreadyWatermarked,
+                });
+                return;
+            }
+
+            // Fallback for legacy JSON responses: never open a Supabase Storage URL or PDF in a new tab
+            const data = await res.json().catch(() => null);
+            if (!data?.url) {
+                toast.error(data?.error || 'Protected resource could not be loaded.');
+                return;
+            }
+
+            const lowerUrl = String(data.url).toLowerCase();
+            if (lowerUrl.includes('/storage/v1/object/') || lowerUrl.includes('.pdf')) {
+                const fileRes = await fetch(data.url);
+                if (!fileRes.ok) {
+                    toast.error('Unable to load protected book. Please deploy the latest store-download Edge Function.');
+                    return;
+                }
+                const buffer = await fileRes.arrayBuffer();
+                setReaderState({
+                    isOpen: true,
+                    title: productTitle || 'Protected Book',
+                    pdfBytes: new Uint8Array(buffer),
+                    watermarkLabel: fallbackWm,
+                    pdfAlreadyWatermarked: false,
+                });
+                return;
+            }
+
+            window.open(data.url, '_blank', 'noopener,noreferrer');
         } catch (error: any) {
             const errorMessage = error instanceof Error ? error.message : String(error);
             console.error('Download error:', errorMessage);
-            setLinkError('Link got expired due to piracy leak, mail us at contact@italostudy.com');
+            toast.error('Failed to open book. Please try again.');
         } finally {
             setGeneratingId(null);
         }
@@ -408,7 +489,7 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
         <div class="footer">
             <p>Thank you for your purchase from Italostudy Store.</p>
             <p>This is a computer generated invoice and does not require a physical signature.</p>
-            <p>© ${new Date().getFullYear()} Italostudy Store · contact@italostudy.com</p>
+            <p>© ${new Date().getFullYear()} Italostudy Store · info@italostudy.com</p>
         </div>
     </div>
 
@@ -651,16 +732,16 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                                                                         <div className="flex flex-col items-end gap-2 shrink-0">
                                                                             <button
                                                                                 disabled={generatingId === item.product.id}
-                                                                                onClick={(e) => { e.stopPropagation(); handleSecureDownload(item.product.id); }}
+                                                                                onClick={(e) => { e.stopPropagation(); handleSecureDownload(item.product.id, item.product.title, order.id); }}
                                                                                 className={cn(
                                                                                     "flex items-center gap-1.5 h-8 px-3 rounded-lg text-white text-[10px] font-black uppercase tracking-widest transition-all",
                                                                                     generatingId === item.product.id ? "bg-slate-300" : "bg-emerald-500 hover:bg-emerald-600"
                                                                                 )}
                                                                             >
                                                                                 {generatingId === item.product.id ? (
-                                                                                    <><Loader2 className="w-3 h-3 animate-spin" /> Verifying</>
+                                                                                    <><Loader2 className="w-3 h-3 animate-spin" /> Opening</>
                                                                                 ) : (
-                                                                                    <><Download className="w-3 h-3" /> Get Secure Link</>
+                                                                                    <><BookOpen className="w-3 h-3" /> Read Book</>
                                                                                 )}
                                                                             </button>
                                                                         </div>
@@ -688,14 +769,14 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                                                                                     {bProd.type === 'digital' && (
                                                                                         <button
                                                                                             disabled={generatingId === bProd.id}
-                                                                                            onClick={(e) => { e.stopPropagation(); handleSecureDownload(bProd.id); }}
+                                                                                            onClick={(e) => { e.stopPropagation(); handleSecureDownload(bProd.id, bProd.title, order.id); }}
                                                                                             className={cn(
                                                                                                 "flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-white text-[9px] font-black uppercase tracking-widest transition-all",
                                                                                                 generatingId === bProd.id ? "bg-slate-300" : "bg-indigo-500 hover:bg-indigo-600 shadow-sm"
                                                                                             )}
                                                                                         >
-                                                                                            {generatingId === bProd.id ? <Loader2 className="w-2.5 h-2.5 animate-spin" /> : <Download className="w-2.5 h-2.5" />}
-                                                                                            Link
+                                                                                            {generatingId === bProd.id ? <Loader2 className="w-2.5 h-2.5 animate-spin" /> : <Lock className="w-2.5 h-2.5" />}
+                                                                                            Read
                                                                                         </button>
                                                                                     )}
                                                                                 </div>
@@ -773,7 +854,7 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                                                                     <p className="text-[10px] text-rose-600 mt-0.5">{order.admin_notes}</p>
                                                                 )}
                                                                 <p className="text-[10px] text-rose-500 mt-1">
-                                                                    Contact contact@italostudy.com for assistance.
+                                                                    Contact info@italostudy.com for assistance.
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -801,6 +882,21 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
             <StoreFooter />
 
             <CartOverlay isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+
+            {readerState.isOpen && (
+                <Suspense fallback={null}>
+                    <SecurePdfReaderModal
+                        isOpen={readerState.isOpen}
+                        onClose={() =>
+                            setReaderState({ isOpen: false, title: '', pdfBytes: null, watermarkLabel: '', pdfAlreadyWatermarked: false })
+                        }
+                        title={readerState.title}
+                        pdfBytes={readerState.pdfBytes}
+                        watermarkLabel={readerState.watermarkLabel}
+                        pdfAlreadyWatermarked={readerState.pdfAlreadyWatermarked}
+                    />
+                </Suspense>
+            )}
         </div>
     );
 }

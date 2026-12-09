@@ -1,8 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
-import { getCachedUTMParams, updateLastSignIn, clearUTMParams } from '@/utils/telemetry';
-
 
 interface AuthContextType {
   user: User | null;
@@ -85,7 +83,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (session?.user) {
           fetchProfile(session.user.id);
           updateAALStatus();
-          updateLastSignIn(session.user.id);
         } else {
           setProfile(null);
           setAllowedTabs([]);
@@ -114,7 +111,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           fetchProfile(initialUser.id),
           updateAALStatus()
         ]);
-        updateLastSignIn(initialUser.id);
       }
       setLoading(false);
     });
@@ -310,7 +306,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signUp = async (email: string, password: string, displayName?: string) => {
     const redirectUrl = `${window.location.origin}/`;
-    const utm = getCachedUTMParams();
 
     const { data, error } = await supabase.auth.signUp({
       email,
@@ -319,14 +314,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         emailRedirectTo: redirectUrl,
         data: {
           display_name: displayName,
-          utm_source: utm?.source,
-          utm_medium: utm?.medium,
-          utm_campaign: utm?.campaign,
         },
       },
     });
-
-    if (!error) clearUTMParams();
 
     return { data, error: error as Error | null };
   };

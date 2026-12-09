@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
+import LaunchAnnouncementBar from "./components/store/LaunchAnnouncementBar";
 import { Toaster } from "sonner";
 import Store from "./pages/Store";
 import AllProducts from "./pages/AllProducts";
@@ -8,11 +9,11 @@ import Auth from "./pages/Auth";
 import PaymentCallback from "./pages/PaymentCallback";
 import ResetPassword from "./pages/ResetPassword";
 import Wishlist from "./pages/Wishlist";
+import Checkout from "./pages/Checkout";
 
 import { useState, useEffect } from "react";
 import { supabase } from "./integrations/supabase/client";
 import { Loader2, ShoppingBag, Clock } from "lucide-react";
-import { captureUTMParams } from '@/utils/telemetry';
 
 function MaintenanceScreen() {
   return (
@@ -51,10 +52,11 @@ function MaintenanceScreen() {
 }
 
 function App() {
+  const location = useLocation();
   const [isMaintenance, setIsMaintenance] = useState<boolean>(false);
+  const hideLaunchBar = ['/auth', '/store/auth', '/payment/callback', '/store/payment/callback', '/reset-password', '/store/reset-password'].includes(location.pathname);
 
   useEffect(() => {
-    captureUTMParams();
     async function checkMaintenance() {
       try {
         const { data } = await supabase
@@ -82,6 +84,7 @@ function App() {
 
   return (
     <>
+      {!hideLaunchBar && <LaunchAnnouncementBar />}
       <Routes>
         <Route path="/" element={<Store />} />
         <Route path="/auth" element={<Auth />} />
@@ -90,6 +93,7 @@ function App() {
         <Route path="/products" element={<AllProducts />} />
         <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/orders" element={<MyOrders />} />
+        <Route path="/checkout" element={<Checkout />} />
         <Route path="/:slug" element={<ProductDetail />} />
         
         {/* Support legacy /store prefix if needed, or redirect */}
@@ -100,6 +104,7 @@ function App() {
         <Route path="/store/products" element={<AllProducts />} />
         <Route path="/store/wishlist" element={<Wishlist />} />
         <Route path="/store/orders" element={<MyOrders />} />
+        <Route path="/store/checkout" element={<Checkout />} />
         <Route path="/store/:slug" element={<ProductDetail />} />
       </Routes>
       <Toaster position="top-center" richColors />

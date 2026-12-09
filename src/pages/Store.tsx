@@ -1,19 +1,28 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import {
-    ShoppingBag,
+    ShoppingCart,
     ChevronRight,
     ChevronLeft,
     X,
     Check,
-    Truck,
-    Shield,
+    BookOpen,
+    CheckCircle2,
+    BarChart3,
+    Target,
+    ShieldCheck,
     Zap,
+    Star,
+    Play,
+    Infinity as InfinityIcon,
+    RefreshCw,
+    Headphones,
+    Award,
     Package,
     LogIn,
     ClipboardList,
-    Star,
-    Heart
+    Heart,
+    ArrowRight
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
@@ -26,13 +35,10 @@ import SocialProofToasts from '@/components/store/SocialProofToasts';
 import Layout from '@/components/Layout';
 import StoreFooter from '@/components/store/StoreFooter';
 import StoreHeader from '@/components/store/StoreHeader';
+import { BookCard } from '@/components/store/BookCard';
 import { useCurrency } from '@/hooks/useCurrencyContext';
 import SEOHead from '@/components/SEOHead';
-import { 
-    HeroBannerSkeleton, 
-    CategoryNavSkeleton,
-    StoreItemSkeleton
-} from '@/components/SkeletonLoader';
+import { StoreItemSkeleton } from '@/components/SkeletonLoader';
 
 // ── Types ─────────────────────────────────────────────────
 interface Product {
@@ -47,6 +53,8 @@ interface Product {
     category_id: string | null;
     is_active: boolean;
     stock_quantity: number;
+    badge_label?: string | null;
+    metadata?: Record<string, any> | null;
     avgRating?: number | null;
     reviewCount?: number;
 }
@@ -96,6 +104,7 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
     const [currentBanner,        setCurrentBanner]        = useState(0);
     const [isMobileMenuOpen,     setIsMobileMenuOpen]     = useState(false);
     const [recentlyViewed,       setRecentlyViewed]       = useState<Product[]>([]);
+    const bannerDraggedRef = useRef(false);
 
 
 
@@ -129,7 +138,7 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
     const fetchAll = async () => {
         setIsLoading(true);
         const [pR, cR, bR, sR, rR] = await Promise.all([
-            (supabase.from('store_products' as any)     as any).select('*').eq('is_active', true),
+            (supabase.from('store_products' as any)     as any).select('*').eq('is_active', true).order('created_at', { ascending: false }),
             (supabase.from('store_categories' as any)   as any).select('*').order('name'),
             (supabase.from('store_banners' as any)      as any).select('*').eq('is_active', true).order('display_order'),
             (supabase.from('store_home_sections' as any)as any).select('*').eq('is_active', true).order('display_order'),
@@ -218,14 +227,36 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
     const productsForSection = (s: HomeSection) =>
         s.category_id ? products.filter(p => p.category_id === s.category_id) : products;
 
+    const categoryNameMap = categories.reduce<Record<string, string>>((acc, c) => {
+        acc[c.id] = c.name;
+        return acc;
+    }, {});
+
+    const scrollToCatalogue = () => {
+        document.getElementById('store-catalogue')?.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    const previewTargetSlug = products[0]?.slug ? `/${products[0].slug}` : '/products';
+
+    const handleBannerNavigate = (url: string | null) => {
+        if (!url) return;
+        const trimmed = url.trim();
+        if (!trimmed) return;
+        if (/^https?:\/\//i.test(trimmed)) {
+            window.open(trimmed, '_blank', 'noopener,noreferrer');
+        } else {
+            navigate(trimmed.startsWith('/') ? trimmed : `/${trimmed}`);
+        }
+    };
+
     return (
-        <Layout showHeader={false} showFooter={false}>
+        <Layout showHeader={false} showFooter={false} showAnnouncement={false}>
             <SEOHead 
                 title="CENT-S & IMAT 2026 Preparation | Mock Tests & Books"
                 description="The #1 store for CENT-S exam preparation books, IMAT 2026 syllabus guides, and mock tests. Get instant PDF downloads and expert-curated study kits for Italian universities."
                 keywords={['cent-s mock test', 'cents exam preparation book', 'imat syllabus 2026', 'cents questions pdf', 'study in italy']}
             />
-            <div className="min-h-screen bg-[#f5f5f5] dark:bg-slate-950 font-sans flex flex-col">
+            <div className="min-h-screen bg-[#F8F7FC] text-[#0F172A] font-sans flex flex-col overflow-x-clip">
 
                         <StoreHeader 
                             user={user} 
@@ -239,240 +270,579 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                             setIsMobileMenuOpen={setIsMobileMenuOpen}
                         />
 
-                        {/* ── Category Nav Bar ───────────────────────────── */}
-                        <div className="bg-white border-b border-slate-100">
-                            <div className="max-w-7xl mx-auto px-4 flex items-center gap-1 h-11 overflow-x-auto scrollbar-none">
-                                {isLoading ? (
-                                    <CategoryNavSkeleton />
-                                ) : categories.length > 0 && (
-                                    <>
-                                        <button
-                                            onClick={() => setActiveCategoryFilter(null)}
+                        {/* ── Hero Slider / Default Mock Showcase ── */}
+                        {!isSearching && (
+                            banners.length > 0 ? (
+                                <section className="relative w-full overflow-hidden bg-[#120C2C] select-none group/slider">
+                                    <AnimatePresence mode="wait">
+                                        <motion.div
+                                            key={banners[currentBanner]?.id || currentBanner}
+                                            initial={{ opacity: 0 }}
+                                            animate={{ opacity: 1 }}
+                                            exit={{ opacity: 0 }}
+                                            transition={{ duration: 0.35 }}
+                                            drag={banners.length > 1 ? 'x' : false}
+                                            dragConstraints={{ left: 0, right: 0 }}
+                                            dragElastic={0.12}
+                                            onDragStart={() => {
+                                                bannerDraggedRef.current = true;
+                                            }}
+                                            onDragEnd={(_, info) => {
+                                                if (info.offset.x < -50) {
+                                                    setCurrentBanner(c => (c + 1) % banners.length);
+                                                } else if (info.offset.x > 50) {
+                                                    setCurrentBanner(c => (c - 1 + banners.length) % banners.length);
+                                                }
+                                                setTimeout(() => {
+                                                    bannerDraggedRef.current = false;
+                                                }, 80);
+                                            }}
+                                            onClick={() => {
+                                                if (bannerDraggedRef.current) return;
+                                                handleBannerNavigate(banners[currentBanner]?.link_url);
+                                            }}
                                             className={cn(
-                                                "shrink-0 flex items-center gap-1 px-3 md:px-4 h-7 md:h-8 rounded-full text-[10px] md:text-[11px] font-black uppercase tracking-widest transition-all whitespace-nowrap",
-                                                !activeCategoryFilter
-                                                    ? "bg-[#0f172a] text-white"
-                                                    : "text-slate-600 hover:bg-slate-50"
+                                                'relative w-full',
+                                                banners[currentBanner]?.link_url && 'cursor-pointer'
                                             )}
                                         >
-                                            All
-                                        </button>
-                                        <Link to="/products"
-                                            className="shrink-0 flex items-center gap-1 px-3 md:px-4 h-7 md:h-8 rounded-full text-[10px] md:text-[11px] font-black uppercase tracking-widest text-slate-600 hover:bg-slate-50 whitespace-nowrap transition-all">
-                                            Browse All →
-                                        </Link>
-                                        {categories.map(cat => (
-                                            <button
-                                                key={cat.id}
-                                                onClick={() => setActiveCategoryFilter(cat.id === activeCategoryFilter ? null : cat.id)}
-                                                className={cn(
-                                                    "shrink-0 flex items-center gap-1 px-3 md:px-4 h-7 md:h-8 rounded-full text-[10px] md:text-[11px] font-black uppercase tracking-widest transition-all whitespace-nowrap",
-                                                    activeCategoryFilter === cat.id
-                                                        ? "bg-[#0f172a] text-white"
-                                                        : "text-slate-600 hover:bg-slate-50"
+                                            <picture className="block w-full bg-[#150A36]">
+                                                {banners[currentBanner]?.mobile_image_url && (
+                                                    <source
+                                                        media="(max-width: 767px)"
+                                                        srcSet={banners[currentBanner].mobile_image_url!}
+                                                    />
                                                 )}
+                                                <img
+                                                    src={banners[currentBanner]?.image_url}
+                                                    alt={banners[currentBanner]?.title || 'Featured Store Banner'}
+                                                    className="w-full h-auto max-h-[540px] object-contain mx-auto block"
+                                                />
+                                            </picture>
+
+                                            {(banners[currentBanner]?.title ||
+                                                banners[currentBanner]?.subtitle ||
+                                                banners[currentBanner]?.badge_text) && (
+                                                <div className="absolute inset-0 bg-gradient-to-t from-[#120C2C]/90 via-[#120C2C]/35 to-transparent flex flex-col justify-end pb-12 sm:pb-14 pt-8 px-4 sm:px-6 lg:px-8 xl:px-10 pointer-events-none">
+                                                    <div className="max-w-[92rem] mx-auto w-full space-y-2.5">
+                                                        {banners[currentBanner].badge_text && (
+                                                            <span className="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest text-white">
+                                                                {banners[currentBanner].badge_text}
+                                                            </span>
+                                                        )}
+                                                        {banners[currentBanner].title && (
+                                                            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight max-w-2xl drop-shadow-lg">
+                                                                {banners[currentBanner].title}
+                                                            </h1>
+                                                        )}
+                                                        {banners[currentBanner].subtitle && (
+                                                            <p className="text-xs sm:text-base text-purple-100/95 max-w-xl">
+                                                                {banners[currentBanner].subtitle}
+                                                            </p>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </motion.div>
+                                    </AnimatePresence>
+
+                                    {banners.length > 1 && (
+                                        <>
+                                            <button
+                                                type="button"
+                                                aria-label="Previous banner"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setCurrentBanner(c => (c - 1 + banners.length) % banners.length);
+                                                }}
+                                                className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-lg items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-opacity"
                                             >
-                                                {cat.name}
-                                                <ChevronRight className="w-3 h-3 opacity-40 md:block hidden" />
+                                                <ChevronLeft className="w-5 h-5" />
                                             </button>
-                                        ))}
-                                    </>
-                                )}
+                                            <button
+                                                type="button"
+                                                aria-label="Next banner"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setCurrentBanner(c => (c + 1) % banners.length);
+                                                }}
+                                                className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-lg items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-opacity"
+                                            >
+                                                <ChevronRight className="w-5 h-5" />
+                                            </button>
+                                            <div className="absolute bottom-10 sm:bottom-11 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+                                                {banners.map((b, i) => (
+                                                    <button
+                                                        type="button"
+                                                        aria-label={`Slide ${i + 1}`}
+                                                        key={b.id || i}
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            setCurrentBanner(i);
+                                                        }}
+                                                        className={cn(
+                                                            'h-2 rounded-full transition-all shadow-sm',
+                                                            i === currentBanner ? 'bg-white w-7' : 'bg-white/45 w-2 hover:bg-white/75'
+                                                        )}
+                                                    />
+                                                ))}
+                                            </div>
+                                        </>
+                                    )}
+                                </section>
+                            ) : (
+                                <section className="relative overflow-hidden bg-gradient-to-br from-[#120C2C] via-[#271856] to-[#5627B0] text-white">
+                                    {/* Ambient violet glow & subtle ring */}
+                                    <div className="pointer-events-none absolute -top-24 right-[12%] w-[460px] h-[460px] rounded-full bg-[#8B5CF6]/30 blur-3xl" />
+                                    <div className="pointer-events-none absolute bottom-0 left-[5%] w-[340px] h-[340px] rounded-full bg-[#4C1D95]/30 blur-3xl" />
+                                    <div className="pointer-events-none hidden lg:block absolute top-1/2 right-[20%] -translate-y-1/2 w-[360px] h-[160px] rounded-[100%] border border-purple-200/20 -rotate-12" />
+
+                                    <div className="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 pb-16 sm:pt-12 sm:pb-20 relative z-10">
+                                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+                                            {/* Left Column */}
+                                            <div className="lg:col-span-6 space-y-5">
+                                                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs font-medium text-white/95">
+                                                    <BookOpen className="w-3.5 h-3.5 text-purple-200" />
+                                                    <span>italostudy Book Store</span>
+                                                </div>
+
+                                                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
+                                                    CEnT-S <span className="text-[#FBBF24]">Mock</span> Test Series
+                                                </h1>
+
+                                                <p className="text-sm sm:text-base text-purple-100/90 leading-relaxed max-w-lg">
+                                                    Exam-like practice, detailed solutions, and real CEnT-S level questions — all in one place.
+                                                </p>
+
+                                                {/* 3 Feature Icons */}
+                                                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1 text-xs sm:text-[13px] font-medium text-white/95">
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="w-7 h-7 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center">
+                                                            <CheckCircle2 className="w-3.5 h-3.5 text-purple-200" />
+                                                        </span>
+                                                        <span className="leading-tight">Full-Length<br className="hidden sm:inline" /> Mock Tests</span>
+                                                    </div>
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="w-7 h-7 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center">
+                                                            <BarChart3 className="w-3.5 h-3.5 text-purple-200" />
+                                                        </span>
+                                                        <span className="leading-tight">Detailed<br className="hidden sm:inline" /> Solutions</span>
+                                                    </div>
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="w-7 h-7 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center">
+                                                            <Target className="w-3.5 h-3.5 text-purple-200" />
+                                                        </span>
+                                                        <span className="leading-tight">CEnT-S<br className="hidden sm:inline" /> Aligned</span>
+                                                    </div>
+                                                </div>
+
+                                                {/* CTA Buttons */}
+                                                <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={scrollToCatalogue}
+                                                        className="h-11 px-6 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] hover:brightness-110 text-white text-sm font-semibold shadow-[0_12px_28px_-6px_rgba(139,92,246,0.75)] flex items-center gap-2 transition-all active:scale-[0.98]"
+                                                    >
+                                                        <ShoppingCart className="w-4 h-4" />
+                                                        <span>Explore Mock Series</span>
+                                                        <ArrowRight className="w-4 h-4" />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => navigate(previewTargetSlug)}
+                                                        className="h-11 px-6 rounded-full bg-white/10 hover:bg-white/15 border border-white/25 text-white text-sm font-semibold backdrop-blur-md flex items-center gap-2 transition-all"
+                                                    >
+                                                        <Play className="w-3.5 h-3.5 fill-white" />
+                                                        <span>Preview Sample</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            {/* Right Column: Overlapping 3D Book Mockup Display */}
+                                            <div className="lg:col-span-6 flex items-center justify-center lg:justify-end relative pt-2 lg:pt-0">
+                                                <div className="relative flex items-center">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => navigate(products[0]?.slug ? `/${products[0].slug}` : '/products')}
+                                                        className="group relative z-20 w-44 sm:w-52 aspect-[3/4.05] rounded-xl bg-gradient-to-br from-[#6D28D9] via-[#5B21B6] to-[#3B0764] p-4 text-left shadow-[0_28px_60px_-10px_rgba(0,0,0,0.65)] border-r-[8px] border-r-slate-100 ring-1 ring-white/25 -rotate-3 hover:rotate-0 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                                                    >
+                                                        <div className="flex items-center justify-between gap-2">
+                                                            <span className="text-xs font-extrabold tracking-tight text-white">italostudy</span>
+                                                            <span className="px-1.5 py-0.5 rounded bg-white/15 border border-white/25 text-[8px] font-bold uppercase tracking-wider text-white">
+                                                                Official Mock
+                                                            </span>
+                                                        </div>
+
+                                                        <div className="space-y-1 my-auto">
+                                                            <span className="text-[9px] font-bold uppercase tracking-widest text-pink-300 block">
+                                                                Pulse Mock
+                                                            </span>
+                                                            <div className="text-5xl font-black tracking-tighter text-white leading-none">
+                                                                01
+                                                            </div>
+                                                            <svg viewBox="0 0 140 24" className="w-full h-5 text-pink-400" fill="none">
+                                                                <path
+                                                                    d="M0 12 H45 L53 4 L62 21 L71 7 L78 15 L85 12 H140"
+                                                                    stroke="currentColor"
+                                                                    strokeWidth="2.2"
+                                                                    strokeLinecap="round"
+                                                                    strokeLinejoin="round"
+                                                                />
+                                                            </svg>
+                                                            <p className="text-sm font-bold text-white leading-tight pt-1">
+                                                                {products[0]?.title ? products[0].title.slice(0, 26) : 'Warm-Up Test'}
+                                                            </p>
+                                                            <p className="text-[8.5px] text-purple-200/85">
+                                                                55 questions · Answer key · Step-by-step solutions
+                                                            </p>
+                                                        </div>
+
+                                                        <div className="pt-2 border-t border-white/15 flex items-center justify-between text-[7.5px] uppercase tracking-wider text-purple-200/90">
+                                                            <span>CEnT-S Pulse Series</span>
+                                                            <span>italostudy.com</span>
+                                                        </div>
+                                                    </button>
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => navigate(products[1]?.slug ? `/${products[1].slug}` : '/products')}
+                                                        className="group relative z-10 -ml-8 mt-6 w-40 sm:w-48 aspect-[3/4.05] rounded-xl bg-gradient-to-br from-[#0D9488] via-[#115E59] to-[#134E4A] p-4 text-left shadow-[0_24px_50px_-12px_rgba(0,0,0,0.65)] border-r-[7px] border-r-slate-100 ring-1 ring-white/20 rotate-3 hover:rotate-0 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                                                    >
+                                                        <div className="flex items-center justify-between gap-2">
+                                                            <span className="text-xs font-extrabold tracking-tight text-white">italostudy</span>
+                                                            <span className="px-1.5 py-0.5 rounded bg-white/15 border border-white/25 text-[7.5px] font-bold uppercase tracking-wider text-white">
+                                                                Official Mock
+                                                            </span>
+                                                        </div>
+
+                                                        <div className="space-y-1 my-auto">
+                                                            <span className="text-[8.5px] font-bold uppercase tracking-widest text-teal-200 block">
+                                                                International Mock
+                                                            </span>
+                                                            <div className="text-4xl sm:text-5xl font-black tracking-tighter text-white leading-none">
+                                                                01
+                                                            </div>
+                                                            <p className="text-xs sm:text-sm font-bold text-white leading-tight pt-2">
+                                                                {products[1]?.title ? products[1].title.slice(0, 26) : 'Mock Test 1'}
+                                                            </p>
+                                                            <p className="text-[8px] text-teal-100/80">
+                                                                55 questions · Answer key · Detailed solutions
+                                                            </p>
+                                                        </div>
+
+                                                        <div className="pt-2 border-t border-white/15 text-[7px] uppercase tracking-wider text-teal-100/85">
+                                                            CEnT-S International Series
+                                                        </div>
+                                                    </button>
+
+                                                    <div className="hidden xl:flex flex-col items-center ml-4 text-purple-200/90 select-none">
+                                                        <span className="font-serif italic text-sm leading-snug text-center -rotate-6">
+                                                            Practice<br />Smarter for<br />CEnT-S
+                                                        </span>
+                                                        <svg width="36" height="28" viewBox="0 0 36 28" fill="none" className="mt-1 text-purple-200/80">
+                                                            <path d="M28 4C24 16 14 22 4 21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                                                            <path d="M9 17L4 21L9 25" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                                        </svg>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                            )
+                        )}
+
+                        {/* ── Floating Proof Strip Overlapping Bottom of Hero ── */}
+                        {!isSearching && (
+                            <div className="max-w-[82rem] mx-auto w-full px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-8 relative z-20">
+                                <div className="bg-white rounded-2xl shadow-[0_18px_45px_-14px_rgba(30,27,75,0.16)] border border-purple-100/90 px-4 sm:px-6 py-3.5 sm:py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x lg:divide-slate-200/80">
+                                    {/* Item 1: Students */}
+                                    <div className="flex items-center gap-2.5 sm:gap-3 lg:pr-4">
+                                        <div className="flex -space-x-2 shrink-0">
+                                            {['bg-purple-600', 'bg-indigo-600', 'bg-teal-600', 'bg-amber-500'].map((bg, idx) => (
+                                                <span
+                                                    key={idx}
+                                                    className={cn(
+                                                        'w-6 h-6 sm:w-7 sm:h-7 rounded-full border-2 border-white flex items-center justify-center text-[9.5px] sm:text-[10px] font-bold text-white shadow-sm',
+                                                        bg
+                                                    )}
+                                                >
+                                                    {['A', 'S', 'M', 'L'][idx]}
+                                                </span>
+                                            ))}
+                                        </div>
+                                        <div className="min-w-0">
+                                            <p className="text-xs font-bold text-[#0F172A] leading-tight">1,500+ students</p>
+                                            <p className="text-[11px] text-slate-500 leading-tight truncate">preparing with italostudy</p>
+                                        </div>
+                                    </div>
+
+                                    {/* Item 2: Trustpilot Rating */}
+                                    <div className="flex items-center gap-3 lg:px-6">
+                                        <div className="w-8 h-8 rounded-xl bg-amber-50 flex items-center justify-center shrink-0">
+                                            <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
+                                        </div>
+                                        <div>
+                                            <p className="text-xs font-bold text-[#0F172A] leading-tight">4.8/5</p>
+                                            <p className="text-[11px] text-slate-500 leading-tight">on Trustpilot</p>
+                                        </div>
+                                    </div>
+
+                                    {/* Item 3: Secure Payment */}
+                                    <div className="flex items-center gap-3 lg:px-6">
+                                        <div className="w-8 h-8 rounded-xl bg-purple-50 flex items-center justify-center shrink-0">
+                                            <ShieldCheck className="w-4 h-4 text-[#6D28D9]" />
+                                        </div>
+                                        <div>
+                                            <p className="text-xs font-bold text-[#0F172A] leading-tight">Secure Payment</p>
+                                            <p className="text-[11px] text-slate-500 leading-tight">INR · EUR · USD</p>
+                                        </div>
+                                    </div>
+
+                                    {/* Item 4: Instant Access */}
+                                    <div className="flex items-center gap-3 lg:pl-6">
+                                        <div className="w-8 h-8 rounded-xl bg-amber-50 flex items-center justify-center shrink-0">
+                                            <Zap className="w-4 h-4 text-amber-500 fill-amber-500" />
+                                        </div>
+                                        <div>
+                                            <p className="text-xs font-bold text-[#0F172A] leading-tight">Instant Access</p>
+                                            <p className="text-[11px] text-slate-500 leading-tight">Start practising in seconds</p>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
+                        )}
 
                         {/* ─── Page Body ───────────────────────────────────── */}
-                        <div className="flex-1 max-w-7xl mx-auto w-full px-4 py-6 space-y-10">
+                        <main id="store-catalogue" className="flex-1 max-w-[92rem] mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 space-y-12">
 
-                            {/* ── Hero Banner ──────────────────────────────── */}
-                            {!isSearching && (
-                                <div className="relative rounded-2xl md:rounded-3xl overflow-hidden bg-slate-200 dark:bg-slate-800 select-none min-h-[180px] md:min-h-[220px] shadow-sm">
-                                    {isLoading ? (
-                                        <HeroBannerSkeleton />
-                                    ) : banners.length > 0 ? (
-                                        <>
-                                            <AnimatePresence mode="wait">
-                                                <motion.div
-                                                    key={currentBanner}
-                                                    initial={{ opacity: 0, x: 60 }}
-                                                    animate={{ opacity: 1, x: 0 }}
-                                                    exit={{ opacity: 0, x: -60 }}
-                                                    transition={{ duration: 0.35 }}
-                                                    className="cursor-pointer h-full"
-                                                    onClick={() => banners[currentBanner].link_url && navigate(banners[currentBanner].link_url!)}
-                                                >
-                                                    <picture className="block w-full h-full">
-                                                        {banners[currentBanner].mobile_image_url && (
-                                                            <source media="(max-width: 768px)" srcSet={banners[currentBanner].mobile_image_url} />
-                                                        )}
-                                                        <img
-                                                            src={banners[currentBanner].image_url}
-                                                            alt={banners[currentBanner].title || 'Banner'}
-                                                            className="w-full h-full object-cover max-h-[200px] md:max-h-[480px]"
-                                                        />
-                                                    </picture>
-                                                    {(banners[currentBanner].title || banners[currentBanner].badge_text) && (
-                                                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-6 md:p-10 pointer-events-none">
-                                                            {banners[currentBanner].badge_text && (
-                                                                <span className="mb-2 px-2.5 py-1 rounded-full bg-amber-400 text-[9px] font-black uppercase tracking-widest text-slate-900 w-fit">
-                                                                    {banners[currentBanner].badge_text}
-                                                                </span>
-                                                            )}
-                                                            {banners[currentBanner].title && (
-                                                                <h2 className="text-white text-2xl md:text-5xl font-black leading-tight max-w-[90%] md:max-w-2xl drop-shadow-2xl">
-                                                                    {banners[currentBanner].title}
-                                                                </h2>
-                                                            )}
-                                                            {banners[currentBanner].subtitle && (
-                                                                <p className="text-white/90 mt-2 md:mt-3 text-xs md:text-base font-medium leading-relaxed">{banners[currentBanner].subtitle}</p>
-                                                            )}
-                                                        </div>
-                                                    )}
-                                                </motion.div>
-                                            </AnimatePresence>
-
-                                            {banners.length > 1 && (
-                                                <>
-                                                    <button onClick={() => setCurrentBanner(c => (c - 1 + banners.length) % banners.length)}
-                                                        className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-lg hover:bg-white transition-all z-10">
-                                                        <ChevronLeft className="w-5 h-5 text-slate-700" />
-                                                    </button>
-                                                    <button onClick={() => setCurrentBanner(c => (c + 1) % banners.length)}
-                                                        className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-lg hover:bg-white transition-all z-10">
-                                                        <ChevronRight className="w-5 h-5 text-slate-700" />
-                                                    </button>
-                                                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
-                                                        {banners.map((_, i) => (
-                                                            <button key={i} onClick={() => setCurrentBanner(i)}
-                                                                className={cn("h-2 rounded-full transition-all", i === currentBanner ? "bg-white w-6" : "bg-white/50 w-2")} />
-                                                        ))}
-                                                    </div>
-                                                </>
-                                            )}
-                                        </>
-                                    ) : (
-                                        /* Fallback gradient banner */
-                                        <div className="bg-gradient-to-r from-[#0f172a] via-slate-800 to-slate-700 p-8 md:p-16 flex items-center justify-between gap-8 h-full">
-                                            <div className="space-y-3 md:space-y-4">
-                                                <span className="inline-block px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-400 text-[9px] md:text-[10px] font-black uppercase tracking-widest border border-amber-400/30">
-                                                    Educational Marketplace
-                                                </span>
-                                                <h2 className="text-white text-2xl md:text-5xl font-black leading-tight">
-                                                    Italostudy<br /><span className="text-amber-400">Store</span>
-                                                </h2>
-                                                <p className="text-slate-400 font-medium text-xs md:text-sm max-w-[240px] md:max-w-md line-clamp-2 md:line-clamp-none">
-                                                    Premium resources for IMAT, CENT-S, TIL & every exam you're preparing for.
-                                                </p>
-                                                <Link to="/products"
-                                                    className="inline-flex items-center gap-2 h-9 md:h-11 px-5 md:px-6 rounded-full bg-amber-400 text-slate-900 font-black text-[10px] md:text-xs uppercase tracking-widest hover:bg-amber-300 transition-colors shadow-xl">
-                                                    Browse All <span className="hidden md:inline">Products</span> →
-                                                </Link>
-                                            </div>
-                                            <img src="/logo.webp" alt="Italostudy" className="h-16 md:h-24 opacity-20 brightness-0 invert hidden sm:block" />
-                                        </div>
-                                    )}
-                                </div>
-                            )}
-
-                            {/* ── Search Results ───────────────────────────── */}
+                            {/* ── Search / Category Filter View ─────────────── */}
                             {isSearching && (
-                                <div className="space-y-4">
-                                    <div className="flex items-center justify-between">
+                                <section className="space-y-6">
+                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-200/80">
                                         <div className="flex items-center gap-3 flex-wrap">
-                                            <span className="font-black text-slate-900 dark:text-white text-sm">
-                                                {filteredProducts.length} results
+                                            <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
+                                                {activeCategoryFilter
+                                                    ? categoryNameMap[activeCategoryFilter] || 'Filtered Series'
+                                                    : 'Search Results'}
+                                            </h2>
+                                            <span className="text-xs font-semibold text-slate-500">
+                                                ({filteredProducts.length} items)
                                             </span>
                                             {searchQuery && (
                                                 <span className="text-sm text-slate-500">
-                                                    for "<span className="text-indigo-600 font-bold">{searchQuery}</span>"
-                                                </span>
-                                            )}
-                                            {activeCategoryFilter && (
-                                                <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100 text-[10px] font-black uppercase tracking-widest">
-                                                    {categories.find(c => c.id === activeCategoryFilter)?.name}
+                                                    for &ldquo;<span className="text-[#6D28D9] font-semibold">{searchQuery}</span>&rdquo;
                                                 </span>
                                             )}
                                         </div>
-                                        <button
-                                            onClick={() => { setSearchQuery(''); setActiveCategoryFilter(null); }}
-                                            className="text-xs font-black uppercase tracking-widest text-slate-400 hover:text-rose-500 transition-colors flex items-center gap-1"
-                                        >
-                                            <X className="w-3 h-3" /> Clear
-                                        </button>
+
+                                        {/* Quick category pills even while filtering */}
+                                        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                                            <button
+                                                type="button"
+                                                onClick={() => { setSearchQuery(''); setActiveCategoryFilter(null); }}
+                                                className="shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-purple-300 text-xs font-semibold text-slate-700 transition-colors"
+                                            >
+                                                All Products
+                                            </button>
+                                            {categories.map(cat => (
+                                                <button
+                                                    type="button"
+                                                    key={cat.id}
+                                                    onClick={() => setActiveCategoryFilter(cat.id === activeCategoryFilter ? null : cat.id)}
+                                                    className={cn(
+                                                        "shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all",
+                                                        activeCategoryFilter === cat.id
+                                                            ? "bg-[#7C3AED] text-white shadow-sm"
+                                                            : "bg-white border border-slate-200 text-slate-600 hover:border-purple-300"
+                                                    )}
+                                                >
+                                                    {cat.name}
+                                                </button>
+                                            ))}
+                                            <button
+                                                type="button"
+                                                onClick={() => { setSearchQuery(''); setActiveCategoryFilter(null); }}
+                                                className="shrink-0 text-xs font-semibold text-rose-500 hover:text-rose-600 flex items-center gap-1 ml-1"
+                                            >
+                                                <X className="w-3.5 h-3.5" /> Clear
+                                            </button>
+                                        </div>
                                     </div>
                                     <ProductGrid
-                                        products={filteredProducts} isLoading={isLoading}
-                                        navigate={navigate} addedId={addedId} onAddToCart={handleAddToCart}
+                                        products={filteredProducts}
+                                        isLoading={isLoading}
+                                        navigate={navigate}
+                                        addedId={addedId}
+                                        onAddToCart={handleAddToCart}
+                                        categoryNameMap={categoryNameMap}
                                     />
-                                </div>
+                                </section>
                             )}
 
-                            {/* ── Dynamic Sections ─────────────────────────── */}
+                            {/* ── Main Storefront Showcase with Pill Filter Header ── */}
                             {!isSearching && (
-                                sections.length === 0 ? (
-                                    <div className="space-y-5">
-                                        <SectionHeader title="All Products" />
+                                <>
+                                    {/* Primary Section Header with Right-Aligned Filter Pills */}
+                                    <section className="space-y-6">
+                                        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                                            <div>
+                                                <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+                                                    Latest Study Books &amp; Mock Packs
+                                                </h2>
+                                                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                                                    Exam-aligned textbooks, complete bundles &amp; practice series — newest releases first
+                                                </p>
+                                            </div>
+
+                                            {/* Category Pill Bar */}
+                                            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setActiveCategoryFilter(null)}
+                                                    className={cn(
+                                                        "shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all",
+                                                        !activeCategoryFilter
+                                                            ? "bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white shadow-sm shadow-purple-500/25"
+                                                            : "bg-white border border-slate-200 text-slate-600 hover:border-purple-300"
+                                                    )}
+                                                >
+                                                    All Products
+                                                </button>
+                                                {categories.map(cat => (
+                                                    <button
+                                                        type="button"
+                                                        key={cat.id}
+                                                        onClick={() => setActiveCategoryFilter(cat.id === activeCategoryFilter ? null : cat.id)}
+                                                        className={cn(
+                                                            "shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap",
+                                                            activeCategoryFilter === cat.id
+                                                                ? "bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white shadow-sm shadow-purple-500/25"
+                                                                : "bg-white border border-slate-200 text-slate-600 hover:border-purple-300"
+                                                        )}
+                                                    >
+                                                        {cat.name}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+
                                         <ProductGrid
-                                            products={products} isLoading={isLoading}
-                                            navigate={navigate} addedId={addedId} onAddToCart={handleAddToCart}
+                                            products={products.slice(0, 10)}
+                                            isLoading={isLoading}
+                                            navigate={navigate}
+                                            addedId={addedId}
+                                            onAddToCart={handleAddToCart}
+                                            categoryNameMap={categoryNameMap}
                                         />
-                                    </div>
-                                ) : (
-                                    sections.map(section => {
+
+                                        {!isLoading && products.length > 10 && (
+                                            <div className="pt-2 flex justify-center">
+                                                <Link
+                                                    to="/products"
+                                                    className="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-white border border-purple-200/90 hover:border-[#7C3AED] text-sm font-bold text-[#0F172A] shadow-[0_8px_24px_-10px_rgba(109,40,217,0.22)] hover:shadow-[0_14px_32px_-10px_rgba(109,40,217,0.34)] transition-all duration-300"
+                                                >
+                                                    <span className="w-7 h-7 rounded-full bg-[#F3EEFF] text-[#6D28D9] flex items-center justify-center group-hover:bg-[#6D28D9] group-hover:text-white transition-colors">
+                                                        <BookOpen className="w-3.5 h-3.5" />
+                                                    </span>
+                                                    <span>View More Books &amp; Mocks</span>
+                                                    <span className="px-2 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D28D9] text-[11px] font-bold tabular-nums">
+                                                        +{products.length - 10}
+                                                    </span>
+                                                    <ArrowRight className="w-4 h-4 text-[#6D28D9] group-hover:translate-x-1 transition-transform" />
+                                                </Link>
+                                            </div>
+                                        )}
+                                    </section>
+
+                                    {/* Additional Dynamic Admin Sections (if configured beyond All Products) */}
+                                    {sections.length > 0 && sections.map(section => {
                                         const sectionProds = productsForSection(section);
                                         if (!sectionProds.length && !isLoading) return null;
                                         return (
-                                            <div key={section.id} className="space-y-4">
+                                            <section key={section.id} className="space-y-5">
                                                 <SectionHeader
                                                     title={section.title}
                                                     subtitle={section.subtitle || undefined}
-                                                    onViewAll={() => setActiveCategoryFilter(section.category_id)}
+                                                    onViewAll={() =>
+                                                        section.category_id
+                                                            ? setActiveCategoryFilter(section.category_id)
+                                                            : navigate('/products')
+                                                    }
                                                 />
                                                 {section.section_type === 'scroll' && (
-                                                    <HorizontalScrollRow products={sectionProds} isLoading={isLoading} navigate={navigate} addedId={addedId} onAddToCart={handleAddToCart} />
+                                                    <HorizontalScrollRow
+                                                        products={sectionProds}
+                                                        isLoading={isLoading}
+                                                        navigate={navigate}
+                                                        addedId={addedId}
+                                                        onAddToCart={handleAddToCart}
+                                                        categoryNameMap={categoryNameMap}
+                                                    />
                                                 )}
                                                 {section.section_type === 'grid' && (
-                                                    <ProductGrid products={sectionProds} isLoading={isLoading} navigate={navigate} addedId={addedId} onAddToCart={handleAddToCart} />
+                                                    <ProductGrid
+                                                        products={sectionProds}
+                                                        isLoading={isLoading}
+                                                        navigate={navigate}
+                                                        addedId={addedId}
+                                                        onAddToCart={handleAddToCart}
+                                                        categoryNameMap={categoryNameMap}
+                                                    />
                                                 )}
                                                 {section.section_type === 'hero_grid' && (
-                                                    <HeroGrid products={sectionProds} isLoading={isLoading} navigate={navigate} addedId={addedId} onAddToCart={handleAddToCart} />
+                                                    <HeroGrid
+                                                        products={sectionProds}
+                                                        isLoading={isLoading}
+                                                        navigate={navigate}
+                                                        addedId={addedId}
+                                                        onAddToCart={handleAddToCart}
+                                                        categoryNameMap={categoryNameMap}
+                                                    />
                                                 )}
-                                            </div>
+                                            </section>
                                         );
-                                    })
-                                )
+                                    })}
+                                </>
                             )}
 
-                            {/* ── Recently Viewed ──────────────────────────── */}
+                            {/* ── Recently Viewed ───────────────────────────── */}
                             {!isSearching && recentlyViewed.length > 0 && (
-                                <div className="space-y-4 pt-6 border-t border-slate-200">
+                                <section className="space-y-5 pt-4 border-t border-slate-200/70">
                                     <SectionHeader title="Recently Viewed" />
-                                    <HorizontalScrollRow products={recentlyViewed} navigate={navigate} addedId={addedId} onAddToCart={handleAddToCart} />
-                                </div>
+                                    <HorizontalScrollRow
+                                        products={recentlyViewed}
+                                        navigate={navigate}
+                                        addedId={addedId}
+                                        onAddToCart={handleAddToCart}
+                                        categoryNameMap={categoryNameMap}
+                                    />
+                                </section>
                             )}
 
-                            {/* ── Trust strip ──────────────────────────────── */}
+                            {/* ── Bottom 5-Item Guarantee Bar (matching mockup) ── */}
                             {!isSearching && (
-                                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-6 border-t border-slate-200">
+                                <section className="bg-white border border-purple-100 rounded-2xl shadow-sm px-5 py-4 sm:py-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
                                     {[
-                                        { icon: Zap,    label: 'Instant Access',  desc: 'Digital products unlocked immediately' },
-                                        { icon: Truck,  label: 'Fast Shipping',   desc: 'Physical items shipped worldwide' },
-                                        { icon: Shield, label: 'Secure Payments', desc: 'Stripe-powered checkout' },
-                                        { icon: Star,   label: 'Expert Curated',  desc: 'Handpicked by Italostudy team' },
-                                    ].map((b, i) => (
-                                        <div key={i} className="flex items-start gap-3 p-4 bg-white rounded-xl border border-slate-100 shadow-sm">
-                                            <div className="w-9 h-9 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 shrink-0">
-                                                <b.icon className="w-4 h-4" />
+                                        { icon: InfinityIcon, title: 'One-Time Purchase', desc: 'No recurring charges' },
+                                        { icon: ShieldCheck, title: 'Lifetime Access', desc: 'Access anytime, anywhere' },
+                                        { icon: RefreshCw, title: 'Regular Updates', desc: 'New mocks & improvements' },
+                                        { icon: Headphones, title: 'Student Support', desc: 'Get help whenever you need' },
+                                        { icon: Award, title: 'Trusted by', desc: '1,500+ aspirants' },
+                                    ].map((item, i) => (
+                                        <div key={i} className="flex items-center gap-3">
+                                            <div className="w-9 h-9 rounded-full bg-purple-50 border border-purple-100 flex items-center justify-center text-[#6D28D9] shrink-0">
+                                                <item.icon className="w-4 h-4" />
                                             </div>
-                                            <div>
-                                                <p className="text-[10px] font-black uppercase tracking-widest text-slate-900">{b.label}</p>
-                                                <p className="text-[10px] text-slate-400 font-medium mt-0.5 leading-snug">{b.desc}</p>
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-bold text-[#0F172A] leading-tight">{item.title}</p>
+                                                <p className="text-[11px] text-slate-500 leading-tight mt-0.5 truncate">{item.desc}</p>
                                             </div>
                                         </div>
                                     ))}
-                                </div>
+                                </section>
                             )}
-                        </div>
+                        </main>
 
                         {/* ─── Footer ──────────────────────────────────────── */}
                         <StoreFooter />
@@ -491,63 +861,121 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                                         initial={{ x: '100%' }}
                                         animate={{ x: 0 }}
                                         exit={{ x: '100%' }}
-                                        transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                                        className="absolute right-0 top-0 bottom-0 w-72 bg-white dark:bg-slate-900 shadow-2xl p-6 space-y-4"
+                                        transition={{ type: 'spring', damping: 28, stiffness: 260 }}
+                                        className="absolute right-0 top-0 bottom-0 w-72 bg-white shadow-2xl p-6 space-y-5 overflow-y-auto"
                                         onClick={e => e.stopPropagation()}
                                     >
-                                        <div className="flex items-center justify-between mb-6">
-                                            <span className="font-black text-slate-900 dark:text-white">Store Menu</span>
-                                            <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 rounded-xl hover:bg-slate-50">
-                                                <X className="w-5 h-5 text-slate-500" />
+                                        <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+                                            <span className="font-bold text-base text-[#0F172A]">Book Store</span>
+                                            <button
+                                                type="button"
+                                                onClick={() => setIsMobileMenuOpen(false)}
+                                                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"
+                                            >
+                                                <X className="w-4 h-4" />
                                             </button>
-                                        </div>
-
-                                        <div className="space-y-1 mb-6">
-                                            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 px-4 mb-2">Navigation</p>
-                                            <button onClick={() => { navigate('/'); setIsMobileMenuOpen(false); }}
-                                                className="w-full text-left px-4 py-3 rounded-2xl font-bold text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-3">
-                                                <ShoppingBag className="w-4 h-4" /> Home
-                                            </button>
-                                            <button onClick={() => { navigate('/products'); setIsMobileMenuOpen(false); }}
-                                                className="w-full text-left px-4 py-3 rounded-2xl font-bold text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-3">
-                                                <Package className="w-4 h-4" /> All Products
-                                            </button>
-                                            {user && (
-                                                <button onClick={() => { navigate('/orders'); setIsMobileMenuOpen(false); }}
-                                                    className="w-full text-left px-4 py-3 rounded-2xl font-bold text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-3">
-                                                    <ClipboardList className="w-4 h-4" /> My Orders
-                                                </button>
-                                            )}
                                         </div>
 
                                         <div className="space-y-1">
-                                            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 px-4 mb-2">Categories</p>
-                                            {isLoading ? null : (
-                                                categories.map(cat => (
-                                                    <button key={cat.id} onClick={() => { setActiveCategoryFilter(cat.id); setIsMobileMenuOpen(false); }}
-                                                        className="w-full text-left px-4 py-3 rounded-2xl font-bold text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center justify-between">
-                                                        {cat.name}
-                                                        <ChevronRight className="w-4 h-4 text-slate-400" />
-                                                    </button>
-                                                ))
-                                            )}
+                                            <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 px-2 mb-2">
+                                                Book Store
+                                            </p>
+                                            <button
+                                                type="button"
+                                                onClick={() => { navigate('/'); setIsMobileMenuOpen(false); }}
+                                                className="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-[#6D28D9] transition-colors flex items-center gap-3"
+                                            >
+                                                <BookOpen className="w-4 h-4 text-[#6D28D9]" /> Book Store
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => { navigate('/products'); setIsMobileMenuOpen(false); }}
+                                                className="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-[#6D28D9] transition-colors flex items-center gap-3"
+                                            >
+                                                <Package className="w-4 h-4 text-[#6D28D9]" /> All Products
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => { navigate('/wishlist'); setIsMobileMenuOpen(false); }}
+                                                className="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-rose-600 transition-colors flex items-center gap-3"
+                                            >
+                                                <Heart className="w-4 h-4 text-rose-500" /> Wishlist
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => { navigate('/orders'); setIsMobileMenuOpen(false); }}
+                                                className="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-[#6D28D9] transition-colors flex items-center gap-3"
+                                            >
+                                                <ClipboardList className="w-4 h-4 text-[#6D28D9]" /> My Orders
+                                            </button>
                                         </div>
 
-                                        <div className="border-t border-slate-50 dark:border-slate-800 pt-4 mt-4 space-y-3 px-2">
-                                            {user ? (
-                                                <button onClick={() => {
-                                                    const url = session 
+                                        <div className="space-y-1 pt-3 border-t border-slate-100">
+                                            <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 px-2 mb-2">
+                                                Study Portal
+                                            </p>
+                                            <a
+                                                href={
+                                                    user && session
                                                         ? `https://app.italostudy.com/#access_token=${session.access_token}&refresh_token=${session.refresh_token}&type=signup`
-                                                        : 'https://app.italostudy.com';
-                                                    window.open(url, '_blank', 'noopener,noreferrer');
-                                                }}
-                                                    className="w-full h-12 rounded-2xl bg-[#0f172a] text-white font-black text-xs uppercase tracking-widest shadow-lg shadow-slate-200">
+                                                        : 'https://app.italostudy.com'
+                                                }
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="w-full px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-[#6D28D9] transition-colors flex items-center gap-3"
+                                            >
+                                                <Zap className="w-4 h-4 text-[#6D28D9]" /> ItaloStudy Prep
+                                            </a>
+                                            <a
+                                                href="https://italostudy.com/resources"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="w-full px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-[#6D28D9] transition-colors flex items-center gap-3"
+                                            >
+                                                <BookOpen className="w-4 h-4 text-[#6D28D9]" /> Free Resources
+                                            </a>
+                                        </div>
+
+                                        {!isLoading && categories.length > 0 && (
+                                            <div className="space-y-1 pt-3 border-t border-slate-100">
+                                                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 px-2 mb-2">
+                                                    Categories
+                                                </p>
+                                                {categories.map(cat => (
+                                                    <button
+                                                        type="button"
+                                                        key={cat.id}
+                                                        onClick={() => { setActiveCategoryFilter(cat.id); setIsMobileMenuOpen(false); }}
+                                                        className="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-purple-50 hover:text-[#6D28D9] transition-colors flex items-center justify-between"
+                                                    >
+                                                        {cat.name}
+                                                        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        )}
+
+                                        <div className="border-t border-slate-100 pt-4">
+                                            {user ? (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        const url = session
+                                                            ? `https://app.italostudy.com/#access_token=${session.access_token}&refresh_token=${session.refresh_token}&type=signup`
+                                                            : 'https://app.italostudy.com';
+                                                        window.open(url, '_blank', 'noopener,noreferrer');
+                                                    }}
+                                                    className="w-full h-11 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white font-semibold text-xs uppercase tracking-wider"
+                                                >
                                                     Go to Dashboard
                                                 </button>
                                             ) : (
-                                                <button onClick={() => navigate('/auth')}
-                                                    className="w-full h-12 rounded-2xl bg-[#0f172a] text-white font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-lg shadow-slate-200">
-                                                    <LogIn className="w-4 h-4" /> Login
+                                                <button
+                                                    type="button"
+                                                    onClick={() => navigate('/auth')}
+                                                    className="w-full h-11 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2"
+                                                >
+                                                    <LogIn className="w-4 h-4" /> Sign In
                                                 </button>
                                             )}
                                         </div>
@@ -569,14 +997,21 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
 
 function SectionHeader({ title, subtitle, onViewAll }: { title: string; subtitle?: string; onViewAll?: (() => void) | null }) {
     return (
-        <div className="flex items-end justify-between gap-4 pb-1 border-b-2 border-slate-200 dark:border-slate-800">
+        <div className="flex items-center justify-between gap-4">
             <div>
-                <h2 className="text-base md:text-xl font-black text-slate-900 dark:text-white tracking-tight">{title}</h2>
-                {subtitle && <p className="text-[10px] md:text-xs text-slate-500 font-medium mt-0.5">{subtitle}</p>}
+                <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+                    {title}
+                </h2>
+                {subtitle && (
+                    <p className="text-xs sm:text-sm text-slate-500 mt-0.5">{subtitle}</p>
+                )}
             </div>
             {onViewAll && (
-                <button onClick={onViewAll}
-                    className="shrink-0 flex items-center gap-1 text-[10px] md:text-[11px] font-black uppercase tracking-widest text-indigo-600 hover:text-indigo-700 pb-1 transition-colors">
+                <button
+                    type="button"
+                    onClick={onViewAll}
+                    className="shrink-0 flex items-center gap-1 text-xs font-semibold text-[#6D28D9] hover:text-[#4C1D95] transition-colors"
+                >
                     View All <ChevronRight className="w-3.5 h-3.5" />
                 </button>
             )}
@@ -584,159 +1019,22 @@ function SectionHeader({ title, subtitle, onViewAll }: { title: string; subtitle
     );
 }
 
-function ProductCard({ product, navigate, addedId, onAddToCart, variant = 'default' }: {
-    product: Product;
-    navigate: ReturnType<typeof useNavigate>;
-    addedId: string | null;
-    onAddToCart: (p: Product, e: React.MouseEvent) => void;
-    variant?: 'default' | 'compact';
-}) {
-    const isAdded = addedId === product.id;
-    const { formatPrice } = useCurrency();
-    const displayFormat = formatPrice;
-    const discountPct = product.discount_price && product.price < product.discount_price
-        ? Math.round((1 - product.price / product.discount_price) * 100) : null;
-
-    const [isWishlisted, setIsWishlisted] = useState(false);
-
-    useEffect(() => {
-        const wishlist = JSON.parse(localStorage.getItem('italostudy_wishlist') || '[]');
-        setIsWishlisted(wishlist.some((item: any) => item.id === product.id));
-
-        const handleWishlistUpdate = () => {
-            const currentWishlist = JSON.parse(localStorage.getItem('italostudy_wishlist') || '[]');
-            setIsWishlisted(currentWishlist.some((item: any) => item.id === product.id));
-        };
-        window.addEventListener('wishlist-updated', handleWishlistUpdate);
-        return () => window.removeEventListener('wishlist-updated', handleWishlistUpdate);
-    }, [product.id]);
-
-    const toggleWishlist = (e: React.MouseEvent) => {
-        e.stopPropagation();
-        const wishlist = JSON.parse(localStorage.getItem('italostudy_wishlist') || '[]');
-        if (isWishlisted) {
-            const updated = wishlist.filter((item: any) => item.id !== product.id);
-            localStorage.setItem('italostudy_wishlist', JSON.stringify(updated));
-            setIsWishlisted(false);
-        } else {
-            wishlist.push({
-                id: product.id,
-                title: product.title,
-                price: product.price,
-                image: product.images?.[0] || '',
-                slug: product.slug,
-                type: product.type
-            });
-            localStorage.setItem('italostudy_wishlist', JSON.stringify(wishlist));
-            setIsWishlisted(true);
-        }
-        window.dispatchEvent(new Event('wishlist-updated'));
-    };
-
-    return (
-        <div
-            onClick={() => navigate(`/${product.slug}`)}
-            className={cn(
-                "group bg-white rounded-xl border border-slate-100 overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-slate-200/70 hover:-translate-y-0.5 flex flex-col",
-                variant === 'compact' ? "w-44 shrink-0" : "w-full"
-            )}
-        >
-            <div className={cn("relative bg-slate-50 overflow-hidden", variant === 'compact' ? "h-36" : "h-44")}>
-                <img
-                    src={(Array.isArray(product.images) && product.images.length > 0) ? product.images[0] : `https://placehold.co/400x300/f8fafc/0f172a?text=${encodeURIComponent(product.title.slice(0, 10))}`}
-                    alt={product.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                />
-                {discountPct && (
-                    <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-red-500 text-white text-[9px] font-black uppercase">
-                        -{discountPct}% OFF
-                    </span>
-                )}
-                {product.stock_quantity > 0 && product.stock_quantity <= 10 && (
-                    <span className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-amber-500/90 backdrop-blur-sm text-white text-[9px] font-black uppercase flex items-center gap-1">
-                        Only {product.stock_quantity} left!
-                    </span>
-                )}
-                {product.type === 'digital' && (
-                    <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-[#0f172a] text-white text-[9px] font-black uppercase">
-                        Digital
-                    </span>
-                )}
-                <button
-                    onClick={toggleWishlist}
-                    className="absolute top-2 right-2 md:top-2.5 md:right-2.5 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-slate-400 hover:text-rose-500 hover:bg-white transition-all shadow-sm z-10 opacity-0 group-hover:opacity-100"
-                    style={{ opacity: isWishlisted ? 1 : undefined }}
-                >
-                    <Heart className={cn("w-3.5 h-3.5", isWishlisted && "fill-rose-500 text-rose-500")} />
-                </button>
-            </div>
-
-            <div className="p-2 md:p-3 flex flex-col flex-1 gap-1.5 md:gap-2 text-center md:text-left">
-                <h3 className={cn(
-                    "font-bold md:font-semibold text-slate-800 leading-tight md:leading-snug line-clamp-1 md:line-clamp-2 group-hover:text-[#0f172a] transition-colors",
-                    variant === 'compact' ? "text-[10px] md:text-xs" : "text-[11px] md:text-sm"
-                )}>
-                </h3>
-                {product.avgRating && (
-                    <div className="flex items-center justify-center md:justify-start gap-1">
-                        <div className="flex gap-0.5">
-                            {[...Array(5)].map((_, i) => (
-                                <Star 
-                                    key={i} 
-                                    className={cn(
-                                        "w-2 md:w-2.5 h-2 md:h-2.5", 
-                                        i < Math.round(product.avgRating || 0) ? "text-amber-400 fill-amber-400" : "text-slate-200"
-                                    )} 
-                                />
-                            ))}
-                        </div>
-                        <span className="text-[8px] md:text-[9px] font-bold text-slate-400">({product.reviewCount})</span>
-                    </div>
-                )}
-                <div className="flex items-baseline justify-center md:justify-start gap-1 md:gap-1.5 mt-auto">
-                    <span className={cn("font-black text-[#0f172a]", variant === 'compact' ? "text-xs md:text-sm" : "text-sm md:text-base")}>
-                        {displayFormat(product.price)}
-                    </span>
-                    {product.discount_price && (
-                        <span className="text-[9px] md:text-[10px] text-slate-400 line-through font-medium">{displayFormat(product.discount_price)}</span>
-                    )}
-                </div>
-                <button
-                    onClick={e => onAddToCart(product, e)}
-                    disabled={product.stock_quantity === 0}
-                    className={cn(
-                        "w-full rounded-lg font-black text-[9px] md:text-[10px] uppercase tracking-widest transition-all flex items-center justify-center gap-1 md:gap-1.5 mt-0.5 md:mt-1",
-                        variant === 'compact' ? "h-7 md:h-8" : "h-8 md:h-9",
-                        product.stock_quantity === 0
-                            ? "bg-slate-100 text-slate-400 cursor-not-allowed"
-                            : isAdded
-                                ? "bg-emerald-500 text-white"
-                                : "bg-[#0f172a] hover:bg-slate-800 active:scale-95 text-white"
-                    )}
-                >
-                    {product.stock_quantity === 0 ? 'Sold Out' : isAdded ? <><Check className="w-3 h-3" /> <span className="hidden xs:inline">Added</span></> : <><ShoppingBag className="w-3 h-3" /> <span className="hidden xs:inline">Add</span><span className="xs:hidden">Buy</span></>}
-                </button>
-            </div>
-        </div>
-    );
-}
-
-function HorizontalScrollRow({ products, isLoading, navigate, addedId, onAddToCart }: {
+function HorizontalScrollRow({ products, isLoading, navigate, addedId, onAddToCart, categoryNameMap }: {
     products: Product[];
     isLoading?: boolean;
     navigate: ReturnType<typeof useNavigate>;
     addedId: string | null;
     onAddToCart: (p: Product, e: React.MouseEvent) => void;
+    categoryNameMap: Record<string, string>;
 }) {
     const rowRef = useRef<HTMLDivElement>(null);
-    const scroll = (dir: -1 | 1) => rowRef.current?.scrollBy({ left: dir * 300, behavior: 'smooth' });
+    const scroll = (dir: -1 | 1) => rowRef.current?.scrollBy({ left: dir * 320, behavior: 'smooth' });
 
     if (isLoading) {
         return (
-            <div className="flex gap-4 overflow-hidden">
-                {[...Array(4)].map((_, i) => (
-                    <div key={i} className="w-44 shrink-0">
+            <div className="flex gap-5 overflow-hidden pt-2">
+                {[...Array(5)].map((_, i) => (
+                    <div key={i} className="w-52 sm:w-56 shrink-0">
                         <StoreItemSkeleton />
                     </div>
                 ))}
@@ -745,33 +1043,52 @@ function HorizontalScrollRow({ products, isLoading, navigate, addedId, onAddToCa
     }
     return (
         <div className="relative group/row">
-            <button onClick={() => scroll(-1)}
-                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 z-10 w-8 h-8 rounded-full bg-white shadow-lg border border-slate-100 flex items-center justify-center opacity-0 group-hover/row:opacity-100 transition-opacity">
+            <button
+                type="button"
+                aria-label="Scroll left"
+                onClick={() => scroll(-1)}
+                className="hidden sm:flex absolute left-1 lg:left-0 top-1/2 -translate-y-1/2 lg:-translate-x-3 z-10 w-9 h-9 rounded-full bg-white shadow-lg border border-slate-200 items-center justify-center opacity-0 group-hover/row:opacity-100 transition-opacity hover:border-purple-300"
+            >
                 <ChevronLeft className="w-4 h-4 text-slate-700" />
             </button>
-            <div ref={rowRef} className="flex gap-4 overflow-x-auto scrollbar-none pb-2 scroll-smooth">
-                {products.map(p => (
-                    <ProductCard key={p.id} product={p} navigate={navigate} addedId={addedId} onAddToCart={onAddToCart} variant="compact" />
+            <div ref={rowRef} className="flex gap-3.5 sm:gap-5 overflow-x-auto no-scrollbar pb-2 pt-3 scroll-smooth touch-pan-x">
+                {products.map((p) => (
+                    <BookCard
+                        key={p.id}
+                        product={p}
+                        navigate={navigate}
+                        addedId={addedId}
+                        onAddToCart={onAddToCart}
+                        variant="compact"
+                        categoryName={p.category_id ? categoryNameMap[p.category_id] : undefined}
+                        badgeLabel={p.badge_label || p.metadata?.badge_label}
+                    />
                 ))}
             </div>
-            <button onClick={() => scroll(1)}
-                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 z-10 w-8 h-8 rounded-full bg-white shadow-lg border border-slate-100 flex items-center justify-center opacity-0 group-hover/row:opacity-100 transition-opacity">
+            <button
+                type="button"
+                aria-label="Scroll right"
+                onClick={() => scroll(1)}
+                className="hidden sm:flex absolute right-1 lg:right-0 top-1/2 -translate-y-1/2 lg:translate-x-3 z-10 w-9 h-9 rounded-full bg-white shadow-lg border border-slate-200 items-center justify-center opacity-0 group-hover/row:opacity-100 transition-opacity hover:border-purple-300"
+            >
                 <ChevronRight className="w-4 h-4 text-slate-700" />
             </button>
         </div>
     );
 }
 
-function ProductGrid({ products, isLoading, navigate, addedId, onAddToCart }: {
-    products: Product[]; isLoading: boolean;
+function ProductGrid({ products, isLoading, navigate, addedId, onAddToCart, categoryNameMap }: {
+    products: Product[];
+    isLoading: boolean;
     navigate: ReturnType<typeof useNavigate>;
     addedId: string | null;
     onAddToCart: (p: Product, e: React.MouseEvent) => void;
+    categoryNameMap: Record<string, string>;
 }) {
     if (isLoading) {
         return (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                {[...Array(8)].map((_, i) => (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 pt-2">
+                {[...Array(5)].map((_, i) => (
                     <StoreItemSkeleton key={i} />
                 ))}
             </div>
@@ -779,34 +1096,43 @@ function ProductGrid({ products, isLoading, navigate, addedId, onAddToCart }: {
     }
     if (!products.length) return (
         <div className="py-20 text-center text-slate-400">
-            <Package className="w-12 h-12 mx-auto mb-4 opacity-20" />
-            <p className="font-bold">No products found.</p>
+            <BookOpen className="w-10 h-10 mx-auto mb-3 opacity-30" />
+            <p className="font-semibold text-slate-600">No items found in this collection.</p>
         </div>
     );
     return (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-            {products.map(p => (
-                <ProductCard key={p.id} product={p} navigate={navigate} addedId={addedId} onAddToCart={onAddToCart} />
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5 pt-3">
+            {products.map((p) => (
+                <BookCard
+                    key={p.id}
+                    product={p}
+                    navigate={navigate}
+                    addedId={addedId}
+                    onAddToCart={onAddToCart}
+                    categoryName={p.category_id ? categoryNameMap[p.category_id] : undefined}
+                    badgeLabel={p.badge_label || p.metadata?.badge_label}
+                />
             ))}
         </div>
     );
 }
 
-function HeroGrid({ products, isLoading, navigate, addedId, onAddToCart }: {
+function HeroGrid({ products, isLoading, navigate, addedId, onAddToCart, categoryNameMap }: {
     products: Product[];
     isLoading?: boolean;
     navigate: ReturnType<typeof useNavigate>;
     addedId: string | null;
     onAddToCart: (p: Product, e: React.MouseEvent) => void;
+    categoryNameMap: Record<string, string>;
 }) {
     const { formatPrice } = useCurrency();
     if (isLoading) {
         return (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="md:col-span-1">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+                <div className="md:col-span-5">
                     <StoreItemSkeleton />
                 </div>
-                <div className="md:col-span-2 grid grid-cols-2 gap-4">
+                <div className="md:col-span-7 grid grid-cols-2 gap-4 sm:gap-5">
                     {[...Array(4)].map((_, i) => (
                         <StoreItemSkeleton key={i} />
                     ))}
@@ -816,26 +1142,67 @@ function HeroGrid({ products, isLoading, navigate, addedId, onAddToCart }: {
     }
     if (!products.length) return null;
     const [hero, ...rest] = products;
+    const heroImage = (Array.isArray(hero.images) && hero.images.length > 0)
+        ? hero.images[0]
+        : `https://placehold.co/480x480/F3EEFF/6D28D9?text=${encodeURIComponent(hero.title.slice(0, 12))}`;
+
     return (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div onClick={() => navigate(`/${hero.slug}`)}
-                className="group md:col-span-1 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 overflow-hidden cursor-pointer hover:shadow-xl transition-all flex flex-col">
-                <img src={(Array.isArray(hero.images) && hero.images.length > 0) ? hero.images[0] : `https://placehold.co/600x400/f8fafc/6366f1?text=${encodeURIComponent(hero.title.slice(0,10))}`}
-                    alt={hero.title} className="w-full h-44 md:h-52 object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div className="p-3 md:p-4 flex flex-col gap-2 flex-1">
-                    <h3 className="font-black text-sm md:text-base text-slate-900 dark:text-white line-clamp-2 group-hover:text-indigo-600 transition-colors">{hero.title}</h3>
-                    <div className="mt-auto flex items-center justify-between gap-2">
-                        <span className="text-lg md:text-xl font-black text-slate-900 dark:text-white">{formatPrice(hero.price)}</span>
-                        <button onClick={e => onAddToCart(hero, e)}
-                            className={cn("h-8 md:h-9 px-3 md:px-4 rounded-lg font-black text-[9px] md:text-[10px] uppercase tracking-widest transition-all",
-                                addedId === hero.id ? "bg-emerald-500 text-white" : "bg-indigo-600 hover:bg-indigo-700 text-white")}>
-                            {addedId === hero.id ? '✓ Added' : 'Add to Cart'}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 pt-2">
+            <article
+                onClick={() => navigate(`/${hero.slug}`)}
+                className="group md:col-span-5 bg-white rounded-2xl border border-purple-200/80 hover:border-purple-300 shadow-[0_8px_28px_-10px_rgba(124,58,237,0.16)] overflow-hidden cursor-pointer transition-all duration-300 flex flex-col"
+            >
+                <div className="relative bg-gradient-to-b from-[#FAF8FF] to-white flex items-center justify-center p-6 min-h-[240px]">
+                    <span className="absolute top-3.5 left-3.5 px-3 py-0.5 rounded-full bg-[#F3EEFF] border border-purple-200 text-[#6D28D9] text-[10px] font-bold">
+                        Featured Release
+                    </span>
+                    <img
+                        src={heroImage}
+                        alt={hero.title}
+                        className="max-h-52 w-auto object-contain drop-shadow-[0_12px_20px_rgba(30,27,75,0.18)] group-hover:scale-105 transition-transform duration-300"
+                    />
+                </div>
+                <div className="p-5 flex flex-col gap-2.5 flex-1">
+                    <h3 className="text-lg font-bold text-[#0F172A] leading-snug group-hover:text-[#6D28D9] transition-colors">
+                        {hero.title}
+                    </h3>
+                    {hero.description && (
+                        <p className="text-xs text-slate-500 leading-relaxed line-clamp-3">
+                            {hero.description.replace(/<[^>]*>?/gm, '')}
+                        </p>
+                    )}
+                    <div className="mt-auto pt-3 flex items-center justify-between gap-3">
+                        <span className="text-xl font-extrabold text-[#0F172A] tabular-nums">{formatPrice(hero.price)}</span>
+                        <button
+                            type="button"
+                            onClick={e => onAddToCart(hero, e)}
+                            disabled={hero.stock_quantity === 0}
+                            className={cn(
+                                "h-9 px-5 rounded-xl font-semibold text-xs transition-all flex items-center gap-1.5",
+                                hero.stock_quantity === 0
+                                    ? "bg-slate-100 text-slate-400 cursor-not-allowed"
+                                    : addedId === hero.id
+                                        ? "bg-emerald-500 text-white"
+                                        : "bg-[#7C3AED] hover:bg-[#1E1B4B] text-white shadow-sm shadow-purple-500/20 hover:shadow-md hover:shadow-indigo-950/20 transition-colors duration-200"
+                            )}
+                        >
+                            {hero.stock_quantity === 0 ? 'Sold Out' : addedId === hero.id ? <><Check className="w-3.5 h-3.5" /> Added</> : 'Add to Cart'}
                         </button>
                     </div>
                 </div>
-            </div>
-            <div className="md:col-span-2 grid grid-cols-2 gap-3 md:gap-4">
-                {rest.slice(0, 4).map(p => <ProductCard key={p.id} product={p} navigate={navigate} addedId={addedId} onAddToCart={onAddToCart} />)}
+            </article>
+
+            <div className="md:col-span-7 grid grid-cols-2 gap-4 sm:gap-5">
+                {rest.slice(0, 4).map(p => (
+                    <BookCard
+                        key={p.id}
+                        product={p}
+                        navigate={navigate}
+                        addedId={addedId}
+                        onAddToCart={onAddToCart}
+                        categoryName={p.category_id ? categoryNameMap[p.category_id] : undefined}
+                    />
+                ))}
             </div>
         </div>
     );

@@ -1,9 +1,23 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { ShoppingBag, Search, X, ClipboardList, Package, LogIn, Menu, Heart } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import {
+    ShoppingCart,
+    Search,
+    X,
+    User as UserIcon,
+    Menu,
+    BookOpen,
+    ClipboardList,
+    Heart,
+    ExternalLink,
+    Package,
+    Zap,
+    LogIn,
+} from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { useCurrency } from '@/hooks/useCurrencyContext';
-
 
 interface StoreHeaderProps {
     user: any;
@@ -25,179 +39,423 @@ export default function StoreHeader({
     navigate,
     searchQuery: externalSearchQuery,
     setSearchQuery: externalSetSearchQuery,
-    setIsMobileMenuOpen = () => {}
+    setIsMobileMenuOpen,
 }: StoreHeaderProps) {
+    const location = useLocation();
     const { formatPrice } = useCurrency();
     const [localSearchQuery, setLocalSearchQuery] = useState('');
     const [searchResults, setSearchResults] = useState<any[]>([]);
     const [isSearching, setIsSearching] = useState(false);
+    const [isSearchOpen, setIsSearchOpen] = useState(false);
+    const [internalMobileMenuOpen, setInternalMobileMenuOpen] = useState(false);
+    const searchInputRef = useRef<HTMLInputElement>(null);
+    const searchContainerRef = useRef<HTMLDivElement>(null);
+
+    const openMobileNav = () => {
+        if (setIsMobileMenuOpen) setIsMobileMenuOpen(true);
+        else setInternalMobileMenuOpen(true);
+    };
+
+    useEffect(() => {
+        if (!isSearchOpen) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setIsSearchOpen(false);
+            }
+        };
+        const onClickOutside = (e: MouseEvent) => {
+            if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
+                setIsSearchOpen(false);
+            }
+        };
+        window.addEventListener('keydown', onKey);
+        document.addEventListener('mousedown', onClickOutside);
+        return () => {
+            window.removeEventListener('keydown', onKey);
+            document.removeEventListener('mousedown', onClickOutside);
+        };
+    }, [isSearchOpen]);
 
     const query = externalSearchQuery !== undefined ? externalSearchQuery : localSearchQuery;
     const setQuery = externalSetSearchQuery || setLocalSearchQuery;
+
+    useEffect(() => {
+        if (isSearchOpen) {
+            searchInputRef.current?.focus();
+        }
+    }, [isSearchOpen]);
 
     useEffect(() => {
         if (!query.trim()) {
             setSearchResults([]);
             return;
         }
-        
+
         const fetchResults = async () => {
             setIsSearching(true);
-            const { data } = await (supabase
-                .from('store_products' as any) as any)
+            const { data } = await (supabase.from('store_products' as any) as any)
                 .select('id, title, slug, price, images, type')
                 .eq('is_active', true)
                 .ilike('title', `%${query}%`)
                 .limit(5);
-            
+
             if (data) setSearchResults(data);
             setIsSearching(false);
         };
-        
+
         const timeoutId = setTimeout(fetchResults, 300);
         return () => clearTimeout(timeoutId);
     }, [query]);
+
+    const handleAccountClick = () => {
+        if (user) {
+            navigate('/orders');
+        } else {
+            sessionStorage.setItem('post_login_redirect', window.location.pathname);
+            navigate('/auth');
+        }
+    };
+
     return (
-        <header className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 sticky top-0 z-40 shadow-sm shrink-0">
-            <div className="max-w-7xl mx-auto px-4 h-16 flex items-center gap-4">
-                {/* Logo */}
-                <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
+        <header className="bg-white/95 backdrop-blur-md border-b border-slate-100 sticky top-0 z-40 shrink-0">
+            <div className="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-16 flex items-center justify-between gap-4">
+                {/* Brand Logo */}
+                <Link to="/" className="flex items-center shrink-0">
                     <img
                         src="/logo.webp"
-                        alt="Italostudy"
-                        className="h-8 md:h-9 w-auto object-contain"
+                        alt="italostudy"
+                        className="h-7 sm:h-8 w-auto object-contain"
                         width={140}
                         height={40}
                         loading="eager"
                     />
-                    <div className="hidden sm:flex items-center gap-1.5">
-                        <div className="w-px h-5 bg-slate-200" />
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#0f172a]">Store</span>
-                    </div>
                 </Link>
 
-                {/* Search bar */}
-                <div className="flex-1 min-w-0 md:max-w-xl mx-auto">
-                    <div className="relative group">
-                        <Search className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#0f172a] transition-colors" />
-                        <input
-                            type="text"
-                            placeholder="Search resources..."
-                            value={query}
-                            onChange={e => setQuery(e.target.value)}
-                            className="w-full pl-9 md:pl-11 pr-9 md:pr-10 h-10 md:h-11 rounded-full bg-slate-50 border border-slate-200 text-xs md:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0f172a] focus:border-transparent transition-all placeholder:text-slate-400"
-                        />
-                        {query && (
-                            <button onClick={() => setQuery('')}
-                                className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 p-0.5 rounded-full hover:bg-slate-200 transition-colors">
-                                <X className="w-3.5 h-3.5 text-slate-500" />
+                {/* Center Navigation Links: Book Store pages + ItaloStudy Prep + Free Resources */}
+                <nav className="hidden lg:flex items-center gap-3 xl:gap-5 text-[13px] xl:text-[13.5px] font-medium text-slate-700 whitespace-nowrap">
+                    <Link
+                        to="/"
+                        className={cn(
+                            'px-3.5 py-1.5 rounded-full transition-colors',
+                            location.pathname === '/'
+                                ? 'bg-[#F3EEFF] text-[#6D28D9] font-semibold'
+                                : 'hover:text-[#6D28D9]'
+                        )}
+                    >
+                        Book Store
+                    </Link>
+                    <Link
+                        to="/products"
+                        className={cn(
+                            'px-3.5 py-1.5 rounded-full transition-colors',
+                            location.pathname === '/products'
+                                ? 'bg-[#F3EEFF] text-[#6D28D9] font-semibold'
+                                : 'hover:text-[#6D28D9]'
+                        )}
+                    >
+                        All Products
+                    </Link>
+                    <Link
+                        to="/orders"
+                        className={cn(
+                            'px-3.5 py-1.5 rounded-full transition-colors',
+                            location.pathname === '/orders'
+                                ? 'bg-[#F3EEFF] text-[#6D28D9] font-semibold'
+                                : 'hover:text-[#6D28D9]'
+                        )}
+                    >
+                        My Orders
+                    </Link>
+                    <a
+                        href={
+                            user && session
+                                ? `https://app.italostudy.com/#access_token=${session.access_token}&refresh_token=${session.refresh_token}&type=signup`
+                                : 'https://app.italostudy.com'
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 hover:text-[#6D28D9] transition-colors"
+                    >
+                        ItaloStudy Prep <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                    </a>
+                    <a
+                        href="https://italostudy.com/resources"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 hover:text-[#6D28D9] transition-colors"
+                    >
+                        Free Resources <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                    </a>
+                </nav>
+
+                {/* Right Utility Icons: Search, Wishlist, Cart, Account */}
+                <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                    {/* Search toggle / bar */}
+                    <div ref={searchContainerRef} className="relative">
+                        {isSearchOpen || query ? (
+                            <div className="fixed sm:static inset-x-0 top-0 h-16 sm:h-9 px-4 sm:px-0 bg-white sm:bg-transparent z-50 sm:z-auto flex items-center gap-2 border-b sm:border-b-0 border-slate-100">
+                                <div className="flex items-center bg-slate-50 border border-purple-200 rounded-full pl-3.5 pr-2 h-10 sm:h-9 w-full sm:w-64 transition-all">
+                                    <Search className="w-4 h-4 text-[#6D28D9] shrink-0 mr-2" />
+                                    <input
+                                        ref={searchInputRef}
+                                        type="text"
+                                        placeholder="Search books & mock tests..."
+                                        value={query}
+                                        onChange={(e) => setQuery(e.target.value)}
+                                        className="w-full bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                                    />
+                                    <button
+                                        type="button"
+                                        aria-label="Close search"
+                                        onClick={() => {
+                                            setQuery('');
+                                            setIsSearchOpen(false);
+                                        }}
+                                        className="p-1 rounded-full hover:bg-slate-200 text-slate-500"
+                                    >
+                                        <X className="w-3.5 h-3.5" />
+                                    </button>
+                                </div>
+                            </div>
+                        ) : (
+                            <button
+                                type="button"
+                                aria-label="Search store"
+                                onClick={() => setIsSearchOpen(true)}
+                                className="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-700 transition-colors"
+                            >
+                                <Search className="w-[18px] h-[18px]" />
                             </button>
                         )}
 
-                        {/* Search Dropdown */}
+                        {/* Search Results Popover */}
                         {query && (
-                            <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-50 max-h-[70vh] overflow-y-auto">
+                            <div className="fixed sm:absolute top-16 sm:top-full inset-x-3 sm:inset-x-auto sm:right-0 sm:mt-2 sm:w-80 bg-white rounded-2xl shadow-2xl border border-purple-100 overflow-hidden z-50 max-h-[70vh] overflow-y-auto">
                                 {isSearching ? (
-                                    <div className="p-4 text-center text-xs text-slate-400 font-bold uppercase tracking-widest animate-pulse">Searching...</div>
+                                    <div className="p-4 text-center text-xs text-slate-400 font-semibold animate-pulse">
+                                        Searching books...
+                                    </div>
                                 ) : searchResults.length > 0 ? (
-                                    <div className="flex flex-col p-1">
+                                    <div className="p-1.5 space-y-1">
                                         {searchResults.map((p) => (
                                             <Link
                                                 key={p.id}
-                                                to={`/store/${p.slug}`}
-                                                onClick={() => setQuery('')}
-                                                className="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors group"
+                                                to={`/${p.slug}`}
+                                                onClick={() => {
+                                                    setQuery('');
+                                                    setIsSearchOpen(false);
+                                                }}
+                                                className="flex items-center gap-3 p-2 rounded-xl hover:bg-purple-50/70 transition-colors group"
                                             >
-                                                <div className="w-10 h-10 rounded-lg bg-slate-100 overflow-hidden shrink-0 border border-slate-200">
-                                                    <img src={p.images?.[0]} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                                <div className="w-10 h-10 rounded-lg bg-slate-50 border border-slate-100 overflow-hidden shrink-0 flex items-center justify-center p-1">
+                                                    {p.images?.[0] ? (
+                                                        <img
+                                                            src={p.images[0]}
+                                                            alt=""
+                                                            className="w-full h-full object-contain group-hover:scale-105 transition-transform"
+                                                        />
+                                                    ) : (
+                                                        <BookOpen className="w-4 h-4 text-purple-400" />
+                                                    )}
                                                 </div>
                                                 <div className="flex-1 min-w-0">
-                                                    <h4 className="text-xs font-black text-[#0f172a] truncate">{p.title}</h4>
-                                                    <p className="text-[10px] font-bold text-indigo-600">{formatPrice(p.price)}</p>
+                                                    <h4 className="text-xs font-bold text-slate-900 truncate">
+                                                        {p.title}
+                                                    </h4>
+                                                    <p className="text-[11px] font-semibold text-[#6D28D9]">
+                                                        {formatPrice(p.price)}
+                                                    </p>
                                                 </div>
                                             </Link>
                                         ))}
                                     </div>
                                 ) : (
-                                    <div className="p-4 text-center text-xs text-slate-400 font-bold uppercase tracking-widest">No results found</div>
+                                    <div className="p-4 text-center text-xs text-slate-400">
+                                        No matching items for &ldquo;{query}&rdquo;
+                                    </div>
                                 )}
                             </div>
                         )}
                     </div>
-                </div>
 
-                {/* Right actions */}
-                <div className="flex items-center gap-3 shrink-0">
-                    {user && (
-                        <button
-                            onClick={() => navigate('/orders')}
-                            className="hidden md:flex flex-col items-center gap-0.5 text-slate-500 hover:text-indigo-600 transition-colors"
-                        >
-                            <ClipboardList className="w-5 h-5" />
-                            <span className="text-[9px] font-black uppercase tracking-widest">My Orders</span>
-                        </button>
-                    )}
-
-                    <Link to="/wishlist"
-                        className="hidden md:flex flex-col items-center gap-0.5 text-slate-500 hover:text-rose-500 transition-colors">
-                        <Heart className="w-5 h-5" />
-                        <span className="text-[9px] font-black uppercase tracking-widest">Wishlist</span>
+                    {/* Wishlist */}
+                    <Link
+                        to="/wishlist"
+                        aria-label="Wishlist"
+                        className="hidden sm:flex w-9 h-9 rounded-full hover:bg-slate-100 items-center justify-center text-slate-700 hover:text-rose-500 transition-colors"
+                    >
+                        <Heart className="w-[18px] h-[18px]" />
                     </Link>
 
+                    {/* Orders shortcut on tablet/mobile when signed in */}
+                    {user && (
+                        <Link
+                            to="/orders"
+                            aria-label="My Orders"
+                            className="lg:hidden w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-700"
+                        >
+                            <ClipboardList className="w-[18px] h-[18px]" />
+                        </Link>
+                    )}
+
+                    {/* Cart Button matching mockup */}
                     <button
+                        type="button"
+                        aria-label="Open cart"
                         onClick={() => setIsCartOpen(true)}
-                        className="flex flex-col items-center gap-0.5 text-slate-500 hover:text-[#0f172a] transition-colors relative"
+                        className="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-700 transition-colors relative"
                     >
-                        <div className="relative">
-                            <ShoppingBag className="w-5 h-5" />
-                            {cartCount > 0 && (
-                                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-amber-500 text-white text-[9px] font-black flex items-center justify-center">
-                                    {cartCount > 9 ? '9+' : cartCount}
-                                </span>
-                            )}
-                        </div>
-                        <span className="hidden md:block text-[9px] font-black uppercase tracking-widest">My Bag</span>
+                        <ShoppingCart className="w-[18px] h-[18px]" />
+                        <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#4C1D95] text-white text-[10px] font-bold flex items-center justify-center tabular-nums shadow-sm">
+                            {cartCount > 9 ? '9+' : cartCount}
+                        </span>
                     </button>
 
-                    <Link to="/products"
-                        className="hidden md:flex flex-col items-center gap-0.5 text-slate-500 hover:text-[#0f172a] transition-colors">
-                        <Package className="w-5 h-5" />
-                        <span className="text-[9px] font-black uppercase tracking-widest">All Products</span>
-                    </Link>
-
-                    {user ? (
-                        <button
-                            onClick={() => {
-                                const url = session 
-                                    ? `https://app.italostudy.com/#access_token=${session.access_token}&refresh_token=${session.refresh_token}&type=signup`
-                                    : 'https://app.italostudy.com';
-                                window.open(url, '_blank', 'noopener,noreferrer');
-                            }}
-                            className="hidden md:flex items-center justify-center gap-2 h-9 px-4 rounded-full bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-black uppercase tracking-widest transition-colors"
-                        >
-                            Dashboard
-                        </button>
-                    ) : (
-                        <button
-                            onClick={() => {
-                                sessionStorage.setItem('post_login_redirect', window.location.pathname);
-                                navigate('/auth');
-                            }}
-                            className="hidden md:flex items-center justify-center gap-2 h-9 px-4 rounded-full bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-black uppercase tracking-widest transition-colors"
-                        >
-                            <LogIn className="w-4 h-4 mr-1" /> Login
-                        </button>
-                    )}
+                    {/* Profile Avatar Circle matching mockup */}
+                    <button
+                        type="button"
+                        aria-label={user ? 'My Orders & Library' : 'Sign in'}
+                        title={user ? 'My Orders & Library' : 'Sign in'}
+                        onClick={handleAccountClick}
+                        className="w-9 h-9 rounded-full bg-[#2E294E] hover:bg-[#4C1D95] text-white flex items-center justify-center transition-colors shadow-sm"
+                    >
+                        <UserIcon className="w-4 h-4" />
+                    </button>
 
                     {/* Mobile Menu Toggle */}
                     <button
-                        onClick={() => setIsMobileMenuOpen(true)}
-                        className="md:hidden p-2 rounded-xl hover:bg-slate-50 text-slate-500"
+                        type="button"
+                        aria-label="Open menu"
+                        onClick={openMobileNav}
+                        className="lg:hidden p-2 rounded-xl hover:bg-slate-100 text-slate-700"
                     >
                         <Menu className="w-5 h-5" />
                     </button>
                 </div>
             </div>
+
+            {/* Built-in Mobile Navigation Drawer (active on pages that do not provide a custom drawer) */}
+            <AnimatePresence>
+                {!setIsMobileMenuOpen && internalMobileMenuOpen && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm lg:hidden"
+                        onClick={() => setInternalMobileMenuOpen(false)}
+                    >
+                        <motion.div
+                            initial={{ x: '100%' }}
+                            animate={{ x: 0 }}
+                            exit={{ x: '100%' }}
+                            transition={{ type: 'spring', damping: 28, stiffness: 260 }}
+                            className="absolute right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-white shadow-2xl p-6 space-y-5 overflow-y-auto"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+                                <span className="font-bold text-base text-[#0F172A]">Book Store</span>
+                                <button
+                                    type="button"
+                                    aria-label="Close menu"
+                                    onClick={() => setInternalMobileMenuOpen(false)}
+                                    className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"
+                                >
+                                    <X className="w-4 h-4" />
+                                </button>
+                            </div>
+
+                            <div className="space-y-1">
+                                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 px-2 mb-2">
+                                    Book Store
+                                </p>
+                                <button
+                                    type="button"
+                                    onClick={() => { navigate('/'); setInternalMobileMenuOpen(false); }}
+                                    className="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-[#6D28D9] transition-colors flex items-center gap-3"
+                                >
+                                    <BookOpen className="w-4 h-4 text-[#6D28D9]" /> Book Store
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => { navigate('/products'); setInternalMobileMenuOpen(false); }}
+                                    className="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-[#6D28D9] transition-colors flex items-center gap-3"
+                                >
+                                    <Package className="w-4 h-4 text-[#6D28D9]" /> All Products
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => { navigate('/wishlist'); setInternalMobileMenuOpen(false); }}
+                                    className="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-rose-600 transition-colors flex items-center gap-3"
+                                >
+                                    <Heart className="w-4 h-4 text-rose-500" /> Wishlist
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => { navigate('/orders'); setInternalMobileMenuOpen(false); }}
+                                    className="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-[#6D28D9] transition-colors flex items-center gap-3"
+                                >
+                                    <ClipboardList className="w-4 h-4 text-[#6D28D9]" /> My Orders
+                                </button>
+                            </div>
+
+                            <div className="space-y-1 pt-3 border-t border-slate-100">
+                                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 px-2 mb-2">
+                                    Study Portal
+                                </p>
+                                <a
+                                    href={
+                                        user && session
+                                            ? `https://app.italostudy.com/#access_token=${session.access_token}&refresh_token=${session.refresh_token}&type=signup`
+                                            : 'https://app.italostudy.com'
+                                    }
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-full px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-[#6D28D9] transition-colors flex items-center gap-3"
+                                >
+                                    <Zap className="w-4 h-4 text-[#6D28D9]" /> ItaloStudy Prep
+                                </a>
+                                <a
+                                    href="https://italostudy.com/resources"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-full px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-[#6D28D9] transition-colors flex items-center gap-3"
+                                >
+                                    <BookOpen className="w-4 h-4 text-[#6D28D9]" /> Free Resources
+                                </a>
+                            </div>
+
+                            <div className="border-t border-slate-100 pt-4">
+                                {user ? (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            const url = session
+                                                ? `https://app.italostudy.com/#access_token=${session.access_token}&refresh_token=${session.refresh_token}&type=signup`
+                                                : 'https://app.italostudy.com';
+                                            window.open(url, '_blank', 'noopener,noreferrer');
+                                        }}
+                                        className="w-full h-11 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white font-semibold text-xs uppercase tracking-wider"
+                                    >
+                                        Open Study Portal
+                                    </button>
+                                ) : (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setInternalMobileMenuOpen(false);
+                                            sessionStorage.setItem('post_login_redirect', location.pathname);
+                                            navigate('/auth');
+                                        }}
+                                        className="w-full h-11 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2"
+                                    >
+                                        <LogIn className="w-4 h-4" /> Sign In
+                                    </button>
+                                )}
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </header>
     );
 }

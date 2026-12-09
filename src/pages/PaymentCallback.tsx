@@ -271,8 +271,8 @@ export default function PaymentCallback() {
                                             <HelpCircle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                                             <p className="text-[11px] text-slate-600 leading-relaxed">
                                                 Still have questions? Email us at{' '}
-                                                <a href="mailto:contact@italostudy.com" className="font-black text-indigo-600 underline underline-offset-2">
-                                                    contact@italostudy.com
+                                                <a href="mailto:info@italostudy.com" className="font-black text-indigo-600 underline underline-offset-2">
+                                                    info@italostudy.com
                                                 </a>{' '}
                                                 with your Order ID and we'll resolve it immediately.
                                             </p>
