@@ -165,17 +165,23 @@ export const AnalyticsSkeleton = () => {
     );
 };
 
+export const StoreMediaShimmer = ({ className, logoClassName }: { className?: string; logoClassName?: string }) => {
+    return (
+        <div className={cn("w-full bg-gradient-to-b from-[#FAF8FF] to-white relative flex items-center justify-center p-4 overflow-hidden", className)}>
+            <img
+                src="/sidebar-logo.png"
+                alt="ItaloStudy"
+                className={cn("w-16 h-16 object-contain opacity-30", logoClassName)}
+            />
+            <div className="pointer-events-none absolute inset-0 animate-premium-blink bg-gradient-to-r from-transparent via-purple-100/50 to-transparent" />
+        </div>
+    );
+};
+
 export const StoreItemSkeleton = () => {
     return (
         <div className="bg-white rounded-2xl border border-slate-200/80 flex flex-col relative overflow-hidden">
-            <div className="h-44 w-full bg-gradient-to-b from-[#FAF8FF] to-white relative flex items-center justify-center p-4 overflow-hidden">
-                <img
-                    src="/sidebar-logo.png"
-                    alt="Logo"
-                    className="w-16 h-16 object-contain opacity-30"
-                />
-                <div className="absolute inset-0 animate-premium-blink bg-gradient-to-r from-transparent via-purple-50/40 to-transparent" />
-            </div>
+            <StoreMediaShimmer className="h-44" />
             <div className="p-4 pt-2 space-y-2.5 relative z-10">
                 <Skeleton className="h-4 w-20 rounded-full" />
                 <Skeleton className="h-4 w-5/6 rounded" />

@@ -38,8 +38,8 @@ import StoreHeader from '@/components/store/StoreHeader';
 import { BookCard } from '@/components/store/BookCard';
 import { useCurrency } from '@/hooks/useCurrencyContext';
 import SEOHead from '@/components/SEOHead';
-import { StoreItemSkeleton } from '@/components/SkeletonLoader';
-import { optimizeStoreImage } from '@/lib/imageOptimizer';
+import { StoreItemSkeleton, StoreMediaShimmer } from '@/components/SkeletonLoader';
+import { optimizeStoreImage, buildCloudinarySrcSet } from '@/lib/imageOptimizer';
 
 // ── Types ─────────────────────────────────────────────────
 interface Product {
@@ -106,8 +106,26 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
     const [isMobileMenuOpen,     setIsMobileMenuOpen]     = useState(false);
     const [recentlyViewed,       setRecentlyViewed]       = useState<Product[]>([]);
     const [isBannerPaused,       setIsBannerPaused]       = useState(false);
+    const [loadedSlides,         setLoadedSlides]         = useState<Record<string, boolean>>({});
     const bannerDraggedRef = useRef(false);
     const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+    const sliderTrackRef = useRef<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        const track = sliderTrackRef.current;
+        if (!track || banners.length === 0) return;
+        const imgs = track.querySelectorAll<HTMLImageElement>('img[data-slide-key]');
+        const updates: Record<string, boolean> = {};
+        imgs.forEach((img) => {
+            const key = img.dataset.slideKey;
+            if (key && img.complete && img.naturalWidth > 0) {
+                updates[key] = true;
+            }
+        });
+        if (Object.keys(updates).length > 0) {
+            setLoadedSlides((prev) => ({ ...prev, ...updates }));
+        }
+    }, [banners, currentBanner]);
 
 
 
@@ -159,9 +177,11 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
             return { ...p, avgRating, reviewCount: pReviews.length };
         });
 
+        const freshBanners = ((bR.data as any) || []) as Banner[];
         setProducts   (productsWithRatings);
         setCategories ((cR.data as any) || []);
-        setBanners    ((bR.data as any) || []);
+        setBanners    (freshBanners);
+        setCurrentBanner(c => (freshBanners.length > 0 ? c % freshBanners.length : 0));
         setSections   ((sR.data as any) || []);
         setIsLoading(false);
         
@@ -273,7 +293,7 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                             setIsMobileMenuOpen={setIsMobileMenuOpen}
                         />
 
-                        {/* ── Hero Slider / Default Mock Showcase ── */}
+                        {/* ── Hero Slider / Loading Placeholder / Default Mock Showcase ── */}
                         {!isSearching && (
                             banners.length > 0 ? (
                                 <section
@@ -309,66 +329,89 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                                 >
                                     {/* Locked aspect stage prevents height jump / flash / collapse during slide transitions */}
                                     <div
+                                        ref={sliderTrackRef}
                                         className={cn(
                                             'flex w-full touch-pan-y transition-transform duration-500 ease-out will-change-transform',
                                             banners.some(b => !!b.mobile_image_url)
-                                                ? 'aspect-[4/3] sm:aspect-[16/8] md:aspect-[16/5] md:max-h-[560px]'
-                                                : 'aspect-[16/7] sm:aspect-[16/6] md:aspect-[16/5] md:max-h-[560px]'
+                                                ? 'aspect-[4/3] sm:aspect-[16/8] md:aspect-[16/5]'
+                                                : 'aspect-[16/7] sm:aspect-[16/6] md:aspect-[16/5]'
                                         )}
                                         style={{ transform: `translateX(-${currentBanner * 100}%)` }}
                                     >
-                                        {banners.map((banner, idx) => (
-                                            <div
-                                                key={banner.id || idx}
-                                                onClick={() => {
-                                                    if (bannerDraggedRef.current) return;
-                                                    handleBannerNavigate(banner.link_url);
-                                                }}
-                                                className={cn(
-                                                    'relative w-full h-full shrink-0 bg-[#150A36]',
-                                                    banner.link_url && 'cursor-pointer'
-                                                )}
-                                            >
-                                                <picture className="block w-full h-full">
-                                                    {banner.mobile_image_url && (
-                                                        <source
-                                                            media="(max-width: 767px)"
-                                                            srcSet={optimizeStoreImage(banner.mobile_image_url, 860, 'auto:good')}
+                                        {banners.map((banner, idx) => {
+                                            const slideKey = banner.id || String(idx);
+                                            const isSlideLoaded = !!loadedSlides[slideKey];
+                                            return (
+                                                <div
+                                                    key={slideKey}
+                                                    onClick={() => {
+                                                        if (bannerDraggedRef.current) return;
+                                                        handleBannerNavigate(banner.link_url);
+                                                    }}
+                                                    className={cn(
+                                                        'relative w-full h-full shrink-0 bg-[#FAF8FF]',
+                                                        banner.link_url && 'cursor-pointer'
+                                                    )}
+                                                >
+                                                    {!isSlideLoaded && (
+                                                        <StoreMediaShimmer
+                                                            className="absolute inset-0 h-full z-[1]"
+                                                            logoClassName="w-20 h-20 sm:w-28 sm:h-28"
                                                         />
                                                     )}
-                                                    <img
-                                                        src={optimizeStoreImage(banner.image_url, 1600, 'auto:good')}
-                                                        alt={banner.title || 'Featured Store Banner'}
-                                                        loading={idx === 0 || idx === currentBanner || idx === (currentBanner + 1) % banners.length ? 'eager' : 'lazy'}
-                                                        decoding={idx === 0 ? 'sync' : 'async'}
-                                                        draggable={false}
-                                                        className="w-full h-full object-contain block"
-                                                    />
-                                                </picture>
+                                                    <picture className="block w-full h-full">
+                                                        {banner.mobile_image_url && (
+                                                            <source
+                                                                media="(max-width: 767px)"
+                                                                srcSet={
+                                                                    buildCloudinarySrcSet(banner.mobile_image_url, [1080, 1600], 'auto:best') ||
+                                                                    optimizeStoreImage(banner.mobile_image_url, 1440, 'auto:best')
+                                                                }
+                                                                sizes="100vw"
+                                                            />
+                                                        )}
+                                                        <img
+                                                            data-slide-key={slideKey}
+                                                            src={optimizeStoreImage(banner.image_url, 2400, 'auto:best')}
+                                                            srcSet={buildCloudinarySrcSet(banner.image_url, [1280, 1920, 2560], 'auto:best')}
+                                                            sizes="100vw"
+                                                            alt={banner.title || 'Featured Store Banner'}
+                                                            loading={idx === currentBanner ? 'eager' : 'lazy'}
+                                                            decoding="async"
+                                                            draggable={false}
+                                                            onLoad={() => setLoadedSlides((prev) => (prev[slideKey] ? prev : { ...prev, [slideKey]: true }))}
+                                                            onError={() => setLoadedSlides((prev) => (prev[slideKey] ? prev : { ...prev, [slideKey]: true }))}
+                                                            className={cn(
+                                                                'w-full h-full object-cover object-center block transition-opacity duration-300',
+                                                                isSlideLoaded ? 'opacity-100' : 'opacity-0'
+                                                            )}
+                                                        />
+                                                    </picture>
 
-                                                {(banner.title || banner.subtitle || banner.badge_text) && (
-                                                    <div className="absolute inset-0 bg-gradient-to-t from-[#120C2C]/90 via-[#120C2C]/35 to-transparent flex flex-col justify-end pb-11 sm:pb-14 pt-6 px-4 sm:px-6 lg:px-8 xl:px-10 pointer-events-none">
-                                                        <div className="max-w-[92rem] mx-auto w-full space-y-2">
-                                                            {banner.badge_text && (
-                                                                <span className="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest text-white">
-                                                                    {banner.badge_text}
-                                                                </span>
-                                                            )}
-                                                            {banner.title && (
-                                                                <h1 className="text-xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight max-w-2xl drop-shadow-lg">
-                                                                    {banner.title}
-                                                                </h1>
-                                                            )}
-                                                            {banner.subtitle && (
-                                                                <p className="text-xs sm:text-base text-purple-100/95 max-w-xl">
-                                                                    {banner.subtitle}
-                                                                </p>
-                                                            )}
+                                                    {(banner.title || banner.subtitle || banner.badge_text) && (
+                                                        <div className="absolute inset-0 z-[2] bg-gradient-to-t from-[#120C2C]/90 via-[#120C2C]/35 to-transparent flex flex-col justify-end pb-11 sm:pb-14 pt-6 px-4 sm:px-6 lg:px-8 xl:px-10 pointer-events-none">
+                                                            <div className="max-w-[92rem] mx-auto w-full space-y-2">
+                                                                {banner.badge_text && (
+                                                                    <span className="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest text-white">
+                                                                        {banner.badge_text}
+                                                                    </span>
+                                                                )}
+                                                                {banner.title && (
+                                                                    <h1 className="text-xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight max-w-2xl drop-shadow-lg">
+                                                                        {banner.title}
+                                                                    </h1>
+                                                                )}
+                                                                {banner.subtitle && (
+                                                                    <p className="text-xs sm:text-base text-purple-100/95 max-w-xl">
+                                                                        {banner.subtitle}
+                                                                    </p>
+                                                                )}
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                )}
-                                            </div>
-                                        ))}
+                                                    )}
+                                                </div>
+                                            );
+                                        })}
                                     </div>
 
                                     {banners.length > 1 && (
@@ -414,6 +457,10 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                                             </div>
                                         </>
                                     )}
+                                </section>
+                            ) : isLoading ? (
+                                <section aria-label="Loading featured banners" className="w-full aspect-[4/3] sm:aspect-[16/8] md:aspect-[16/5] overflow-hidden">
+                                    <StoreMediaShimmer className="h-full" logoClassName="w-20 h-20 sm:w-28 sm:h-28" />
                                 </section>
                             ) : (
                                 <section className="relative overflow-hidden bg-gradient-to-br from-[#120C2C] via-[#271856] to-[#5627B0] text-white">
@@ -879,7 +926,7 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0 }}
-                                    className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm"
+                                    className="fixed inset-0 z-[10000] bg-slate-900/50 backdrop-blur-sm"
                                     onClick={() => setIsMobileMenuOpen(false)}
                                 >
                                     <motion.div

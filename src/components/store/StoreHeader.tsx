@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import {
     ShoppingCart,
@@ -337,16 +338,17 @@ export default function StoreHeader({
                 </div>
             </div>
 
-            {/* Built-in Mobile Navigation Drawer (active on pages that do not provide a custom drawer) */}
-            <AnimatePresence>
-                {!setIsMobileMenuOpen && internalMobileMenuOpen && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm lg:hidden"
-                        onClick={() => setInternalMobileMenuOpen(false)}
-                    >
+            {/* Built-in Mobile Navigation Drawer rendered via portal to escape header backdrop-blur stacking context */}
+            {typeof document !== 'undefined' && createPortal(
+                <AnimatePresence>
+                    {!setIsMobileMenuOpen && internalMobileMenuOpen && (
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="fixed inset-0 z-[10000] bg-slate-900/50 backdrop-blur-sm lg:hidden"
+                            onClick={() => setInternalMobileMenuOpen(false)}
+                        >
                         <motion.div
                             initial={{ x: '100%' }}
                             animate={{ x: 0 }}
@@ -457,8 +459,10 @@ export default function StoreHeader({
                             </div>
                         </motion.div>
                     </motion.div>
-                )}
-            </AnimatePresence>
+                    )}
+                </AnimatePresence>,
+                document.body
+            )}
         </header>
     );
 }
