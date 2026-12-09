@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingBag, X, ShieldCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { optimizeStoreImage } from '@/lib/imageOptimizer';
 
 interface Purchase {
     id: number;
@@ -124,8 +125,10 @@ export default function SocialProofToasts({ products }: { products: any[] }) {
                         <div className="relative w-12 h-14 rounded-xl bg-[#FAF8FF] border border-purple-100 shrink-0 flex items-center justify-center p-1 overflow-visible">
                             {currentPurchase.productImage ? (
                                 <img
-                                    src={currentPurchase.productImage}
+                                    src={optimizeStoreImage(currentPurchase.productImage, 160)}
                                     alt={currentPurchase.productTitle}
+                                    loading="eager"
+                                    decoding="async"
                                     className="max-w-full max-h-full object-contain rounded"
                                 />
                             ) : (

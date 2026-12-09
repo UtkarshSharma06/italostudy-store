@@ -18,6 +18,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { useCurrency } from '@/hooks/useCurrencyContext';
+import { optimizeStoreImage } from '@/lib/imageOptimizer';
 
 interface StoreHeaderProps {
     user: any;
@@ -250,8 +251,10 @@ export default function StoreHeader({
                                                 <div className="w-10 h-10 rounded-lg bg-slate-50 border border-slate-100 overflow-hidden shrink-0 flex items-center justify-center p-1">
                                                     {p.images?.[0] ? (
                                                         <img
-                                                            src={p.images[0]}
+                                                            src={optimizeStoreImage(p.images[0], 160)}
                                                             alt=""
+                                                            loading="lazy"
+                                                            decoding="async"
                                                             className="w-full h-full object-contain group-hover:scale-105 transition-transform"
                                                         />
                                                     ) : (

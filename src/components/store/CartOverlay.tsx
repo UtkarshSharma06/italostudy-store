@@ -11,6 +11,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useCurrency } from '@/hooks/useCurrencyContext';
+import { optimizeStoreImage } from '@/lib/imageOptimizer';
 
 
 interface CartItem {
@@ -642,7 +643,7 @@ export default function CartOverlay({ isOpen, onClose }: { isOpen: boolean; onCl
                                                         {upsellProducts.map(p => (
                                                             <div key={p.id} className="flex gap-3 items-center group cursor-pointer bg-slate-50/50 hover:bg-slate-50 p-2 rounded-2xl transition-colors border border-transparent hover:border-slate-100" onClick={() => { navigate(`/${p.slug}`); onClose(); }}>
                                                                 <div className="w-16 h-16 rounded-xl bg-white overflow-hidden shrink-0 border border-slate-100">
-                                                                    <img src={p.images?.[0] || `https://placehold.co/80x80/f1f5f9/0f172a`} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                                                                    <img src={optimizeStoreImage(p.images?.[0], 160) || `https://placehold.co/80x80/f1f5f9/0f172a`} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                                                                 </div>
                                                                 <div className="flex-1 min-w-0">
                                                                     <h4 className="text-xs font-bold text-slate-800 line-clamp-2 leading-tight group-hover:text-[#0f172a] transition-colors">{p.title}</h4>
@@ -661,7 +662,7 @@ export default function CartOverlay({ isOpen, onClose }: { isOpen: boolean; onCl
                                         cart.map(item => (
                                             <div key={item.id} className="flex gap-4 group bg-slate-50/50 hover:bg-white border hover:border-indigo-100 transition-all rounded-2xl p-3">
                                                 <div className="w-16 h-16 rounded-xl bg-white overflow-hidden shrink-0 border border-slate-100">
-                                                    <img src={item.image || `https://placehold.co/80x80/f1f5f9/0f172a?text=P`} alt={item.title} className="w-full h-full object-cover" />
+                                                    <img src={optimizeStoreImage(item.image, 160) || `https://placehold.co/80x80/f1f5f9/0f172a?text=P`} alt={item.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                                                 </div>
                                                 <div className="flex-1 space-y-1 min-w-0">
                                                     <div className="flex justify-between items-start gap-2">

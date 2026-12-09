@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Heart, Star, ShoppingCart, Check, Crown, Gem, Flame, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useCurrency } from '@/hooks/useCurrencyContext';
+import { optimizeStoreImage, buildCloudinarySrcSet } from '@/lib/imageOptimizer';
 
 export interface StoreBookProduct {
     id: string;
@@ -67,6 +68,7 @@ interface BookCardProps {
     variant?: 'default' | 'compact' | 'list';
     categoryName?: string;
     badgeLabel?: string | null;
+    priority?: boolean;
 }
 
 export function BookCard({
@@ -77,6 +79,7 @@ export function BookCard({
     variant = 'default',
     categoryName,
     badgeLabel,
+    priority = false,
 }: BookCardProps) {
     const isAdded = addedId === product.id;
     const { formatPrice, currency } = useCurrency();
@@ -130,10 +133,12 @@ export function BookCard({
         }
     };
 
-    const coverSrc =
+    const rawCoverSrc =
         Array.isArray(product.images) && product.images.length > 0
             ? product.images[0]
             : `https://placehold.co/400x400/F3EEFF/6D28D9?text=${encodeURIComponent(product.title.slice(0, 12))}`;
+    const coverSrc = optimizeStoreImage(rawCoverSrc, 480);
+    const coverSrcSet = buildCloudinarySrcSet(rawCoverSrc, [320, 480, 640]);
 
     const stockQty = product.stock_quantity ?? -1;
     const isLowStock = stockQty > 0 && stockQty <= 10;
@@ -164,10 +169,11 @@ export function BookCard({
             >
                 <div className="w-28 sm:w-36 h-28 sm:h-36 rounded-xl bg-gradient-to-b from-[#F8F6FF] to-white border border-purple-100/70 flex items-center justify-center p-2.5 shrink-0 relative overflow-hidden">
                     <img
-                        src={coverSrc}
+                        src={optimizeStoreImage(rawCoverSrc, 320)}
                         alt={product.title}
                         className="max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-300"
-                        loading="lazy"
+                        loading={priority ? 'eager' : 'lazy'}
+                        decoding="async"
                     />
                 </div>
 
@@ -313,9 +319,12 @@ export function BookCard({
 
                 <img
                     src={coverSrc}
+                    srcSet={coverSrcSet}
+                    sizes="(max-width: 640px) 46vw, 240px"
                     alt={product.title}
                     className="max-h-full max-w-full w-auto h-auto object-contain drop-shadow-[0_10px_18px_rgba(30,27,75,0.16)] group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
+                    loading={priority ? 'eager' : 'lazy'}
+                    decoding="async"
                 />
 
                 {isLowStock && (

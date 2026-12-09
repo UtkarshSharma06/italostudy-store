@@ -414,7 +414,7 @@ export default function AllProducts() {
                                 className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 pt-2"
                             >
                                 <AnimatePresence>
-                                    {filtered.map(p => (
+                                    {filtered.map((p, idx) => (
                                         <motion.div
                                             key={p.id}
                                             layout
@@ -428,6 +428,7 @@ export default function AllProducts() {
                                                 addedId={addedId}
                                                 onAddToCart={handleAddToCart}
                                                 categoryName={p.category_id ? categoryNameMap[p.category_id] : undefined}
+                                                priority={idx < 8}
                                             />
                                         </motion.div>
                                     ))}
@@ -435,7 +436,7 @@ export default function AllProducts() {
                             </motion.div>
                         ) : (
                             <div className="space-y-4">
-                                {filtered.map(p => (
+                                {filtered.map((p, idx) => (
                                     <BookCard
                                         key={p.id}
                                         product={p}
@@ -444,6 +445,7 @@ export default function AllProducts() {
                                         onAddToCart={handleAddToCart}
                                         variant="list"
                                         categoryName={p.category_id ? categoryNameMap[p.category_id] : undefined}
+                                        priority={idx < 6}
                                     />
                                 ))}
                             </div>

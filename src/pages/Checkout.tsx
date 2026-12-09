@@ -17,6 +17,7 @@ import {
 } from '@/components/store/CountryPickers';
 import { countries as ALL_COUNTRIES } from '@/lib/countries';
 import SEOHead from '@/components/SEOHead';
+import { optimizeStoreImage } from '@/lib/imageOptimizer';
 import {
     AlertCircle,
     ArrowLeft,
@@ -1308,8 +1309,10 @@ export default function Checkout() {
                                         <div key={item.id} className="py-3 first:pt-0 flex items-start gap-3.5">
                                             <div className="w-16 h-16 rounded-xl bg-[#FAF8FF] border border-purple-100 overflow-hidden shrink-0 flex items-center justify-center p-1">
                                                 <img
-                                                    src={item.image || `https://placehold.co/80x80/F3EEFF/6D28D9?text=B`}
+                                                    src={optimizeStoreImage(item.image, 160) || `https://placehold.co/80x80/F3EEFF/6D28D9?text=B`}
                                                     alt={item.title}
+                                                    loading="lazy"
+                                                    decoding="async"
                                                     className="max-w-full max-h-full object-contain"
                                                 />
                                             </div>

@@ -40,6 +40,7 @@ import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth';
+import { optimizeStoreImage } from '@/lib/imageOptimizer';
 import CartOverlay from '@/components/store/CartOverlay';
 import SocialProofToasts from '@/components/store/SocialProofToasts';
 import { StoreDetailSkeleton } from '@/components/SkeletonLoader';
@@ -334,6 +335,24 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
             document.body.style.overflow = '';
         };
     }, [isLightboxOpen, product?.images?.length]);
+
+    useEffect(() => {
+        if (!product?.images || product.images.length <= 1) return;
+        const preloaded: HTMLImageElement[] = [];
+        const timer = window.setTimeout(() => {
+            product.images.slice(1, 6).forEach((rawUrl) => {
+                const optimized = optimizeStoreImage(rawUrl, 960, 'auto:best');
+                if (!optimized) return;
+                const img = new Image();
+                img.src = optimized;
+                preloaded.push(img);
+            });
+        }, 250);
+        return () => {
+            window.clearTimeout(timer);
+            preloaded.length = 0;
+        };
+    }, [product?.id]);
 
     useEffect(() => {
         if (!product || !product.sale_ends_at) {
@@ -856,8 +875,10 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                             )}
 
                             <img
-                                src={images[activeImage]}
+                                src={optimizeStoreImage(images[activeImage], 960, 'auto:best')}
                                 alt={product.title}
+                                loading="eager"
+                                decoding="sync"
                                 className="max-h-full max-w-full w-auto h-auto object-contain rounded-lg drop-shadow-[0_18px_36px_rgba(0,0,0,0.45)] transition-transform duration-300"
                                 style={{
                                     transform: isHovering ? 'scale(1.22)' : 'scale(1)',
@@ -908,7 +929,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                                                 : 'border-slate-200/80 opacity-75 hover:opacity-100 hover:border-purple-200'
                                         )}
                                     >
-                                        <img src={img} alt="" className="max-h-full max-w-full object-contain" />
+                                        <img src={optimizeStoreImage(img, 200)} alt="" loading="lazy" decoding="async" className="max-h-full max-w-full object-contain" />
                                     </button>
                                 ))}
                             </div>
@@ -1948,8 +1969,10 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                                 }}
                             >
                                 <img
-                                    src={images[activeImage]}
+                                    src={optimizeStoreImage(images[activeImage], 1600, 'auto:best')}
                                     alt={product.title}
+                                    loading="eager"
+                                    decoding="async"
                                     className="max-h-[calc(100vh-180px)] max-w-[92vw] sm:max-w-[82vw] w-auto h-auto object-contain rounded-lg shadow-[0_24px_70px_rgba(0,0,0,0.75)] ring-1 ring-white/10 bg-white"
                                 />
                             </motion.div>
@@ -1974,7 +1997,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                                                     : 'opacity-45 hover:opacity-85 ring-1 ring-white/15'
                                             )}
                                         >
-                                            <img src={img} alt="" className="w-full h-full object-contain rounded-[4px]" />
+                                            <img src={optimizeStoreImage(img, 200)} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain rounded-[4px]" />
                                         </button>
                                     ))}
                                 </div>

@@ -39,6 +39,7 @@ import { BookCard } from '@/components/store/BookCard';
 import { useCurrency } from '@/hooks/useCurrencyContext';
 import SEOHead from '@/components/SEOHead';
 import { StoreItemSkeleton } from '@/components/SkeletonLoader';
+import { optimizeStoreImage } from '@/lib/imageOptimizer';
 
 // ── Types ─────────────────────────────────────────────────
 interface Product {
@@ -104,7 +105,9 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
     const [currentBanner,        setCurrentBanner]        = useState(0);
     const [isMobileMenuOpen,     setIsMobileMenuOpen]     = useState(false);
     const [recentlyViewed,       setRecentlyViewed]       = useState<Product[]>([]);
+    const [isBannerPaused,       setIsBannerPaused]       = useState(false);
     const bannerDraggedRef = useRef(false);
+    const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
 
 
@@ -116,12 +119,12 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
     }, []);
     */
 
-    // Auto-advance banner
+    // Auto-advance banner (pauses on hover/touch)
     useEffect(() => {
-        if (banners.length < 2) return;
+        if (banners.length < 2 || isBannerPaused) return;
         const t = setInterval(() => setCurrentBanner(c => (c + 1) % banners.length), 5000);
         return () => clearInterval(t);
-    }, [banners.length]);
+    }, [banners.length, isBannerPaused]);
 
     // Cart count
     const refreshCartCount = useCallback(() => {
@@ -273,78 +276,100 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                         {/* ── Hero Slider / Default Mock Showcase ── */}
                         {!isSearching && (
                             banners.length > 0 ? (
-                                <section className="relative w-full overflow-hidden bg-[#120C2C] select-none group/slider">
-                                    <AnimatePresence mode="wait">
-                                        <motion.div
-                                            key={banners[currentBanner]?.id || currentBanner}
-                                            initial={{ opacity: 0 }}
-                                            animate={{ opacity: 1 }}
-                                            exit={{ opacity: 0 }}
-                                            transition={{ duration: 0.35 }}
-                                            drag={banners.length > 1 ? 'x' : false}
-                                            dragConstraints={{ left: 0, right: 0 }}
-                                            dragElastic={0.12}
-                                            onDragStart={() => {
-                                                bannerDraggedRef.current = true;
-                                            }}
-                                            onDragEnd={(_, info) => {
-                                                if (info.offset.x < -50) {
-                                                    setCurrentBanner(c => (c + 1) % banners.length);
-                                                } else if (info.offset.x > 50) {
-                                                    setCurrentBanner(c => (c - 1 + banners.length) % banners.length);
-                                                }
-                                                setTimeout(() => {
-                                                    bannerDraggedRef.current = false;
-                                                }, 80);
-                                            }}
-                                            onClick={() => {
-                                                if (bannerDraggedRef.current) return;
-                                                handleBannerNavigate(banners[currentBanner]?.link_url);
-                                            }}
-                                            className={cn(
-                                                'relative w-full',
-                                                banners[currentBanner]?.link_url && 'cursor-pointer'
-                                            )}
-                                        >
-                                            <picture className="block w-full bg-[#150A36]">
-                                                {banners[currentBanner]?.mobile_image_url && (
-                                                    <source
-                                                        media="(max-width: 767px)"
-                                                        srcSet={banners[currentBanner].mobile_image_url!}
-                                                    />
+                                <section
+                                    className="relative w-full overflow-hidden bg-[#150A36] select-none group/slider"
+                                    onMouseEnter={() => setIsBannerPaused(true)}
+                                    onMouseLeave={() => setIsBannerPaused(false)}
+                                    onTouchStart={(e) => {
+                                        setIsBannerPaused(true);
+                                        bannerDraggedRef.current = false;
+                                        const t = e.touches[0];
+                                        touchStartRef.current = { x: t.clientX, y: t.clientY };
+                                    }}
+                                    onTouchEnd={(e) => {
+                                        setIsBannerPaused(false);
+                                        const start = touchStartRef.current;
+                                        touchStartRef.current = null;
+                                        if (!start || banners.length < 2) return;
+                                        const t = e.changedTouches[0];
+                                        const dx = t.clientX - start.x;
+                                        const dy = t.clientY - start.y;
+                                        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                                            bannerDraggedRef.current = true;
+                                            if (dx < 0) {
+                                                setCurrentBanner(c => (c + 1) % banners.length);
+                                            } else {
+                                                setCurrentBanner(c => (c - 1 + banners.length) % banners.length);
+                                            }
+                                            window.setTimeout(() => {
+                                                bannerDraggedRef.current = false;
+                                            }, 120);
+                                        }
+                                    }}
+                                >
+                                    {/* Locked aspect stage prevents height jump / flash / collapse during slide transitions */}
+                                    <div
+                                        className={cn(
+                                            'flex w-full touch-pan-y transition-transform duration-500 ease-out will-change-transform',
+                                            banners.some(b => !!b.mobile_image_url)
+                                                ? 'aspect-[4/3] sm:aspect-[16/8] md:aspect-[16/5] md:max-h-[560px]'
+                                                : 'aspect-[16/7] sm:aspect-[16/6] md:aspect-[16/5] md:max-h-[560px]'
+                                        )}
+                                        style={{ transform: `translateX(-${currentBanner * 100}%)` }}
+                                    >
+                                        {banners.map((banner, idx) => (
+                                            <div
+                                                key={banner.id || idx}
+                                                onClick={() => {
+                                                    if (bannerDraggedRef.current) return;
+                                                    handleBannerNavigate(banner.link_url);
+                                                }}
+                                                className={cn(
+                                                    'relative w-full h-full shrink-0 bg-[#150A36]',
+                                                    banner.link_url && 'cursor-pointer'
                                                 )}
-                                                <img
-                                                    src={banners[currentBanner]?.image_url}
-                                                    alt={banners[currentBanner]?.title || 'Featured Store Banner'}
-                                                    className="w-full h-auto max-h-[540px] object-contain mx-auto block"
-                                                />
-                                            </picture>
+                                            >
+                                                <picture className="block w-full h-full">
+                                                    {banner.mobile_image_url && (
+                                                        <source
+                                                            media="(max-width: 767px)"
+                                                            srcSet={optimizeStoreImage(banner.mobile_image_url, 860, 'auto:good')}
+                                                        />
+                                                    )}
+                                                    <img
+                                                        src={optimizeStoreImage(banner.image_url, 1600, 'auto:good')}
+                                                        alt={banner.title || 'Featured Store Banner'}
+                                                        loading={idx === 0 || idx === currentBanner || idx === (currentBanner + 1) % banners.length ? 'eager' : 'lazy'}
+                                                        decoding={idx === 0 ? 'sync' : 'async'}
+                                                        draggable={false}
+                                                        className="w-full h-full object-contain block"
+                                                    />
+                                                </picture>
 
-                                            {(banners[currentBanner]?.title ||
-                                                banners[currentBanner]?.subtitle ||
-                                                banners[currentBanner]?.badge_text) && (
-                                                <div className="absolute inset-0 bg-gradient-to-t from-[#120C2C]/90 via-[#120C2C]/35 to-transparent flex flex-col justify-end pb-12 sm:pb-14 pt-8 px-4 sm:px-6 lg:px-8 xl:px-10 pointer-events-none">
-                                                    <div className="max-w-[92rem] mx-auto w-full space-y-2.5">
-                                                        {banners[currentBanner].badge_text && (
-                                                            <span className="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest text-white">
-                                                                {banners[currentBanner].badge_text}
-                                                            </span>
-                                                        )}
-                                                        {banners[currentBanner].title && (
-                                                            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight max-w-2xl drop-shadow-lg">
-                                                                {banners[currentBanner].title}
-                                                            </h1>
-                                                        )}
-                                                        {banners[currentBanner].subtitle && (
-                                                            <p className="text-xs sm:text-base text-purple-100/95 max-w-xl">
-                                                                {banners[currentBanner].subtitle}
-                                                            </p>
-                                                        )}
+                                                {(banner.title || banner.subtitle || banner.badge_text) && (
+                                                    <div className="absolute inset-0 bg-gradient-to-t from-[#120C2C]/90 via-[#120C2C]/35 to-transparent flex flex-col justify-end pb-11 sm:pb-14 pt-6 px-4 sm:px-6 lg:px-8 xl:px-10 pointer-events-none">
+                                                        <div className="max-w-[92rem] mx-auto w-full space-y-2">
+                                                            {banner.badge_text && (
+                                                                <span className="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest text-white">
+                                                                    {banner.badge_text}
+                                                                </span>
+                                                            )}
+                                                            {banner.title && (
+                                                                <h1 className="text-xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight max-w-2xl drop-shadow-lg">
+                                                                    {banner.title}
+                                                                </h1>
+                                                            )}
+                                                            {banner.subtitle && (
+                                                                <p className="text-xs sm:text-base text-purple-100/95 max-w-xl">
+                                                                    {banner.subtitle}
+                                                                </p>
+                                                            )}
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            )}
-                                        </motion.div>
-                                    </AnimatePresence>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
 
                                     {banners.length > 1 && (
                                         <>
@@ -355,7 +380,7 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                                                     e.stopPropagation();
                                                     setCurrentBanner(c => (c - 1 + banners.length) % banners.length);
                                                 }}
-                                                className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-lg items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-opacity"
+                                                className="hidden sm:flex absolute left-3 lg:left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-lg items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-opacity"
                                             >
                                                 <ChevronLeft className="w-5 h-5" />
                                             </button>
@@ -366,11 +391,11 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                                                     e.stopPropagation();
                                                     setCurrentBanner(c => (c + 1) % banners.length);
                                                 }}
-                                                className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-lg items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-opacity"
+                                                className="hidden sm:flex absolute right-3 lg:right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-lg items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-opacity"
                                             >
                                                 <ChevronRight className="w-5 h-5" />
                                             </button>
-                                            <div className="absolute bottom-10 sm:bottom-11 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+                                            <div className="absolute bottom-8 sm:bottom-11 left-1/2 -translate-x-1/2 flex gap-2 z-10">
                                                 {banners.map((b, i) => (
                                                     <button
                                                         type="button"
@@ -1102,13 +1127,14 @@ function ProductGrid({ products, isLoading, navigate, addedId, onAddToCart, cate
     );
     return (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5 pt-3">
-            {products.map((p) => (
+            {products.map((p, idx) => (
                 <BookCard
                     key={p.id}
                     product={p}
                     navigate={navigate}
                     addedId={addedId}
                     onAddToCart={onAddToCart}
+                    priority={idx < 5}
                     categoryName={p.category_id ? categoryNameMap[p.category_id] : undefined}
                     badgeLabel={p.badge_label || p.metadata?.badge_label}
                 />
@@ -1157,8 +1183,9 @@ function HeroGrid({ products, isLoading, navigate, addedId, onAddToCart, categor
                         Featured Release
                     </span>
                     <img
-                        src={heroImage}
+                        src={optimizeStoreImage(heroImage, 640)}
                         alt={hero.title}
+                        decoding="async"
                         className="max-h-52 w-auto object-contain drop-shadow-[0_12px_20px_rgba(30,27,75,0.18)] group-hover:scale-105 transition-transform duration-300"
                     />
                 </div>

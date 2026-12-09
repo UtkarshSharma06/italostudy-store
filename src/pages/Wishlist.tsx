@@ -8,6 +8,7 @@ import CartOverlay from '@/components/store/CartOverlay';
 import { useCurrency } from '@/hooks/useCurrencyContext';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { optimizeStoreImage } from '@/lib/imageOptimizer';
 
 export default function Wishlist() {
     const navigate = useNavigate();
@@ -105,8 +106,10 @@ export default function Wishlist() {
                             >
                                 <div className="relative bg-slate-50 overflow-hidden h-44">
                                     <img
-                                        src={product.image || `https://placehold.co/400x300/f8fafc/0f172a?text=${encodeURIComponent(product.title.slice(0, 10))}`}
+                                        src={optimizeStoreImage(product.image, 400) || `https://placehold.co/400x300/f8fafc/0f172a?text=${encodeURIComponent(product.title.slice(0, 10))}`}
                                         alt={product.title}
+                                        loading="lazy"
+                                        decoding="async"
                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     />
                                     {product.type === 'digital' && (
