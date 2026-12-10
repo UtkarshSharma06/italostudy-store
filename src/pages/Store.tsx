@@ -644,7 +644,7 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                                             ))}
                                         </div>
                                         <div className="min-w-0">
-                                            <p className="text-xs font-bold text-[#0F172A] leading-tight">1,500+ students</p>
+                                            <p className="text-xs font-bold text-[#0F172A] leading-tight">12,000+ students</p>
                                             <p className="text-[11px] text-slate-500 leading-tight truncate">preparing with italostudy</p>
                                         </div>
                                     </div>
@@ -900,7 +900,7 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                                         { icon: ShieldCheck, title: 'Lifetime Access', desc: 'Access anytime, anywhere' },
                                         { icon: RefreshCw, title: 'Regular Updates', desc: 'New mocks & improvements' },
                                         { icon: Headphones, title: 'Student Support', desc: 'Get help whenever you need' },
-                                        { icon: Award, title: 'Trusted by', desc: '1,500+ aspirants' },
+                                        { icon: Award, title: 'Trusted by', desc: '12,000+ aspirants' },
                                     ].map((item, i) => (
                                         <div key={i} className="flex items-center gap-3">
                                             <div className="w-9 h-9 rounded-full bg-purple-50 border border-purple-100 flex items-center justify-center text-[#6D28D9] shrink-0">

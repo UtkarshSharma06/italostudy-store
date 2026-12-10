@@ -834,7 +834,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
             <main className="flex-1 max-w-[92rem] mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-5 pb-10 sm:py-8 space-y-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8 items-start">
                     {/* ── LEFT COLUMN (5/12): Showcase Image + Bottom Thumbnails ── */}
-                    <div className="lg:col-span-5 space-y-3 lg:sticky lg:top-24">
+                    <div className="lg:col-span-5 space-y-3 lg:sticky lg:top-24 lg:self-start min-w-0">
                         <div
                             onClick={() => setIsLightboxOpen(true)}
                             onMouseMove={(e) => {
@@ -937,7 +937,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                     </div>
 
                     {/* ── CENTER COLUMN (4/12): Title, Options, Pricing & CTAs ── */}
-                    <div className="lg:col-span-4 space-y-5">
+                    <div className="lg:col-span-4 space-y-5 min-w-0">
                         {/* Flash Sale Banner if active */}
                         {timeLeft && (
                             <div className="bg-gradient-to-r from-[#F5F2FF] to-rose-50 border border-purple-200 rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
@@ -1018,7 +1018,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                                 <span className="text-slate-300">|</span>
                                 <span className="flex items-center gap-1.5">
                                     <Users className="w-3.5 h-3.5 text-[#6D28D9]" />
-                                    <strong className="text-[#0F172A]">1,500+</strong> students
+                                    <strong className="text-[#0F172A]">12,000+</strong> students
                                 </span>
                             </div>
                         </div>
@@ -1339,7 +1339,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                     </div>
 
                     {/* ── RIGHT SIDEBAR COLUMN (3/12): What's Included + Bundle Items + Offer Box ── */}
-                    <aside className="lg:col-span-3 space-y-4">
+                    <aside className="lg:col-span-3 space-y-4 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto scrollbar-none min-w-0">
                         {product.is_bundle && bundleChildProducts.length > 0 && (
                             <div className="bg-white rounded-2xl border border-purple-200/80 p-5 shadow-sm space-y-3">
                                 <div className="flex items-center justify-between gap-2">
@@ -1455,7 +1455,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                     {/* TAB 1: Overview */}
                     {activeTab === 'overview' && (
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                            <div className="lg:col-span-5 space-y-3">
+                            <div className="lg:col-span-5 space-y-3 min-w-0">
                                 <h2 className="text-lg font-bold text-[#0F172A]">About This Product</h2>
                                 <FormattedProductDescription
                                     raw={product.description}
@@ -1463,7 +1463,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                                 />
                             </div>
 
-                            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                            <div className="lg:col-span-7 lg:sticky lg:top-24 lg:self-start min-w-0 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                                 {[
                                     { icon: Target, label: 'Exam-Aligned Content', sub: 'Real syllabus match' },
                                     { icon: BarChart3, label: 'Structured Practice', sub: 'Progressive mastery' },
@@ -1474,7 +1474,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                                         : { icon: Truck, label: 'Tracked Delivery', sub: 'Fast EU & global post' },
                                     { icon: ShieldCheck, label: 'Licensed Edition', sub: 'Account-linked copy' },
                                     { icon: Clock, label: 'Exam Pacing', sub: 'Build speed & timing' },
-                                    { icon: Award, label: '1,500+ Students', sub: 'Trusted prep series' },
+                                    { icon: Award, label: '12,000+ Students', sub: 'Trusted prep series' },
                                 ].map((tile, i) => (
                                     <div
                                         key={i}

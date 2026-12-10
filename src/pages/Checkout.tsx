@@ -1279,7 +1279,7 @@ export default function Checkout() {
                                         'Detailed solutions and explanations',
                                         'Instant library access in My Orders',
                                         'Regular updates and improvements',
-                                        'Trusted by 1,500+ aspirants',
+                                        'Trusted by 12,000+ aspirants',
                                     ].map((line, i) => (
                                         <li key={i} className="flex items-start gap-2">
                                             <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
