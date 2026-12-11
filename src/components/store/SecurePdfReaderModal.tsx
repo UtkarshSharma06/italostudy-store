@@ -24,6 +24,7 @@ interface SecurePdfReaderModalProps {
   pdfBytes: Uint8Array | null;
   watermarkLabel: string;
   pdfAlreadyWatermarked?: boolean;
+  isFetching?: boolean;
 }
 
 export default function SecurePdfReaderModal({
@@ -33,6 +34,7 @@ export default function SecurePdfReaderModal({
   pdfBytes,
   watermarkLabel,
   pdfAlreadyWatermarked = false,
+  isFetching = false,
 }: SecurePdfReaderModalProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const scrollAreaRef = useRef<HTMLDivElement | null>(null);
@@ -397,11 +399,11 @@ export default function SecurePdfReaderModal({
         ref={scrollAreaRef}
         className="flex-1 overflow-auto px-3 py-5 sm:px-8 sm:py-7 flex justify-center items-start"
       >
-        {isLoadingDoc ? (
+        {(isFetching || isLoadingDoc) ? (
           <div className="m-auto flex flex-col items-center gap-3 text-slate-600">
-            <Loader2 className="w-7 h-7 animate-spin text-[#0f172a]" />
-            <p className="text-xs font-semibold tracking-wide text-slate-500">
-              Preparing your licensed copy…
+            <Loader2 className="w-7 h-7 animate-spin text-[#6D28D9]" />
+            <p className="text-xs font-semibold tracking-wide text-slate-600">
+              {isFetching ? 'Preparing your watermarked copy…' : 'Rendering pages…'}
             </p>
           </div>
         ) : renderError ? (

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -139,17 +139,26 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
     const [bundleProducts, setBundleProducts] = useState<Record<string, any>>({});
     const [readerState, setReaderState] = useState<{
         isOpen: boolean;
+        isFetching: boolean;
         title: string;
         pdfBytes: Uint8Array | null;
         watermarkLabel: string;
         pdfAlreadyWatermarked: boolean;
     }>({
         isOpen: false,
+        isFetching: false,
         title: '',
         pdfBytes: null,
         watermarkLabel: '',
         pdfAlreadyWatermarked: false,
     });
+    const pdfCacheRef = useRef<Map<string, {
+        title: string;
+        pdfBytes: Uint8Array;
+        watermarkLabel: string;
+        pdfAlreadyWatermarked: boolean;
+    }>>(new Map());
+    const downloadAbortRef = useRef<AbortController | null>(null);
 
     const refreshCartCount = useCallback(() => {
         try {
@@ -168,6 +177,13 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
         if (!user) return;
         fetchOrders();
     }, [user]);
+
+    // Preload reader chunk & pdf.js worker once orders exist so opening is instant
+    useEffect(() => {
+        if (orders.length > 0) {
+            void import('@/components/store/SecurePdfReaderModal');
+        }
+    }, [orders.length]);
 
     const fetchOrders = async () => {
         setIsLoading(true);
@@ -219,12 +235,46 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
     };
 
     const handleSecureDownload = async (productId: string, productTitle?: string, orderId?: string) => {
+        const cacheKey = `${orderId || 'latest'}:${productId}`;
+        const cached = pdfCacheRef.current.get(cacheKey);
+        const phoneStr = profile?.phone_number || user?.phone || '';
+        const fallbackWm = `Licensed to ${user?.email || profile?.email || 'Buyer'}${phoneStr ? ` | ${phoneStr}` : ''}${orderId ? ` | Order #${orderId.slice(0, 8).toUpperCase()}` : ''}`;
+
+        if (cached) {
+            setReaderState({
+                isOpen: true,
+                isFetching: false,
+                title: cached.title,
+                pdfBytes: cached.pdfBytes,
+                watermarkLabel: cached.watermarkLabel,
+                pdfAlreadyWatermarked: cached.pdfAlreadyWatermarked,
+            });
+            return;
+        }
+
+        if (downloadAbortRef.current) {
+            downloadAbortRef.current.abort();
+        }
+        const controller = new AbortController();
+        downloadAbortRef.current = controller;
+
         setGeneratingId(productId);
         setLinkError(null);
+        // Open reader modal immediately with progress indicator
+        setReaderState({
+            isOpen: true,
+            isFetching: true,
+            title: productTitle || 'Protected Book',
+            pdfBytes: null,
+            watermarkLabel: fallbackWm,
+            pdfAlreadyWatermarked: false,
+        });
+
         try {
             const { data: { session } } = await supabase.auth.getSession();
             const accessToken = session?.access_token;
             if (!accessToken) {
+                setReaderState((s) => ({ ...s, isOpen: false, isFetching: false }));
                 toast.error('Please sign in again to access your purchased book.');
                 return;
             }
@@ -232,6 +282,7 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
             const fnUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/store-download`;
             const res = await fetch(fnUrl, {
                 method: 'POST',
+                signal: controller.signal,
                 headers: {
                     Authorization: `Bearer ${accessToken}`,
                     apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
@@ -247,6 +298,7 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                     if (errBody?.error) actualError = errBody.error;
                 } catch { /* silent */ }
 
+                setReaderState((s) => ({ ...s, isOpen: false, isFetching: false }));
                 if (
                     actualError.toLowerCase().includes('expired') ||
                     actualError.toLowerCase().includes('piracy') ||
@@ -258,9 +310,6 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                 }
                 return;
             }
-
-            const phoneStr = profile?.phone_number || user?.phone || '';
-            const fallbackWm = `Licensed to ${user?.email || profile?.email || 'Buyer'}${phoneStr ? ` | ${phoneStr}` : ''}${orderId ? ` | Order #${orderId.slice(0, 8).toUpperCase()}` : ''}`;
 
             const contentType = (res.headers.get('content-type') || '').toLowerCase();
             if (contentType.includes('application/pdf')) {
@@ -276,11 +325,20 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                     try { wmLabel = decodeURIComponent(hdrWm); } catch { wmLabel = hdrWm; }
                 }
                 const pdfAlreadyWatermarked = res.headers.get('x-pdf-watermarked') === 'true';
+                const bytes = new Uint8Array(buffer);
+
+                pdfCacheRef.current.set(cacheKey, {
+                    title: docTitle,
+                    pdfBytes: bytes,
+                    watermarkLabel: wmLabel,
+                    pdfAlreadyWatermarked,
+                });
 
                 setReaderState({
                     isOpen: true,
+                    isFetching: false,
                     title: docTitle,
-                    pdfBytes: new Uint8Array(buffer),
+                    pdfBytes: bytes,
                     watermarkLabel: wmLabel,
                     pdfAlreadyWatermarked,
                 });
@@ -290,32 +348,44 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
             // Fallback for legacy JSON responses: never open a Supabase Storage URL or PDF in a new tab
             const data = await res.json().catch(() => null);
             if (!data?.url) {
+                setReaderState((s) => ({ ...s, isOpen: false, isFetching: false }));
                 toast.error(data?.error || 'Protected resource could not be loaded.');
                 return;
             }
 
             const lowerUrl = String(data.url).toLowerCase();
             if (lowerUrl.includes('/storage/v1/object/') || lowerUrl.includes('.pdf')) {
-                const fileRes = await fetch(data.url);
+                const fileRes = await fetch(data.url, { signal: controller.signal });
                 if (!fileRes.ok) {
+                    setReaderState((s) => ({ ...s, isOpen: false, isFetching: false }));
                     toast.error('Unable to load protected book. Please deploy the latest store-download Edge Function.');
                     return;
                 }
-                const buffer = await fileRes.arrayBuffer();
+                const bytes = new Uint8Array(await fileRes.arrayBuffer());
+                pdfCacheRef.current.set(cacheKey, {
+                    title: productTitle || 'Protected Book',
+                    pdfBytes: bytes,
+                    watermarkLabel: fallbackWm,
+                    pdfAlreadyWatermarked: false,
+                });
                 setReaderState({
                     isOpen: true,
+                    isFetching: false,
                     title: productTitle || 'Protected Book',
-                    pdfBytes: new Uint8Array(buffer),
+                    pdfBytes: bytes,
                     watermarkLabel: fallbackWm,
                     pdfAlreadyWatermarked: false,
                 });
                 return;
             }
 
+            setReaderState((s) => ({ ...s, isOpen: false, isFetching: false }));
             window.open(data.url, '_blank', 'noopener,noreferrer');
         } catch (error: any) {
+            if (error?.name === 'AbortError') return;
             const errorMessage = error instanceof Error ? error.message : String(error);
             console.error('Download error:', errorMessage);
+            setReaderState((s) => ({ ...s, isOpen: false, isFetching: false }));
             toast.error('Failed to open book. Please try again.');
         } finally {
             setGeneratingId(null);
@@ -887,9 +957,15 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                 <Suspense fallback={null}>
                     <SecurePdfReaderModal
                         isOpen={readerState.isOpen}
-                        onClose={() =>
-                            setReaderState({ isOpen: false, title: '', pdfBytes: null, watermarkLabel: '', pdfAlreadyWatermarked: false })
-                        }
+                        isFetching={readerState.isFetching}
+                        onClose={() => {
+                            if (downloadAbortRef.current) {
+                                downloadAbortRef.current.abort();
+                                downloadAbortRef.current = null;
+                            }
+                            setGeneratingId(null);
+                            setReaderState({ isOpen: false, isFetching: false, title: '', pdfBytes: null, watermarkLabel: '', pdfAlreadyWatermarked: false });
+                        }}
                         title={readerState.title}
                         pdfBytes={readerState.pdfBytes}
                         watermarkLabel={readerState.watermarkLabel}
