@@ -181,7 +181,7 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                 )
             `)
             .eq('user_id', user.id)
-            .eq('status', 'paid')
+            .in('status', ['paid', 'shipped', 'delivered'])
             .order('created_at', { ascending: false });
 
         if (error) {

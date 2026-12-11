@@ -22,9 +22,12 @@ import {
     AlertCircle,
     ArrowLeft,
     ArrowRight,
+    BookOpen,
     Check,
     CreditCard,
     ExternalLink,
+    Gift,
+    Headphones,
     Info,
     Loader2,
     Lock,
@@ -35,6 +38,7 @@ import {
     RefreshCw,
     ShieldCheck,
     ShoppingBag,
+    ShoppingCart,
     Tag,
     Trash2,
     User,
@@ -73,7 +77,6 @@ export default function Checkout() {
         isIndianIp,
         isLoading: isCurrencyLoading,
         formatPrice,
-        getPaymentDetails,
     } = useCurrency();
 
     const [cart, setCart] = useState<CartItem[]>([]);
@@ -129,7 +132,17 @@ export default function Checkout() {
     const [dodoError, setDodoError] = useState<string | null>(null);
     const [dodoCheckoutUrl, setDodoCheckoutUrl] = useState<string | null>(null);
     const dodoMountedKeyRef = useRef<string | null>(null);
-    const activeStoreOrderRef = useRef<{ id: string; signature: string } | null>(null);
+    const dodoMountGenRef = useRef(0);
+    const activeStoreOrderRef = useRef<{
+        id: string;
+        signature: string;
+        transactionId?: string | null;
+        razorpayOrderId?: string | null;
+        amountPaise?: number | null;
+        keyId?: string | null;
+        status?: string | null;
+        totalAmount?: number | null;
+    } | null>(null);
     const dodoFrameContainerRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
@@ -202,9 +215,17 @@ export default function Checkout() {
             }
         };
         loadProfile();
-    }, [user]);
+    }, [user?.id]);
 
     useEffect(() => {
+        // Warm Dodo SDK + TLS immediately on checkout mount before DB config resolves
+        try {
+            const envModeRaw = import.meta.env.VITE_DODO_ENVIRONMENT || 'live';
+            const dodoMode: 'live' | 'test' = ['live_mode', 'live', 'production'].includes(envModeRaw) ? 'live' : 'test';
+            DodoPayments.Initialize({ mode: dodoMode, displayType: 'inline' });
+        } catch {
+            /* silent prewarm */
+        }
         loadStorePaymentConfig();
         return () => {
             try {
@@ -249,18 +270,21 @@ export default function Checkout() {
 
     const loadStorePaymentConfig = async () => {
         try {
-            const { data } = await supabase
-                .from('system_settings')
-                .select('value')
-                .eq('key', 'store_config')
-                .maybeSingle();
+            const [cfgRes, gwRes] = await Promise.all([
+                supabase
+                    .from('system_settings')
+                    .select('value')
+                    .eq('key', 'store_config')
+                    .maybeSingle(),
+                (supabase as any).rpc('get_payment_config'),
+            ]);
 
-            const storeConfig = data?.value as any;
+            const storeConfig = cfgRes.data?.value as any;
             const mode = storeConfig?.mode || 'beta';
             setStoreMode(mode);
 
             if (mode === 'live') {
-                const { data: gwData } = await (supabase as any).rpc('get_payment_config');
+                const gwData = gwRes.data;
                 if (gwData) {
                     const storeGateways = storeConfig?.gateways || {};
                     const filtered: any = {};
@@ -356,6 +380,12 @@ export default function Checkout() {
             if (error || !data) {
                 toast.error('Invalid or expired coupon code.');
                 setAppliedCoupon(null);
+            } else if (data.valid_until && new Date(data.valid_until).getTime() <= Date.now()) {
+                toast.error('This coupon code has expired.');
+                setAppliedCoupon(null);
+            } else if (data.max_uses !== null && data.max_uses !== undefined && Number(data.used_count || 0) >= Number(data.max_uses)) {
+                toast.error('This coupon has reached its usage limit.');
+                setAppliedCoupon(null);
             } else if (data.min_order_amount > subtotal) {
                 toast.error(`Min order of ${formatPrice(data.min_order_amount)} required for this coupon.`);
                 setAppliedCoupon(null);
@@ -370,14 +400,30 @@ export default function Checkout() {
         }
     };
 
-    const finalizeOrder = async (createdOrderId: string, txnId: string, gateway = 'razorpay') => {
+    const finalizeOrder = async (
+        createdOrderId: string,
+        txnId: string,
+        gateway = 'razorpay',
+        razorpayProof?: {
+            razorpay_payment_id?: string;
+            razorpay_order_id?: string;
+            razorpay_signature?: string;
+        }
+    ) => {
         const { data, error } = await supabase.functions.invoke('finalize-store-order', {
-            body: { store_order_id: createdOrderId, payment_id: txnId, gateway },
+            body: {
+                store_order_id: createdOrderId,
+                payment_id: txnId,
+                gateway,
+                ...razorpayProof,
+            },
         });
         if (error) {
             toast.error('Payment recorded, verifying order status. Ref: ' + createdOrderId.substring(0, 8));
         } else if (data?.error) {
-            toast.error('Order update error: ' + data.error);
+            toast.error('Payment verification issue: ' + data.error);
+            setIsPlacing(false);
+            return;
         }
         proceedToConfirm(createdOrderId);
     };
@@ -392,27 +438,38 @@ export default function Checkout() {
         toast.success('Order placed successfully!');
     };
 
-    const handleRazorpay = async (createdOrderId: string, amount: number, currencyCode: string) => {
+    const handleRazorpay = async (orderSession: {
+        store_order_id: string;
+        key_id?: string | null;
+        razorpay_order_id?: string | null;
+        amount_paise?: number | null;
+    }) => {
         try {
-            const { data: configData } = await (supabase as any).rpc('get_payment_config');
-            const keyId = configData?.razorpay?.key_id || import.meta.env.VITE_RAZORPAY_KEY_ID;
-            if (!keyId) throw new Error('Razorpay not configured');
+            const keyId = orderSession.key_id || gateways?.razorpay?.key_id || import.meta.env.VITE_RAZORPAY_KEY_ID;
+            if (!keyId || !orderSession.razorpay_order_id || !orderSession.amount_paise) {
+                throw new Error('Razorpay order initialization incomplete.');
+            }
             if (!(window as any).Razorpay) {
                 throw new Error('Razorpay SDK is still loading. Please wait a moment and try again.');
             }
             const options = {
                 key: keyId,
-                amount: Math.round(amount * 100),
-                currency: currencyCode,
+                order_id: orderSession.razorpay_order_id,
+                amount: orderSession.amount_paise,
+                currency: 'INR',
                 name: 'Italostudy Store',
-                description: `Order #${createdOrderId.substring(0, 8)}`,
+                description: `Order #${orderSession.store_order_id.substring(0, 8)}`,
                 prefill: {
                     name: userProfile.fullName,
                     email: userProfile.email,
                     contact: fullPhone,
                 },
                 handler: async (response: any) => {
-                    await finalizeOrder(createdOrderId, response.razorpay_payment_id, 'razorpay');
+                    await finalizeOrder(orderSession.store_order_id, response.razorpay_payment_id, 'razorpay', {
+                        razorpay_payment_id: response.razorpay_payment_id,
+                        razorpay_order_id: response.razorpay_order_id || orderSession.razorpay_order_id || undefined,
+                        razorpay_signature: response.razorpay_signature,
+                    });
                 },
                 modal: { ondismiss: () => setIsPlacing(false) },
                 theme: { color: '#6D28D9' },
@@ -426,33 +483,22 @@ export default function Checkout() {
     };
 
     const closeDodoFrame = useCallback(() => {
+        dodoMountGenRef.current += 1;
         try {
-            DodoPayments.Checkout.close();
+            if (DodoPayments.Checkout.isOpen()) {
+                DodoPayments.Checkout.close();
+            }
         } catch {
             /* silent */
         }
         dodoMountedKeyRef.current = null;
+        setDodoLoading(false);
         setDodoFrameReady(false);
         setDodoError(null);
     }, []);
 
-    const getOrCreateStoreOrder = async (gatewayTag: 'RAZORPAY' | 'DODO' | 'BETA'): Promise<string> => {
-        if (!user) throw new Error('Please sign in to continue.');
-
-        const paymentQuote =
-            storeMode === 'live'
-                ? getPaymentDetails(total, isIndianUser ? 'INR' : 'EUR')
-                : getPaymentDetails(total);
-
-        const signature = `${user.id}:${total.toFixed(2)}:${appliedCoupon?.id || 'none'}:${gatewayTag}:${hasPhysical}:${country}:${cart
-            .map((i) => `${i.id}:${i.quantity}`)
-            .join(',')}`;
-
-        if (activeStoreOrderRef.current?.signature === signature) {
-            return activeStoreOrderRef.current.id;
-        }
-
-        const shippingAddress = hasPhysical
+    const buildShippingAddress = () =>
+        hasPhysical
             ? {
                 name: billingName.trim() || userProfile.fullName,
                 email: userProfile.email,
@@ -476,83 +522,106 @@ export default function Checkout() {
                 country,
             };
 
-        const { data: orderData, error: orderErr } = await (supabase.from('store_orders' as any) as any)
-            .insert({
-                user_id: user.id,
-                subtotal,
-                tax_amount: taxAmount,
-                discount_amount: discountAmount,
-                total_amount: total,
-                regional_amount: paymentQuote.amount,
-                regional_currency: paymentQuote.currency,
-                coupon_id: appliedCoupon?.id || null,
-                currency: 'EUR',
-                status: storeMode === 'beta' ? 'paid' : 'pending',
-                payment_method: gatewayTag,
-                shipping_address: shippingAddress,
-            })
-            .select()
-            .single();
+    const getOrCreateStoreOrder = async (gatewayTag: 'RAZORPAY' | 'DODO' | 'BETA') => {
+        if (!user) throw new Error('Please sign in to continue.');
 
-        if (orderErr) throw new Error(orderErr.message || 'Failed to create order.');
+        const signature = `${user.id}:${total.toFixed(2)}:${appliedCoupon?.id || 'none'}:${gatewayTag}:${hasPhysical}:${country}:${cart
+            .map((i) => `${i.id}:${i.quantity}`)
+            .join(',')}`;
 
-        const orderItems = cart.map((item) => {
-            const rate = cartTaxes[item.id] !== undefined ? cartTaxes[item.id] / 100 : 0.18;
-            return {
-                order_id: orderData.id,
-                product_id: item.id,
-                quantity: item.quantity,
-                unit_price: item.price,
-                unit_tax_amount: item.price * rate,
-                total_tax_amount: item.price * item.quantity * rate,
-            };
+        if (activeStoreOrderRef.current?.signature === signature) {
+            return activeStoreOrderRef.current;
+        }
+
+        const { data, error } = await supabase.functions.invoke('create-store-order', {
+            body: {
+                items: cart.map((i) => ({ product_id: i.id, quantity: i.quantity })),
+                coupon_code: appliedCoupon?.code || null,
+                gateway: gatewayTag.toLowerCase(),
+                country_code: detectedCountry || dialCountryCode,
+                shipping_address: buildShippingAddress(),
+            },
         });
 
-        const { error: itemsErr } = await (supabase.from('store_order_items' as any) as any).insert(orderItems);
-        if (itemsErr) throw new Error('Order created but items failed. Contact support.');
+        if (error) throw new Error(error.message || 'Failed to create order.');
+        if (data?.error) throw new Error(data.error);
+        if (!data?.store_order_id) throw new Error('Invalid response from order service.');
 
-        activeStoreOrderRef.current = { id: orderData.id, signature };
-        return orderData.id;
+        const sessionRecord = {
+            id: data.store_order_id as string,
+            signature,
+            transactionId: (data.transaction_id as string | undefined) || null,
+            razorpayOrderId: (data.razorpay_order_id as string | undefined) || null,
+            amountPaise: (data.amount_paise as number | undefined) || null,
+            keyId: (data.key_id as string | undefined) || null,
+            status: (data.status as string | undefined) || 'pending',
+            totalAmount: (data.total_amount as number | undefined) ?? total,
+        };
+        activeStoreOrderRef.current = sessionRecord;
+        return sessionRecord;
     };
 
     const mountDodoInlineFrame = useCallback(async (forceRefresh = false) => {
         if (!user || cart.length === 0 || storeMode !== 'live' || isIndianUser || !gateways?.dodo?.enabled) return;
 
-        const eurDetails = getPaymentDetails(total, 'EUR');
         const mountKey = `${total.toFixed(2)}-${appliedCoupon?.id || 'none'}-${country}-${cart.map((i) => `${i.id}:${i.quantity}`).join(',')}`;
-        if (!forceRefresh && dodoMountedKeyRef.current === mountKey) return;
+        const existingIframe = document.getElementById('dodo-checkout-frame')?.querySelector('iframe');
+        if (!forceRefresh && dodoMountedKeyRef.current === mountKey && existingIframe) return;
 
-        closeDodoFrame();
+        const mountGen = dodoMountGenRef.current + 1;
+        dodoMountGenRef.current = mountGen;
+
+        const wasOpen = (() => {
+            try {
+                return DodoPayments.Checkout.isOpen();
+            } catch {
+                return false;
+            }
+        })();
+        if (wasOpen) {
+            try {
+                DodoPayments.Checkout.close();
+            } catch {
+                /* silent */
+            }
+            // Wait slightly longer than Dodo SDK's internal 100ms close cleanup
+            await new Promise((r) => setTimeout(r, 140));
+            if (mountGen !== dodoMountGenRef.current) return;
+        }
+
         dodoMountedKeyRef.current = mountKey;
         setDodoLoading(true);
         setDodoError(null);
         setDodoFrameReady(false);
 
         try {
-            const createdOrderId = await getOrCreateStoreOrder('DODO');
+            const orderSession = await getOrCreateStoreOrder('DODO');
+            const createdOrderId = orderSession.id;
             sessionStorage.setItem('dodo_pending_store_order_id', createdOrderId);
 
-            const { data: rpcData, error: rpcError } = await (supabase as any).rpc('create_dodo_order', {
-                p_amount: Number(eurDetails.amount.toFixed(2)),
-                p_currency: 'EUR',
-                p_plan_id: 'STORE_ORDER',
-                p_duration_value: 1,
-                p_duration_unit: 'months',
-            });
-            if (rpcError) throw rpcError;
-            if (rpcData?.error) throw new Error(rpcData.error);
+            if (orderSession.status === 'paid') {
+                if (mountGen !== dodoMountGenRef.current) return;
+                proceedToConfirm(createdOrderId);
+                return;
+            }
 
-            const txnId = rpcData.transaction_id;
+            const txnId = orderSession.transactionId;
+            if (!txnId) throw new Error('Could not initialize payment transaction.');
+
             const { data: edgeData, error: edgeError } = await (supabase as any).functions.invoke(
                 'create-dodo-order',
                 {
                     body: {
                         transactionId: txnId,
                         gatewayPlanId: 'pdt_0Nts4YSKSnHeFawTB2QfY',
-                        amount: Number(eurDetails.amount.toFixed(2)),
                         currency: 'EUR',
                         storeOrderId: createdOrderId,
-                        billingCountry: dialCountryCode && dialCountryCode !== 'IN' ? dialCountryCode : 'IT',
+                        billingCountry:
+                            detectedCountry && detectedCountry !== 'IN'
+                                ? detectedCountry
+                                : dialCountryCode && dialCountryCode !== 'IN'
+                                    ? dialCountryCode
+                                    : 'IT',
                         originUrl: window.location.origin,
                     },
                 }
@@ -561,6 +630,7 @@ export default function Checkout() {
             if (edgeData?.error) throw new Error(edgeData.error);
             if (!edgeData?.checkout_url) throw new Error('Could not initialize Dodo payment session.');
 
+            if (mountGen !== dodoMountGenRef.current) return;
             setDodoCheckoutUrl(edgeData.checkout_url);
 
             const envModeRaw = edgeData.mode || import.meta.env.VITE_DODO_ENVIRONMENT || 'test';
@@ -576,17 +646,20 @@ export default function Checkout() {
                 }
                 setIsPlacing(true);
                 try {
-                    const { data: verifyData } = await supabase.functions.invoke('verify-dodo-payment', {
-                        body: {
-                            transaction_id: txnId,
-                            payment_id: paymentIdFromEvent,
-                            dodo_status: 'succeeded',
-                        },
-                    });
-                    if (verifyData?.success) {
-                        sessionStorage.removeItem('dodo_pending_store_order_id');
-                        await finalizeOrder(createdOrderId, paymentIdFromEvent || txnId, 'dodo');
-                        return;
+                    for (let attempt = 0; attempt < 2; attempt++) {
+                        const { data: verifyData } = await supabase.functions.invoke('verify-dodo-payment', {
+                            body: {
+                                transaction_id: txnId,
+                                payment_id: paymentIdFromEvent,
+                            },
+                        });
+                        if (verifyData?.success) {
+                            sessionStorage.removeItem('dodo_pending_store_order_id');
+                            proceedToConfirm(createdOrderId);
+                            return;
+                        }
+                        if (!verifyData?.pending) break;
+                        await new Promise((r) => setTimeout(r, 1500));
                     }
                 } catch {
                     /* fallback to callback route below */
@@ -598,11 +671,19 @@ export default function Checkout() {
                 mode: dodoMode,
                 displayType: 'inline',
                 onEvent: (event: any) => {
+                    if (mountGen !== dodoMountGenRef.current) return;
                     switch (event.event_type) {
                         case 'checkout.opened':
                         case 'checkout.form_ready':
+                        case 'checkout.payment_page_opened':
                             setDodoLoading(false);
                             setDodoFrameReady(true);
+                            break;
+                        case 'checkout.resize':
+                            if (Number(event.data?.height || 0) > 100) {
+                                setDodoLoading(false);
+                                setDodoFrameReady(true);
+                            }
                             break;
                         case 'checkout.status':
                             if (event.data?.status === 'succeeded') {
@@ -628,8 +709,6 @@ export default function Checkout() {
                 },
             });
 
-            // Wait one micro-frame to ensure #dodo-checkout-frame exists in DOM
-            await new Promise((r) => setTimeout(r, 60));
             const hostEl = document.getElementById('dodo-checkout-frame');
             if (!hostEl) throw new Error('Embedded checkout container not found.');
             hostEl.innerHTML = '';
@@ -638,36 +717,43 @@ export default function Checkout() {
                 checkoutUrl: edgeData.checkout_url,
                 elementId: 'dodo-checkout-frame',
                 options: {
-                    showTimer: true,
+                    showTimer: false,
                     showSecurityBadge: true,
                     compactFooter: true,
-                    payButtonText: `Pay ${formatPrice(total, 'EUR', 'EUR')} Securely`,
+                    fontSize: 'md',
+                    fontWeight: 'medium',
+                    payButtonText: `Pay ${formatPrice(total, 'EUR', 'EUR')}`,
                 },
             });
 
-            // Safety unlock in case iframe opens immediately before form_ready event fires
+            // Fallback reveal if embedded page renders before form_ready event fires
             setTimeout(() => {
-                setDodoLoading(false);
-                setDodoFrameReady(true);
-            }, 1400);
+                if (mountGen !== dodoMountGenRef.current) return;
+                if (document.getElementById('dodo-checkout-frame')?.querySelector('iframe')) {
+                    setDodoLoading(false);
+                    setDodoFrameReady(true);
+                }
+            }, 1200);
         } catch (err: any) {
+            if (mountGen !== dodoMountGenRef.current) return;
             console.error('Dodo inline frame error:', err);
             setDodoLoading(false);
             setDodoFrameReady(false);
             setDodoError(err?.message || 'Could not start embedded Dodo checkout.');
             dodoMountedKeyRef.current = null;
         }
-    }, [user, cart, storeMode, isIndianUser, gateways, total, appliedCoupon, country, dialCountryCode, hasPhysical, closeDodoFrame]);
+    }, [user?.id, cart, storeMode, isIndianUser, gateways, total, appliedCoupon?.id, dialCountryCode, hasPhysical]);
 
+    // Pre-mount Dodo frame cleanly once ready for international live checkout so switching Details <-> Payment is instant & browser tabs never reload it
     useEffect(() => {
-        if (step === 'payment' && storeMode === 'live' && !isIndianUser && gateways?.dodo?.enabled && user && cart.length > 0) {
+        if (storeMode === 'live' && !isIndianUser && !isCurrencyLoading && gateways?.dodo?.enabled && user?.id && cart.length > 0) {
             mountDodoInlineFrame(false);
-        } else if (step !== 'payment') {
+        } else if (cart.length === 0 || isIndianUser || storeMode !== 'live') {
             closeDodoFrame();
         }
-    }, [step, storeMode, isIndianUser, gateways, total, appliedCoupon, user, cart.length]);
+    }, [storeMode, isIndianUser, isCurrencyLoading, !!gateways?.dodo?.enabled, total, appliedCoupon?.id, user?.id, cart.length]);
 
-    const handleContinueToPayment = () => {
+    const handleContinueToPayment = async () => {
         if (!user) {
             sessionStorage.setItem('post_login_redirect', '/checkout');
             navigate('/auth');
@@ -678,6 +764,17 @@ export default function Checkout() {
                 toast.error('Please fill in all required billing address fields.');
                 return;
             }
+        }
+        if (activeStoreOrderRef.current?.id && activeStoreOrderRef.current?.status === 'pending') {
+            supabase.functions
+                .invoke('create-store-order', {
+                    body: {
+                        action: 'update_address',
+                        store_order_id: activeStoreOrderRef.current.id,
+                        shipping_address: buildShippingAddress(),
+                    },
+                })
+                .then(() => { });
         }
         setStep('payment');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -709,7 +806,7 @@ export default function Checkout() {
             }
         }
 
-        if (storeMode === 'live' && !isIndianUser) {
+        if (storeMode === 'live' && !isIndianUser && total > 0) {
             await mountDodoInlineFrame(true);
             return;
         }
@@ -717,14 +814,22 @@ export default function Checkout() {
         setIsPlacing(true);
         try {
             if (storeMode === 'live') {
-                const inrDetails = getPaymentDetails(total, 'INR');
-                const createdOrderId = await getOrCreateStoreOrder('RAZORPAY');
-                await handleRazorpay(createdOrderId, inrDetails.amount, inrDetails.currency);
+                const orderSession = await getOrCreateStoreOrder('RAZORPAY');
+                if (orderSession.status === 'paid') {
+                    proceedToConfirm(orderSession.id);
+                    return;
+                }
+                await handleRazorpay({
+                    store_order_id: orderSession.id,
+                    key_id: orderSession.keyId,
+                    razorpay_order_id: orderSession.razorpayOrderId,
+                    amount_paise: orderSession.amountPaise,
+                });
                 return;
             }
 
-            const createdOrderId = await getOrCreateStoreOrder('BETA');
-            proceedToConfirm(createdOrderId);
+            const orderSession = await getOrCreateStoreOrder('BETA');
+            proceedToConfirm(orderSession.id);
         } catch (err: any) {
             toast.error(err?.message || 'Failed to place order.');
             setIsPlacing(false);
@@ -750,7 +855,7 @@ export default function Checkout() {
                 navigate={navigate}
             />
 
-            <main className="flex-1 max-w-[88rem] mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-4 sm:py-6 space-y-5">
+            <main className="flex-1 max-w-[74rem] mx-auto w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
                 {/* Top Title + 3-Step Indicator */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="space-y-1">
@@ -891,9 +996,9 @@ export default function Checkout() {
                 ) : (
                     /* Main Two-Column Checkout Grid */
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                        {/* ── LEFT COLUMN (7/12) ── */}
-                        <div className="lg:col-span-7 space-y-5">
-                            {step === 'details' ? (
+                        {/* ── LEFT COLUMN (wide Details form on Step 1, balanced 50/50 Payment card on Step 2) ── */}
+                        <div className={cn('space-y-4', step === 'payment' ? 'lg:col-span-6' : 'lg:col-span-7')}>
+                            {step === 'details' && (
                                 <>
                                     {/* Card 1: Logged-In Account Details ONLY */}
                                     <section className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
@@ -1141,76 +1246,67 @@ export default function Checkout() {
                                         </div>
                                     </section>
                                 </>
-                            ) : (
-                                /* STEP 2: Region-Locked In-Page Checkout Frame */
-                                <section
-                                    ref={dodoFrameContainerRef}
-                                    className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5"
-                                >
-                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-                                        <div className="flex items-center gap-2.5">
-                                            <CreditCard className="w-5 h-5 text-[#6D28D9]" />
-                                            <div>
-                                                <h2 className="text-base font-bold text-[#0F172A]">Payment Method</h2>
-                                                <p className="text-xs text-slate-500">
-                                                    {storeMode === 'beta'
-                                                        ? 'Beta mode: Orders unlock without payment'
-                                                        : isCurrencyLoading
-                                                            ? 'Detecting your region...'
-                                                            : isIndianIp
-                                                                ? `India region detected · Paying in INR (${formatPrice(total, 'EUR', 'INR')}) via Razorpay`
-                                                                : `International region detected · Paying in EUR (${formatPrice(total, 'EUR', 'EUR')}) via Dodo Payments`}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <button
-                                            type="button"
-                                            onClick={() => setStep('details')}
-                                            className="text-xs font-semibold text-[#6D28D9] hover:underline shrink-0"
-                                        >
-                                            ← Edit Details
-                                        </button>
-                                    </div>
+                            )}
 
-                                    {storeMode === 'live' && gateways && !isCurrencyLoading ? (
-                                        <div className="space-y-4">
-                                            {isIndianIp ? (
-                                                gateways.razorpay?.enabled ? (
-                                                    <div className="space-y-2">
-                                                        <div className="w-full p-5 rounded-2xl border-2 border-[#7C3AED] bg-[#FAF8FF] flex flex-col items-center justify-center gap-2.5">
-                                                            <img src="/payments/razorpay.webp" alt="Razorpay" className="h-7 w-auto object-contain" />
-                                                            <span className="text-xs font-semibold text-[#0F172A]">
-                                                                Razorpay — UPI · Cards · NetBanking (INR)
-                                                            </span>
-                                                            <span className="text-[11px] font-medium text-slate-500">
-                                                                Selected automatically for India ({detectedCountry})
-                                                            </span>
-                                                        </div>
+                            {/* STEP 2: Region-Locked In-Page Checkout Frame (always kept mounted so switching Details <-> Payment never reloads Dodo) */}
+                            <section
+                                ref={dodoFrameContainerRef}
+                                aria-hidden={step !== 'payment'}
+                                className={
+                                    step === 'payment'
+                                        ? 'bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4 w-full'
+                                        : 'fixed -left-[9999px] top-0 w-[540px] opacity-0 pointer-events-none'
+                                }
+                            >
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                                    <div className="flex items-center gap-3">
+                                        <span className="w-9 h-9 rounded-xl bg-[#F3EEFF] text-[#6D28D9] flex items-center justify-center shrink-0">
+                                            <Lock className="w-4 h-4" />
+                                        </span>
+                                        <div>
+                                            <h2 className="text-base font-bold text-[#0F172A]">Payment Method</h2>
+                                            <p className="text-xs text-slate-500">
+                                                {storeMode === 'beta'
+                                                    ? 'Beta mode: Orders unlock without payment'
+                                                    : isCurrencyLoading
+                                                        ? 'Detecting your region...'
+                                                        : isIndianIp
+                                                            ? `Secure payment in INR (${formatPrice(total, 'EUR', 'INR')}) via Razorpay.`
+                                                            : `Secure and encrypted payment via Dodo Payments.`}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => setStep('details')}
+                                        className="text-xs font-semibold text-[#6D28D9] hover:underline shrink-0 self-end sm:self-center"
+                                    >
+                                        ← Edit Details
+                                    </button>
+                                </div>
+
+                                {storeMode === 'live' && gateways && !isCurrencyLoading ? (
+                                    <div className="space-y-4">
+                                        {isIndianIp ? (
+                                            gateways.razorpay?.enabled ? (
+                                                <div className="space-y-2">
+                                                    <div className="w-full p-5 rounded-2xl border-2 border-[#7C3AED] bg-[#FAF8FF] flex flex-col items-center justify-center gap-2.5">
+                                                        <img src="/payments/razorpay.webp" alt="Razorpay" className="h-7 w-auto object-contain" />
+                                                        <span className="text-xs font-semibold text-[#0F172A]">
+                                                            Razorpay — UPI · Cards · NetBanking (INR)
+                                                        </span>
+                                                        <span className="text-[11px] font-medium text-slate-500">
+                                                            Selected automatically for India ({detectedCountry})
+                                                        </span>
                                                     </div>
-                                                ) : (
+                                                </div>
+                                            ) : (
                                                     <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs font-medium text-amber-800">
                                                         Razorpay is currently unavailable for India checkout. Please try again shortly or contact support.
                                                     </div>
                                                 )
                                             ) : gateways.dodo?.enabled ? (
                                                 <div className="space-y-4">
-                                                    <div className="w-full px-4 py-3.5 rounded-2xl border border-purple-200 bg-[#FAF8FF] flex items-center justify-between gap-3">
-                                                        <div className="flex items-center gap-3">
-                                                            <img src="/payments/dodopayments.webp" alt="Dodo Payments" className="h-7 w-auto object-contain" />
-                                                            <div>
-                                                                <p className="text-xs font-bold text-[#0F172A]">
-                                                                    Dodo Payments — Cards · Apple Pay · Google Pay
-                                                                </p>
-                                                                <p className="text-[11px] text-slate-500">
-                                                                    International checkout ({formatPrice(total, 'EUR', 'EUR')})
-                                                                </p>
-                                                            </div>
-                                                        </div>
-                                                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-100 text-[#6D28D9]">
-                                                            EUR
-                                                        </span>
-                                                    </div>
-
                                                     {dodoError && (
                                                         <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 space-y-2.5">
                                                             <div className="flex items-start gap-2 font-medium">
@@ -1223,28 +1319,63 @@ export default function Checkout() {
                                                                     onClick={() => mountDodoInlineFrame(true)}
                                                                     className="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-700 transition-colors"
                                                                 >
-                                                                    Retry Inline Frame
+                                                                    Retry Payment Form
                                                                 </button>
                                                                 {dodoCheckoutUrl && (
-                                                                    <a
-                                                                        href={dodoCheckoutUrl}
-                                                                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-50"
-                                                                    >
-                                                                        Open Secure Checkout <ExternalLink className="w-3.5 h-3.5" />
-                                                                    </a>
-                                                                )}
+                                                                        <a
+                                                                            href={dodoCheckoutUrl}
+                                                                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-50"
+                                                                        >
+                                                                            Open Secure Checkout <ExternalLink className="w-3.5 h-3.5" />
+                                                                        </a>
+                                                                    )}
+                                                                </div>
                                                             </div>
-                                                        </div>
                                                     )}
 
-                                                    <div className="relative rounded-2xl border border-slate-200/80 bg-slate-50/40 overflow-hidden min-h-[420px]">
-                                                        {dodoLoading && (
-                                                            <div className="absolute inset-0 z-10 bg-white/85 backdrop-blur-sm flex flex-col items-center justify-center gap-2 text-xs text-slate-500">
-                                                                <Loader2 className="w-6 h-6 animate-spin text-[#6D28D9]" />
-                                                                <span>Preparing secure Dodo payment form...</span>
+                                                    <div className="relative bg-white overflow-hidden min-h-[380px]" style={{ colorScheme: 'light' }}>
+                                                        {(dodoLoading || !dodoFrameReady) && !dodoError && (
+                                                            <div className="relative z-10 py-2 bg-white space-y-3.5">
+                                                                <div className="flex items-center justify-between">
+                                                                    <span className="text-sm font-bold text-[#0F172A]">Pay with</span>
+                                                                    <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#6D28D9]">
+                                                                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                                                        <span>Loading secure checkout...</span>
+                                                                    </div>
+                                                                </div>
+
+                                                                {/* Stripe-style crisp white loader matching Card | Google Pay */}
+                                                                <div className="grid grid-cols-2 gap-2.5">
+                                                                    <div className="h-11 rounded-xl border-2 border-[#7C3AED] bg-white flex items-center justify-center gap-2 text-xs font-semibold text-[#4C1D95]">
+                                                                        <CreditCard className="w-4 h-4" /> Card
+                                                                    </div>
+                                                                    <div className="h-11 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-xs font-semibold text-slate-600">
+                                                                        Google Pay
+                                                                    </div>
+                                                                </div>
+                                                                <div className="space-y-2.5">
+                                                                    <div className="h-10 rounded-xl border border-slate-200 bg-slate-50/60 animate-pulse" />
+                                                                    <div className="grid grid-cols-2 gap-2.5">
+                                                                        <div className="h-10 rounded-xl border border-slate-200 bg-slate-50/60 animate-pulse" />
+                                                                        <div className="h-10 rounded-xl border border-slate-200 bg-slate-50/60 animate-pulse" />
+                                                                    </div>
+                                                                    <div className="h-10 rounded-xl border border-slate-200 bg-slate-50/60 animate-pulse" />
+                                                                </div>
+                                                                <div className="h-11 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white text-xs font-bold flex items-center justify-center gap-2 opacity-80">
+                                                                    <Lock className="w-3.5 h-3.5" /> Pay {formatPrice(total, 'EUR', 'EUR')}
+                                                                </div>
                                                             </div>
                                                         )}
-                                                        <div id="dodo-checkout-frame" className="w-full min-h-[420px]" />
+                                                        <div
+                                                            id="dodo-checkout-frame"
+                                                            style={{ colorScheme: 'light' }}
+                                                            className={cn(
+                                                                'w-full bg-white transition-opacity duration-150',
+                                                                dodoFrameReady
+                                                                    ? 'relative opacity-100'
+                                                                    : 'absolute inset-x-0 top-0 z-0 opacity-0 pointer-events-none'
+                                                            )}
+                                                        />
                                                     </div>
                                                 </div>
                                             ) : (
@@ -1267,48 +1398,80 @@ export default function Checkout() {
                                         </div>
                                     )}
                                 </section>
-                            )}
-                            {/* ── Why Buy from italostudy? (placed cleanly in left column so sticky Order Summary stays viewport-fit) ── */}
-                            <div className="bg-white rounded-2xl border border-purple-100 shadow-sm p-4 sm:p-5 relative overflow-hidden">
-                                <div className="flex items-center gap-2 mb-2.5">
-                                    <ShieldCheck className="w-4 h-4 text-[#6D28D9]" />
-                                    <h3 className="text-sm font-bold text-[#0F172A]">Why Buy from italostudy?</h3>
+                            {step === 'payment' ? (
+                                <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm px-4 py-3.5 grid grid-cols-3 gap-3 w-full">
+                                    <div className="flex items-start gap-2">
+                                        <Zap className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
+                                        <div className="min-w-0">
+                                            <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Instant Access</p>
+                                            <p className="text-[10px] text-slate-500 leading-tight mt-0.5">Get your books immediately after payment</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-start gap-2">
+                                        <ShieldCheck className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
+                                        <div className="min-w-0">
+                                            <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Secure Payment</p>
+                                            <p className="text-[10px] text-slate-500 leading-tight mt-0.5">PCI DSS compliant and encrypted</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-start gap-2">
+                                        <Headphones className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
+                                        <div className="min-w-0">
+                                            <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Need Help?</p>
+                                            <p className="text-[10px] text-slate-500 leading-tight mt-0.5">Our support team is here for you</p>
+                                        </div>
+                                    </div>
                                 </div>
-                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-slate-600 relative z-10 pr-4 sm:pr-24">
-                                    {[
-                                        'Exam-aligned study books & mock packs',
-                                        'Detailed solutions and explanations',
-                                        'Instant library access in My Orders',
-                                        'Regular updates and improvements',
-                                        'Trusted by 12,000+ aspirants',
-                                    ].map((line, i) => (
-                                        <li key={i} className="flex items-start gap-2">
-                                            <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                                                <Check className="w-2.5 h-2.5 stroke-[3]" />
-                                            </span>
-                                            <span>{line}</span>
-                                        </li>
-                                    ))}
-                                </ul>
+                            ) : (
+                                <div className="bg-white rounded-2xl border border-purple-100 shadow-sm p-4 sm:p-5 relative overflow-hidden w-full">
+                                    <div className="flex items-center gap-2 mb-2.5">
+                                        <ShieldCheck className="w-4 h-4 text-[#6D28D9]" />
+                                        <h3 className="text-sm font-bold text-[#0F172A]">Why Buy from italostudy?</h3>
+                                    </div>
+                                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-slate-600 relative z-10 pr-4 sm:pr-24">
+                                        {[
+                                            'Exam-aligned study books & mock packs',
+                                            'Detailed solutions and explanations',
+                                            'Instant library access in My Orders',
+                                            'Regular updates and improvements',
+                                            'Trusted by 12,000+ aspirants',
+                                        ].map((line, i) => (
+                                            <li key={i} className="flex items-start gap-2">
+                                                <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                                                    <Check className="w-2.5 h-2.5 stroke-[3]" />
+                                                </span>
+                                                <span>{line}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
 
-                                <div className="hidden sm:flex absolute right-4 bottom-4 w-20 h-14 rounded-lg bg-gradient-to-br from-[#6D28D9] to-[#4C1D95] border-2 border-purple-200 items-center justify-center shadow-lg -rotate-3 pointer-events-none">
-                                    <span className="w-7 h-7 rounded-full bg-white text-[#6D28D9] flex items-center justify-center">
-                                        <Check className="w-4 h-4 stroke-[3]" />
-                                    </span>
+                                    <div className="hidden sm:flex absolute right-4 bottom-4 w-20 h-14 rounded-lg bg-gradient-to-br from-[#6D28D9] to-[#4C1D95] border-2 border-purple-200 items-center justify-center shadow-lg -rotate-3 pointer-events-none">
+                                        <span className="w-7 h-7 rounded-full bg-white text-[#6D28D9] flex items-center justify-center">
+                                            <Check className="w-4 h-4 stroke-[3]" />
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
+                            )}
                         </div>
 
-                        {/* ── RIGHT COLUMN (5/12): Compact Viewport-Fit Sticky Order Summary ── */}
-                        <aside className="lg:col-span-5 lg:sticky lg:top-20">
-                            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-3 lg:max-h-[calc(100vh-5.5rem)] lg:overflow-y-auto custom-scrollbar">
-                                <h2 className="text-lg font-bold text-[#0F172A]">Order Summary</h2>
+                        {/* ── RIGHT COLUMN: Balanced 50/50 Order Summary (Step 2) ── */}
+                        <aside className={cn('lg:sticky lg:top-20', step === 'payment' ? 'lg:col-span-6' : 'lg:col-span-5')}>
+                            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
+                                <div className="flex items-center justify-between gap-2 pb-1">
+                                    <div className="flex items-center gap-2">
+                                        <ShoppingCart className="w-4 h-4 text-[#6D28D9]" />
+                                        <h2 className="text-lg font-bold text-[#0F172A]">Order Summary</h2>
+                                    </div>
+                                    <span className="px-2.5 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D28D9] text-xs font-bold tabular-nums">
+                                        {cartCount} {cartCount === 1 ? 'item' : 'items'}
+                                    </span>
+                                </div>
 
-                                {/* Cart Items */}
-                                <div className="divide-y divide-slate-100 max-h-[190px] overflow-y-auto custom-scrollbar pr-1">
+                                {/* Cart Items — compact rows so full list displays cleanly without scrolling */}
+                                <div className="divide-y divide-slate-100">
                                     {cart.map((item) => (
-                                        <div key={item.id} className="py-3 first:pt-0 flex items-start gap-3.5">
-                                            <div className="w-16 h-16 rounded-xl bg-[#FAF8FF] border border-purple-100 overflow-hidden shrink-0 flex items-center justify-center p-1">
+                                        <div key={item.id} className="py-2.5 first:pt-0 flex items-center gap-3">
+                                            <div className="w-12 h-12 rounded-xl bg-[#FAF8FF] border border-purple-100 overflow-hidden shrink-0 flex items-center justify-center p-1">
                                                 <img
                                                     src={optimizeStoreImage(item.image, 160) || `https://placehold.co/80x80/F3EEFF/6D28D9?text=B`}
                                                     alt={item.title}
@@ -1317,41 +1480,45 @@ export default function Checkout() {
                                                     className="max-w-full max-h-full object-contain"
                                                 />
                                             </div>
-                                            <div className="flex-1 min-w-0 space-y-1.5">
-                                                <div className="flex items-start justify-between gap-2">
-                                                    <h3 className="text-sm font-bold text-[#0F172A] leading-snug line-clamp-2">
+                                            <div className="flex-1 min-w-0">
+                                                <div className="flex items-start justify-between gap-3">
+                                                    <h3 className="text-[13px] font-bold text-[#0F172A] leading-snug line-clamp-2">
                                                         {item.title}
                                                     </h3>
-                                                    <button
-                                                        type="button"
-                                                        aria-label="Remove item"
-                                                        onClick={() => removeItem(item.id)}
-                                                        className="text-slate-400 hover:text-rose-500 p-0.5 shrink-0"
-                                                    >
-                                                        <Trash2 className="w-3.5 h-3.5" />
-                                                    </button>
+                                                    <span className="text-sm font-extrabold text-[#0F172A] tabular-nums shrink-0">
+                                                        {formatPrice(item.price * item.quantity)}
+                                                    </span>
                                                 </div>
-                                                <div className="flex items-center justify-between gap-2">
-                                                    <div className="inline-flex items-center rounded-lg bg-[#F3EEFF] border border-purple-100 px-1 py-0.5 text-[11px] font-semibold text-[#6D28D9]">
+                                                <div className="flex items-center gap-2.5 mt-1">
+                                                    <span className="text-[11px] text-slate-500">
+                                                        {item.type === 'digital' ? 'Digital PDF Edition' : 'Printed Edition'}
+                                                    </span>
+                                                    <span className="text-slate-300">·</span>
+                                                    <div className="inline-flex items-center rounded-md bg-[#F3EEFF] border border-purple-100 px-1 py-0.5 text-[10.5px] font-semibold text-[#6D28D9]">
                                                         <button
                                                             type="button"
                                                             onClick={() => updateQuantity(item.id, -1)}
                                                             className="p-0.5 hover:bg-purple-200/50 rounded"
                                                         >
-                                                            <Minus className="w-3 h-3" />
+                                                            <Minus className="w-2.5 h-2.5" />
                                                         </button>
-                                                        <span className="px-2 tabular-nums">Qty: {item.quantity}</span>
+                                                        <span className="px-1.5 tabular-nums">{item.quantity}</span>
                                                         <button
                                                             type="button"
                                                             onClick={() => updateQuantity(item.id, 1)}
                                                             className="p-0.5 hover:bg-purple-200/50 rounded"
                                                         >
-                                                            <Plus className="w-3 h-3" />
+                                                            <Plus className="w-2.5 h-2.5" />
                                                         </button>
                                                     </div>
-                                                    <span className="text-sm font-extrabold text-[#0F172A] tabular-nums">
-                                                        {formatPrice(item.price * item.quantity)}
-                                                    </span>
+                                                    <button
+                                                        type="button"
+                                                        aria-label="Remove item"
+                                                        onClick={() => removeItem(item.id)}
+                                                        className="text-slate-400 hover:text-rose-500 p-0.5"
+                                                    >
+                                                        <Trash2 className="w-3 h-3" />
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
@@ -1361,11 +1528,11 @@ export default function Checkout() {
                                 {/* Price Breakdown */}
                                 <div className="pt-3 border-t border-slate-100 space-y-2 text-sm tabular-nums">
                                     <div className="flex justify-between text-slate-600">
-                                        <span>Subtotal</span>
+                                        <span>Subtotal ({cartCount} {cartCount === 1 ? 'item' : 'items'})</span>
                                         <span className="font-semibold text-[#0F172A]">{formatPrice(subtotal)}</span>
                                     </div>
                                     <div className="flex justify-between text-slate-600">
-                                        <span>Tax (GST / VAT)</span>
+                                        <span>Taxes (GST / VAT)</span>
                                         <span className="font-semibold text-[#0F172A]">{formatPrice(taxAmount)}</span>
                                     </div>
                                     {appliedCoupon && (
@@ -1387,17 +1554,17 @@ export default function Checkout() {
                                 </div>
 
                                 {totalSavings > 0 && (
-                                    <div className="rounded-xl bg-emerald-50 border border-emerald-200/80 px-3.5 py-2 flex items-center gap-2 text-xs font-semibold text-emerald-700">
-                                        <Tag className="w-3.5 h-3.5 shrink-0" />
+                                    <div className="rounded-xl bg-emerald-50 border border-emerald-200/80 px-3.5 py-2.5 flex items-center gap-2 text-xs font-semibold text-emerald-700">
+                                        <Gift className="w-4 h-4 shrink-0" />
                                         <span>
                                             You&apos;re saving {savingsPct ? `${savingsPct}% (` : ''}
                                             {formatPrice(totalSavings)}
-                                            {savingsPct ? ')' : ''} on this order!
+                                            {savingsPct ? ')' : ''} with this order!
                                         </span>
                                     </div>
                                 )}
 
-                                {/* Primary Action Button */}
+                                {/* Primary Action Button (hidden/clean info strip on Step 2 when Dodo inline owns the Pay button) */}
                                 {step === 'details' ? (
                                     <button
                                         type="button"
@@ -1409,19 +1576,17 @@ export default function Checkout() {
                                         <ArrowRight className="w-4 h-4" />
                                     </button>
                                 ) : storeMode === 'live' && !isIndianUser && dodoFrameReady && !dodoError ? (
-                                    <button
-                                        type="button"
-                                        onClick={() =>
-                                            dodoFrameContainerRef.current?.scrollIntoView({
-                                                behavior: 'smooth',
-                                                block: 'center',
-                                            })
-                                        }
-                                        className="w-full h-12 rounded-xl bg-[#F3EEFF] hover:bg-[#EAE1FF] text-[#6D28D9] border border-purple-200 font-semibold text-sm flex items-center justify-center gap-2 transition-all"
-                                    >
-                                        <Lock className="w-4 h-4" />
-                                        <span>Complete Payment in Dodo Frame</span>
-                                    </button>
+                                    <div className="rounded-xl bg-[#F3EEFF]/80 border border-purple-200/80 px-4 py-3 flex items-center gap-3">
+                                        <span className="w-9 h-9 rounded-xl bg-white border border-purple-100 text-[#6D28D9] flex items-center justify-center shrink-0">
+                                            <BookOpen className="w-4 h-4" />
+                                        </span>
+                                        <div className="min-w-0">
+                                            <p className="text-xs font-bold text-[#4C1D95]">ItaloStudy Instant Access</p>
+                                            <p className="text-[11px] text-slate-600">
+                                                {cartCount} {cartCount === 1 ? 'Item' : 'Items'} · Instant PDF &amp; library unlock after payment
+                                            </p>
+                                        </div>
+                                    </div>
                                 ) : (
                                     <button
                                         type="button"
@@ -1455,32 +1620,33 @@ export default function Checkout() {
                                     </button>
                                 )}
 
-                                {/* 3 Trust Micro-Badges */}
-                                <div className="pt-2 grid grid-cols-3 gap-2 border-t border-slate-100">
-                                    <div className="flex items-start gap-1.5">
-                                        <Zap className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                                        <div>
-                                            <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Instant Access</p>
-                                            <p className="text-[10px] text-slate-400 leading-tight">after payment</p>
+                                {step === 'details' && (
+                                    <div className="pt-2 grid grid-cols-3 gap-2 border-t border-slate-100">
+                                        <div className="flex items-start gap-1.5">
+                                            <Zap className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                                            <div>
+                                                <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Instant Access</p>
+                                                <p className="text-[10px] text-slate-400 leading-tight">after payment</p>
+                                            </div>
+                                        </div>
+                                        <div className="flex items-start gap-1.5">
+                                            <ShieldCheck className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
+                                            <div>
+                                                <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Secure Payment</p>
+                                                <p className="text-[10px] text-slate-400 leading-tight">
+                                                    {isIndianUser ? 'INR · UPI · Cards' : 'EUR · Cards · Apple Pay'}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div className="flex items-start gap-1.5">
+                                            <RefreshCw className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
+                                            <div>
+                                                <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Watermarked PDF</p>
+                                                <p className="text-[10px] text-slate-400 leading-tight">personal license</p>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div className="flex items-start gap-1.5">
-                                        <ShieldCheck className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
-                                        <div>
-                                            <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Secure Payment</p>
-                                            <p className="text-[10px] text-slate-400 leading-tight">
-                                                {isIndianUser ? 'INR · UPI · Cards' : 'EUR · Cards · Apple Pay'}
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-start gap-1.5">
-                                        <RefreshCw className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
-                                        <div>
-                                            <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Watermarked PDF</p>
-                                            <p className="text-[10px] text-slate-400 leading-tight">personal license</p>
-                                        </div>
-                                    </div>
-                                </div>
+                                )}
                             </div>
                         </aside>
                     </div>
@@ -1489,6 +1655,6 @@ export default function Checkout() {
 
             <StoreFooter />
             <CartOverlay isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
-        </div>
+        </div >
     );
 }

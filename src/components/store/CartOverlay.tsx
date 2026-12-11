@@ -36,7 +36,7 @@ function clearCart() {
 export default function CartOverlay({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
     const navigate = useNavigate();
     const { user, syncCart } = useAuth() as any;
-    const { currency, formatPrice, getPaymentDetails } = useCurrency();
+    const { currency, formatPrice } = useCurrency();
 
     const [cart,       setCart]       = useState<CartItem[]>([]);
     const [step,       setStep]       = useState<Step>('cart');
@@ -268,8 +268,7 @@ export default function CartOverlay({ isOpen, onClose }: { isOpen: boolean; onCl
         : 0;
     // const regionalDiscount = getPaymentDetails(discountAmount);
 
-    const total = subtotal + taxAmount - discountAmount;
-    const regionalTotal = getPaymentDetails(total);
+    const total = Math.max(0, subtotal + taxAmount - discountAmount);
     const hasPhysical = cart.some(i => i.type === 'physical');
 
     // ── Coupon Validation ──────────────────────────────────
@@ -286,6 +285,12 @@ export default function CartOverlay({ isOpen, onClose }: { isOpen: boolean; onCl
 
             if (error || !data) {
                 toast.error('Invalid or expired coupon code.');
+                setAppliedCoupon(null);
+            } else if (data.valid_until && new Date(data.valid_until).getTime() <= Date.now()) {
+                toast.error('This coupon code has expired.');
+                setAppliedCoupon(null);
+            } else if (data.max_uses !== null && data.max_uses !== undefined && Number(data.used_count || 0) >= Number(data.max_uses)) {
+                toast.error('This coupon has reached its usage limit.');
                 setAppliedCoupon(null);
             } else if (data.min_order_amount > subtotal) {
                 toast.error(`Min order of ${formatPrice(data.min_order_amount)} required for this coupon.`);
@@ -310,93 +315,67 @@ export default function CartOverlay({ isOpen, onClose }: { isOpen: boolean; onCl
             ? { name, phone, address, city, pincode, country }
             : {};
 
-        // 1. Create Order
-        const { data: orderData, error: orderErr } = await (supabase
-            .from('store_orders' as any) as any)
-            .insert({
-                user_id: user.id,
-                subtotal: subtotal,
-                tax_amount: taxAmount,
-                discount_amount: discountAmount,
-                total_amount: total,
-                regional_amount: regionalTotal.amount,
-                regional_currency: regionalTotal.currency,
-                coupon_id: appliedCoupon?.id || null,
-                currency: 'EUR',
-                status: storeMode === 'beta' ? 'paid' : 'pending',
-                payment_method: paymentMethod.toUpperCase(),
-                shipping_address: shippingAddress,
-            })
-            .select()
-            .single();
+        try {
+            const selectedGateway =
+                storeMode === 'live'
+                    ? (paymentMethod === 'razorpay' ? 'razorpay' : 'dodo')
+                    : 'beta';
 
-        if (orderErr) {
-            console.error('Order Error:', orderErr);
-            toast.error('Failed to place order: ' + orderErr.message);
-            setIsPlacing(false);
-            return;
-        }
+            const { data: orderSession, error: createErr } = await supabase.functions.invoke('create-store-order', {
+                body: {
+                    items: cart.map((item) => ({ product_id: item.id, quantity: item.quantity })),
+                    coupon_code: appliedCoupon?.code || null,
+                    gateway: selectedGateway,
+                    shipping_address: shippingAddress,
+                }
+            });
 
-        // 2. Insert Order Items
-        const orderItems = cart.map(item => {
-            const rate = cartTaxes[item.id] !== undefined ? cartTaxes[item.id] / 100 : 0.18;
-            return {
-                order_id: orderData.id,
-                product_id: item.id,
-                quantity: item.quantity,
-                unit_price: item.price,
-                unit_tax_amount: item.price * rate,
-                total_tax_amount: (item.price * item.quantity) * rate,
-            };
-        });
+            if (createErr) throw new Error(createErr.message || 'Failed to place order');
+            if (orderSession?.error) throw new Error(orderSession.error);
+            if (!orderSession?.store_order_id) throw new Error('Order creation failed.');
 
-        const { error: itemsErr } = await (supabase
-            .from('store_order_items' as any) as any)
-            .insert(orderItems);
-
-        if (itemsErr) {
-            toast.error('Order created but items failed. Contact support.');
-            setIsPlacing(false);
-            return;
-        }
-
-        // 3. Handle Live Payment
-        if (storeMode === 'live') {
-            if (paymentMethod === 'razorpay') {
-                const inrDetails = getPaymentDetails(total, 'INR');
-                await handleRazorpay(orderData.id, inrDetails.amount, inrDetails.currency);
-            } else if (paymentMethod === 'paypal') {
-                toast.error('PayPal checkout requires a configured payment link. Please use Razorpay, Dodo, or Cashfree.');
-                setIsPlacing(false);
+            if (orderSession.status === 'paid' || storeMode !== 'live') {
+                proceedToConfirm(orderSession.store_order_id);
                 return;
-            } else if (paymentMethod === 'cashfree') {
-                const inrDetails = getPaymentDetails(total, 'INR');
-                handleCashfree(orderData.id, inrDetails.amount, inrDetails.currency);
-            } else if (paymentMethod === 'dodo') {
-                handleDodoPayment(orderData.id, regionalTotal.amount, regionalTotal.currency);
-            } else {
-                await handleStripe(orderData.id, regionalTotal.amount, regionalTotal.currency);
             }
-            return;
-        }
 
-        // 4. Success (Beta)
-        proceedToConfirm(orderData.id);
+            if (selectedGateway === 'razorpay') {
+                await handleRazorpay(orderSession);
+            } else {
+                await handleDodoPayment(orderSession.store_order_id, orderSession.transaction_id);
+            }
+        } catch (err: any) {
+            console.error('Order Error:', err);
+            toast.error(err?.message || 'Failed to place order');
+            setIsPlacing(false);
+        }
     };
 
-    const handleRazorpay = async (orderId: string, amount: number, currencyCode: string) => {
+    const handleRazorpay = async (orderSession: {
+        store_order_id: string;
+        key_id?: string | null;
+        razorpay_order_id?: string | null;
+        amount_paise?: number | null;
+    }) => {
         try {
-            const { data: configData } = await (supabase as any).rpc('get_payment_config');
-            if (!configData?.razorpay?.key_id) throw new Error('Razorpay not configured');
+            const keyId = orderSession.key_id;
+            if (!keyId || !orderSession.razorpay_order_id || !orderSession.amount_paise) {
+                throw new Error('Razorpay order initialization incomplete');
+            }
 
             const options = {
-                key: configData.razorpay.key_id,
-                amount: Math.round(amount * 100),
-                currency: currencyCode,
+                key: keyId,
+                order_id: orderSession.razorpay_order_id,
+                amount: orderSession.amount_paise,
+                currency: 'INR',
                 name: 'Italostudy Store',
-                description: `Order #${orderId.substring(0, 8)}`,
+                description: `Order #${orderSession.store_order_id.substring(0, 8)}`,
                 handler: async (response: any) => {
-                    await finalizeOrder(orderId, response.razorpay_payment_id);
+                    await finalizeOrder(orderSession.store_order_id, response.razorpay_payment_id, 'razorpay', {
+                        razorpay_payment_id: response.razorpay_payment_id,
+                        razorpay_order_id: response.razorpay_order_id || orderSession.razorpay_order_id || undefined,
+                        razorpay_signature: response.razorpay_signature,
+                    });
                 },
                 modal: { ondismiss: () => setIsPlacing(false) },
                 theme: { color: '#4F46E5' }
@@ -409,89 +388,16 @@ export default function CartOverlay({ isOpen, onClose }: { isOpen: boolean; onCl
         }
     };
 
-    const handleStripe = async (_orderId: string, _amount: number, _currencyCode: string) => {
-        try {
-            if (!gateways?.stripe?.public_key) throw new Error('Stripe is not configured');
-
-            // Stripe requires server-side session creation (Secret Key).
-            // The public_key alone cannot process a payment.
-            // Disable Stripe in the Store Admin Panel until server-side is set up.
-            throw new Error(
-                'Stripe checkout requires server-side setup. Please use another payment method or contact support.'
-            );
-        } catch (e: any) {
-            toast.error(e.message || 'Stripe failed');
-            setIsPlacing(false);
-        }
-    };
-
-    const handleCashfree = async (orderId: string, amount: number, currencyCode: string) => {
+    const handleDodoPayment = async (orderId: string, transactionId?: string) => {
         setIsPlacing(true);
         try {
-            // 1. Create a "shadow" transaction in the transactions table
-            const { data: rpcData, error: rpcError } = await (supabase as any).rpc('create_cashfree_order', {
-                p_amount: amount,
-                p_currency: currencyCode,
-                p_plan_id: 'STORE_ORDER',
-                p_duration_value: 1,
-                p_duration_unit: 'months'
-            });
+            if (!transactionId) throw new Error('Payment transaction could not be initialized.');
 
-            if (rpcError) throw rpcError;
-            if (rpcData.error) throw new Error(rpcData.error);
-            
-            const transactionId = rpcData.transaction_id;
-
-            // 2. Invoke Edge Function — pass storeOrderId so it gets saved to transactions.metadata
-            const { data: edgeData, error: edgeError } = await (supabase as any).functions.invoke('create-cashfree-order', {
-                body: {
-                    transactionId: transactionId,
-                    amount: amount,
-                    currency: currencyCode,
-                    customerPhone: phone,
-                    storeOrderId: orderId  // ← critical: links the store_order to this transaction
-                }
-            });
-
-            if (edgeError) throw edgeError;
-            if (edgeData.error) throw new Error(edgeData.error);
-            if (!edgeData.checkout_url) throw new Error('Invalid Cashfree session');
-
-            // Save store_order_id before redirect so PaymentCallback can finalize it
-            sessionStorage.setItem('dodo_pending_store_order_id', orderId);
-
-            window.location.href = edgeData.checkout_url;
-        } catch (err: any) {
-            console.error('Cashfree error:', err);
-            toast.error(err?.message || 'Failed to initialize Cashfree Payments');
-            setIsPlacing(false);
-        }
-    };
-
-    const handleDodoPayment = async (orderId: string, amount: number, currencyCode: string) => {
-        setIsPlacing(true);
-        try {
-            // 1. Create a "shadow" transaction in the transactions table (required by Dodo Edge Function)
-            const { data: rpcData, error: rpcError } = await (supabase as any).rpc('create_dodo_order', {
-                p_amount: amount,
-                p_currency: currencyCode,
-                p_plan_id: 'STORE_ORDER',
-                p_duration_value: 1,
-                p_duration_unit: 'months'
-            });
-
-            if (rpcError) throw rpcError;
-            if (rpcData.error) throw new Error(rpcData.error);
-            
-            const transactionId = rpcData.transaction_id;
-
-            // 2. Invoke Edge Function with the EXACT body expected (same as CheckoutModal)
             const { data: edgeData, error: edgeError } = await (supabase as any).functions.invoke('create-dodo-order', {
                 body: {
                     transactionId: transactionId,
                     gatewayPlanId: 'pdt_0Nts4YSKSnHeFawTB2QfY',
-                    amount: amount,
-                    currency: currencyCode,
+                    currency: 'EUR',
                     storeOrderId: orderId,
                     originUrl: window.location.origin,
                 }
@@ -501,45 +407,44 @@ export default function CartOverlay({ isOpen, onClose }: { isOpen: boolean; onCl
             if (edgeData.error) throw new Error(edgeData.error);
             if (!edgeData.checkout_url) throw new Error('Invalid Dodo session');
 
-            // Save store_order_id before redirect so PaymentCallback can finalize it
-            // (mirrors the Razorpay flow which uses finalizeOrder directly)
             sessionStorage.setItem('dodo_pending_store_order_id', orderId);
-
             window.location.href = edgeData.checkout_url;
         } catch (err: any) {
             console.error('Dodo error:', err);
-            // Log full error object to help debug 400
-            if (err.context && err.context.json) {
-                try {
-                    const ctx = await err.context.json();
-                    console.error('Dodo Error Context:', ctx);
-                    toast.error(`Dodo Error: ${ctx.error || 'Check Console'}`);
-                } catch (e) {
-                    toast.error(err?.message || 'Failed to initialize Dodo Payments');
-                }
-            } else {
-                toast.error(err?.message || 'Failed to initialize Dodo Payments');
-            }
+            toast.error(err?.message || 'Failed to initialize Dodo Payments');
             setIsPlacing(false);
         }
     };
 
-    const finalizeOrder = async (orderId: string, txnId: string, gateway = 'razorpay') => {
-        // Use the finalize-store-order edge function (service role) to bypass RLS
-        // Direct DB update from the browser is blocked because store_orders has no UPDATE policy for users
+    const finalizeOrder = async (
+        orderId: string,
+        txnId: string,
+        gateway = 'razorpay',
+        razorpayProof?: {
+            razorpay_payment_id?: string;
+            razorpay_order_id?: string;
+            razorpay_signature?: string;
+        }
+    ) => {
         const { data, error } = await supabase.functions.invoke('finalize-store-order', {
-            body: { store_order_id: orderId, payment_id: txnId, gateway }
+            body: {
+                store_order_id: orderId,
+                payment_id: txnId,
+                gateway,
+                ...razorpayProof,
+            }
         });
 
         if (error) {
             console.error('finalize-store-order edge error:', error);
-            toast.error('Order payment recorded but status update failed. Contact support with Order ID: ' + orderId.substring(0, 8));
+            toast.error('Order payment recorded but verification failed. Ref: ' + orderId.substring(0, 8));
         } else if (data?.error) {
             console.error('finalize-store-order returned error:', data.error);
-            toast.error('Order update failed: ' + data.error);
+            toast.error('Order verification failed: ' + data.error);
+            setIsPlacing(false);
+            return;
         }
 
-        // Always proceed to confirm — the webhook will also update eventually
         proceedToConfirm(orderId);
     };
 

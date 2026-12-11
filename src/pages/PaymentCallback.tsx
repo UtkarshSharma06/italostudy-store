@@ -41,27 +41,37 @@ export default function PaymentCallback() {
             try {
                 if (!orderId) throw new Error('Order ID missing. Please contact support.');
 
-                const { data, error } = await supabase.functions.invoke('verify-dodo-payment', {
-                    body: { transaction_id: orderId, payment_id: paymentId, dodo_status: dodoStatus }
-                });
+                let verifiedData: any = null;
+                let lastErrMsg = '';
+                for (let attempt = 0; attempt < 3; attempt++) {
+                    const { data, error } = await supabase.functions.invoke('verify-dodo-payment', {
+                        body: { transaction_id: orderId, payment_id: paymentId }
+                    });
 
-                if (error) throw new Error(error.message || 'Verification service unavailable.');
-                if (!data) throw new Error('Empty response from verification service.');
-                if (data.error) throw new Error(data.error);
+                    if (error) throw new Error(error.message || 'Verification service unavailable.');
+                    if (!data) throw new Error('Empty response from verification service.');
+                    if (data.error) throw new Error(data.error);
 
-                if (data.success) {
-                    // Try to finalize store order if we have a pending id
-                    const pendingStoreOrderId = sessionStorage.getItem('dodo_pending_store_order_id');
-                    if (pendingStoreOrderId) {
+                    if (data.success) {
+                        verifiedData = data;
+                        break;
+                    }
+                    lastErrMsg = data.message || 'Payment could not be confirmed.';
+                    if (!data.pending) break;
+                    await new Promise(r => setTimeout(r, 2000));
+                }
+
+                if (verifiedData?.success) {
+                    const resolvedStoreOrderId = verifiedData.store_order_id || sessionStorage.getItem('dodo_pending_store_order_id');
+                    if (resolvedStoreOrderId) {
                         try {
-                            const { error: finalizeErr } = await supabase.functions.invoke('finalize-store-order', {
-                                body: { 
-                                    store_order_id: pendingStoreOrderId, 
+                            await supabase.functions.invoke('finalize-store-order', {
+                                body: {
+                                    store_order_id: resolvedStoreOrderId,
                                     payment_id: paymentId || orderId,
                                     gateway: 'dodo'
                                 }
                             });
-                            if (finalizeErr) console.error('finalize-store-order edge error:', finalizeErr);
                         } catch (finalizeException) {
                             console.error('finalize-store-order invoke error:', finalizeException);
                         }
@@ -70,14 +80,12 @@ export default function PaymentCallback() {
 
                     setStage('success');
                     triggerConfetti();
-                    // Clear the cart — for redirect-based gateways (Dodo/Cashfree)
-                    // the CartOverlay's proceedToConfirm() never runs, so we clear here
                     try {
                         localStorage.setItem('italostudy_cart', '[]');
                         window.dispatchEvent(new Event('cart-updated'));
                     } catch { /* silent */ }
                 } else {
-                    throw new Error(data.message || 'Payment could not be confirmed.');
+                    throw new Error(lastErrMsg || 'Payment could not be confirmed.');
                 }
             } catch (err: any) {
                 setErrorMsg(err.message || 'We could not verify your payment automatically.');
