@@ -489,9 +489,11 @@ export default function CartOverlay({ isOpen, onClose }: { isOpen: boolean; onCl
             const { data: edgeData, error: edgeError } = await (supabase as any).functions.invoke('create-dodo-order', {
                 body: {
                     transactionId: transactionId,
+                    gatewayPlanId: 'pdt_0Nts4YSKSnHeFawTB2QfY',
                     amount: amount,
                     currency: currencyCode,
-                    storeOrderId: orderId
+                    storeOrderId: orderId,
+                    originUrl: window.location.origin,
                 }
             });
 

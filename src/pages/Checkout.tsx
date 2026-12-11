@@ -548,6 +548,7 @@ export default function Checkout() {
                 {
                     body: {
                         transactionId: txnId,
+                        gatewayPlanId: 'pdt_0Nts4YSKSnHeFawTB2QfY',
                         amount: Number(eurDetails.amount.toFixed(2)),
                         currency: 'EUR',
                         storeOrderId: createdOrderId,
