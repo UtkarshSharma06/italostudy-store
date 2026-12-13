@@ -35,6 +35,7 @@ import SocialProofToasts from '@/components/store/SocialProofToasts';
 import Layout from '@/components/Layout';
 import StoreFooter from '@/components/store/StoreFooter';
 import StoreHeader from '@/components/store/StoreHeader';
+import StoreJournalStrip from '@/components/store/StoreJournalStrip';
 import { BookCard } from '@/components/store/BookCard';
 import { useCurrency } from '@/hooks/useCurrencyContext';
 import SEOHead from '@/components/SEOHead';
@@ -275,9 +276,32 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
     return (
         <Layout showHeader={false} showFooter={false} showAnnouncement={false}>
             <SEOHead 
-                title="CENT-S & IMAT 2026 Preparation | Mock Tests & Books"
-                description="The #1 store for CENT-S exam preparation books, IMAT 2026 syllabus guides, and mock tests. Get instant PDF downloads and expert-curated study kits for Italian universities."
-                keywords={['cent-s mock test', 'cents exam preparation book', 'imat syllabus 2026', 'cents questions pdf', 'study in italy']}
+                title="ItaloStudy Store | Official CEnT-S & IMAT 2027 Books, PDFs & Mock Tests"
+                description="Official ItaloStudy Store for CEnT-S 2027 Theory Textbooks (6 subjects, 707 pages), 20-mock Pulse & International test bundles, and IMAT study kits with instant digital access."
+                canonicalUrl="https://store.italostudy.com/"
+                keywords={['cent-s 2027 books', 'cent-s mock test book', 'imat 2027 preparation books', 'cisia english test science books', 'italostudy store']}
+                faqs={[
+                    {
+                        question: 'What study materials are available in the ItaloStudy Store?',
+                        answer: 'ItaloStudy Store offers official English-language CEnT-S 2027 Theory Textbooks across all 6 CISIA subjects, 20-mock Pulse & International test series, and IMAT 2027 preparation books.'
+                    },
+                    {
+                        question: 'How do I receive digital books and mock packs after purchase?',
+                        answer: 'Digital editions unlock immediately inside My Orders on store.italostudy.com with online reading and personally licensed watermarked PDF download.'
+                    }
+                ]}
+                schemas={products.length > 0 ? [{
+                    '@context': 'https://schema.org',
+                    '@type': 'ItemList',
+                    name: 'ItaloStudy Store Featured Study Resources',
+                    numberOfItems: products.length,
+                    itemListElement: products.slice(0, 20).map((p, idx) => ({
+                        '@type': 'ListItem',
+                        position: idx + 1,
+                        url: `https://store.italostudy.com/${p.slug}`,
+                        name: p.title,
+                    }))
+                }] : []}
             />
             <div className="min-h-screen bg-[#F8F7FC] text-[#0F172A] font-sans flex flex-col overflow-x-clip">
 
@@ -914,6 +938,9 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                                     ))}
                                 </section>
                             )}
+
+                            {/* ── Editorial Store Journal Teaser ───────────── */}
+                            {!isSearching && <StoreJournalStrip />}
                         </main>
 
                         {/* ─── Footer ──────────────────────────────────────── */}

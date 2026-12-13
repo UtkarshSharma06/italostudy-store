@@ -163,8 +163,25 @@ export default function AllProducts() {
                 title={activeCategory ? `${categories.find(c => c.id === activeCategory)?.name} Resources` : "All Products"}
                 description={activeCategory 
                     ? `Browse our complete collection of ${categories.find(c => c.id === activeCategory)?.name} study materials and exam kits.`
-                    : "Complete catalogue of Italostudy premium resources, study kits, and digital guides for medical exams."}
-                keywords={[activeCategory ? categories.find(c => c.id === activeCategory)?.name || '' : '', 'italostudy catalogue', 'all products']}
+                    : "Complete catalogue of ItaloStudy Store books, CEnT-S 2027 theory textbooks, mock test series, and IMAT study kits."}
+                canonicalUrl="https://store.italostudy.com/products"
+                keywords={[activeCategory ? categories.find(c => c.id === activeCategory)?.name || '' : '', 'italostudy catalogue', 'all products', 'cent-s 2027 books']}
+                breadcrumbs={[
+                    { name: 'ItaloStudy Store', item: '/' },
+                    { name: 'All Products', item: '/products' },
+                ]}
+                schemas={products.length > 0 ? [{
+                    '@context': 'https://schema.org',
+                    '@type': 'ItemList',
+                    name: 'ItaloStudy Store Full Catalog',
+                    numberOfItems: products.length,
+                    itemListElement: products.slice(0, 30).map((p, idx) => ({
+                        '@type': 'ListItem',
+                        position: idx + 1,
+                        url: `https://store.italostudy.com/${p.slug}`,
+                        name: p.title,
+                    }))
+                }] : []}
             />
 
             <StoreHeader

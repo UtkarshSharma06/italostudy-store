@@ -10,6 +10,8 @@ import PaymentCallback from "./pages/PaymentCallback";
 import ResetPassword from "./pages/ResetPassword";
 import Wishlist from "./pages/Wishlist";
 import Checkout from "./pages/Checkout";
+import StoreBlog from "./pages/StoreBlog";
+import StoreBlogPost from "./pages/StoreBlogPost";
 
 import { useState, useEffect } from "react";
 import { supabase } from "./integrations/supabase/client";
@@ -94,6 +96,8 @@ function App() {
         <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/orders" element={<MyOrders />} />
         <Route path="/checkout" element={<Checkout />} />
+        <Route path="/blog" element={<StoreBlog />} />
+        <Route path="/blog/:slug" element={<StoreBlogPost />} />
         <Route path="/:slug" element={<ProductDetail />} />
         
         {/* Support legacy /store prefix if needed, or redirect */}
@@ -105,6 +109,8 @@ function App() {
         <Route path="/store/wishlist" element={<Wishlist />} />
         <Route path="/store/orders" element={<MyOrders />} />
         <Route path="/store/checkout" element={<Checkout />} />
+        <Route path="/store/blog" element={<StoreBlog />} />
+        <Route path="/store/blog/:slug" element={<StoreBlogPost />} />
         <Route path="/store/:slug" element={<ProductDetail />} />
       </Routes>
       <Toaster position="top-center" richColors />

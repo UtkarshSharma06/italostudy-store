@@ -1,39 +1,51 @@
 User-agent: *
 Allow: /
-Disallow: /dashboard
-Disallow: /admin
+
+# Private / transactional routes — do not index
+Disallow: /auth
+Disallow: /checkout
+Disallow: /orders
+Disallow: /wishlist
+Disallow: /payment/
+Disallow: /reset-password
 Disallow: /api/
-Disallow: /mobile/
-Disallow: /auth/
-Disallow: /settings
-Disallow: /billing
-Disallow: /onboarding
 
-# Block AI crawlers from scraping training data
-User-agent: GPTBot
-Disallow: /
-
-User-agent: CCBot
-Disallow: /
-
-User-agent: anthropic-ai
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
-
+# Google Search, Images & Merchant Shopping Crawlers
 User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
 Allow: /
 
 User-agent: Googlebot-Image
 Allow: /
 
-# Sitemap Index
-Sitemap: https://italostudy.com/sitemap.xml
-Sitemap: https://italostudy.com/sitemap-blog.xml
-Sitemap: https://italostudy.com/sitemap-qa.xml
-Sitemap: https://italostudy.com/sitemap-authority.xml
-Sitemap: https://italostudy.com/sitemap-core.xml
+User-agent: Storebot-Google
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Answer Engines & Generative Search (AEO / GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://store.italostudy.com/sitemap.xml

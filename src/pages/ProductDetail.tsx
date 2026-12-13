@@ -83,54 +83,7 @@ const BADGE_STYLE_MAP: Record<string, { label: string; cls: string; iconCls?: st
     },
 };
 
-const JSONLDSchema = ({ product, reviews, avgRating }: { product: Product; reviews: any[]; avgRating: string | null }) => {
-    const schema = {
-        '@context': 'https://schema.org/',
-        '@type': 'Product',
-        name: product.title,
-        image: product.images,
-        description: product.seo_description || product.description?.replace(/<[^>]*>?/gm, '').slice(0, 160),
-        sku: product.id,
-        brand: {
-            '@type': 'Brand',
-            name: 'Italostudy',
-        },
-        ...(avgRating && {
-            aggregateRating: {
-                '@type': 'AggregateRating',
-                ratingValue: avgRating,
-                bestRating: '5',
-                ratingCount: reviews.length || 1,
-                reviewCount: reviews.length || 1,
-            },
-        }),
-        ...(reviews.length > 0 && {
-            review: reviews.slice(0, 10).map((r) => ({
-                '@type': 'Review',
-                reviewRating: {
-                    '@type': 'Rating',
-                    ratingValue: r.rating,
-                    bestRating: '5',
-                },
-                author: {
-                    '@type': 'Person',
-                    name: r.user_name || 'Verified Student',
-                },
-                reviewBody: r.body,
-                datePublished: r.created_at,
-            })),
-        }),
-        offers: {
-            '@type': 'Offer',
-            url: typeof window !== 'undefined' ? window.location.href : '',
-            priceCurrency: 'EUR',
-            price: product.price,
-            availability: product.stock_quantity === 0 ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
-        },
-    };
-
-    return <script type="application/ld+json">{JSON.stringify(schema)}</script>;
-};
+/* Product JSON-LD is rendered cleanly inside <SEOHead productData={...} /> */
 
 function sanitizeHtml(html: string): string {
     return html
@@ -752,35 +705,47 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
             <SEOHead
                 title={
                     product.seo_title ||
-                    (product.title.includes('CENT-S') || product.title.includes('IMAT')
+                    (product.title.includes('CENT-S') || product.title.includes('CEnT-S') || product.title.includes('IMAT')
                         ? `${product.title} | Prep Book & Mock Tests`
                         : product.title)
                 }
                 description={
                     product.seo_description ||
                     cleanDescription.slice(0, 160) ||
-                    `Buy ${product.title} at Italostudy Book Store. Instant access and syllabus-aligned study resources.`
+                    `Buy ${product.title} at ItaloStudy Store. Instant access and syllabus-aligned study resources.`
                 }
                 image={images[0]}
                 type="product"
-                canonicalUrl={product.canonical_url}
+                canonicalUrl={product.canonical_url || `https://store.italostudy.com/${product.slug}`}
                 keywords={[
                     ...(product.seo_keywords || []),
                     product.title,
                     'italostudy store',
                     'study guide pdf',
                 ]}
+                breadcrumbs={[
+                    { name: 'ItaloStudy Store', item: '/' },
+                    { name: 'All Products', item: '/products' },
+                    { name: product.title, item: `/${product.slug}` },
+                ]}
                 faqs={faqsList}
                 productData={{
                     name: product.title,
                     description: product.seo_description || cleanDescription || product.title,
-                    image: images[0],
+                    image: images,
                     price: product.price,
+                    discountPrice: product.discount_price,
                     currency: 'EUR',
                     availability: isSoldOut ? 'out_of_stock' : 'in_stock',
+                    sku: product.id,
+                    mpn: product.slug,
+                    category: categoryName || 'Exam Preparation Books',
+                    productType: product.type,
+                    saleEndsAt: product.sale_ends_at,
+                    avgRating,
+                    reviews,
                 }}
             />
-            <JSONLDSchema product={product} reviews={reviews} avgRating={avgRating} />
 
             <StoreHeader
                 user={user}

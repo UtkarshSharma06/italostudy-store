@@ -842,8 +842,9 @@ export default function Checkout() {
     return (
         <div className="min-h-screen bg-[#F8F7FC] text-[#0F172A] flex flex-col font-sans overflow-x-clip">
             <SEOHead
-                title="Checkout | ItaloStudy Book Store"
-                description="Complete your secure order at ItaloStudy Book Store."
+                title="Checkout | ItaloStudy Store"
+                description="Complete your secure order at ItaloStudy Store."
+                noIndex
             />
 
             <StoreHeader

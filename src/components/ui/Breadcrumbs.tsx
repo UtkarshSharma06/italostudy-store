@@ -25,7 +25,7 @@ export default function Breadcrumbs({ items, className = "" }: BreadcrumbsProps)
       "@type": "ListItem",
       "position": index + 1,
       "name": item.label,
-      "item": item.href ? `https://italostudy.com${item.href}` : undefined
+      "item": item.href ? `https://store.italostudy.com${item.href}` : undefined
     }))
   };
 

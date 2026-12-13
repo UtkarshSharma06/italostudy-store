@@ -1,5 +1,64 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/store",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/store/products",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/store/blog",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/store/blog/:slug",
+      "destination": "/blog/:slug",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/merchant-feed.xml",
+      "destination": "/api/merchant-feed"
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "/api/llms"
+    },
+    {
+      "source": "/",
+      "destination": "/api/store-ssr"
+    },
+    {
+      "source": "/products",
+      "destination": "/api/store-ssr"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/store-ssr"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/store-ssr"
+    },
+    {
+      "source": "/((?!api/|assets/|images/|payments/|auth|checkout|wishlist|orders|payment|reset-password|favicon|logo|square\\.png|manifest\\.webmanifest|robots\\.txt|ads\\.txt|OneSignalSDKWorker\\.js|registerSW\\.js|sw\\.js|workbox-).*)",
+      "destination": "/api/store-ssr"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

@@ -158,6 +158,17 @@ export default function StoreHeader({
                         All Products
                     </Link>
                     <Link
+                        to="/blog"
+                        className={cn(
+                            'px-3.5 py-1.5 rounded-full transition-colors',
+                            location.pathname.startsWith('/blog') || location.pathname.startsWith('/store/blog')
+                                ? 'bg-[#F3EEFF] text-[#6D28D9] font-semibold'
+                                : 'hover:text-[#6D28D9]'
+                        )}
+                    >
+                        Blog
+                    </Link>
+                    <Link
                         to="/orders"
                         className={cn(
                             'px-3.5 py-1.5 rounded-full transition-colors',
@@ -393,6 +404,17 @@ export default function StoreHeader({
                                     className="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-rose-600 transition-colors flex items-center gap-3"
                                 >
                                     <Heart className="w-4 h-4 text-rose-500" /> Wishlist
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => { navigate('/blog'); setInternalMobileMenuOpen(false); }}
+                                    className="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-[#6D28D9] transition-colors flex items-center gap-3"
+                                >
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-[#6D28D9]" aria-hidden="true">
+                                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                                    </svg>
+                                    Blog &amp; Guides
                                 </button>
                                 <button
                                     type="button"

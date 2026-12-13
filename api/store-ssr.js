@@ -1,0 +1,598 @@
+import fs from 'fs';
+import path from 'path';
+
+const SITE_URL = 'https://store.italostudy.com';
+const MAIN_SITE_URL = 'https://italostudy.com';
+const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://jyjhpqtqbwtxxgijxetq.supabase.co';
+const SUPABASE_KEY =
+  process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp5amhwcXRxYnd0eHhnaWp4ZXRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc2MTgyNjUsImV4cCI6MjA4MzE5NDI2NX0.5HaHhfgPQbIRKmHZE61ggrtj-lKi5JlBU9tsOfQ_d3c';
+
+const STORE_HOME_FAQS = [
+  {
+    question: 'What study materials are available in the ItaloStudy Store?',
+    answer:
+      'ItaloStudy Store offers official English-language CEnT-S 2027 Theory Textbooks across all 6 CISIA subjects (Reading & Comprehension, Reasoning on Texts & Data, Mathematics, Biology, Chemistry, Physics), 20-mock Pulse + International test series, and IMAT 2027 preparation books.',
+  },
+  {
+    question: 'How do I receive digital books and mock test packs after purchase?',
+    answer:
+      'Digital books and mock bundles unlock immediately in My Orders on store.italostudy.com, where you can read online in the protected viewer or download your personally licensed watermarked PDF.',
+  },
+  {
+    question: 'What currencies and payment methods does ItaloStudy Store accept?',
+    answer:
+      'You can pay securely in EUR, INR, or USD using major credit/debit cards, UPI, PayPal, Apple Pay, and Google Pay.',
+  },
+  {
+    question: 'Do ItaloStudy CEnT-S mock test books include step-by-step solutions?',
+    answer:
+      'Yes. Every CEnT-S Pulse and International mock book includes complete answer keys plus QR-linked step-by-step worked solutions.',
+  },
+];
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function stripHtml(str) {
+  return String(str || '')
+    .replace(/<[^>]*>?/gm, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function safeJsonLd(obj) {
+  return JSON.stringify(obj).replace(/</g, '\\u003c');
+}
+
+async function fetchSupabase(endpoint) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${endpoint}`, {
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+      },
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function buildShippingDetails(type) {
+  return {
+    '@type': 'OfferShippingDetails',
+    shippingRate: {
+      '@type': 'MonetaryAmount',
+      value: '0',
+      currency: 'EUR',
+    },
+    shippingDestination: {
+      '@type': 'DefinedRegion',
+      addressCountry: ['IT', 'DE', 'FR', 'ES', 'GB', 'IN', 'TR', 'US'],
+    },
+    deliveryTime: {
+      '@type': 'ShippingDeliveryTime',
+      handlingTime: {
+        '@type': 'QuantitativeValue',
+        minValue: 0,
+        maxValue: type === 'physical' ? 2 : 0,
+        unitCode: 'DAY',
+      },
+      transitTime: {
+        '@type': 'QuantitativeValue',
+        minValue: 0,
+        maxValue: type === 'physical' ? 7 : 0,
+        unitCode: 'DAY',
+      },
+    },
+  };
+}
+
+function buildReturnPolicy() {
+  return {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: 'IT',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 7,
+    returnMethod: 'https://schema.org/ReturnByMail',
+    returnFees: 'https://schema.org/FreeReturn',
+    url: `${MAIN_SITE_URL}/refund`,
+  };
+}
+
+function buildProductOffer(product, canonicalUrl) {
+  const sellingPrice = Number(product.price || 0);
+  const listPrice =
+    product.discount_price && Number(product.discount_price) > sellingPrice
+      ? Number(product.discount_price)
+      : null;
+
+  const validUntil = product.sale_ends_at
+    ? new Date(product.sale_ends_at).toISOString().split('T')[0]
+    : new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+
+  const offer = {
+    '@type': 'Offer',
+    url: canonicalUrl,
+    priceCurrency: 'EUR',
+    price: sellingPrice.toFixed(2),
+    priceValidUntil: validUntil,
+    availability:
+      product.stock_quantity === 0 ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    seller: {
+      '@type': 'Organization',
+      name: 'ItaloStudy Store',
+      url: SITE_URL,
+    },
+    shippingDetails: buildShippingDetails(product.type || 'digital'),
+    hasMerchantReturnPolicy: buildReturnPolicy(),
+  };
+
+  if (listPrice) {
+    offer.priceSpecification = [
+      {
+        '@type': 'UnitPriceSpecification',
+        priceType: 'https://schema.org/SalePrice',
+        price: sellingPrice.toFixed(2),
+        priceCurrency: 'EUR',
+      },
+      {
+        '@type': 'UnitPriceSpecification',
+        priceType: 'https://schema.org/ListPrice',
+        price: listPrice.toFixed(2),
+        priceCurrency: 'EUR',
+      },
+    ];
+  }
+
+  return offer;
+}
+
+function injectHeadTags(html, { title, description, canonical, ogType = 'website', image, robots, jsonLdList = [] }) {
+  const safeTitle = escapeHtml(title);
+  const safeDesc = escapeHtml(description);
+  const safeCanonical = escapeHtml(canonical);
+  const safeImage = escapeHtml(image || `${SITE_URL}/square.png`);
+  const safeRobots = robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+  let out = html;
+  out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`);
+  out = out.replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${safeDesc}" />`);
+  out = out.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, `<meta name="robots" content="${safeRobots}" />`);
+  out = out.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${safeCanonical}" />`);
+  out = out.replace(/<meta property="og:type" content="[^"]*"\s*\/?>/, `<meta property="og:type" content="${escapeHtml(ogType)}" />`);
+  out = out.replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${safeCanonical}" />`);
+  out = out.replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${safeTitle}" />`);
+  out = out.replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${safeDesc}" />`);
+  out = out.replace(/<meta property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${safeImage}" />`);
+  out = out.replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${safeTitle}" />`);
+  out = out.replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${safeDesc}" />`);
+  out = out.replace(/<meta name="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${safeImage}" />`);
+
+  if (jsonLdList.length > 0) {
+    const scripts = jsonLdList
+      .map(({ key, data }) => `  <script data-ssr-schema="${escapeHtml(key)}" type="application/ld+json">${safeJsonLd(data)}</script>`)
+      .join('\n');
+    out = out.replace('</head>', `${scripts}\n</head>`);
+  }
+  return out;
+}
+
+function getTemplateHtml() {
+  try {
+    return fs.readFileSync(path.join(process.cwd(), 'dist', 'index.html'), 'utf8');
+  } catch {
+    return `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><title>ItaloStudy Store</title><meta name="description" content="ItaloStudy Store" /><meta name="robots" content="index, follow" /><link rel="canonical" href="${SITE_URL}/" /><meta property="og:type" content="website" /><meta property="og:url" content="${SITE_URL}/" /><meta property="og:title" content="ItaloStudy Store" /><meta property="og:description" content="ItaloStudy Store" /><meta property="og:image" content="${SITE_URL}/square.png" /><meta name="twitter:title" content="ItaloStudy Store" /><meta name="twitter:description" content="ItaloStudy Store" /><meta name="twitter:image" content="${SITE_URL}/square.png" /></head><body><div id="root"></div></body></html>`;
+  }
+}
+
+export default async function handler(req, res) {
+  try {
+    const reqUrl = new URL(req.url, SITE_URL);
+    const cleanPath = reqUrl.pathname.replace(/\/+$/, '') || '/';
+    const segments = cleanPath.split('/').filter(Boolean);
+    const effectiveSegments = segments[0] === 'store' ? segments.slice(1) : segments;
+    const template = getTemplateHtml();
+
+    // 1. Store Homepage (/) or All Products (/products)
+    if (effectiveSegments.length === 0 || effectiveSegments[0] === 'products') {
+      const isCatalogue = effectiveSegments[0] === 'products';
+      const [products, categories] = await Promise.all([
+        fetchSupabase('store_products?is_active=eq.true&select=id,title,slug,description,price,discount_price,type,images,category_id,stock_quantity&order=created_at.desc&limit=50'),
+        fetchSupabase('store_categories?select=id,name,slug&order=name.asc'),
+      ]);
+      const productList = Array.isArray(products) ? products : [];
+      const catList = Array.isArray(categories) ? categories : [];
+
+      const canonical = isCatalogue ? `${SITE_URL}/products` : `${SITE_URL}/`;
+      const title = isCatalogue
+        ? 'All CEnT-S & IMAT 2027 Books, PDFs & Mock Test Bundles | ItaloStudy Store'
+        : 'ItaloStudy Store | Official CEnT-S & IMAT 2027 Books, PDFs & Mock Tests';
+      const description = isCatalogue
+        ? 'Browse the complete ItaloStudy Store catalog of CEnT-S 2027 Theory Textbooks, Pulse & International mock test bundles, and IMAT preparation guides.'
+        : 'Official ItaloStudy Store for CEnT-S 2027 Theory Textbooks (6 subjects, 707 pages), 20-mock Pulse & International test bundles, and IMAT study kits with instant digital access.';
+
+      const itemListSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: isCatalogue ? 'ItaloStudy Store Full Catalog' : 'ItaloStudy Store Featured Study Resources',
+        numberOfItems: productList.length,
+        itemListElement: productList.slice(0, 30).map((p, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          url: `${SITE_URL}/${p.slug}`,
+          name: p.title,
+        })),
+      };
+
+      const breadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'ItaloStudy', item: `${MAIN_SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'ItaloStudy Store', item: `${SITE_URL}/` },
+          ...(isCatalogue ? [{ '@type': 'ListItem', position: 3, name: 'All Products', item: `${SITE_URL}/products` }] : []),
+        ],
+      };
+
+      const faqSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: STORE_HOME_FAQS.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      };
+
+      const cardsHtml = productList
+        .slice(0, 24)
+        .map((p) => {
+          const sell = Number(p.price || 0).toFixed(2);
+          const mrp = p.discount_price && Number(p.discount_price) > Number(p.price)
+            ? ` <span style="text-decoration:line-through;color:#94a3b8;">€${Number(p.discount_price).toFixed(2)}</span>`
+            : '';
+          const desc = escapeHtml(stripHtml(p.description).slice(0, 140));
+          return `<li><a href="${SITE_URL}/${escapeHtml(p.slug)}"><strong>${escapeHtml(p.title)}</strong> — €${sell}${mrp}</a>${desc ? `<p>${desc}</p>` : ''}</li>`;
+        })
+        .join('\n        ');
+
+      const catsHtml = catList.length > 0
+        ? `<section class="ssr-section"><h2>Categories</h2><ul class="ssr-inline-links">${catList
+            .map((c) => `<li><a href="${SITE_URL}/products?cat=${escapeHtml(c.id)}">${escapeHtml(c.name)}</a></li>`)
+            .join('')}</ul></section>`
+        : '';
+
+      const faqsHtml = `<section class="ssr-faq-list"><h2>Frequently Asked Questions</h2><dl>${STORE_HOME_FAQS.map(
+        (f) => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`
+      ).join('')}</dl></section>`;
+
+      const ssrShell = `<div id="root">
+  <main id="ssr-store-content" class="ssr-page-shell">
+    <h1>${escapeHtml(isCatalogue ? 'All CEnT-S & IMAT 2027 Preparation Books & Mock Packs' : 'ItaloStudy Store — Official CEnT-S & IMAT 2027 Study Materials')}</h1>
+    <p>${escapeHtml(description)}</p>
+    ${catsHtml}
+    <section class="ssr-related-pages">
+      <h2>Available Books & Mock Test Bundles (${productList.length})</h2>
+      <ul>
+        ${cardsHtml}
+      </ul>
+    </section>
+    ${faqsHtml}
+    <nav class="ssr-related-pages" aria-label="ItaloStudy Ecosystem">
+      <h2>Official ItaloStudy Platform</h2>
+      <ul>
+        <li><a href="${MAIN_SITE_URL}/">ItaloStudy Free Mock Simulator</a></li>
+        <li><a href="${MAIN_SITE_URL}/best-books-for-cent-s-2027">Best Books for CEnT-S 2027 Guide</a></li>
+        <li><a href="${SITE_URL}/blog">ItaloStudy Store Blog</a></li>
+      </ul>
+    </nav>
+  </main>
+</div>`;
+
+      let html = injectHeadTags(template, {
+        title,
+        description,
+        canonical,
+        ogType: 'website',
+        image: `${SITE_URL}/square.png`,
+        jsonLdList: [
+          { key: 'breadcrumb', data: breadcrumbSchema },
+          { key: 'itemlist', data: itemListSchema },
+          { key: 'faq', data: faqSchema },
+        ],
+      });
+      html = html.replace('<div id="root"></div>', ssrShell);
+
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=1800, stale-while-revalidate=86400');
+      return res.status(200).send(html);
+    }
+
+    // 2. Store Blog (/blog and /blog/:slug)
+    if (effectiveSegments[0] === 'blog') {
+      const blogSlug = effectiveSegments[1];
+      if (!blogSlug) {
+        const posts = await fetchSupabase('store_blog_posts?status=eq.published&select=title,slug,excerpt,published_at&order=published_at.desc&limit=30');
+        const list = Array.isArray(posts) ? posts : [];
+        const title = 'ItaloStudy Store Blog | CEnT-S & IMAT Book Guides 2027';
+        const description = 'Guides, syllabus breakdowns, and book preparation strategies from the ItaloStudy Store editorial team.';
+        const listHtml = list
+          .map((p) => `<li><a href="${SITE_URL}/blog/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></li>`)
+          .join('');
+        let html = injectHeadTags(template, {
+          title,
+          description,
+          canonical: `${SITE_URL}/blog`,
+          ogType: 'website',
+          jsonLdList: [
+            {
+              key: 'breadcrumb',
+              data: {
+                '@context': 'https://schema.org',
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'ItaloStudy Store', item: `${SITE_URL}/` },
+                  { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+                ],
+              },
+            },
+          ],
+        });
+        html = html.replace(
+          '<div id="root"></div>',
+          `<div id="root"><main id="ssr-store-content" class="ssr-page-shell"><h1>ItaloStudy Store Journal</h1><p>${escapeHtml(description)}</p><ul class="ssr-related-pages">${listHtml}</ul></main></div>`
+        );
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=1800, stale-while-revalidate=86400');
+        return res.status(200).send(html);
+      }
+
+      const posts = await fetchSupabase(
+        `store_blog_posts?slug=eq.${encodeURIComponent(blogSlug)}&status=eq.published&select=*&limit=1`
+      );
+      const post = Array.isArray(posts) ? posts[0] : null;
+      if (!post) {
+        let html404 = injectHeadTags(template, {
+          title: 'Article Not Found | ItaloStudy Store',
+          description: 'The requested article was not found.',
+          canonical: `${SITE_URL}/blog/${blogSlug}`,
+          robots: 'noindex, nofollow',
+        });
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        return res.status(404).send(html404);
+      }
+
+      const canonical = post.canonical_url || `${SITE_URL}/blog/${post.slug}`;
+      const title = post.seo_title || `${post.title} | ItaloStudy Store`;
+      const description = stripHtml(post.meta_description || post.excerpt || post.title).slice(0, 160);
+      const image = post.featured_image || `${SITE_URL}/square.png`;
+      const jsonLdList = [
+        {
+          key: 'article',
+          data: {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: post.title,
+            description,
+            image: [image],
+            datePublished: post.published_at || post.created_at,
+            dateModified: post.last_updated_at || post.updated_at || post.published_at,
+            author: { '@type': 'Organization', name: 'ItaloStudy Store', url: SITE_URL },
+            publisher: { '@type': 'Organization', name: 'ItaloStudy', url: MAIN_SITE_URL },
+            mainEntityOfPage: canonical,
+          },
+        },
+        {
+          key: 'breadcrumb',
+          data: {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'ItaloStudy Store', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+              { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
+            ],
+          },
+        },
+      ];
+      if (Array.isArray(post.faq_schema) && post.faq_schema.length > 0) {
+        jsonLdList.push({
+          key: 'faq',
+          data: {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: post.faq_schema.map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: { '@type': 'Answer', text: f.answer },
+            })),
+          },
+        });
+      }
+
+      let html = injectHeadTags(template, {
+        title,
+        description,
+        canonical,
+        ogType: 'article',
+        image,
+        jsonLdList,
+      });
+      html = html.replace(
+        '<div id="root"></div>',
+        `<div id="root"><article id="ssr-store-content" class="ssr-page-shell"><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(description)}</p><div>${post.content || ''}</div></article></div>`
+      );
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
+      return res.status(200).send(html);
+    }
+
+    // 3. Product Detail Page (/:slug)
+    const slug = effectiveSegments[0];
+    const products = await fetchSupabase(
+      `store_products?slug=eq.${encodeURIComponent(slug)}&select=*,store_categories(name)&limit=1`
+    );
+    const product = Array.isArray(products) ? products[0] : null;
+
+    if (!product) {
+      const html404 = injectHeadTags(template, {
+        title: 'Product Not Found | ItaloStudy Store',
+        description: 'The requested study material could not be found.',
+        canonical: `${SITE_URL}/${slug}`,
+        robots: 'noindex, nofollow',
+      });
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return res.status(404).send(html404);
+    }
+
+    const reviewsRaw = await fetchSupabase(
+      `store_reviews?product_id=eq.${encodeURIComponent(product.id)}&is_approved=eq.true&select=rating,user_name,body,created_at&order=created_at.desc&limit=10`
+    );
+    const reviews = Array.isArray(reviewsRaw) ? reviewsRaw : [];
+    const avgRating =
+      reviews.length > 0
+        ? (reviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / reviews.length).toFixed(1)
+        : null;
+
+    const canonical = product.canonical_url || `${SITE_URL}/${product.slug}`;
+    const images = Array.isArray(product.images) && product.images.length > 0 ? product.images : [`${SITE_URL}/square.png`];
+    const cleanDesc = stripHtml(product.description);
+    const seoTitle = product.seo_title || `${product.title} | ItaloStudy Store`;
+    const seoDesc = (product.seo_description || cleanDesc || `Buy ${product.title} on ItaloStudy Store.`).slice(0, 160);
+    const categoryName = product.store_categories?.name || 'Exam Preparation Books';
+
+    const productSchema = {
+      '@context': 'https://schema.org/',
+      '@type': 'Product',
+      name: product.title,
+      image: images,
+      description: seoDesc,
+      sku: product.id,
+      mpn: product.slug,
+      category: categoryName,
+      brand: {
+        '@type': 'Brand',
+        name: 'ItaloStudy',
+      },
+      offers: buildProductOffer(product, canonical),
+    };
+
+    if (avgRating && reviews.length > 0) {
+      productSchema.aggregateRating = {
+        '@type': 'AggregateRating',
+        ratingValue: avgRating,
+        bestRating: '5',
+        worstRating: '1',
+        ratingCount: reviews.length,
+        reviewCount: reviews.length,
+      };
+      productSchema.review = reviews.map((r) => ({
+        '@type': 'Review',
+        reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: '5' },
+        author: { '@type': 'Person', name: r.user_name || 'Verified Student' },
+        reviewBody: r.body,
+        datePublished: r.created_at,
+      }));
+    }
+
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'ItaloStudy Store', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'All Products', item: `${SITE_URL}/products` },
+        { '@type': 'ListItem', position: 3, name: product.title, item: canonical },
+      ],
+    };
+
+    const productFaqs =
+      Array.isArray(product.faqs) && product.faqs.length > 0
+        ? product.faqs
+        : [
+            {
+              question: `Is ${product.title} updated for the 2027 exam cycle?`,
+              answer:
+                'Yes. All ItaloStudy books and practice materials are aligned with the latest official CISIA and MUR exam syllabi.',
+            },
+            {
+              question: 'How do I access my digital book or mock pack after purchase?',
+              answer:
+                'Digital editions unlock immediately inside My Orders on store.italostudy.com with online viewing and personally licensed PDF download.',
+            },
+          ];
+
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: productFaqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    };
+
+    const selling = Number(product.price || 0).toFixed(2);
+    const listPriceHtml =
+      product.discount_price && Number(product.discount_price) > Number(product.price)
+        ? ` <span style="text-decoration:line-through;color:#94a3b8;">€${Number(product.discount_price).toFixed(2)}</span>`
+        : '';
+    const includedHtml =
+      Array.isArray(product.whats_included) && product.whats_included.length > 0
+        ? `<section class="ssr-keypoints"><h2>What's Included</h2><ul>${product.whats_included
+            .map((item) => `<li>${escapeHtml(item)}</li>`)
+            .join('')}</ul></section>`
+        : '';
+    const faqsHtml = `<section class="ssr-faq-list"><h2>Frequently Asked Questions</h2><dl>${productFaqs
+      .map((f) => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
+      .join('')}</dl></section>`;
+
+    const ssrProductShell = `<div id="root">
+  <article id="ssr-store-content" class="ssr-page-shell">
+    <p><a href="${SITE_URL}/">ItaloStudy Store</a> / <a href="${SITE_URL}/products">${escapeHtml(categoryName)}</a></p>
+    <h1>${escapeHtml(product.title)}</h1>
+    <p><strong>€${selling}</strong>${listPriceHtml} · ${product.stock_quantity === 0 ? 'Out of Stock' : 'In Stock'} · ${product.type === 'physical' ? 'Printed Edition' : 'Instant Digital Edition'}</p>
+    <img src="${escapeHtml(images[0])}" alt="${escapeHtml(product.title)}" style="max-width:420px;border-radius:12px;margin:12px 0;" />
+    <p>${escapeHtml(cleanDesc)}</p>
+    ${includedHtml}
+    ${faqsHtml}
+  </article>
+</div>`;
+
+    let html = injectHeadTags(template, {
+      title: seoTitle,
+      description: seoDesc,
+      canonical,
+      ogType: 'product',
+      image: images[0],
+      jsonLdList: [
+        { key: 'product', data: productSchema },
+        { key: 'breadcrumb', data: breadcrumbSchema },
+        { key: 'faq', data: faqSchema },
+      ],
+    });
+    html = html.replace('<div id="root"></div>', ssrProductShell);
+
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
+    return res.status(200).send(html);
+  } catch (err) {
+    console.error('Store SSR error:', err);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    return res.status(200).send(getTemplateHtml());
+  }
+}

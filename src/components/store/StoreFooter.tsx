@@ -23,6 +23,9 @@ export default function StoreFooter() {
                     <Link to="/products" className="hover:text-[#6D28D9] transition-colors">
                         All Products
                     </Link>
+                    <Link to="/blog" className="hover:text-[#6D28D9] transition-colors">
+                        Blog &amp; Guides
+                    </Link>
                     <Link to="/wishlist" className="hover:text-[#6D28D9] transition-colors">
                         Wishlist
                     </Link>
