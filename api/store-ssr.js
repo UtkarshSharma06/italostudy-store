@@ -104,13 +104,27 @@ function buildShippingDetails(type) {
 function buildReturnPolicy() {
   return {
     '@type': 'MerchantReturnPolicy',
-    applicableCountry: 'IT',
+    applicableCountry: ['IT', 'IN', 'DE', 'FR', 'ES', 'GB', 'US'],
     returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-    merchantReturnDays: 7,
+    merchantReturnDays: 14,
     returnMethod: 'https://schema.org/ReturnByMail',
     returnFees: 'https://schema.org/FreeReturn',
     url: `${MAIN_SITE_URL}/refund`,
   };
+}
+
+function renderStoreSsrFooter() {
+  return `
+  <footer class="ssr-related-pages" style="margin-top:40px;padding-top:20px;border-top:1px solid #e2e8f0;font-size:0.875rem;color:#475569;">
+    <p><strong>ItaloStudy Store</strong> — Owned and operated by <strong>ITALOSTUDY PRIVATE LIMITED</strong> · Support: <a href="mailto:info@italostudy.com">info@italostudy.com</a></p>
+    <p>
+      <a href="${MAIN_SITE_URL}/refund">Refund &amp; Return Policy</a> ·
+      <a href="${MAIN_SITE_URL}/privacy">Privacy Policy</a> ·
+      <a href="${MAIN_SITE_URL}/terms">Terms of Service</a> ·
+      <a href="${MAIN_SITE_URL}/contact">Contact Support</a> ·
+      <a href="${SITE_URL}/products">All Products</a>
+    </p>
+  </footer>`;
 }
 
 function buildProductOffer(product, canonicalUrl) {
@@ -301,6 +315,7 @@ export default async function handler(req, res) {
         <li><a href="${SITE_URL}/blog">ItaloStudy Store Blog</a></li>
       </ul>
     </nav>
+    ${renderStoreSsrFooter()}
   </main>
 </div>`;
 
@@ -355,7 +370,7 @@ export default async function handler(req, res) {
         });
         html = html.replace(
           '<div id="root"></div>',
-          `<div id="root"><main id="ssr-store-content" class="ssr-page-shell"><h1>ItaloStudy Store Journal</h1><p>${escapeHtml(description)}</p><ul class="ssr-related-pages">${listHtml}</ul></main></div>`
+          `<div id="root"><main id="ssr-store-content" class="ssr-page-shell"><h1>ItaloStudy Store Journal</h1><p>${escapeHtml(description)}</p><ul class="ssr-related-pages">${listHtml}</ul>${renderStoreSsrFooter()}</main></div>`
         );
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=1800, stale-while-revalidate=86400');
@@ -435,7 +450,7 @@ export default async function handler(req, res) {
       });
       html = html.replace(
         '<div id="root"></div>',
-        `<div id="root"><article id="ssr-store-content" class="ssr-page-shell"><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(description)}</p><div>${post.content || ''}</div></article></div>`
+        `<div id="root"><article id="ssr-store-content" class="ssr-page-shell"><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(description)}</p><div>${post.content || ''}</div>${renderStoreSsrFooter()}</article></div>`
       );
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
@@ -578,6 +593,7 @@ export default async function handler(req, res) {
     <p>${escapeHtml(cleanDesc)}</p>
     ${includedHtml}
     ${faqsHtml}
+    ${renderStoreSsrFooter()}
   </article>
 </div>`;
 

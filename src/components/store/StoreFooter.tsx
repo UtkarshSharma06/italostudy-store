@@ -10,12 +10,12 @@ export default function StoreFooter() {
             <div className="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-col items-center gap-6">
                 {/* Logo & Store Label */}
                 <div className="flex items-center gap-2.5">
-                    <img src="/logo.webp" alt="italostudy" className="h-7 w-auto object-contain" />
+                    <img src="/logo.webp" alt="ItaloStudy" className="h-7 w-auto object-contain" />
                     <span className="h-4 w-px bg-slate-200" />
-                    <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9]">Book Store</span>
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9]">ItaloStudy Store</span>
                 </div>
 
-                {/* Nav Links */}
+                {/* Store Navigation Links */}
                 <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-600">
                     <Link to="/" className="hover:text-[#6D28D9] transition-colors">
                         Book Store
@@ -48,9 +48,56 @@ export default function StoreFooter() {
                     </a>
                 </div>
 
-                <p className="text-xs text-slate-400">
-                    © {new Date().getFullYear()} ItaloStudy. All rights reserved.
-                </p>
+                {/* Legal, Policy & Support Links (Merchant Center Compliance) */}
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
+                    <a
+                        href="https://italostudy.com/refund"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#6D28D9] transition-colors"
+                    >
+                        Refund &amp; Return Policy
+                    </a>
+                    <a
+                        href="https://italostudy.com/privacy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#6D28D9] transition-colors"
+                    >
+                        Privacy Policy
+                    </a>
+                    <a
+                        href="https://italostudy.com/terms"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#6D28D9] transition-colors"
+                    >
+                        Terms of Service
+                    </a>
+                    <a
+                        href="https://italostudy.com/contact"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#6D28D9] transition-colors"
+                    >
+                        Contact Support
+                    </a>
+                    <a
+                        href="mailto:info@italostudy.com"
+                        className="hover:text-[#6D28D9] transition-colors"
+                    >
+                        info@italostudy.com
+                    </a>
+                </div>
+
+                <div className="text-center space-y-1">
+                    <p className="text-xs text-slate-500 font-medium">
+                        © {new Date().getFullYear()} ITALOSTUDY PRIVATE LIMITED. All rights reserved.
+                    </p>
+                    <p className="text-[11px] text-slate-400">
+                        ItaloStudy Store is owned and operated by ITALOSTUDY PRIVATE LIMITED · Support: info@italostudy.com
+                    </p>
+                </div>
 
                 {/* Payment Icons Row */}
                 <div className="flex flex-wrap items-center justify-center gap-2.5">

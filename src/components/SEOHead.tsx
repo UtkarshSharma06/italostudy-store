@@ -202,9 +202,9 @@ const SEOHead = ({
           },
           hasMerchantReturnPolicy: {
             '@type': 'MerchantReturnPolicy',
-            applicableCountry: 'IT',
+            applicableCountry: ['IT', 'IN', 'DE', 'FR', 'ES', 'GB', 'US'],
             returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-            merchantReturnDays: 7,
+            merchantReturnDays: 14,
             returnMethod: 'https://schema.org/ReturnByMail',
             returnFees: 'https://schema.org/FreeReturn',
             url: 'https://italostudy.com/refund',
