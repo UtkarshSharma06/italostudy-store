@@ -35,8 +35,9 @@ export default async function handler(_req, res) {
     const products = response.ok ? await response.json() : [];
 
     const itemsXml = (Array.isArray(products) ? products : [])
-      .filter((p) => Number(p.price) > 0 && p.slug && p.title)
+      .filter((p) => Number(p.price) > 0 && String(p.slug || '').trim() && p.title)
       .map((p) => {
+        const cleanSlug = String(p.slug || '').trim();
         const sellingPrice = Number(p.price).toFixed(2);
         const hasSale = p.discount_price && Number(p.discount_price) > Number(p.price);
         const basePrice = hasSale ? Number(p.discount_price).toFixed(2) : sellingPrice;
@@ -55,7 +56,7 @@ export default async function handler(_req, res) {
       <g:id>${escapeXml(p.id)}</g:id>
       <g:title>${escapeXml(p.title.slice(0, 150))}</g:title>
       <g:description>${escapeXml(desc)}</g:description>
-      <g:link>${escapeXml(`${SITE_URL}/${p.slug}`)}</g:link>
+      <g:link>${escapeXml(`${SITE_URL}/${cleanSlug}`)}</g:link>
       <g:image_link>${escapeXml(images[0])}</g:image_link>
 ${extraImages ? extraImages + '\n' : ''}      <g:availability>${availability}</g:availability>
       <g:price>${basePrice} EUR</g:price>

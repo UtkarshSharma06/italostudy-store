@@ -52,6 +52,8 @@ export default async function handler(_req, res) {
   </url>`
       ),
       ...(Array.isArray(products) ? products : []).map((p) => {
+        const cleanSlug = String(p.slug || '').trim();
+        if (!cleanSlug) return '';
         const imgs = Array.isArray(p.images) ? p.images.slice(0, 3) : [];
         const imgXml = imgs
           .map(
@@ -63,7 +65,7 @@ export default async function handler(_req, res) {
           )
           .join('');
         return `  <url>
-    <loc>${escapeXml(`${SITE_URL}/${p.slug}`)}</loc>
+    <loc>${escapeXml(`${SITE_URL}/${cleanSlug}`)}</loc>
     <lastmod>${toIsoDate(p.updated_at || p.created_at)}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>${imgXml}
@@ -71,7 +73,7 @@ export default async function handler(_req, res) {
       }),
       ...(Array.isArray(posts) ? posts : []).map(
         (post) => `  <url>
-    <loc>${escapeXml(`${SITE_URL}/blog/${post.slug}`)}</loc>
+    <loc>${escapeXml(`${SITE_URL}/blog/${String(post.slug || '').trim()}`)}</loc>
     <lastmod>${toIsoDate(post.updated_at || post.published_at)}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

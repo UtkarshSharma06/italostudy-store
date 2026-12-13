@@ -298,7 +298,7 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                     itemListElement: products.slice(0, 20).map((p, idx) => ({
                         '@type': 'ListItem',
                         position: idx + 1,
-                        url: `https://store.italostudy.com/${p.slug}`,
+                        url: `https://store.italostudy.com/${String(p.slug || '').trim()}`,
                         name: p.title,
                     }))
                 }] : []}

@@ -25,7 +25,7 @@ export default async function handler(_req, res) {
           .replace(/\s+/g, ' ')
           .trim()
           .slice(0, 220);
-        return `- [${p.title}](${SITE_URL}/${p.slug}): ${price}${mrp} · ${p.type === 'physical' ? 'Printed' : 'Instant Digital PDF'} — ${summary}`;
+        return `- [${p.title}](${SITE_URL}/${String(p.slug || '').trim()}): ${price}${mrp} · ${p.type === 'physical' ? 'Printed' : 'Instant Digital PDF'} — ${summary}`;
       })
       .join('\n');
 

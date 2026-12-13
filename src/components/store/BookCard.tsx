@@ -121,7 +121,7 @@ export function BookCard({
                     title: product.title,
                     price: product.price,
                     image: product.images?.[0] || '',
-                    slug: product.slug,
+                    slug: String(product.slug || '').trim(),
                     type: product.type,
                 });
                 localStorage.setItem('italostudy_wishlist', JSON.stringify(wishlist));
@@ -164,7 +164,7 @@ export function BookCard({
     if (variant === 'list') {
         return (
             <article
-                onClick={() => navigate(`/${product.slug}`)}
+                onClick={() => navigate(`/${String(product.slug || '').trim()}`)}
                 className="group bg-white rounded-2xl border border-slate-200/80 hover:border-purple-300 transition-all duration-300 hover:shadow-[0_14px_32px_-12px_rgba(109,40,217,0.16)] cursor-pointer flex gap-5 p-4 sm:p-5 relative"
             >
                 <div className="w-28 sm:w-36 h-28 sm:h-36 rounded-xl bg-gradient-to-b from-[#F8F6FF] to-white border border-purple-100/70 flex items-center justify-center p-2.5 shrink-0 relative overflow-hidden">
@@ -279,11 +279,11 @@ export function BookCard({
         <article
             role="link"
             tabIndex={0}
-            onClick={() => navigate(`/${product.slug}`)}
+            onClick={() => navigate(`/${String(product.slug || '').trim()}`)}
             onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    navigate(`/${product.slug}`);
+                    navigate(`/${String(product.slug || '').trim()}`);
                 }
             }}
             className={cn(

@@ -234,7 +234,7 @@ export default async function handler(req, res) {
         itemListElement: productList.slice(0, 30).map((p, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
-          url: `${SITE_URL}/${p.slug}`,
+          url: `${SITE_URL}/${String(p.slug || '').trim()}`,
           name: p.title,
         })),
       };
@@ -267,7 +267,7 @@ export default async function handler(req, res) {
             ? ` <span style="text-decoration:line-through;color:#94a3b8;">€${Number(p.discount_price).toFixed(2)}</span>`
             : '';
           const desc = escapeHtml(stripHtml(p.description).slice(0, 140));
-          return `<li><a href="${SITE_URL}/${escapeHtml(p.slug)}"><strong>${escapeHtml(p.title)}</strong> — €${sell}${mrp}</a>${desc ? `<p>${desc}</p>` : ''}</li>`;
+          return `<li><a href="${SITE_URL}/${escapeHtml(String(p.slug || '').trim())}"><strong>${escapeHtml(p.title)}</strong> — €${sell}${mrp}</a>${desc ? `<p>${desc}</p>` : ''}</li>`;
         })
         .join('\n        ');
 
@@ -443,9 +443,16 @@ export default async function handler(req, res) {
     }
 
     // 3. Product Detail Page (/:slug)
-    const slug = effectiveSegments[0];
+    const rawSlug = decodeURIComponent(effectiveSegments[0] || '');
+    const slug = rawSlug.trim();
+    if (!slug) {
+      return res.redirect(301, `${SITE_URL}/`);
+    }
+    if (rawSlug !== slug) {
+      return res.redirect(301, `${SITE_URL}/${encodeURIComponent(slug)}`);
+    }
     const products = await fetchSupabase(
-      `store_products?slug=eq.${encodeURIComponent(slug)}&select=*,store_categories(name)&limit=1`
+      `store_products?or=(slug.eq.${encodeURIComponent(slug)},slug.eq.${encodeURIComponent(' ' + slug)})&select=*,store_categories(name)&limit=1`
     );
     const product = Array.isArray(products) ? products[0] : null;
 
@@ -469,7 +476,8 @@ export default async function handler(req, res) {
         ? (reviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / reviews.length).toFixed(1)
         : null;
 
-    const canonical = product.canonical_url || `${SITE_URL}/${product.slug}`;
+    const cleanProductSlug = String(product.slug || slug).trim();
+    const canonical = product.canonical_url || `${SITE_URL}/${cleanProductSlug}`;
     const images = Array.isArray(product.images) && product.images.length > 0 ? product.images : [`${SITE_URL}/square.png`];
     const cleanDesc = stripHtml(product.description);
     const seoTitle = product.seo_title || `${product.title} | ItaloStudy Store`;
@@ -483,7 +491,7 @@ export default async function handler(req, res) {
       image: images,
       description: seoDesc,
       sku: product.id,
-      mpn: product.slug,
+      mpn: cleanProductSlug,
       category: categoryName,
       brand: {
         '@type': 'Brand',

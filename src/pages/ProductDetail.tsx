@@ -356,12 +356,14 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
         setMatchingBundles([]);
         setBundleChildProducts([]);
         setAddonProducts([]);
+        const cleanSlug = decodeURIComponent(slug || '').trim();
         const { data, error } = await (supabase.from('store_products' as any) as any)
             .select('*, store_categories(name)')
-            .eq('slug', slug)
-            .single();
+            .in('slug', [cleanSlug, ` ${cleanSlug}`])
+            .limit(1)
+            .maybeSingle();
 
-        if (error) {
+        if (error || !data) {
             navigate('/');
         } else {
             setProduct(data as any);
@@ -716,7 +718,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                 }
                 image={images[0]}
                 type="product"
-                canonicalUrl={product.canonical_url || `https://store.italostudy.com/${product.slug}`}
+                canonicalUrl={product.canonical_url || `https://store.italostudy.com/${String(product.slug || '').trim()}`}
                 keywords={[
                     ...(product.seo_keywords || []),
                     product.title,
@@ -726,7 +728,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                 breadcrumbs={[
                     { name: 'ItaloStudy Store', item: '/' },
                     { name: 'All Products', item: '/products' },
-                    { name: product.title, item: `/${product.slug}` },
+                    { name: product.title, item: `/${String(product.slug || '').trim()}` },
                 ]}
                 faqs={faqsList}
                 productData={{
@@ -738,7 +740,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                     currency: 'EUR',
                     availability: isSoldOut ? 'out_of_stock' : 'in_stock',
                     sku: product.id,
-                    mpn: product.slug,
+                    mpn: String(product.slug || '').trim(),
                     category: categoryName || 'Exam Preparation Books',
                     productType: product.type,
                     saleEndsAt: product.sale_ends_at,
