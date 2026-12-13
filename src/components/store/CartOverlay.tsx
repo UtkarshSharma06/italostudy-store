@@ -437,7 +437,9 @@ export default function CartOverlay({ isOpen, onClose }: { isOpen: boolean; onCl
 
         if (error) {
             console.error('finalize-store-order edge error:', error);
-            toast.error('Order payment recorded but verification failed. Ref: ' + orderId.substring(0, 8));
+            toast.error('Order verification failed. Ref: ' + orderId.substring(0, 8));
+            setIsPlacing(false);
+            return;
         } else if (data?.error) {
             console.error('finalize-store-order returned error:', data.error);
             toast.error('Order verification failed: ' + data.error);

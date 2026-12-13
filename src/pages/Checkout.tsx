@@ -419,7 +419,9 @@ export default function Checkout() {
             },
         });
         if (error) {
-            toast.error('Payment recorded, verifying order status. Ref: ' + createdOrderId.substring(0, 8));
+            toast.error('Payment verification failed: ' + (error.message || 'Please contact support with Ref: ' + createdOrderId.substring(0, 8)));
+            setIsPlacing(false);
+            return;
         } else if (data?.error) {
             toast.error('Payment verification issue: ' + data.error);
             setIsPlacing(false);
