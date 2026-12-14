@@ -16,6 +16,7 @@ import { StoreGridSkeleton } from '@/components/SkeletonLoader';
 import StoreFooter from '@/components/store/StoreFooter';
 import { useCurrency } from '@/hooks/useCurrencyContext';
 import { downloadStoreInvoice, formatInvoiceMoney } from '@/lib/invoiceGenerator';
+import GlobalPlusPassCallout from '@/components/store/GlobalPlusPassCallout';
 
 const SecurePdfReaderModal = lazy(() => import('@/components/store/SecurePdfReaderModal'));
 
@@ -678,6 +679,13 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                         Browse Store <ChevronRight className="w-3 h-3" />
                     </Link>
                 </div>
+
+                {user && !isLoading && !orders.some((o) => o.is_plan_order) && (
+                    <GlobalPlusPassCallout
+                        variant="banner"
+                        subtitle="Unlock all Store prep books, video batches, and unlimited mocks in a single 1-year pass."
+                    />
+                )}
 
                 {/* ── Not logged in ─────────────────────────────── */}
                 {!user && (

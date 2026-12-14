@@ -45,6 +45,7 @@ import CartOverlay from '@/components/store/CartOverlay';
 import SocialProofToasts from '@/components/store/SocialProofToasts';
 import { StoreDetailSkeleton } from '@/components/SkeletonLoader';
 import StoreFooter from '@/components/store/StoreFooter';
+import GlobalPlusPassCallout from '@/components/store/GlobalPlusPassCallout';
 import StoreHeader from '@/components/store/StoreHeader';
 import { BookCard } from '@/components/store/BookCard';
 import { useCurrency } from '@/hooks/useCurrencyContext';
@@ -1269,6 +1270,9 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                                     <Download className="w-3.5 h-3.5" /> Download / Preview Free Sample
                                 </button>
                             )}
+
+                            {/* Apple-minimal Global Plus alternative for linked Store items */}
+                            <GlobalPlusPassCallout variant="inline" productId={product.id} />
 
                             {/* Micro-Trust Row */}
                             <div className="pt-2 grid grid-cols-3 gap-2 border-t border-slate-200/70">

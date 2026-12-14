@@ -31,6 +31,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import CartOverlay from '@/components/store/CartOverlay';
 import SocialProofToasts from '@/components/store/SocialProofToasts';
+import GlobalPlusPassCallout from '@/components/store/GlobalPlusPassCallout';
 
 import Layout from '@/components/Layout';
 import StoreFooter from '@/components/store/StoreFooter';
@@ -711,6 +712,12 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
 
                         {/* ─── Page Body ───────────────────────────────────── */}
                         <main id="store-catalogue" className="flex-1 max-w-[92rem] mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 space-y-12">
+                            {!isSearching && (
+                                <GlobalPlusPassCallout
+                                    variant="banner"
+                                    subtitle="Need multiple books? Get all Store books, video courses, and 1-year Pro mocks in one pass."
+                                />
+                            )}
 
                             {/* ── Search / Category Filter View ─────────────── */}
                             {isSearching && (

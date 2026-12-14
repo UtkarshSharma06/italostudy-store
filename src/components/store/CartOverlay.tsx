@@ -12,6 +12,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useCurrency } from '@/hooks/useCurrencyContext';
 import { optimizeStoreImage } from '@/lib/imageOptimizer';
+import GlobalPlusPassCallout from './GlobalPlusPassCallout';
 
 
 interface CartItem {
@@ -596,6 +597,12 @@ export default function CartOverlay({ isOpen, onClose }: { isOpen: boolean; onCl
 
                                 {cart.length > 0 && (
                                     <div className="p-6 border-t border-slate-100 space-y-4 shrink-0 bg-white">
+                                        {(subtotal >= 30 || cart.length >= 2) && (
+                                            <GlobalPlusPassCallout
+                                                variant="inline"
+                                                subtitle="Buying multiple resources? Get all Store books, courses & 1-year mocks together."
+                                            />
+                                        )}
                                         <div className="flex justify-between items-center px-1">
                                             <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Total</span>
                                             <span className="text-2xl font-black text-[#0f172a]">{formatPrice(subtotal)}</span>
