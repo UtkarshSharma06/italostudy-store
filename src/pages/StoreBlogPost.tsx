@@ -415,7 +415,7 @@ export default function StoreBlogPost() {
       '@type': 'Offer',
       url: `https://store.italostudy.com/${p.slug}`,
       priceCurrency: 'EUR',
-      price: p.discount_price || p.price,
+      price: p.price,
       availability: 'https://schema.org/InStock'
     }
   }));
@@ -778,7 +778,8 @@ function FeaturedAdsRail({
 
       <div className="space-y-4">
         {adProducts.map((p) => {
-          const finalPrice = p.discount_price || p.price;
+          const finalPrice = p.price;
+          const hasCompareAt = Boolean(p.discount_price && Number(p.discount_price) > Number(p.price));
           return (
             <div key={p.id} className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 space-y-3 hover:border-purple-200 transition-colors">
               <Link to={`/${p.slug}`} className="flex gap-3 items-start group">
@@ -795,8 +796,8 @@ function FeaturedAdsRail({
                   </h4>
                   <div className="flex items-baseline gap-2">
                     <span className="text-sm font-extrabold text-[#6D28D9]">{formatPrice(finalPrice)}</span>
-                    {p.discount_price && (
-                      <span className="text-xs text-slate-400 line-through">{formatPrice(p.price)}</span>
+                    {hasCompareAt && (
+                      <span className="text-xs text-slate-400 line-through">{formatPrice(p.discount_price)}</span>
                     )}
                   </div>
                 </div>
