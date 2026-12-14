@@ -1,11 +1,11 @@
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import {
     ShoppingBag, Package, Monitor, ExternalLink,
     Clock, CheckCircle2, Truck, XCircle, RefreshCw,
-    ChevronRight, LogIn, FileText, AlertCircle, Loader2, Lock, BookOpen
+    ChevronRight, LogIn, FileText, AlertCircle, Loader2, Lock, BookOpen, Sparkles
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -15,6 +15,7 @@ import CartOverlay from '@/components/store/CartOverlay';
 import { StoreGridSkeleton } from '@/components/SkeletonLoader';
 import StoreFooter from '@/components/store/StoreFooter';
 import { useCurrency } from '@/hooks/useCurrencyContext';
+import { downloadStoreInvoice, formatInvoiceMoney } from '@/lib/invoiceGenerator';
 
 const SecurePdfReaderModal = lazy(() => import('@/components/store/SecurePdfReaderModal'));
 
@@ -51,6 +52,11 @@ interface Order {
     regional_amount: number | null;
     regional_currency: string | null;
     order_items: OrderItem[];
+    is_plan_order?: boolean;
+    plan_id?: string;
+    plan_name?: string;
+    plan_expiry_date?: string | null;
+    included_products?: any[];
 }
 
 const statusConfig: Record<string, { label: string; icon: any; color: string; bg: string }> = {
@@ -126,6 +132,9 @@ function OrderStatusTracker({ status, hasPhysical, hasDigital }: { status: strin
 
 export default function MyOrders({ isMobileView: _isMobileView = false }: { isMobileView?: boolean }) {
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const targetOrderParam = searchParams.get('order');
+    const targetProductParam = searchParams.get('product');
     const { user, profile } = useAuth() as any;
     const { formatPrice } = useCurrency();
 
@@ -176,7 +185,7 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
     useEffect(() => {
         if (!user) return;
         fetchOrders();
-    }, [user]);
+    }, [user, profile?.selected_plan, profile?.subscription_expiry_date]);
 
     // Preload reader chunk & pdf.js worker once orders exist so opening is instant
     useEffect(() => {
@@ -205,8 +214,7 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
             return;
         }
 
-        const ordersData = (data as any) || [];
-        setOrders(ordersData);
+        const ordersData: Order[] = (data as any) || [];
 
         // Fetch bundle items if any
         const allBundleItemIds = new Set<string>();
@@ -223,12 +231,194 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                 .from('store_products' as any) as any)
                 .select('id, title, slug, type, images, download_url')
                 .in('id', Array.from(allBundleItemIds));
-            
+
             if (bData) {
                 const bundleMap: Record<string, any> = {};
-                (bData as any).forEach((p: any) => bundleMap[p.id] = p);
+                (bData as any).forEach((p: any) => { bundleMap[p.id] = p; });
                 setBundleProducts(bundleMap);
             }
+        }
+
+        // Load Global Plus / plan-included books directly from fresh profile + transactions + pricing_plans
+        const planOrdersList: Order[] = [];
+        try {
+            const [{ data: pricingSetting }, { data: planTxns }, { data: freshProfile }] = await Promise.all([
+                (supabase.from('system_settings') as any)
+                    .select('value')
+                    .eq('key', 'pricing_plans')
+                    .maybeSingle(),
+                (supabase.from('transactions') as any)
+                    .select('id, plan_id, amount, currency, payment_method, status, created_at')
+                    .eq('user_id', user.id)
+                    .eq('status', 'completed')
+                    .order('created_at', { ascending: false }),
+                (supabase.from('profiles') as any)
+                    .select('id, selected_plan, subscription_tier, subscription_expiry_date, updated_at')
+                    .eq('id', user.id)
+                    .maybeSingle(),
+            ]);
+
+            const effectiveProfile = freshProfile || profile;
+            const allPlans: any[] = Array.isArray((pricingSetting?.value as any)?.plans)
+                ? (pricingSetting?.value as any).plans
+                : [];
+            const planMap = new Map<string, any>(allPlans.map((p: any) => [p.id, p]));
+
+            // Collect all product IDs referenced by any qualifying plan
+            const relevantPlanIds = new Set<string>();
+            const activePlanId = effectiveProfile?.selected_plan;
+            const expiryOk =
+                !effectiveProfile?.subscription_expiry_date ||
+                new Date(effectiveProfile.subscription_expiry_date).getTime() > Date.now();
+
+            if (activePlanId && !['explorer', 'free', ''].includes(activePlanId) && expiryOk) {
+                const activePlan = planMap.get(activePlanId);
+                if (activePlanId === 'global_plus' || (activePlan?.includedProductIds?.length ?? 0) > 0) {
+                    relevantPlanIds.add(activePlanId);
+                }
+            }
+            (planTxns || []).forEach((t: any) => {
+                if (!t?.plan_id) return;
+                const p = planMap.get(t.plan_id);
+                if (t.plan_id === 'global_plus' || (p?.includedProductIds?.length ?? 0) > 0) {
+                    relevantPlanIds.add(t.plan_id);
+                }
+            });
+
+            if (relevantPlanIds.size > 0) {
+                const allIncludedIds = new Set<string>();
+                relevantPlanIds.forEach((pid) => {
+                    const p = planMap.get(pid);
+                    (p?.includedProductIds || []).forEach((id: string) => allIncludedIds.add(id));
+                });
+
+                const directMap = new Map<string, any>();
+                const childIds: string[] = [];
+
+                if (allIncludedIds.size > 0) {
+                    const { data: pRows } = await (supabase.from('store_products' as any) as any)
+                        .select('id, title, slug, type, images, is_bundle, bundle_items')
+                        .in('id', Array.from(allIncludedIds));
+
+                    (pRows || []).forEach((pr: any) => {
+                        directMap.set(pr.id, pr);
+                        if (pr.is_bundle && Array.isArray(pr.bundle_items)) {
+                            pr.bundle_items.forEach((cid: string) => childIds.push(cid));
+                        }
+                    });
+                }
+
+                const childMap = new Map<string, any>();
+                if (childIds.length > 0) {
+                    const { data: cRows } = await (supabase.from('store_products' as any) as any)
+                        .select('id, title, slug, type, images')
+                        .in('id', childIds);
+                    (cRows || []).forEach((cr: any) => childMap.set(cr.id, cr));
+                }
+
+                const resolveBooksForPlan = (pid: string): any[] => {
+                    const p = planMap.get(pid);
+                    const ids: string[] = Array.isArray(p?.includedProductIds) ? p.includedProductIds : [];
+                    const list: any[] = [];
+                    const seen = new Set<string>();
+                    ids.forEach((id) => {
+                        const pr = directMap.get(id);
+                        if (!pr) return;
+                        if (pr.is_bundle && Array.isArray(pr.bundle_items)) {
+                            pr.bundle_items.forEach((cid: string) => {
+                                const child = childMap.get(cid);
+                                if (child && !seen.has(child.id)) {
+                                    seen.add(child.id);
+                                    list.push(child);
+                                }
+                            });
+                        } else if (!seen.has(pr.id)) {
+                            seen.add(pr.id);
+                            list.push(pr);
+                        }
+                    });
+                    return list;
+                };
+
+                const matchedTxns = (planTxns || []).filter((t: any) => relevantPlanIds.has(t.plan_id));
+                if (matchedTxns.length > 0) {
+                    matchedTxns.forEach((txn: any) => {
+                        const p = planMap.get(txn.plan_id);
+                        const includedList = resolveBooksForPlan(txn.plan_id);
+                        planOrdersList.push({
+                            id: `GP-${txn.id}`,
+                            created_at: txn.created_at || new Date().toISOString(),
+                            subtotal: Number(txn.amount || 0),
+                            tax_amount: 0,
+                            discount_amount: 0,
+                            total_amount: Number(txn.amount || 0),
+                            currency: (txn.currency || 'EUR').toUpperCase(),
+                            status: 'paid',
+                            shipping_address: null,
+                            tracking_number: null,
+                            tracking_url: null,
+                            admin_notes: null,
+                            payment_method: txn.payment_method || 'SECURE GATEWAY',
+                            regional_amount: null,
+                            regional_currency: null,
+                            order_items: [],
+                            is_plan_order: true,
+                            plan_id: txn.plan_id,
+                            plan_name: p?.name || 'Global Plus',
+                            plan_expiry_date: effectiveProfile?.subscription_expiry_date || null,
+                            included_products: includedList,
+                        });
+                    });
+                } else if (activePlanId && relevantPlanIds.has(activePlanId)) {
+                    const p = planMap.get(activePlanId);
+                    const includedList = resolveBooksForPlan(activePlanId);
+                    if (includedList.length > 0 || activePlanId === 'global_plus') {
+                        planOrdersList.push({
+                            id: `GP-${user.id}`,
+                            created_at: effectiveProfile?.updated_at || new Date().toISOString(),
+                            subtotal: 0,
+                            tax_amount: 0,
+                            discount_amount: 0,
+                            total_amount: 0,
+                            currency: 'EUR',
+                            status: 'paid',
+                            shipping_address: null,
+                            tracking_number: null,
+                            tracking_url: null,
+                            admin_notes: null,
+                            payment_method: 'GLOBAL PLUS PASS',
+                            regional_amount: null,
+                            regional_currency: null,
+                            order_items: [],
+                            is_plan_order: true,
+                            plan_id: activePlanId,
+                            plan_name: p?.name || 'Global Plus',
+                            plan_expiry_date: effectiveProfile?.subscription_expiry_date || null,
+                            included_products: includedList,
+                        });
+                    }
+                }
+            }
+        } catch (planErr) {
+            console.error('Failed to resolve plan pass orders:', planErr);
+        }
+
+        const mergedOrders = [...planOrdersList, ...ordersData].sort(
+            (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+        );
+        setOrders(mergedOrders);
+
+        if (targetOrderParam && mergedOrders.some((o: any) => o.id === targetOrderParam)) {
+            setExpandedId(targetOrderParam);
+        } else if (targetProductParam) {
+            const matchedOrder = mergedOrders.find((o: any) =>
+                o.order_items?.some((it: any) =>
+                    it.product?.id === targetProductParam ||
+                    (Array.isArray(it.product?.bundle_items) && it.product.bundle_items.includes(targetProductParam))
+                ) ||
+                o.included_products?.some((pr: any) => pr.id === targetProductParam)
+            );
+            if (matchedOrder) setExpandedId(matchedOrder.id);
         }
 
         setIsLoading(false);
@@ -392,198 +582,43 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
         }
     };
 
-    // ── Invoice PDF (Professional Breakdown) ───────────────
+    // ── Invoice PDF (Identical across Store & Store Admin) ───────────────
     const downloadInvoice = (order: Order) => {
-        const orderCurrency = order.regional_currency || order.currency;
-        const items = order.order_items.map(item =>
-            `<tr>
-                <td style="padding:16px 0;border-bottom:1px solid #f1f5f9">
-                    <div style="font-weight:700;color:#0f172a;font-size:14px">${item.product?.title || 'Product'}</div>
-                    <div style="font-size:11px;color:#94a3b8;margin-top:2px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">
-                        ${item.product?.type === 'digital' ? 'Digital Access' : 'Physical Shipment'}
-                    </div>
-                </td>
-                <td style="padding:16px 8px;border-bottom:1px solid #f1f5f9;text-align:center;font-weight:600;color:#64748b">${item.quantity}</td>
-                <td style="padding:16px 8px;border-bottom:1px solid #f1f5f9;text-align:right;font-weight:600;color:#64748b">${formatPrice(item.unit_price || 0, orderCurrency, orderCurrency)}</td>
-                <td style="padding:16px 0;border-bottom:1px solid #f1f5f9;text-align:right;font-weight:800;color:#0f172a">${formatPrice((item.unit_price || 0) * item.quantity, orderCurrency, orderCurrency)}</td>
-            </tr>`
-        ).join('');
+        const profileName =
+            profile?.first_name || profile?.last_name
+                ? `${profile.first_name || ''} ${profile.last_name || ''}`.trim()
+                : profile?.display_name;
 
-        // Resolve customer name with priority: Order Shipping > Profile Name > Profile Display > Fallback
-        const profileName = profile?.first_name || profile?.last_name 
-            ? `${profile.first_name || ''} ${profile.last_name || ''}`.trim() 
-            : profile?.display_name;
-            
-        const customerName = order.shipping_address?.name || profileName || (user as any)?.display_name || 'Valued Customer';
+        const customerName =
+            order.shipping_address?.name || profileName || (user as any)?.display_name || 'Valued Customer';
         const customerPhone = order.shipping_address?.phone || profile?.phone_number || '';
         const customerEmail = (user as any)?.email || profile?.email || '';
 
-        const html = `<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Invoice - Italostudy Store #${order.id.split('-')[0].toUpperCase()}</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;700&display=swap');
-        body { 
-            font-family: 'Inter', sans-serif; 
-            margin: 0; 
-            padding: 0; 
-            color: #0f172a; 
-            line-height: 1.5; 
-            background: #f8fafc; 
-        }
-        .invoice-wrapper {
-            max-width: 800px;
-            margin: 40px auto;
-            background: #fff;
-            padding: 60px;
-            border-radius: 24px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
-            border: 1px solid #f1f5f9;
-            position: relative;
-        }
-        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 60px; }
-        .brand { display: flex; align-items: center; gap: 12px; }
-        .brand-logo { height: 44px; }
-        .brand-divider { width: 2px; height: 24px; background: #e2e8f0; }
-        .brand-text { font-family: 'Outfit', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.25em; font-size: 14px; color: #0f172a; }
-        .invoice-meta { text-align: right; }
-        .invoice-title { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 32px; margin: 0; line-height: 1; color: #0f172a; }
-        .invoice-id { font-family: 'monospace'; color: #64748b; font-size: 14px; margin: 12px 0; font-weight: 700; background: #f1f5f9; padding: 4px 12px; border-radius: 8px; display: inline-block; }
-        
-        .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 60px; padding-top: 40px; border-top: 1px solid #f1f5f9; }
-        .meta-box h4 { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.2em; color: #94a3b8; margin: 0 0 12px 0; }
-        .meta-box p { margin: 2px 0; font-size: 13px; font-weight: 600; color: #334155; }
-        .meta-box strong { color: #0f172a; font-weight: 700; }
-        
-        table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
-        th { text-align: left; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; color: #94a3b8; padding-bottom: 12px; border-bottom: 2px solid #0f172a; }
-        
-        .total-section { margin-left: auto; width: 320px; background: #f8fafc; padding: 24px; border-radius: 20px; border: 1px solid #f1f5f9; }
-        .total-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; font-weight: 600; color: #64748b; }
-        .total-row.grand { padding-top: 16px; border-top: 2px solid #e2e8f0; margin-top: 12px; }
-        .total-row.grand span:last-child { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 28px; color: #0f172a; }
-        .total-row.discount { color: #10b981; }
-        
-        .footer { margin-top: 80px; text-align: center; border-top: 1px solid #f1f5f9; padding-top: 40px; }
-        .footer p { font-size: 11px; color: #94a3b8; font-weight: 500; margin: 4px 0; }
-        
-        @media print { 
-            body { background: #fff; } 
-            .invoice-wrapper { margin: 0; box-shadow: none; border: none; padding: 0; }
-            .total-section { background: #fff !important; border: 1px solid #f1f5f9; }
-        }
-    </style>
-</head>
-<body>
-    <div class="invoice-wrapper">
-        <div class="header">
-            <div class="brand">
-                <img src="${window.location.origin}/logo.webp" class="brand-logo">
-                <div class="brand-divider"></div>
-                <span class="brand-text">Store</span>
-            </div>
-            <div class="invoice-meta">
-                <h1 class="invoice-title">INVOICE</h1>
-                <p class="invoice-id">#${order.id.split('-')[0].toUpperCase()}</p>
-                <p style="font-size:13px; font-weight:700; color:#64748b; margin-top:4px;">
-                    Issued on ${format(new Date(order.created_at), 'MMMM dd, yyyy')}
-                </p>
-            </div>
-        </div>
-
-        <div class="meta-grid">
-            <div class="meta-box">
-                <h4>Billed To</h4>
-                <p><strong>${customerName}</strong></p>
-                <p>${customerEmail}</p>
-                ${customerPhone ? `<p>${customerPhone}</p>` : ''}
-            </div>
-            ${order.shipping_address && Object.keys(order.shipping_address).length > 2 ? `
-            <div class="meta-box">
-                <h4>Shipping Address</h4>
-                <p><strong>${order.shipping_address.name}</strong></p>
-                <p>${order.shipping_address.address}</p>
-                <p>${order.shipping_address.city}, ${order.shipping_address.country}</p>
-                ${order.shipping_address.pincode ? `<p>PIN: ${order.shipping_address.pincode}</p>` : ''}
-            </div>
-            ` : `
-            <div class="meta-box">
-                <h4>Order Details</h4>
-                <p><strong>Digital Access Order</strong></p>
-                <p>Fulfillment: Instant</p>
-                <p>Payment: ${order.payment_method || 'Secure Gateway'}</p>
-            </div>
-            `}
-        </div>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Description</th>
-                    <th style="text-align:center">Qty</th>
-                    <th style="text-align:right">Unit Price</th>
-                    <th style="text-align:right">Amount</th>
-                </tr>
-            </thead>
-            <tbody>
-                ${items}
-            </tbody>
-        </table>
-
-        <div class="total-section">
-            <div class="total-row">
-                <span>Subtotal</span>
-                <span>${formatPrice(order.subtotal || order.total_amount, orderCurrency, orderCurrency)}</span>
-            </div>
-            <div class="total-row">
-                <span>Tax (GST 18%)</span>
-                <span>${formatPrice(order.tax_amount || 0, orderCurrency, orderCurrency)}</span>
-            </div>
-            ${order.discount_amount > 0 ? `
-            <div class="total-row discount">
-                <span>Coupon Discount</span>
-                <span>- ${formatPrice(order.discount_amount, orderCurrency, orderCurrency)}</span>
-            </div>
-            ` : ''}
-            <div class="total-row grand">
-                <div style="display:flex; flex-direction:column">
-                    <span style="font-weight:800; color:#0f172a; text-transform:uppercase; letter-spacing:0.1em; font-size:11px">Total Amount</span>
-                    <span style="font-size:9px; font-weight:700; color:#94a3b8; margin-top:2px; text-transform:uppercase; letter-spacing:0.05em">Paid in Full</span>
-                </div>
-                <span>${formatPrice(order.total_amount, orderCurrency, orderCurrency)}</span>
-            </div>
-        </div>
-
-        <div class="footer">
-            <p>Thank you for your purchase from Italostudy Store.</p>
-            <p>This is a computer generated invoice and does not require a physical signature.</p>
-            <p>© ${new Date().getFullYear()} Italostudy Store · info@italostudy.com</p>
-        </div>
-    </div>
-
-    <script>
-        window.onload = function() {
-            setTimeout(function() {
-                window.print();
-            }, 800);
-        };
-    </script>
-</body>
-</html>`;
-
-        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const w = window.open(url, '_blank');
-        if (w) { 
-            w.onload = () => { 
-                setTimeout(() => {
-                    w.print(); 
-                    // URL.revokeObjectURL(url); // Don't revoke immediately as it might break print
-                }, 500);
-            }; 
-        }
+        downloadStoreInvoice({
+            id: order.id,
+            created_at: order.created_at,
+            subtotal: order.subtotal,
+            tax_amount: order.tax_amount,
+            discount_amount: order.discount_amount,
+            total_amount: order.total_amount,
+            currency: order.currency,
+            regional_amount: order.regional_amount,
+            regional_currency: order.regional_currency,
+            payment_method: order.payment_method,
+            shipping_address: order.shipping_address,
+            order_items: order.order_items,
+            bundleProducts,
+            is_plan_order: order.is_plan_order,
+            plan_id: order.plan_id,
+            plan_name: order.plan_name,
+            plan_expiry_date: order.plan_expiry_date,
+            included_products: order.included_products,
+            customer: {
+                name: customerName,
+                email: customerEmail,
+                phone: customerPhone,
+            },
+        });
     };
 
     return (
@@ -682,14 +717,19 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                             const statusConf = statusConfig[order.status] || statusConfig.pending;
                             const StatusIcon = statusConf.icon;
                             const isExpanded = expandedId === order.id;
-                            const hasDigital = order.order_items?.some(i => i.product?.type === 'digital');
-                            const hasPhysical = order.order_items?.some(i => i.product?.type === 'physical');
+                            const isPlanOrder = Boolean(order.is_plan_order);
+                            const hasDigital = isPlanOrder || order.order_items?.some(i => i.product?.type === 'digital');
+                            const hasPhysical = !isPlanOrder && order.order_items?.some(i => i.product?.type === 'physical');
+                            const shortOrderId = order.id.replace(/^GP-/i, '').split('-')[0].toUpperCase();
 
                             return (
                                 <motion.div
                                     key={order.id}
                                     layout
-                                    className="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm"
+                                    className={cn(
+                                        "bg-white rounded-2xl border overflow-hidden shadow-sm",
+                                        isPlanOrder ? "border-amber-200/80" : "border-slate-100"
+                                    )}
                                 >
                                     {/* Order header row */}
                                     <div
@@ -700,7 +740,7 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                                         <div className="shrink-0">
                                             <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Order</p>
                                             <p className="font-black text-[#0f172a] text-sm font-mono">
-                                                #{order.id.split('-')[0].toUpperCase()}
+                                                #{isPlanOrder ? `GP-${shortOrderId}` : shortOrderId}
                                             </p>
                                         </div>
 
@@ -716,9 +756,13 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                                         <div className="shrink-0">
                                             <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Total</p>
                                             <p className="text-sm font-black text-[#0f172a]">
-                                                {order.regional_currency && order.regional_amount 
-                                                    ? formatPrice(order.regional_amount, order.regional_currency, order.regional_currency)
-                                                    : formatPrice(order.total_amount)}
+                                                {isPlanOrder
+                                                    ? (order.total_amount > 0
+                                                        ? formatInvoiceMoney(order.total_amount, order.currency)
+                                                        : 'Pass Active')
+                                                    : (order.regional_currency && order.regional_amount
+                                                        ? formatPrice(order.regional_amount, order.regional_currency, order.regional_currency)
+                                                        : formatPrice(order.total_amount))}
                                             </p>
                                         </div>
 
@@ -731,8 +775,13 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                                             {statusConf.label}
                                         </span>
 
-                                        {/* Type pills */}
+                                        {/* Type & Plan pills */}
                                         <div className="flex gap-1.5 flex-wrap">
+                                            {isPlanOrder && (
+                                                <span className="flex items-center gap-1 px-2.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-800 text-[9px] font-black uppercase tracking-wider">
+                                                    <Sparkles className="w-2.5 h-2.5" /> {order.plan_name || 'Global Plus'}
+                                                </span>
+                                            )}
                                             {hasDigital && (
                                                 <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-[#0f172a] text-white text-[9px] font-black uppercase">
                                                     <Monitor className="w-2.5 h-2.5" /> Digital
@@ -770,7 +819,73 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                                                     {/* Status Tracker */}
                                                     <OrderStatusTracker status={order.status} hasPhysical={hasPhysical} hasDigital={hasDigital} />
 
-                                                    {/* Items */}
+                                                    {/* Plan-Included Books */}
+                                                    {isPlanOrder ? (
+                                                        <div className="space-y-3">
+                                                            <div className="flex items-center justify-between gap-2 flex-wrap">
+                                                                <p className="text-[10px] font-black uppercase tracking-widest text-amber-700">
+                                                                    {order.plan_name || 'Global Plus'} — Included Store Books ({order.included_products?.length || 0})
+                                                                </p>
+                                                                {order.plan_expiry_date && !isNaN(Date.parse(order.plan_expiry_date)) && (
+                                                                    <span className="text-[10px] font-bold text-slate-400">
+                                                                        Pass valid until {format(new Date(order.plan_expiry_date), 'dd MMM yyyy')}
+                                                                    </span>
+                                                                )}
+                                                            </div>
+                                                            {(order.included_products || []).length === 0 ? (
+                                                                <p className="text-xs text-slate-500 bg-slate-50 rounded-xl p-4">
+                                                                    Your {order.plan_name || 'Global Plus'} pass is active. Any Store books linked to this plan will appear here.
+                                                                </p>
+                                                            ) : (
+                                                                (order.included_products || []).map((prod: any) => (
+                                                                    <div
+                                                                        key={prod.id}
+                                                                        className={cn(
+                                                                            "flex items-center gap-4 rounded-xl p-3 border",
+                                                                            targetProductParam === prod.id
+                                                                                ? "border-indigo-400 bg-indigo-50/50 ring-2 ring-indigo-200"
+                                                                                : "border-slate-100 bg-slate-50"
+                                                                        )}
+                                                                    >
+                                                                        <div className="w-12 h-12 rounded-xl bg-white border border-slate-100 overflow-hidden shrink-0 flex items-center justify-center">
+                                                                            {prod.images?.[0] ? (
+                                                                                <img src={prod.images[0]} alt={prod.title} className="w-full h-full object-cover" />
+                                                                            ) : (
+                                                                                <BookOpen className="w-5 h-5 text-indigo-600" />
+                                                                            )}
+                                                                        </div>
+                                                                        <div className="flex-1 min-w-0">
+                                                                            <p className="text-sm font-bold text-slate-800 line-clamp-1">{prod.title}</p>
+                                                                            <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                                                                                <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-black uppercase">
+                                                                                    Global Plus
+                                                                                </span>
+                                                                                <span className="text-[10px] text-emerald-600 font-bold">
+                                                                                    Included Free
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <button
+                                                                            type="button"
+                                                                            disabled={generatingId === prod.id}
+                                                                            onClick={(e) => { e.stopPropagation(); handleSecureDownload(prod.id, prod.title); }}
+                                                                            className={cn(
+                                                                                "shrink-0 flex items-center gap-1.5 h-8 px-3 rounded-lg text-white text-[10px] font-black uppercase tracking-widest transition-all",
+                                                                                generatingId === prod.id ? "bg-slate-300" : "bg-emerald-500 hover:bg-emerald-600"
+                                                                            )}
+                                                                        >
+                                                                            {generatingId === prod.id ? (
+                                                                                <><Loader2 className="w-3 h-3 animate-spin" /> Opening</>
+                                                                            ) : (
+                                                                                <><BookOpen className="w-3 h-3" /> Read Book</>
+                                                                            )}
+                                                                        </button>
+                                                                    </div>
+                                                                ))
+                                                            )}
+                                                        </div>
+                                                    ) : (
+                                                    /* Regular Store Order Items */
                                                     <div className="space-y-3">
                                                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Items in this order</p>
                                                         {order.order_items?.map(item => (
@@ -863,6 +978,7 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                                                             </div>
                                                         ))}
                                                     </div>
+                                                    )}
 
                                                     {/* Tracking info (physical) */}
                                                     {hasPhysical && (

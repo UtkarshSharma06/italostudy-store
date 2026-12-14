@@ -1,5 +1,6 @@
 {
-  "cleanUrls": true,
+  "version": 2,
+  "framework": "vite",
   "trailingSlash": false,
   "redirects": [
     {
@@ -53,7 +54,11 @@
       "destination": "/api/store-ssr"
     },
     {
-      "source": "/((?!api/|assets/|images/|payments/|auth|checkout|wishlist|orders|payment|reset-password|favicon|logo|square\\.png|manifest\\.webmanifest|robots\\.txt|ads\\.txt|OneSignalSDKWorker\\.js|registerSW\\.js|sw\\.js|workbox-).*)",
+      "source": "/(orders|auth|checkout|wishlist|payment/callback|reset-password|store/orders|store/auth|store/checkout|store/wishlist|store/payment/callback|store/reset-password)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/((?!api/|assets/|images/|payments/|auth|checkout|wishlist|orders|payment|reset-password|store/auth|store/checkout|store/wishlist|store/orders|store/payment|store/reset-password|favicon|logo|square\\.png|manifest\\.webmanifest|robots\\.txt|ads\\.txt|OneSignalSDKWorker\\.js|registerSW\\.js|sw\\.js|workbox-).*)",
       "destination": "/api/store-ssr"
     },
     {
