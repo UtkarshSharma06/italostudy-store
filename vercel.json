@@ -54,6 +54,14 @@
       "destination": "/api/store-ssr"
     },
     {
+      "source": "/guide",
+      "destination": "/api/store-ssr"
+    },
+    {
+      "source": "/guide/:slug",
+      "destination": "/api/store-ssr"
+    },
+    {
       "source": "/(orders|auth|checkout|wishlist|payment/callback|reset-password|store/orders|store/auth|store/checkout|store/wishlist|store/payment/callback|store/reset-password)",
       "destination": "/app.html"
     },

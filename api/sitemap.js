@@ -40,6 +40,12 @@ export default async function handler(_req, res) {
       { loc: `${SITE_URL}/`, lastmod: today, changefreq: 'daily', priority: '1.0' },
       { loc: `${SITE_URL}/products`, lastmod: today, changefreq: 'daily', priority: '0.9' },
       { loc: `${SITE_URL}/blog`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
+      { loc: `${SITE_URL}/guide`, lastmod: today, changefreq: 'monthly', priority: '0.8' },
+      { loc: `${SITE_URL}/guide/cent-s-preparation-guide-2027`, lastmod: today, changefreq: 'monthly', priority: '0.9' },
+      { loc: `${SITE_URL}/guide/imat-preparation-guide-2027`, lastmod: today, changefreq: 'monthly', priority: '0.9' },
+      { loc: `${SITE_URL}/guide/bocconi-entrance-exam-guide-2027`, lastmod: today, changefreq: 'monthly', priority: '0.9' },
+      { loc: `${SITE_URL}/guide/til-i-exam-preparation-guide-2027`, lastmod: today, changefreq: 'monthly', priority: '0.8' },
+      { loc: `${SITE_URL}/guide/cent-s-vs-imat-comparison-2027`, lastmod: today, changefreq: 'monthly', priority: '0.9' },
     ];
 
     const urlEntries = [

@@ -46,6 +46,13 @@ export default async function handler(_req, res) {
 ## Active Products & Bundles
 ${productLines || '- Browse all products at https://store.italostudy.com/products'}
 
+## Study Guides (3500+ words each)
+- CEnT-S 2027 Preparation Guide: https://store.italostudy.com/guide/cent-s-preparation-guide-2027
+- IMAT 2027 Preparation Guide: https://store.italostudy.com/guide/imat-preparation-guide-2027
+- Bocconi Entrance Exam Guide 2027: https://store.italostudy.com/guide/bocconi-entrance-exam-guide-2027
+- TIL-I Exam Preparation Guide 2027: https://store.italostudy.com/guide/til-i-exam-preparation-guide-2027
+- CEnT-S vs IMAT Comparison 2027: https://store.italostudy.com/guide/cent-s-vs-imat-comparison-2027
+
 ## Related Official Guides
 - CEnT-S 2027 Ultimate Guide: https://italostudy.com/cent-s-exam-ultimate-guide
 - Best Books for CEnT-S 2027: https://italostudy.com/best-books-for-cent-s-2027

@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import GUIDE_PAGES from './guide-pages.js';
 
 const SITE_URL = 'https://store.italostudy.com';
 const MAIN_SITE_URL = 'https://italostudy.com';
@@ -130,7 +131,8 @@ function renderStoreSsrFooter() {
       <a href="${MAIN_SITE_URL}/privacy">Privacy Policy</a> ·
       <a href="${MAIN_SITE_URL}/terms">Terms of Service</a> ·
       <a href="${MAIN_SITE_URL}/contact">Contact Support</a> ·
-      <a href="${SITE_URL}/products">All Products</a>
+      <a href="${SITE_URL}/products">All Products</a> ·
+      <a href="${SITE_URL}/guide">Study Guides</a>
     </p>
   </footer>`;
 }
@@ -243,6 +245,128 @@ export default async function handler(req, res) {
       return res.status(200).send(html);
     }
 
+    // 0b. Static authority guide pages (/guide and /guide/<slug>)
+    if (effectiveSegments[0] === 'guide' && !effectiveSegments[1]) {
+      const guideList = Object.entries(GUIDE_PAGES);
+      const listHtml = guideList
+        .map(([slug, g]) => `<li style="margin-bottom:16px;"><a href="${SITE_URL}/guide/${escapeHtml(slug)}"><strong>${escapeHtml(g.h1)}</strong></a><br/><span style="color:#64748b;font-size:0.875rem;">${escapeHtml(g.description)}</span></li>`)
+        .join('');
+      const shell = `<div id="root"><div id="ssr-store-content" class="ssr-page-shell">
+  <p><a href="${SITE_URL}/">ItaloStudy Store</a></p>
+  <h1>Study Guides &amp; Exam Preparation Resources</h1>
+  <p>In-depth guides to help you prepare for Italian university entrance exams. Each guide includes expert study strategies, subject breakdowns, and recommended materials.</p>
+  <ul style="list-style:none;padding:0;">${listHtml}</ul>
+  ${renderStoreSsrFooter()}
+</div></div>`;
+      let html = injectHeadTags(template, {
+        title: 'Study Guides for Italian University Entrance Exams | ItaloStudy Store',
+        description: 'Comprehensive preparation guides for CEnT-S, IMAT, Bocconi entrance exam, and TIL-I. Expert study strategies, subject breakdowns, and recommended books.',
+        canonical: `${SITE_URL}/guide`,
+      });
+      html = html.replace('<div id="root"></div>', shell);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800');
+      return res.status(200).send(html);
+    }
+
+    if (effectiveSegments[0] === 'guide' && effectiveSegments[1]) {
+      const guideSlug = effectiveSegments[1];
+      const guide = GUIDE_PAGES[guideSlug];
+      if (guide) {
+        const canonical = guide.canonical;
+        const jsonLdList = [
+          {
+            key: 'article',
+            data: {
+              '@context': 'https://schema.org',
+              '@type': 'Article',
+              headline: guide.h1,
+              description: guide.description,
+              image: [`${SITE_URL}/square.png`],
+              datePublished: '2026-12-25',
+              dateModified: '2026-12-25',
+              author: {
+                '@type': 'Person',
+                name: 'ItaloStudy Editorial Team',
+                url: `${MAIN_SITE_URL}/about`,
+                jobTitle: 'Medical Entrance Exam Preparation Specialist',
+                worksFor: { '@type': 'Organization', name: 'ItaloStudy', url: MAIN_SITE_URL },
+              },
+              publisher: { '@type': 'Organization', name: 'ItaloStudy', url: MAIN_SITE_URL },
+              mainEntityOfPage: canonical,
+            },
+          },
+          {
+            key: 'breadcrumb',
+            data: {
+              '@context': 'https://schema.org',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'ItaloStudy Store', item: SITE_URL },
+                { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE_URL}/guide` },
+                { '@type': 'ListItem', position: 3, name: guide.h1 },
+              ],
+            },
+          },
+        ];
+        if (guide.faqs && guide.faqs.length > 0) {
+          jsonLdList.push({
+            key: 'faq',
+            data: {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: guide.faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: { '@type': 'Answer', text: f.answer },
+              })),
+            },
+          });
+        }
+
+        const sectionsHtml = guide.sections
+          .map((s) => `<section><h2>${escapeHtml(s.heading)}</h2><div>${s.content}</div></section>`)
+          .join('\n');
+
+        const productLinksHtml = guide.productLinks && guide.productLinks.length > 0
+          ? `<section class="ssr-related-pages"><h2>Recommended Study Materials</h2><ul>${guide.productLinks
+              .map((p) => `<li><a href="${SITE_URL}/${escapeHtml(p.slug)}">${escapeHtml(p.label)}</a></li>`)
+              .join('')}</ul></section>`
+          : '';
+
+        const faqsHtml = guide.faqs && guide.faqs.length > 0
+          ? `<section><h2>Frequently Asked Questions</h2><dl>${guide.faqs
+              .map((f) => `<dt><strong>${escapeHtml(f.question)}</strong></dt><dd>${escapeHtml(f.answer)}</dd>`)
+              .join('')}</dl></section>`
+          : '';
+
+        const guideShell = `<div id="root">
+  <article id="ssr-store-content" class="ssr-page-shell">
+    <p><a href="${SITE_URL}/">ItaloStudy Store</a> / <a href="${SITE_URL}/guide">Guides</a></p>
+    <h1>${escapeHtml(guide.h1)}</h1>
+    <p style="font-size:0.875rem;color:#64748b;">By ItaloStudy Editorial Team · December 25, 2026</p>
+    <div>${guide.intro}</div>
+    ${sectionsHtml}
+    ${productLinksHtml}
+    ${faqsHtml}
+    ${renderStoreSsrFooter()}
+  </article>
+</div>`;
+
+        let html = injectHeadTags(template, {
+          title: guide.title,
+          description: guide.description,
+          canonical,
+          ogType: 'article',
+          jsonLdList,
+        });
+        html = html.replace('<div id="root"></div>', guideShell);
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800');
+        return res.status(200).send(html);
+      }
+    }
+
     // 1. Store Homepage (/) or All Products (/products)
     if (effectiveSegments.length === 0 || effectiveSegments[0] === 'products') {
       const isCatalogue = effectiveSegments[0] === 'products';
@@ -328,6 +452,16 @@ export default async function handler(req, res) {
       </ul>
     </section>
     ${faqsHtml}
+    <nav class="ssr-related-pages" aria-label="Study Guides">
+      <h2>Free Study Guides</h2>
+      <ul>
+        <li><a href="${SITE_URL}/guide/cent-s-preparation-guide-2027">CEnT-S 2027 Complete Preparation Guide</a></li>
+        <li><a href="${SITE_URL}/guide/imat-preparation-guide-2027">IMAT 2027 Preparation Guide</a></li>
+        <li><a href="${SITE_URL}/guide/bocconi-entrance-exam-guide-2027">Bocconi Entrance Exam Guide 2027</a></li>
+        <li><a href="${SITE_URL}/guide/til-i-exam-preparation-guide-2027">TIL-I Exam Preparation Guide 2027</a></li>
+        <li><a href="${SITE_URL}/guide/cent-s-vs-imat-comparison-2027">CEnT-S vs IMAT: What Changed in 2027</a></li>
+      </ul>
+    </nav>
     <nav class="ssr-related-pages" aria-label="ItaloStudy Ecosystem">
       <h2>Official ItaloStudy Platform</h2>
       <ul>

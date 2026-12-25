@@ -12,6 +12,7 @@ import Wishlist from "./pages/Wishlist";
 import Checkout from "./pages/Checkout";
 import StoreBlog from "./pages/StoreBlog";
 import StoreBlogPost from "./pages/StoreBlogPost";
+import GuidePage from "./pages/GuidePage";
 
 import { useState, useEffect } from "react";
 import { supabase } from "./integrations/supabase/client";
@@ -98,6 +99,8 @@ function App() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/blog" element={<StoreBlog />} />
         <Route path="/blog/:slug" element={<StoreBlogPost />} />
+        <Route path="/guide" element={<GuidePage />} />
+        <Route path="/guide/:slug" element={<GuidePage />} />
         <Route path="/:slug" element={<ProductDetail />} />
         
         {/* Support legacy /store prefix if needed, or redirect */}
