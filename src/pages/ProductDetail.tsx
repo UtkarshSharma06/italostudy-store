@@ -42,7 +42,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth';
 import { optimizeStoreImage } from '@/lib/imageOptimizer';
 import CartOverlay from '@/components/store/CartOverlay';
-import SocialProofToasts from '@/components/store/SocialProofToasts';
+
 import { StoreDetailSkeleton } from '@/components/SkeletonLoader';
 import StoreFooter from '@/components/store/StoreFooter';
 import GlobalPlusPassCallout from '@/components/store/GlobalPlusPassCallout';
@@ -979,8 +979,8 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                                     </button>
                                 ) : (
                                     <span className="flex items-center gap-1.5">
-                                        <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
-                                        <span className="font-bold text-[#0F172A]">Verified Edition</span>
+                                        <Star className="w-4 h-4 text-slate-300" />
+                                        <span className="text-slate-500">No reviews yet</span>
                                     </span>
                                 )}
                                 <span className="text-slate-300">|</span>
@@ -1528,9 +1528,9 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                                 <div className="flex items-center gap-4">
                                     <div className="text-center px-3">
                                         <div className="text-3xl font-extrabold text-[#0F172A]">
-                                            {avgRating || '5.0'}
+                                            {reviews.length > 0 ? avgRating : '—'}
                                         </div>
-                                        <div className="text-[11px] font-semibold text-slate-400">out of 5</div>
+                                        <div className="text-[11px] font-semibold text-slate-400">{reviews.length > 0 ? 'out of 5' : 'no ratings yet'}</div>
                                     </div>
                                     <div className="h-10 w-px bg-slate-200" />
                                     <div>
@@ -1540,7 +1540,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                                                     key={s}
                                                     className={cn(
                                                         'w-4 h-4',
-                                                        s <= Math.round(Number(avgRating || 5))
+                                                        reviews.length > 0 && s <= Math.round(Number(avgRating || 0))
                                                             ? 'text-amber-400 fill-amber-400'
                                                             : 'text-slate-200'
                                                     )}
@@ -1980,7 +1980,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
 
             <StoreFooter />
             <CartOverlay isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
-            <SocialProofToasts products={[product]} />
+
         </div>
     );
 }

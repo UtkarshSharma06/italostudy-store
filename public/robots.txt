@@ -10,42 +10,4 @@ Disallow: /payment/
 Disallow: /reset-password
 Disallow: /api/
 
-# Google Search, Images & Merchant Shopping Crawlers
-User-agent: Googlebot
-Allow: /
-
-User-agent: Googlebot-Image
-Allow: /
-
-User-agent: Storebot-Google
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-# AI Answer Engines & Generative Search (AEO / GEO)
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
 Sitemap: https://store.italostudy.com/sitemap.xml

@@ -101,14 +101,22 @@ function buildShippingDetails(type) {
   };
 }
 
-function buildReturnPolicy() {
+function buildReturnPolicy(productType) {
+  if (productType === 'physical') {
+    return {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: ['IT', 'IN', 'DE', 'FR', 'ES', 'GB', 'US'],
+      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+      merchantReturnDays: 14,
+      returnMethod: 'https://schema.org/ReturnByMail',
+      returnFees: 'https://schema.org/FreeReturn',
+      url: `${MAIN_SITE_URL}/refund`,
+    };
+  }
   return {
     '@type': 'MerchantReturnPolicy',
     applicableCountry: ['IT', 'IN', 'DE', 'FR', 'ES', 'GB', 'US'],
-    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-    merchantReturnDays: 14,
-    returnMethod: 'https://schema.org/ReturnByMail',
-    returnFees: 'https://schema.org/FreeReturn',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
     url: `${MAIN_SITE_URL}/refund`,
   };
 }
@@ -153,7 +161,7 @@ function buildProductOffer(product, canonicalUrl) {
       url: SITE_URL,
     },
     shippingDetails: buildShippingDetails(product.type || 'digital'),
-    hasMerchantReturnPolicy: buildReturnPolicy(),
+    hasMerchantReturnPolicy: buildReturnPolicy(product.type || 'digital'),
   };
 
   if (listPrice) {
@@ -208,7 +216,7 @@ function injectHeadTags(html, { title, description, canonical, ogType = 'website
 
 function getTemplateHtml() {
   try {
-    return fs.readFileSync(path.join(process.cwd(), 'dist', 'index.html'), 'utf8');
+    return fs.readFileSync(path.join(process.cwd(), 'dist', 'app.html'), 'utf8');
   } catch {
     return `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><title>ItaloStudy Store</title><meta name="description" content="ItaloStudy Store" /><meta name="robots" content="index, follow" /><link rel="canonical" href="${SITE_URL}/" /><meta property="og:type" content="website" /><meta property="og:url" content="${SITE_URL}/" /><meta property="og:title" content="ItaloStudy Store" /><meta property="og:description" content="ItaloStudy Store" /><meta property="og:image" content="${SITE_URL}/square.png" /><meta name="twitter:title" content="ItaloStudy Store" /><meta name="twitter:description" content="ItaloStudy Store" /><meta name="twitter:image" content="${SITE_URL}/square.png" /></head><body><div id="root"></div></body></html>`;
   }
@@ -221,6 +229,19 @@ export default async function handler(req, res) {
     const segments = cleanPath.split('/').filter(Boolean);
     const effectiveSegments = segments[0] === 'store' ? segments.slice(1) : segments;
     const template = getTemplateHtml();
+
+    // 0. Private / transactional routes — noindex, nofollow
+    const noIndexRoutes = ['auth', 'checkout', 'orders', 'wishlist', 'payment', 'reset-password'];
+    if (noIndexRoutes.includes(effectiveSegments[0])) {
+      const html = injectHeadTags(template, {
+        title: 'ItaloStudy Store',
+        description: '',
+        canonical: `${SITE_URL}/${effectiveSegments[0]}`,
+        robots: 'noindex, nofollow',
+      });
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return res.status(200).send(html);
+    }
 
     // 1. Store Homepage (/) or All Products (/products)
     if (effectiveSegments.length === 0 || effectiveSegments[0] === 'products') {
@@ -407,7 +428,13 @@ export default async function handler(req, res) {
             image: [image],
             datePublished: post.published_at || post.created_at,
             dateModified: post.last_updated_at || post.updated_at || post.published_at,
-            author: { '@type': 'Organization', name: 'ItaloStudy Store', url: SITE_URL },
+            author: {
+              '@type': 'Person',
+              name: post.author_name || 'ItaloStudy Editorial Team',
+              url: `${MAIN_SITE_URL}/about`,
+              jobTitle: 'Medical Entrance Exam Preparation Specialist',
+              worksFor: { '@type': 'Organization', name: 'ItaloStudy', url: MAIN_SITE_URL },
+            },
             publisher: { '@type': 'Organization', name: 'ItaloStudy', url: MAIN_SITE_URL },
             mainEntityOfPage: canonical,
           },
@@ -450,7 +477,7 @@ export default async function handler(req, res) {
       });
       html = html.replace(
         '<div id="root"></div>',
-        `<div id="root"><article id="ssr-store-content" class="ssr-page-shell"><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(description)}</p><div>${post.content || ''}</div>${renderStoreSsrFooter()}</article></div>`
+        `<div id="root"><article id="ssr-store-content" class="ssr-page-shell"><h1>${escapeHtml(post.title)}</h1><p style="font-size:0.875rem;color:#64748b;">By ${escapeHtml(post.author_name || 'ItaloStudy Editorial Team')} · ${post.published_at ? new Date(post.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}</p><p>${escapeHtml(description)}</p><div>${typeof post.content === 'object' ? (post.content?.body || post.content?.html || '') : (post.content || '')}</div>${renderStoreSsrFooter()}</article></div>`
       );
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
@@ -482,10 +509,16 @@ export default async function handler(req, res) {
       return res.status(404).send(html404);
     }
 
-    const reviewsRaw = await fetchSupabase(
-      `store_reviews?product_id=eq.${encodeURIComponent(product.id)}&is_approved=eq.true&select=rating,user_name,body,created_at&order=created_at.desc&limit=10`
-    );
+    const [reviewsRaw, relatedRaw] = await Promise.all([
+      fetchSupabase(
+        `store_reviews?product_id=eq.${encodeURIComponent(product.id)}&is_approved=eq.true&select=rating,user_name,body,created_at&order=created_at.desc&limit=10`
+      ),
+      fetchSupabase(
+        `store_products?is_active=eq.true&id=neq.${encodeURIComponent(product.id)}&select=title,slug,price,type&order=created_at.desc&limit=4`
+      ),
+    ]);
     const reviews = Array.isArray(reviewsRaw) ? reviewsRaw : [];
+    const relatedProducts = Array.isArray(relatedRaw) ? relatedRaw : [];
     const avgRating =
       reviews.length > 0
         ? (reviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / reviews.length).toFixed(1)
@@ -584,15 +617,23 @@ export default async function handler(req, res) {
       .map((f) => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
       .join('')}</dl></section>`;
 
+    const relatedHtml = relatedProducts.length > 0
+      ? `<section class="ssr-related-pages"><h2>Related Study Materials</h2><ul>${relatedProducts
+          .map((rp) => `<li><a href="${SITE_URL}/${escapeHtml(String(rp.slug || '').trim())}"><strong>${escapeHtml(rp.title)}</strong> — €${Number(rp.price || 0).toFixed(2)}</a></li>`)
+          .join('')}</ul></section>`
+      : '';
+
     const ssrProductShell = `<div id="root">
   <article id="ssr-store-content" class="ssr-page-shell">
     <p><a href="${SITE_URL}/">ItaloStudy Store</a> / <a href="${SITE_URL}/products">${escapeHtml(categoryName)}</a></p>
     <h1>${escapeHtml(product.title)}</h1>
     <p><strong>€${selling}</strong>${listPriceHtml} · ${product.stock_quantity === 0 ? 'Out of Stock' : 'In Stock'} · ${product.type === 'physical' ? 'Printed Edition' : 'Instant Digital Edition'}</p>
+    <p><a href="${SITE_URL}/${escapeHtml(cleanProductSlug)}" style="display:inline-block;padding:12px 28px;background:#6D28D9;color:#fff;border-radius:12px;font-weight:700;text-decoration:none;margin:8px 0;">${product.stock_quantity === 0 ? 'Notify Me When Available' : 'Buy Now'}</a></p>
     <img src="${escapeHtml(images[0])}" alt="${escapeHtml(product.title)}" style="max-width:420px;border-radius:12px;margin:12px 0;" />
     <p>${escapeHtml(cleanDesc)}</p>
     ${includedHtml}
     ${faqsHtml}
+    ${relatedHtml}
     ${renderStoreSsrFooter()}
   </article>
 </div>`;

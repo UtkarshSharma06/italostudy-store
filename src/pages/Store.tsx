@@ -30,7 +30,7 @@ import { cn } from '@/lib/utils';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import CartOverlay from '@/components/store/CartOverlay';
-import SocialProofToasts from '@/components/store/SocialProofToasts';
+
 import GlobalPlusPassCallout from '@/components/store/GlobalPlusPassCallout';
 
 import Layout from '@/components/Layout';
@@ -1091,7 +1091,7 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                         </AnimatePresence>
 
                 <CartOverlay isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
-                <SocialProofToasts products={products} />
+
             </div>
         </Layout>
     );

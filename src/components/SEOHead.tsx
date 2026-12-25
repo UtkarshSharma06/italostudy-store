@@ -200,15 +200,22 @@ const SEOHead = ({
               },
             },
           },
-          hasMerchantReturnPolicy: {
-            '@type': 'MerchantReturnPolicy',
-            applicableCountry: ['IT', 'IN', 'DE', 'FR', 'ES', 'GB', 'US'],
-            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-            merchantReturnDays: 14,
-            returnMethod: 'https://schema.org/ReturnByMail',
-            returnFees: 'https://schema.org/FreeReturn',
-            url: 'https://italostudy.com/refund',
-          },
+          hasMerchantReturnPolicy: productData.productType === 'physical'
+            ? {
+                '@type': 'MerchantReturnPolicy',
+                applicableCountry: ['IT', 'IN', 'DE', 'FR', 'ES', 'GB', 'US'],
+                returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                merchantReturnDays: 14,
+                returnMethod: 'https://schema.org/ReturnByMail',
+                returnFees: 'https://schema.org/FreeReturn',
+                url: 'https://italostudy.com/refund',
+              }
+            : {
+                '@type': 'MerchantReturnPolicy',
+                applicableCountry: ['IT', 'IN', 'DE', 'FR', 'ES', 'GB', 'US'],
+                returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+                url: 'https://italostudy.com/refund',
+              },
         },
       }
     : null;

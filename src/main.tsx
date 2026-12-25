@@ -1,4 +1,4 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { AuthProvider } from "./lib/auth.tsx";
 import { CurrencyProvider } from "./hooks/useCurrencyContext";
@@ -6,7 +6,8 @@ import { HelmetProvider } from "react-helmet-async";
 import App from "./App.tsx";
 import "./index.css";
 
-createRoot(document.getElementById("root")!).render(
+const rootEl = document.getElementById("root")!;
+const app = (
     <BrowserRouter>
         <HelmetProvider>
             <AuthProvider>
@@ -17,3 +18,9 @@ createRoot(document.getElementById("root")!).render(
         </HelmetProvider>
     </BrowserRouter>
 );
+
+if (rootEl.hasChildNodes() && rootEl.querySelector('#ssr-store-content')) {
+    hydrateRoot(rootEl, app);
+} else {
+    createRoot(rootEl).render(app);
+}
