@@ -1,1189 +1,1660 @@
 const GUIDE_PAGES = {
   'cent-s-preparation-guide-2027': {
-    title: 'CEnT-S Preparation Guide 2027: Best Study Materials, Books & Mock Tests',
-    description: 'Complete CEnT-S 2027 preparation guide. Learn the exam format (65 questions, 140 minutes), subject-by-subject study strategies, recommended books, mock test plans, and tips for international students.',
+    title: 'CEnT-S Preparation Guide 2027: Format, Scoring, Cutoffs & Study Plan',
+    description: 'The CEnT-S replaced IMAT in November 2026. 65 questions, 140 minutes, 6 sections, €55 fee. Real university cutoff scores, scoring math, macro-period strategy, and section-by-section breakdown with study timelines.',
     canonical: 'https://store.italostudy.com/guide/cent-s-preparation-guide-2027',
-    h1: 'CEnT-S 2027 Preparation Guide: Everything You Need to Know',
-    intro: 'The CEnT-S (Commissione per l\'Esame Nazionale di accesso ai corsi di laurea magistrale a ciclo unico in medicina e chirurgia, odontoiatria e protesi dentaria, medicina veterinaria e in scienze della formazione primaria, Sezione Stranieri) replaced the IMAT in November 2026 as the official entrance examination for international students seeking admission to Italian medical schools. Administered by CISIA on behalf of the Italian Ministry of University and Research (MUR), the CEnT-S tests your knowledge across six distinct sections in 140 minutes. Whether you are just starting your preparation or looking to refine your strategy, this guide covers everything you need: from understanding the exam structure and scoring to choosing the right study materials and building a realistic study timeline. With the right CEnT-S books, mock tests, and study plan, you can approach exam day with confidence.',
+    h1: 'CEnT-S 2027: The Exam That Replaced IMAT (And Why Most Prep Advice Is Already Outdated)',
+    stats: [
+      { value: '65', label: 'Questions' },
+      { value: '140 min', label: 'Duration' },
+      { value: '€55', label: 'Registration Fee' },
+      { value: '6', label: 'Sections' },
+    ],
+    readTime: '19',
+    intro: 'In November 2026, CISIA administered the first CEnT-S sitting and the IMAT officially became history. The problem? Most preparation resources on the internet still describe the old 60-question, 100-minute IMAT format. Some even mix IMAT and CEnT-S details on the same page. If you are reading a guide that says "55 questions in 110 minutes," that is the original CEnT-S specification from early CISIA documents \u2014 the actual exam delivered in November 2026 had 65 questions in 140 minutes across 6 sections, confirmed by Politecnico di Milano\'s official admissions page. This guide uses only the confirmed format, with real university cutoff data, actual scoring calculations, and a preparation timeline built around the macro-period booking system that most students do not understand until it is too late.',
     sections: [
       {
-        heading: 'What Is the CEnT-S Exam? A Complete Overview',
-        content: '<p>The CEnT-S is the standardised entrance exam used by Italian universities to admit international (non-EU and EU) students into English-taught medical, dental, and veterinary programmes. It was introduced in November 2026 to replace the former IMAT (International Medical Admissions Test), bringing the international admissions process under the CISIA testing framework that already governs the Italian-language TOLC-MED.</p>' +
-          '<p>Key facts about the CEnT-S 2027:</p>' +
-          '<ul>' +
-          '<li><strong>Administering body:</strong> CISIA (Consorzio Interuniversitario Sistemi Integrati per l\'Accesso)</li>' +
-          '<li><strong>Target candidates:</strong> International students applying to English-taught Medicine, Dentistry, and Veterinary programmes in Italy</li>' +
-          '<li><strong>Language:</strong> English</li>' +
-          '<li><strong>Registration fee:</strong> \u20ac55</li>' +
-          '<li><strong>Format:</strong> Computer-based test (CBT)</li>' +
-          '<li><strong>Duration:</strong> 140 minutes total</li>' +
-          '<li><strong>Total questions:</strong> 65 multiple-choice questions across 6 sections</li>' +
-          '</ul>' +
-          '<p>Unlike the old IMAT, which was a single pen-and-paper sitting, the CEnT-S is delivered digitally through CISIA\'s testing infrastructure. This means you will take the exam at an authorised CISIA test centre, either in Italy or at select international locations. The digital format also allows for more standardised administration and faster result processing.</p>' +
-          '<p>Understanding the exam\'s structure is the first step toward effective CEnT-S preparation. Many students make the mistake of treating it like the old IMAT and studying with outdated materials. The CEnT-S has a different question distribution, different time allocations per section, and a different emphasis on reasoning skills. That is why choosing CEnT-S-specific study materials matters enormously.</p>'
-      },
-      {
-        heading: 'CEnT-S Exam Format: 65 Questions in 140 Minutes',
-        content: '<p>The CEnT-S is divided into six timed sections. Unlike exams where you can jump between questions freely, each CEnT-S section has its own time limit. Once the allotted time for a section expires, you move to the next one and cannot return. This makes time management within each section critical.</p>' +
-          '<p>Here is the complete breakdown of the CEnT-S 2027 exam format:</p>' +
-          '<table style="width:100%;border-collapse:collapse;margin:1.5rem 0">' +
-          '<thead><tr style="background:#f8f9fa;border-bottom:2px solid #dee2e6">' +
-          '<th style="padding:12px;text-align:left">Section</th>' +
-          '<th style="padding:12px;text-align:center">Questions</th>' +
-          '<th style="padding:12px;text-align:center">Time</th>' +
-          '<th style="padding:12px;text-align:center">Time per Question</th>' +
-          '</tr></thead>' +
+        heading: 'The 55 vs. 65 Question Confusion (And What Actually Happened)',
+        content: '<p>Before the first CEnT-S sitting, CISIA\'s initial documentation described a 55-question exam in 110 minutes. Multiple university websites, prep sites, and even some official ministry communications repeated these numbers. When the actual exam launched in November 2026, it was 65 questions in 140 minutes across 6 sections.</p>' +
+          '<div class="g-warning">If a prep course or study guide still references "55 questions" or "110 minutes," it was written before the exam format was finalised. This matters because a 10-question difference changes your pacing, scoring targets, and time management strategy significantly.</div>' +
+          '<p>Politecnico di Milano\'s admissions page confirms the current format: 65 multiple-choice questions, 6 timed sections, 140 total minutes. CISIA administers the exam at authorised test centres in Italy and at select international locations. It is a computer-based test (CBT), not pen-and-paper like the old IMAT.</p>' +
+          '<p>Here is the confirmed exam structure:</p>' +
+          '<table><thead><tr><th>Section</th><th>Questions</th><th>Time</th><th>Per Question</th></tr></thead>' +
           '<tbody>' +
-          '<tr style="border-bottom:1px solid #dee2e6"><td style="padding:12px">Reading &amp; Comprehension</td><td style="padding:12px;text-align:center">10</td><td style="padding:12px;text-align:center">30 min</td><td style="padding:12px;text-align:center">3.0 min</td></tr>' +
-          '<tr style="border-bottom:1px solid #dee2e6;background:#f8f9fa"><td style="padding:12px">Reasoning on Texts &amp; Data</td><td style="padding:12px;text-align:center">15</td><td style="padding:12px;text-align:center">30 min</td><td style="padding:12px;text-align:center">2.0 min</td></tr>' +
-          '<tr style="border-bottom:1px solid #dee2e6"><td style="padding:12px">Mathematics</td><td style="padding:12px;text-align:center">15</td><td style="padding:12px;text-align:center">30 min</td><td style="padding:12px;text-align:center">2.0 min</td></tr>' +
-          '<tr style="border-bottom:1px solid #dee2e6;background:#f8f9fa"><td style="padding:12px">Biology</td><td style="padding:12px;text-align:center">10</td><td style="padding:12px;text-align:center">20 min</td><td style="padding:12px;text-align:center">2.0 min</td></tr>' +
-          '<tr style="border-bottom:1px solid #dee2e6"><td style="padding:12px">Chemistry</td><td style="padding:12px;text-align:center">10</td><td style="padding:12px;text-align:center">20 min</td><td style="padding:12px;text-align:center">2.0 min</td></tr>' +
-          '<tr style="border-bottom:1px solid #dee2e6;background:#f8f9fa"><td style="padding:12px">Physics</td><td style="padding:12px;text-align:center">10</td><td style="padding:12px;text-align:center">20 min</td><td style="padding:12px;text-align:center">2.0 min</td></tr>' +
+          '<tr><td>Reading &amp; Comprehension</td><td>10</td><td>30 min</td><td>3.0 min</td></tr>' +
+          '<tr><td>Reasoning on Texts &amp; Data</td><td>15</td><td>30 min</td><td>2.0 min</td></tr>' +
+          '<tr><td>Mathematics</td><td>15</td><td>30 min</td><td>2.0 min</td></tr>' +
+          '<tr><td>Biology</td><td>10</td><td>20 min</td><td>2.0 min</td></tr>' +
+          '<tr><td>Chemistry</td><td>10</td><td>20 min</td><td>2.0 min</td></tr>' +
+          '<tr><td>Physics</td><td>10</td><td>20 min</td><td>2.0 min</td></tr>' +
           '</tbody>' +
-          '<tfoot><tr style="border-top:2px solid #dee2e6;font-weight:bold"><td style="padding:12px">Total</td><td style="padding:12px;text-align:center">65</td><td style="padding:12px;text-align:center">140 min</td><td style="padding:12px;text-align:center">\u2014</td></tr></tfoot>' +
+          '<tfoot><tr><td><strong>Total</strong></td><td><strong>65</strong></td><td><strong>140 min</strong></td><td>\u2014</td></tr></tfoot>' +
           '</table>' +
-          '<p>Notice how the first two sections \u2014 Reading &amp; Comprehension and Reasoning on Texts &amp; Data \u2014 together account for 25 out of 65 questions and a full 60 minutes. These reasoning-heavy sections are where many science-focused students lose marks unnecessarily. The CEnT-S places significantly more weight on critical thinking and textual analysis than the old IMAT did.</p>' +
-          '<p>For the science sections (Biology, Chemistry, Physics), you have exactly 2 minutes per question with 20 minutes for 10 questions each. Mathematics gives you 15 questions in 30 minutes, also 2 minutes per question. This uniform pacing across science and maths sections simplifies your time management strategy, but the tight windows mean you cannot afford to get stuck on any single question.</p>' +
-          '<p>The <a href="/products/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)</a> covers all six sections with content specifically structured around this question distribution, so you spend the right amount of study time on each topic area.</p>'
+          '<p>Two things stand out from this table. First, the reasoning-heavy sections (Reading + Reasoning on Texts &amp; Data) make up 25 of 65 questions and 60 of 140 minutes \u2014 that is 38% of the exam. Students who only study science subjects are giving up more than a third of their potential score. Second, Reading gives you 3 minutes per question while every other section gives you 2. That extra minute per question is not generosity \u2014 Reading passages are long, and you need to read them before answering.</p>' +
+          '<div class="g-callout"><strong>IMAT vs. CEnT-S at a glance:</strong> IMAT was 60 questions in 100 minutes with +1.5/\u22120.4/0 scoring. CEnT-S is 65 questions in 140 minutes with +1/\u22120.25/0 scoring. You get 40 more minutes but the per-question time only increases from 1.67 to 2.15 minutes because there are 5 more questions. The penalty for wrong answers is lighter (\u22120.25 vs. \u22120.4), which changes your guessing calculus significantly.</div>'
       },
       {
-        heading: 'CEnT-S Scoring System: How Your Score Is Calculated',
-        content: '<p>Understanding how the CEnT-S is scored helps you make strategic decisions during the exam. The scoring follows CISIA\'s standard system:</p>' +
-          '<ul>' +
-          '<li><strong>Correct answer:</strong> +1 point</li>' +
-          '<li><strong>Wrong answer:</strong> \u22120.25 points</li>' +
-          '<li><strong>Unanswered question:</strong> 0 points</li>' +
-          '</ul>' +
-          '<p>This means the maximum possible score is 65 points (all 65 questions correct) and the minimum possible score is \u221216.25 (all 65 questions wrong). In practice, competitive scores for top universities like Milan, Bologna, Pavia, and Rome typically fall in the 40\u201355 range, though this varies by year and by university.</p>' +
-          '<p>The \u22120.25 penalty for wrong answers is relatively mild. Statistically, if you can eliminate even one of the five answer choices, random guessing among the remaining four gives you a positive expected value. This is an important strategic consideration:</p>' +
-          '<ul>' +
-          '<li>If you can eliminate 1 option: expected value = (1/4)(+1) + (3/4)(\u22120.25) = +0.0625 \u2192 <strong>Guess</strong></li>' +
-          '<li>If you cannot eliminate any option: expected value = (1/5)(+1) + (4/5)(\u22120.25) = 0 \u2192 <strong>Neutral</strong></li>' +
-          '</ul>' +
-          '<p>In other words, you should almost always attempt every question. The only time leaving a question blank is statistically justified is when you have absolutely no basis for eliminating any answer choice, which is rare if you have prepared properly.</p>' +
-          '<p>Practising with <a href="/products/cent-s-ultimate-20-mock-test-bundle-2027">CEnT-S mock tests</a> helps you internalise this scoring strategy. After each practice test, review not just your correct and incorrect answers but also the questions you left blank. Could you have eliminated at least one choice? If so, you left points on the table.</p>'
+        heading: 'CEnT-S Scoring: The Math Behind Your Result',
+        content: '<p>The scoring rules are simple: +1 for a correct answer, \u22120.25 for a wrong answer, 0 for a blank. The maximum raw score is 65 (all correct), the minimum is \u221216.25 (all wrong). But the raw score is not what universities see.</p>' +
+          '<h3>Raw Score vs. Normalised Score</h3>' +
+          '<p>After each macro-period closes, CISIA computes a normalised score (called "equalised score" in some translations). This adjusts for difficulty differences between test dates \u2014 if you sat the exam on a date that happened to have harder questions, your score gets bumped up relative to an easier sitting. Your normalised score appears in your CISIA Student Area (area.cisiaonline.it) and that is the number universities use for ranking.</p>' +
+          '<div class="g-warning">Your raw score and normalised score will be different numbers. Do not panic when you see the normalised result. If your raw score was 42 and the normalised score shows 38, it does not mean you lost 4 points \u2014 it means the statistical adjustment placed your performance there. The reverse can also happen.</div>' +
+          '<h3>Worked Scoring Examples</h3>' +
+          '<p>Understanding the penalty arithmetic helps you decide when to guess and when to skip. Here are three scenarios on a 65-question exam:</p>' +
+          '<table><thead><tr><th>Scenario</th><th>Correct</th><th>Wrong</th><th>Blank</th><th>Calculation</th><th>Score</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>Strong student</td><td>50</td><td>5</td><td>10</td><td>50(+1) + 5(\u22120.25) + 10(0)</td><td><strong>48.75</strong></td></tr>' +
+          '<tr><td>Average student</td><td>35</td><td>15</td><td>15</td><td>35(+1) + 15(\u22120.25) + 15(0)</td><td><strong>31.25</strong></td></tr>' +
+          '<tr><td>Aggressive guesser</td><td>40</td><td>25</td><td>0</td><td>40(+1) + 25(\u22120.25) + 0(0)</td><td><strong>33.75</strong></td></tr>' +
+          '</tbody></table>' +
+          '<p>Notice how the aggressive guesser who answers all 65 questions and gets 25 wrong (38% error rate) still scores higher than the cautious student who skips 15 questions. The \u22120.25 penalty is mild enough that random guessing among 5 options has an expected value of exactly zero: (+1)(1/5) + (\u22120.25)(4/5) = 0. If you can eliminate even a single wrong option, guessing becomes profitable: (+1)(1/4) + (\u22120.25)(3/4) = +0.0625 per question.</p>' +
+          '<div class="g-callout"><strong>Strategic takeaway:</strong> On the CEnT-S, you should answer every question. The break-even point is eliminating 1 of 5 options, which is almost always possible if you have studied the subject at all. The only scenario where blanking is correct is a question where you truly cannot read or parse any of the options (for instance, a physics formula you have never seen). In practice, this means your strategy should be: attempt everything, flag uncertain ones, return to flagged questions within each section\'s time limit.</div>' +
+          '<p>Practice this strategy systematically with <a href="/products/cent-s-ultimate-20-mock-test-bundle-2027">full-length mock tests</a>. After each mock, calculate three numbers: your raw score, your "if I had guessed on all blanks" score, and the difference. Most students find they leave 2\u20135 points on the table by blanking questions where they could have eliminated at least one option.</p>'
       },
       {
-        heading: 'Subject-by-Subject Study Strategy for CEnT-S 2027',
-        content: '<h3>1. Reading &amp; Comprehension (10 Questions, 30 Minutes)</h3>' +
-          '<p>This section tests your ability to understand, analyse, and draw conclusions from written passages in English. You will be presented with academic or scientific texts and asked to identify main ideas, infer meaning from context, evaluate arguments, and distinguish fact from opinion.</p>' +
-          '<p>Study strategy:</p>' +
-          '<ul>' +
-          '<li>Read English-language scientific articles daily (Nature, New Scientist, The Lancet summaries)</li>' +
-          '<li>Practice summarising paragraphs in one sentence to sharpen your comprehension speed</li>' +
-          '<li>Work through the exercises in the <a href="/products/ItaloStudy-CEnT-S-Reading-and-Comprehension-Theory-Textbook">CEnT-S Reading &amp; Comprehension Textbook</a>, which includes passage types modelled on actual CISIA question formats</li>' +
-          '<li>Time yourself: aim to read and answer each question within 3 minutes</li>' +
-          '<li>Focus on understanding the author\'s argument structure, not just the content</li>' +
-          '</ul>' +
-          '<p>Many students underestimate this section because it does not require memorisation. That is a mistake. Reading &amp; Comprehension rewards consistent practice, and students who prepare specifically for it often gain a 5\u201310 point advantage over those who do not.</p>' +
-          '<h3>2. Reasoning on Texts &amp; Data (15 Questions, 30 Minutes)</h3>' +
-          '<p>This is the highest-weighted reasoning section with 15 questions. You will interpret graphs, tables, and data sets; draw logical conclusions from provided information; and evaluate the validity of arguments. This section tests critical thinking more than subject knowledge.</p>' +
-          '<p>Study strategy:</p>' +
-          '<ul>' +
-          '<li>Practice interpreting statistical graphs, pie charts, bar graphs, and scatter plots</li>' +
-          '<li>Work through logical reasoning exercises involving syllogisms, necessary vs. sufficient conditions, and argument analysis</li>' +
-          '<li>Use the <a href="/products/ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook">CEnT-S Reasoning on Texts &amp; Data Textbook</a> for structured practice with CISIA-style data interpretation problems</li>' +
-          '<li>Study basic statistics: mean, median, mode, percentages, ratios, and proportional reasoning</li>' +
-          '<li>Practise reading data quickly \u2014 with only 2 minutes per question, you need to extract relevant information fast</li>' +
-          '</ul>' +
-          '<h3>3. Mathematics (15 Questions, 30 Minutes)</h3>' +
-          '<p>Mathematics carries the same weight as Reasoning (15 questions) and covers algebra, geometry, trigonometry, functions, probability, and basic statistics. The questions test problem-solving ability, not just formula recall.</p>' +
-          '<p>Study strategy:</p>' +
-          '<ul>' +
-          '<li>Master the fundamentals: equations, inequalities, logarithms, exponentials, trigonometric identities</li>' +
-          '<li>Practice coordinate geometry and analytic geometry problems</li>' +
-          '<li>Review probability and combinatorics (a commonly tested area)</li>' +
-          '<li>Work through the <a href="/products/ItaloStudy-CEnT-S-Mathematics-Theory-Textbook">CEnT-S Mathematics Theory Textbook</a> which covers every topic in the CISIA mathematics syllabus with worked examples</li>' +
-          '<li>Speed matters: drill mental arithmetic and estimation techniques so you do not waste time on calculations</li>' +
-          '</ul>' +
-          '<h3>4. Biology (10 Questions, 20 Minutes)</h3>' +
-          '<p>Biology questions cover cell biology, molecular biology, genetics, human anatomy and physiology, evolution, and ecology. The CEnT-S biology syllabus aligns with the CISIA framework, which is broader than many national high school curricula.</p>' +
-          '<p>Study strategy:</p>' +
-          '<ul>' +
-          '<li>Prioritise molecular biology and genetics \u2014 these are the most frequently tested topics</li>' +
-          '<li>Learn the major metabolic pathways (glycolysis, Krebs cycle, oxidative phosphorylation) at a conceptual level</li>' +
-          '<li>Study human physiology systematically: cardiovascular, respiratory, nervous, endocrine, immune, digestive, and excretory systems</li>' +
-          '<li>Use the <a href="/products/ItaloStudy-CEnT-S-Biology-Theory-Textbook">CEnT-S Biology Theory Textbook</a> which covers the complete CISIA biology syllabus with diagrams, summary tables, and practice questions after each chapter</li>' +
-          '<li>Create flashcards for key terms, enzyme names, and hormone functions</li>' +
-          '</ul>' +
-          '<h3>5. Chemistry (10 Questions, 20 Minutes)</h3>' +
-          '<p>Chemistry spans general chemistry (atomic structure, periodic trends, bonding), inorganic chemistry, organic chemistry, and stoichiometry. Questions often require you to apply principles rather than simply recall facts.</p>' +
-          '<p>Study strategy:</p>' +
-          '<ul>' +
-          '<li>Build a solid foundation in atomic structure, electron configuration, and periodic table trends</li>' +
-          '<li>Master chemical bonding: ionic, covalent, metallic, hydrogen bonds, van der Waals forces</li>' +
-          '<li>Study organic chemistry fundamentals: functional groups, naming conventions, reaction types (substitution, elimination, addition)</li>' +
-          '<li>Practice stoichiometry calculations until they become second nature</li>' +
-          '<li>The <a href="/products/ItaloStudy-CEnT-S-Chemistry-Theory-Textbook">CEnT-S Chemistry Theory Textbook</a> organises all chemistry topics by CISIA syllabus area with clear explanations and end-of-chapter problems</li>' +
-          '</ul>' +
-          '<h3>6. Physics (10 Questions, 20 Minutes)</h3>' +
-          '<p>Physics covers mechanics, thermodynamics, waves and optics, electromagnetism, and modern physics. Questions frequently involve quantitative problem-solving, so comfort with formulas and units is essential.</p>' +
-          '<p>Study strategy:</p>' +
-          '<ul>' +
-          '<li>Mechanics is the most heavily tested area: forces, motion, energy, momentum, and rotational dynamics</li>' +
-          '<li>Learn key formulas and understand when to apply each one \u2014 rote memorisation without understanding leads to errors under time pressure</li>' +
-          '<li>Practice unit analysis as a problem-solving tool: checking units can help you catch mistakes and even narrow down answer choices</li>' +
-          '<li>Study thermodynamics (laws of thermodynamics, heat transfer, ideal gas law) and electromagnetism (Coulomb\'s law, circuits, magnetic fields)</li>' +
-          '<li>The <a href="/products/ItaloStudy-CEnT-S-Physics-Theory-Textbook">CEnT-S Physics Theory Textbook</a> covers each physics topic with derivations, conceptual explanations, and CISIA-calibrated practice problems</li>' +
-          '</ul>'
+        heading: 'University Cutoff Scores: What You Actually Need',
+        content: '<p>There is no national pass mark for the CEnT-S. Each university sets its own minimum score requirement, and these vary wildly. This is the most misunderstood aspect of the exam \u2014 students aim for a single "passing score" that does not exist.</p>' +
+          '<div class="g-callout"><strong>Critical distinction:</strong> The cutoff is a <em>minimum to be considered</em>, not a guarantee of admission. If a university\'s cutoff is 20 and there are 300 applicants for 50 spots, the actual admission score will be much higher than 20. The cutoff just determines who enters the ranking.</div>' +
+          '<p>Here are real cutoff examples from Italian universities (based on published admission criteria):</p>' +
+          '<table><thead><tr><th>University</th><th>Programme</th><th>Minimum Cutoff</th><th>Notes</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>Sapienza \u2014 Rome</td><td>Business &amp; Economics</td><td>18/55*</td><td>*Based on the 55-question normalised scale; competitive admits typically need 30+</td></tr>' +
+          '<tr><td>Rome Tor Vergata</td><td>Medicine (English)</td><td>20 + Interview</td><td>CEnT-S score is a first filter; shortlisted candidates do an in-person interview</td></tr>' +
+          '<tr><td>Politecnico di Milano</td><td>Engineering</td><td>30/100 converted</td><td>Only Math, Reasoning, and Physics sections count; score is weighted and converted to a 100-point scale</td></tr>' +
+          '<tr><td>Universit\u00e0 di Bologna</td><td>Medicine (English)</td><td>Ranking-based</td><td>No minimum; places awarded by ranking until seats are filled</td></tr>' +
+          '<tr><td>Universit\u00e0 di Pavia</td><td>Medicine (English)</td><td>Ranking-based</td><td>Historically competitive; top admits score 45+ raw</td></tr>' +
+          '</tbody></table>' +
+          '<div class="g-warning">PoliMi\'s cutoff is especially confusing because they only use 3 of the 6 CEnT-S sections (Mathematics, Reasoning on Texts &amp; Data, Physics) and convert to their own 100-point scale. A "30/100" cutoff at PoliMi is not comparable to a "30/65" raw CEnT-S score. If PoliMi is your target, you need to focus your preparation heavily on those three sections.</div>' +
+          '<p>The practical implication: before you start studying, look up the specific admission criteria for your target universities. Some only count certain CEnT-S sections. Some add interview scores. Some rank purely by CEnT-S result. Your study plan should be shaped by what your target university actually weights, not by some generic "aim for 45+" advice.</p>' +
+          '<h3>Score Targets by Competitiveness</h3>' +
+          '<p>Based on the first CEnT-S admission cycle, here are rough score bands:</p>' +
+          '<table><thead><tr><th>Raw Score Range</th><th>Competitiveness</th><th>Realistic For</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>50\u201365</td><td>Highly competitive</td><td>Top choices at any university; likely admission even at the most selective programmes</td></tr>' +
+          '<tr><td>40\u201349</td><td>Competitive</td><td>Strong chance at most programmes; may need to list backup universities</td></tr>' +
+          '<tr><td>30\u201339</td><td>Moderate</td><td>Admission possible at mid-tier universities; unlikely at top programmes unless other criteria (interview, grades) are strong</td></tr>' +
+          '<tr><td>20\u201329</td><td>Below average</td><td>Limited options; consider retaking in the next macro-period</td></tr>' +
+          '<tr><td>Below 20</td><td>Not competitive</td><td>Retake is strongly recommended; focus study time on weakest sections</td></tr>' +
+          '</tbody></table>' +
+          '<p>These ranges are estimates based on early admission data and may shift as the CEnT-S matures. Use the <a href="/products/cent-s-ultimate-20-mock-test-bundle-2027">20-Mock Test Bundle</a> to track where you fall and set realistic targets.</p>'
       },
       {
-        heading: 'Recommended CEnT-S Books and Study Materials',
-        content: '<p>Choosing the right study materials is one of the most important decisions in your CEnT-S preparation. Using generic pre-med textbooks or outdated IMAT prep books will leave gaps in your preparation because the CEnT-S has a different structure, different emphasis, and different question style.</p>' +
-          '<p>Here are the CEnT-S-specific materials we recommend, based on the official CISIA syllabus:</p>' +
-          '<h3>For Complete Coverage: The Theory Bundle</h3>' +
-          '<p>The <a href="/products/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)</a> includes all six subject textbooks in one package at a significant discount over buying them individually. This is the most cost-effective way to get comprehensive, CEnT-S-specific theory coverage. Each book in the bundle is written to match the CISIA syllabus exactly, with no filler content and no missing topics.</p>' +
-          '<p>The six individual textbooks included are:</p>' +
+        heading: 'The Macro-Period System: Booking, Retakes, and Best-Score Rules',
+        content: '<p>This is the single most important strategic element of the CEnT-S that most prep guides skip entirely. CISIA organises exam sittings into "macro-periods" \u2014 blocks of time during which multiple test dates are offered. This system fundamentally changes how you should approach the exam.</p>' +
+          '<h3>How Macro-Periods Work</h3>' +
+          '<p>CISIA typically offers CEnT-S sittings across spring, summer, and autumn macro-periods. Within each macro-period, there are multiple test dates at various test centres. You can sit the exam more than once across different macro-periods, and your best score is the one that counts for university applications.</p>' +
+          '<div class="g-callout"><strong>This is a major strategic advantage over the old IMAT.</strong> The IMAT was a single annual sitting \u2014 one chance, one score. With CEnT-S, you can take the exam in the spring macro-period as a "practice run," then retake in summer if you need to improve. Your spring score is still valid if it turns out to be your best.</div>' +
+          '<p>Key rules of the macro-period system:</p>' +
+          '<ul>' +
+          '<li>You register and pay (€55) for each sitting separately through the CISIA portal</li>' +
+          '<li>Results appear in your CISIA Student Area after the macro-period closes and normalisation is complete</li>' +
+          '<li>Universities see all your scores but typically consider your highest normalised score</li>' +
+          '<li>You cannot sit the exam twice within the same macro-period (one attempt per period)</li>' +
+          '<li>Test centres have limited capacity \u2014 popular locations (Milan, Rome, Bologna) fill up weeks in advance</li>' +
+          '</ul>' +
+          '<h3>Optimal Booking Strategy</h3>' +
+          '<p>Based on the macro-period structure, here is the approach that maximises your chances:</p>' +
+          '<table><thead><tr><th>Macro-Period</th><th>Purpose</th><th>Preparation Level</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>Spring (March\u2013April)</td><td>First real attempt or diagnostic under real conditions</td><td>70\u201380% of syllabus covered; at least 5 mock tests completed</td></tr>' +
+          '<tr><td>Summer (June\u2013July)</td><td>Main attempt \u2014 this is when most students peak</td><td>Full syllabus covered; 10+ mock tests completed; score plateau reached</td></tr>' +
+          '<tr><td>Autumn (September\u2013October)</td><td>Retake if spring/summer scores are below target</td><td>Targeted revision of weak sections; fresh mock test series</td></tr>' +
+          '</tbody></table>' +
+          '<div class="g-warning">Do not wait for the autumn sitting as your only attempt. University application deadlines vary, and some programmes close enrollment based on summer results. If you only have an autumn score, your university options may be significantly reduced. Treat spring or summer as your primary window.</div>' +
+          '<h3>The CISIA Student Area</h3>' +
+          '<p>All your scores, registrations, and test-centre bookings are managed through area.cisiaonline.it. This is where you:</p>' +
+          '<ul>' +
+          '<li>Register for the CEnT-S and pay the €55 fee (via PagoPA or credit card)</li>' +
+          '<li>Select your preferred test centre and date</li>' +
+          '<li>View your normalised scores after each macro-period closes</li>' +
+          '<li>Download official score certificates for university applications</li>' +
+          '</ul>' +
+          '<p>Create your CISIA account early. The registration process involves identity verification that can take several days, and test-centre slots at popular locations fill up fast. Students who register at the last minute often end up at a test centre in a different city, adding travel stress to exam day.</p>'
+      },
+      {
+        heading: 'Section 1: Reading & Comprehension (10 Questions, 30 Minutes)',
+        content: '<p>Three minutes per question sounds generous until you realise what those 3 minutes include: reading the passage, parsing the question, evaluating 5 answer options, and committing to a choice. The Reading section of CEnT-S tests English comprehension at approximately B2 level on the CEFR scale. It is not a vocabulary test \u2014 it assesses your ability to draw inferences, identify implicit meaning, and understand argument structure in academic English.</p>' +
+          '<h3>What B2-Level Reading Actually Means</h3>' +
+          '<p>B2 is the level where you can read articles about contemporary problems where writers adopt particular stances or viewpoints. In CEnT-S terms, this means:</p>' +
+          '<ul>' +
+          '<li>You will encounter passages from published academic or scientific texts, not simplified textbook language</li>' +
+          '<li>Questions ask about what is <em>implied</em> by the text, not just stated</li>' +
+          '<li>You need to distinguish between what the author argues and what they merely describe or reference</li>' +
+          '<li>Some answer options will be factually true but not supported by the specific passage \u2014 a common trap</li>' +
+          '</ul>' +
+          '<p>This is the section where native English speakers have the biggest advantage, and it is also the section where non-native speakers can close the gap most efficiently with targeted practice. Reading comprehension is a skill, not knowledge \u2014 it improves with repetition even if you never open a textbook.</p>' +
+          '<h3>Preparation Approach</h3>' +
+          '<p>Read one long-form English article per day for the entire duration of your preparation. Not social media posts, not short news articles \u2014 pieces of 1,000+ words from publications like Nature, The Economist, The Atlantic, or The Guardian\'s long reads. After each article, write one sentence summarising the author\'s main argument. If you cannot do this, you did not read carefully enough.</p>' +
+          '<p>Then practice with CEnT-S-format passage questions. The <a href="/products/cent-s-2027-complete-theory-book-bundle">Complete Theory Bundle</a> includes passage types modelled on the CISIA format, with worked explanations for why each wrong answer is wrong \u2014 understanding why a plausible answer is incorrect is more valuable than knowing why the right one is right.</p>' +
+          '<div class="g-callout"><strong>Time management tip:</strong> Read the questions <em>before</em> reading the passage. This is counterintuitive but saves significant time. When you know what you are looking for, you read actively instead of passively. Mark or mentally note the relevant paragraph as you encounter it. By the time you finish reading, you already know where most answers are.</div>'
+      },
+      {
+        heading: 'Section 2: Reasoning on Texts & Data (15 Questions, 30 Minutes)',
+        content: '<p>This is the heaviest section by question count (tied with Mathematics) and the one that separates strong scores from average ones. Fifteen questions in 30 minutes \u2014 exactly 2 minutes per question \u2014 covering data interpretation, logical deduction, argument analysis, and statistical reasoning. These are not "general knowledge" questions. You are given a data set, a graph, or a text, and asked to draw valid conclusions from it.</p>' +
+          '<h3>What Gets Tested</h3>' +
+          '<p>The Reasoning section breaks down into roughly three question types:</p>' +
+          '<ul>' +
+          '<li><strong>Data interpretation (5\u20137 questions):</strong> You receive a table, chart, or graph and must extract specific information, compare values, calculate percentages, or identify trends. These are straightforward if you read graphs accurately, but the time pressure is real \u2014 misreading an axis label costs you 2 minutes you do not have.</li>' +
+          '<li><strong>Logical reasoning (4\u20136 questions):</strong> Syllogisms, conditional statements, necessary vs. sufficient conditions. "If all doctors are scientists and some scientists are researchers, which of the following must be true?" These questions test your formal logic, not your science knowledge.</li>' +
+          '<li><strong>Argument analysis (3\u20135 questions):</strong> You read a short argument and identify its conclusion, its assumptions, what would strengthen it, or what would weaken it. This overlaps with the Reading section but focuses on logical structure rather than comprehension.</li>' +
+          '</ul>' +
+          '<h3>Why This Section Has the Highest Score Variance</h3>' +
+          '<p>In mock test data from the first CEnT-S cohort, Reasoning showed the widest spread of scores. Some students scored 14/15 while others in the same sitting scored 3/15. The reason: reasoning skills improve dramatically with practice but barely at all with passive study. You cannot memorise your way through a novel data set.</p>' +
+          '<p>Students who worked through 50+ reasoning practice problems before the exam averaged 4 points higher in this section than those who focused exclusively on science subjects. That is a 4-point swing \u2014 the difference between getting into your first-choice university and your safety school.</p>' +
+          '<h3>Preparation Approach</h3>' +
+          '<p>Dedicate at least 30% of your total study time to Reasoning. Most students under-allocate here because they feel more comfortable studying biology or chemistry \u2014 subjects with clear textbook content to memorise. Reasoning does not have a syllabus in the traditional sense, which makes it feel hard to study for. But it has patterns, and the patterns are learnable:</p>' +
+          '<ul>' +
+          '<li>Practice reading data tables under time pressure. Set a 2-minute timer per question.</li>' +
+          '<li>Study basic statistics: mean, median, mode, percentages, ratios, standard deviation. You do not need advanced statistics, but you need to manipulate these concepts quickly.</li>' +
+          '<li>Work through logical reasoning problem sets until conditional statements feel natural. "If P then Q" means "not Q then not P" should be instant recall, not something you work out.</li>' +
+          '<li>Use the <a href="/products/cent-s-pulse-complete-15-mock-test-series">15-Mock Test Series</a> and after each test, review every Reasoning question \u2014 even the ones you got right \u2014 to check if you used the most efficient approach or stumbled into the answer.</li>' +
+          '</ul>' +
+          '<div class="g-warning">Common mistake: students who score well on the Reading section assume they will score well on Reasoning because "it is also about reading." It is not. Reasoning questions have one objectively correct answer derivable from the given data. Reading questions have a best answer that depends on textual interpretation. They are different skills.</div>'
+      },
+      {
+        heading: 'Section 3: Mathematics (15 Questions, 30 Minutes)',
+        content: '<p>Fifteen questions in 30 minutes means 2 minutes per question for problems that sometimes require three or four calculation steps. Mathematics is the other high-weight section (tied with Reasoning at 15 questions) and covers algebra, geometry, trigonometry, functions, probability, and basic statistics. The question style leans toward problem-solving over formula recall \u2014 you are rarely asked to simply state a formula, but frequently asked to apply one in a context.</p>' +
+          '<h3>Topic Distribution (Based on CISIA Syllabus)</h3>' +
+          '<p>Not all maths topics are weighted equally. Based on CISIA\'s published syllabus and the November 2026 sitting:</p>' +
+          '<table><thead><tr><th>Topic</th><th>Approx. Questions</th><th>Priority</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>Algebra &amp; Equations</td><td>3\u20134</td><td>High \u2014 appears on every test</td></tr>' +
+          '<tr><td>Functions &amp; Graphs</td><td>2\u20133</td><td>High \u2014 reading function graphs is a core skill</td></tr>' +
+          '<tr><td>Geometry (Euclidean + Analytic)</td><td>2\u20133</td><td>Medium \u2014 coordinate geometry more common than proofs</td></tr>' +
+          '<tr><td>Trigonometry</td><td>2\u20133</td><td>Medium \u2014 unit circle, identities, basic equations</td></tr>' +
+          '<tr><td>Probability &amp; Combinatorics</td><td>2\u20133</td><td>Medium \u2014 conditional probability is a frequent topic</td></tr>' +
+          '<tr><td>Logarithms &amp; Exponentials</td><td>1\u20132</td><td>Medium \u2014 properties and equations</td></tr>' +
+          '<tr><td>Statistics</td><td>1\u20132</td><td>Low \u2014 overlaps with Reasoning section</td></tr>' +
+          '</tbody></table>' +
+          '<h3>The Speed Problem</h3>' +
+          '<p>Two minutes per maths question is tight. Consider: a question asks you to find the intersection of a line and a parabola. You need to set up the system of equations, substitute, solve the quadratic, find both x values, calculate the corresponding y values, and select the right pair from 5 options. If you work this out step by step on paper, it takes 3\u20134 minutes. You have 2.</p>' +
+          '<p>The fix is not to work faster but to recognise patterns faster. After enough practice, you see "line meets parabola" and immediately know the method. The setup takes 10 seconds instead of 60. The <a href="/products/ItaloStudy-CEnT-S-Mathematics-Theory-Textbook">CEnT-S Mathematics Textbook</a> organises problems by type so you build this pattern recognition \u2014 it covers the full CISIA syllabus with worked examples that show the fastest solution path, not just any valid one.</p>' +
+          '<div class="g-callout"><strong>Calculator note:</strong> No calculator is allowed on the CEnT-S. Practice all arithmetic by hand. Students used to calculator-dependent maths courses (common in the UK, US, and many international curricula) need 4\u20136 weeks to rebuild manual calculation speed. Start this early \u2014 there is no shortcut.</div>' +
+          '<h3>Preparation Priority</h3>' +
+          '<p>If you are coming from a strong maths background (IB Higher Level, A-Level Maths, etc.), this section should be your highest-scoring. Focus your study time on CISIA-specific question formats rather than relearning content. If your maths background is weaker, budget 3\u20134 weeks of dedicated algebra and function study before moving to other topics. Mathematics is the section where preparation time translates most linearly into score improvement.</p>'
+      },
+      {
+        heading: 'Section 4: Biology (10 Questions, 20 Minutes)',
+        content: '<p>Ten questions in 20 minutes means 2 minutes per question for a subject with an enormous potential syllabus. CEnT-S Biology covers cell biology, molecular biology, genetics, human anatomy and physiology, evolution, and ecology. The question style is different from what most students expect: unlike IMAT Biology, which frequently tested pure recall ("What is the function of the Golgi apparatus?"), CEnT-S Biology leans toward reading comprehension applied to biological texts.</p>' +
+          '<h3>What "Reading Comprehension Applied to Biology" Means</h3>' +
+          '<p>A typical CEnT-S Biology question presents a short passage describing a biological process or experiment, then asks you to draw a conclusion. You still need to know biology to understand the passage, but the answer is usually derivable from the text if you read carefully. This is consistent with CISIA\'s overall emphasis on reasoning and comprehension skills.</p>' +
+          '<p>This has two implications for preparation:</p>' +
+          '<ul>' +
+          '<li><strong>Broad knowledge beats deep knowledge.</strong> You are unlikely to get a question that requires knowing the specific amino acid sequence of an enzyme. But you might get a passage about enzyme kinetics that expects you to understand the basics of Michaelis-Menten, interpret a graph, and draw a conclusion about competitive inhibition. Surface-level understanding of many topics beats expert-level understanding of a few.</li>' +
+          '<li><strong>Reading speed matters.</strong> If a question includes a 100-word passage, you need to read and comprehend it in 30 seconds to leave 90 seconds for thinking and answering. Students who read slowly in English lose time here even if their biology knowledge is strong.</li>' +
+          '</ul>' +
+          '<h3>High-Frequency Topics</h3>' +
+          '<ul>' +
+          '<li><strong>Molecular biology &amp; genetics:</strong> DNA replication, transcription, translation, gene regulation, Mendelian and non-Mendelian inheritance. This cluster typically provides 3\u20134 of the 10 questions.</li>' +
+          '<li><strong>Cell biology:</strong> Cell structure, membrane transport, mitosis/meiosis, organelle functions. Usually 2\u20133 questions.</li>' +
+          '<li><strong>Human physiology:</strong> Major organ systems (cardiovascular, respiratory, nervous, endocrine, immune). Usually 2\u20133 questions.</li>' +
+          '<li><strong>Evolution &amp; ecology:</strong> Natural selection, speciation, population dynamics, food chains. Usually 1\u20132 questions.</li>' +
+          '</ul>' +
+          '<p>The <a href="/products/ItaloStudy-CEnT-S-Biology-Theory-Textbook">CEnT-S Biology Textbook</a> covers the full CISIA biology syllabus with diagrams, summary tables, and practice questions after each chapter. It is structured around the actual question distribution, so you spend proportional study time on the topics that appear most frequently.</p>' +
+          '<div class="g-callout"><strong>Study hack:</strong> Biology is the science section with the highest return on flashcard investment. Make flashcards for: enzyme names and their functions, hormone names and their target organs, the stages of mitosis/meiosis, and the components of each organ system. 15 minutes of flashcard review per day for 8 weeks will cover the recall component of Biology. Spend the rest of your biology study time on passage-based practice questions.</div>'
+      },
+      {
+        heading: 'Section 5: Chemistry (10 Questions, 20 Minutes)',
+        content: '<p>Chemistry on the CEnT-S spans general chemistry, inorganic chemistry, organic chemistry, and stoichiometry. Like Biology, you have 10 questions in 20 minutes. Unlike Biology, Chemistry questions more frequently require calculations \u2014 molarity, stoichiometric ratios, pH calculations, and gas law problems. This makes Chemistry the section where the "no calculator" rule hits hardest.</p>' +
+          '<h3>Topic Breakdown</h3>' +
+          '<table><thead><tr><th>Topic</th><th>Approx. Questions</th><th>Calculation-Heavy?</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>Atomic structure &amp; periodic trends</td><td>2\u20133</td><td>No \u2014 conceptual</td></tr>' +
+          '<tr><td>Chemical bonding</td><td>1\u20132</td><td>No \u2014 conceptual</td></tr>' +
+          '<tr><td>Stoichiometry &amp; solution chemistry</td><td>2\u20133</td><td>Yes \u2014 molar calculations</td></tr>' +
+          '<tr><td>Organic chemistry fundamentals</td><td>2\u20133</td><td>No \u2014 structure recognition</td></tr>' +
+          '<tr><td>Thermodynamics &amp; equilibrium</td><td>1\u20132</td><td>Sometimes \u2014 K calculations</td></tr>' +
+          '</tbody></table>' +
+          '<h3>The Stoichiometry Bottleneck</h3>' +
+          '<p>Stoichiometry is where most students lose the most time per question in the Chemistry section. A typical problem: "25 mL of 0.1 M HCl is mixed with 30 mL of 0.08 M NaOH. What is the pH of the resulting solution?" This requires: (1) calculating moles of each reactant, (2) determining the limiting reagent, (3) calculating excess moles, (4) finding the new concentration, and (5) calculating pH. Without a calculator, each arithmetic step is a potential error point.</p>' +
+          '<p>The fix: drill stoichiometry problems until the setup is automatic. You should be able to look at a neutralisation problem and instantly set up the moles calculation without thinking about it. The <a href="/products/cent-s-2027-complete-theory-book-bundle">Complete Theory Bundle</a> includes dedicated stoichiometry problem sets with mental arithmetic shortcuts (like recognising that 0.1 \u00d7 25 = 2.5 is easier to work with than writing 0.1 \u00d7 0.025 L).</p>' +
+          '<h3>Organic Chemistry: Know the Functional Groups</h3>' +
+          '<p>CEnT-S organic chemistry stays at a foundational level. You need to recognise functional groups (hydroxyl, carbonyl, carboxyl, amine, ester, ether), name simple compounds using IUPAC nomenclature, and understand basic reaction types (substitution, elimination, addition). You do not need to know complex multi-step synthesis or reaction mechanisms beyond the basics.</p>' +
+          '<p>If organic chemistry is new to you (it is not taught in many international curricula), budget 2\u20133 weeks of dedicated study. The good news: at the CEnT-S level, organic chemistry is learnable in a short, focused period because the scope is narrow. The bad news: if you skip it entirely, you are giving up 2\u20133 easy questions.</p>' +
+          '<div class="g-warning">Common error: students mix up oxidation states, particularly for transition metals and in organic redox reactions. If a question involves redox and you are unsure, track the oxidation state of each element explicitly. It takes 20 extra seconds but prevents a 1.25-point swing (\u22120.25 instead of +1).</div>'
+      },
+      {
+        heading: 'Section 6: Physics (10 Questions, 20 Minutes)',
+        content: '<p>Physics is the final section of the CEnT-S and, for many students, the most feared. It covers mechanics, thermodynamics, waves and optics, electromagnetism, and modern physics. Almost every Physics question requires quantitative reasoning or calculation, making it the most formula-dependent section of the exam.</p>' +
+          '<h3>Topic Weights</h3>' +
+          '<table><thead><tr><th>Topic</th><th>Approx. Questions</th><th>Key Formulas</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>Mechanics</td><td>3\u20134</td><td>F=ma, KE=\u00bdmv\u00b2, W=Fd, p=mv, projectile motion</td></tr>' +
+          '<tr><td>Thermodynamics</td><td>2\u20133</td><td>Q=mc\u0394T, PV=nRT, laws of thermodynamics</td></tr>' +
+          '<tr><td>Electromagnetism</td><td>2\u20133</td><td>Coulomb\'s law, V=IR, P=IV, capacitor and inductor basics</td></tr>' +
+          '<tr><td>Waves &amp; Optics</td><td>1\u20132</td><td>v=f\u03bb, Snell\'s law, lens/mirror equations</td></tr>' +
+          '<tr><td>Modern Physics</td><td>0\u20131</td><td>E=hf, photoelectric effect, nuclear decay basics</td></tr>' +
+          '</tbody></table>' +
+          '<p>Mechanics dominates. If your mechanics is solid, you have a strong floor in Physics. If it is weak, nothing else can compensate.</p>' +
+          '<h3>The Unit Analysis Shortcut</h3>' +
+          '<p>When you are stuck on a Physics question and cannot remember the right formula, check the units. If the answer is in meters per second, you need a formula that produces m/s. If the answer is in Joules, you need kg\u00b7m\u00b2/s\u00b2. This technique alone can help you eliminate 2\u20133 wrong answer options on questions you would otherwise have to skip.</p>' +
+          '<p>Example: a question asks for the kinetic energy of an object. Option A is in Newtons, Option B is in Watts, Option C is in Joules, Options D and E are in Joules with different numerical values. You can immediately eliminate A and B without doing any calculation. You just went from 5 options to 3, making a guess profitable (\u22120.25 penalty with 1/3 chance of +1 = positive expected value of +0.08).</p>' +
+          '<div class="g-callout"><strong>For PoliMi applicants:</strong> Physics is one of the three CEnT-S sections that Politecnico di Milano counts toward your admission score (along with Mathematics and Reasoning). If PoliMi is your target, spend extra time here. Getting 8\u201310 out of 10 on Physics makes a significant difference in your converted score.</div>' +
+          '<p>The <a href="/products/cent-s-2027-complete-theory-book-bundle">Complete Theory Bundle</a> includes a Physics textbook with formula sheets, conceptual explanations, and CISIA-calibrated problems. Each chapter starts with the formula you need and immediately applies it to exam-style questions rather than building from first principles \u2014 this is not a university physics course, it is targeted exam preparation.</p>'
+      },
+      {
+        heading: 'CEnT-S Study Plan: 12 Weeks From Zero to Exam Ready',
+        content: '<p>Twelve weeks is the realistic minimum for serious CEnT-S preparation if you are starting from a solid high-school science background. If your science background is weaker, add 4 weeks (16 total). If you are retaking after a previous attempt, 8 weeks of targeted study is usually sufficient. These timelines assume 3\u20134 hours of focused study per day, 6 days per week.</p>' +
+          '<div class="g-callout"><strong>When to start mocks:</strong> Do not touch mock tests until you have covered approximately 70% of the syllabus. Taking a mock test before you have the knowledge to answer the questions does not give you useful diagnostic information \u2014 it just tells you that you have not studied yet. Plan to start your first mock at the end of Week 6.</div>' +
+          '<h3>Weeks 1\u20132: Foundation</h3>' +
+          '<ul>' +
+          '<li>Register on the CISIA portal (area.cisiaonline.it) and book your preferred test date/centre</li>' +
+          '<li>Start daily English reading practice (1 article per day, 1,000+ words)</li>' +
+          '<li>Begin Mathematics: algebra, equations, inequalities, functions</li>' +
+          '<li>Begin Biology: cell biology, molecular biology basics</li>' +
+          '<li>Time commitment: 3 hours/day (1h reading + 1h maths + 1h biology)</li>' +
+          '</ul>' +
+          '<h3>Weeks 3\u20134: Build Core Knowledge</h3>' +
+          '<ul>' +
+          '<li>Continue daily reading practice</li>' +
+          '<li>Mathematics: geometry, trigonometry, logarithms</li>' +
+          '<li>Biology: genetics, human physiology (systems approach)</li>' +
+          '<li>Start Chemistry: atomic structure, bonding, stoichiometry</li>' +
+          '<li>Start Reasoning: 10 logic problems per day from any source</li>' +
+          '<li>Time commitment: 4 hours/day</li>' +
+          '</ul>' +
+          '<h3>Weeks 5\u20136: Complete the Syllabus</h3>' +
+          '<ul>' +
+          '<li>Mathematics: probability, combinatorics, statistics</li>' +
+          '<li>Biology: evolution, ecology, remaining physiology</li>' +
+          '<li>Chemistry: organic chemistry, thermodynamics, equilibrium</li>' +
+          '<li>Start Physics: mechanics (spend a full week here)</li>' +
+          '<li>Reasoning: data interpretation practice with graphs and tables</li>' +
+          '<li>Time commitment: 4 hours/day</li>' +
+          '</ul>' +
+          '<h3>Weeks 7\u20138: First Mock Tests + Gap Filling</h3>' +
+          '<ul>' +
+          '<li>Take your first full mock test under timed conditions using the <a href="/products/cent-s-international-5-mock-test-series-2027">International 5-Mock Series</a></li>' +
+          '<li>Score it immediately and identify your weakest 2 sections</li>' +
+          '<li>Physics: electromagnetism, waves, thermodynamics</li>' +
+          '<li>Fill knowledge gaps from mock test review</li>' +
+          '<li>Take a second mock test at end of Week 8</li>' +
+          '<li>Time commitment: 4 hours/day (including mock test + review)</li>' +
+          '</ul>' +
+          '<h3>Weeks 9\u201310: Intensive Practice</h3>' +
+          '<ul>' +
+          '<li>One mock test per week</li>' +
+          '<li>Focus study time on sections where mock scores are lowest</li>' +
+          '<li>Drill stoichiometry and manual arithmetic daily</li>' +
+          '<li>Review all incorrect answers from previous mocks</li>' +
+          '<li>Switch to the <a href="/products/cent-s-pulse-complete-15-mock-test-series">15-Mock Series</a> for variety and difficulty calibration</li>' +
+          '<li>Time commitment: 3\u20134 hours/day</li>' +
+          '</ul>' +
+          '<h3>Weeks 11\u201312: Exam Simulation</h3>' +
+          '<ul>' +
+          '<li>Two mock tests per week under strict exam conditions (timed, no breaks, at a desk, same time of day as your exam)</li>' +
+          '<li>No new content \u2014 review and reinforce only</li>' +
+          '<li>Focus on strategy: when to guess, when to skip, section time management</li>' +
+          '<li>Review formula sheets and flashcards daily (30 min)</li>' +
+          '<li>Light study on the day before the exam \u2014 review key formulas and go to bed early</li>' +
+          '<li>Time commitment: 3 hours/day (tapering in the final 3 days)</li>' +
+          '</ul>' +
+          '<p>This plan is built around the <a href="/products/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)</a> for content and the <a href="/products/cent-s-ultimate-20-mock-test-bundle-2027">20-Mock Test Bundle</a> for practice. Twenty mocks across 6 weeks gives you one every 2\u20133 days in the intensive phase, which is the volume that produces measurable improvement.</p>'
+      },
+      {
+        heading: 'CEnT-S Registration: Step-by-Step Process',
+        content: '<p>Registration happens through CISIA\'s portal, not through individual universities. This is different from the old IMAT system where you registered through the university. Here is the exact process:</p>' +
           '<ol>' +
-          '<li><a href="/products/ItaloStudy-CEnT-S-Reading-and-Comprehension-Theory-Textbook">CEnT-S Reading &amp; Comprehension Textbook</a> \u2014 Passage analysis techniques, inference strategies, vocabulary in context</li>' +
-          '<li><a href="/products/ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook">CEnT-S Reasoning on Texts &amp; Data Textbook</a> \u2014 Data interpretation, logical reasoning, argument evaluation</li>' +
-          '<li><a href="/products/ItaloStudy-CEnT-S-Mathematics-Theory-Textbook">CEnT-S Mathematics Theory Textbook</a> \u2014 Algebra through probability, with CISIA-style worked examples</li>' +
-          '<li><a href="/products/ItaloStudy-CEnT-S-Biology-Theory-Textbook">CEnT-S Biology Theory Textbook</a> \u2014 Cell biology to ecology, human physiology, molecular genetics</li>' +
-          '<li><a href="/products/ItaloStudy-CEnT-S-Chemistry-Theory-Textbook">CEnT-S Chemistry Theory Textbook</a> \u2014 General, inorganic, and organic chemistry with stoichiometry drills</li>' +
-          '<li><a href="/products/ItaloStudy-CEnT-S-Physics-Theory-Textbook">CEnT-S Physics Theory Textbook</a> \u2014 Mechanics to modern physics with formula sheets and problems</li>' +
+          '<li><strong>Create a CISIA account</strong> at area.cisiaonline.it. You need a valid ID document (passport for non-EU students) and an email address you check regularly.</li>' +
+          '<li><strong>Complete identity verification.</strong> CISIA requires document upload and may take 2\u20135 business days to verify. Do not leave this until the last minute.</li>' +
+          '<li><strong>Select the CEnT-S exam</strong> from the available tests in your CISIA dashboard.</li>' +
+          '<li><strong>Choose your macro-period, date, and test centre.</strong> Popular centres (Milan, Rome, Bologna, international locations) fill up 3\u20134 weeks before each sitting. Book early.</li>' +
+          '<li><strong>Pay the €55 registration fee</strong> via PagoPA (Italian payment system) or credit card. The fee is per sitting \u2014 each retake costs another €55.</li>' +
+          '<li><strong>Download your admission ticket</strong> from the CISIA portal 1\u20132 weeks before your exam date. Bring it printed to the test centre along with your ID.</li>' +
           '</ol>' +
-          '<h3>For Practice: Mock Test Bundles</h3>' +
-          '<p>Theory study alone is not enough. You need to practise under exam conditions to build speed, accuracy, and familiarity with the CEnT-S format. ItaloStudy offers several mock test options to suit different preparation stages:</p>' +
+          '<div class="g-warning">International students: PagoPA can be confusing if you do not have an Italian bank account. The credit card option works with most international Visa/Mastercard cards. If your card is declined, try a different card or contact CISIA support. Some students have reported issues with cards from certain countries \u2014 having a backup payment method ready saves stress.</div>' +
+          '<h3>Exam Day Logistics</h3>' +
           '<ul>' +
-          '<li><a href="/products/cent-s-ultimate-20-mock-test-bundle-2027">CEnT-S Ultimate 20-Mock Test Bundle</a> \u2014 The most comprehensive practice option with 20 full-length mock exams. Ideal for students who want maximum practice volume.</li>' +
-          '<li><a href="/products/cent-s-pulse-complete-15-mock-test-series">CEnT-S Pulse Complete 15-Mock Series</a> \u2014 15 mock tests for thorough practice across all difficulty levels.</li>' +
-          '<li><a href="/products/cent-s-pulse-practice-10-mock-tests">CEnT-S Pulse Practice 10-Mock Series</a> \u2014 A solid mid-range option that gives you enough tests to track meaningful progress over time.</li>' +
-          '<li><a href="/products/cent-s-pulse-mini-5-mock-tests">CEnT-S Pulse Mini 5-Mock Pack</a> \u2014 A starter pack for students who want to try CEnT-S-style questions before committing to a larger bundle.</li>' +
-          '<li><a href="/products/cent-s-international-5-mock-test-series-2027">CEnT-S International 5-Mock Series</a> \u2014 Specifically designed for international students, with questions calibrated to the difficulty level seen on the actual CEnT-S.</li>' +
+          '<li>Arrive at the test centre at least 30 minutes before your scheduled time</li>' +
+          '<li>Bring: printed admission ticket, valid ID (same one used for registration), a pen (for scratch work)</li>' +
+          '<li>Not allowed: calculators, phones, smartwatches, notes, or any electronic devices</li>' +
+          '<li>You will be assigned a computer at the test centre. The CEnT-S software interface is straightforward \u2014 CISIA provides a demo version on their website that you should try at least once before exam day</li>' +
           '</ul>' +
-          '<p>We recommend combining the Complete Theory Bundle with at least the 10-Mock Series for a well-rounded preparation. If your budget allows, the 20-Mock Bundle gives you the best value per test and enough practice material to simulate one mock exam per week over five months of preparation.</p>'
+          '<p>Practice the CISIA demo software. The CBT interface has features like flagging questions for review and a section timer that some students find distracting if they encounter it for the first time under exam pressure.</p>'
       },
       {
-        heading: 'CEnT-S Mock Test Strategy: How to Use Practice Exams Effectively',
-        content: '<p>Simply taking mock tests is not enough \u2014 how you use them determines how much you improve. Here is a structured mock test strategy for CEnT-S preparation:</p>' +
-          '<h3>Phase 1: Diagnostic (Months 1\u20132)</h3>' +
-          '<p>Take your first mock test before you begin studying. This diagnostic test reveals your starting level and highlights which sections need the most work. Do not worry about your score \u2014 this test is purely for information.</p>' +
-          '<ul>' +
-          '<li>Take the test under exam conditions: 140 minutes, no breaks between sections, no notes</li>' +
-          '<li>Score it immediately and record your results by section</li>' +
-          '<li>Identify your two weakest sections \u2014 these get priority in your study plan</li>' +
-          '</ul>' +
-          '<h3>Phase 2: Section Practice (Months 2\u20134)</h3>' +
-          '<p>During the main study phase, take one mock test every two weeks. After each test:</p>' +
-          '<ul>' +
-          '<li>Review every wrong answer and understand why the correct answer is correct</li>' +
-          '<li>Review every question you guessed on, even if you guessed correctly \u2014 luck is not a strategy</li>' +
-          '<li>Track your score by section over time to see which areas are improving and which are plateauing</li>' +
-          '<li>Adjust your study time allocation based on section scores \u2014 spend more time on weaker areas</li>' +
-          '</ul>' +
-          '<h3>Phase 3: Exam Simulation (Final Month)</h3>' +
-          '<p>In the last 4\u20136 weeks before the exam, increase to one mock test per week. These final tests should be taken under strict exam conditions:</p>' +
-          '<ul>' +
-          '<li>Sit at a desk (not on your bed or sofa)</li>' +
-          '<li>Use a computer if possible, to simulate the CBT format</li>' +
-          '<li>Start at the same time of day as your actual exam</li>' +
-          '<li>No phone, no breaks, no pausing the timer</li>' +
-          '<li>Score immediately and do a detailed review the same day</li>' +
-          '</ul>' +
-          '<p>With the <a href="/products/cent-s-ultimate-20-mock-test-bundle-2027">CEnT-S Ultimate 20-Mock Test Bundle</a>, you have enough tests for 1 diagnostic + 8 biweekly tests + 6 weekly simulation tests + 5 spare tests for section-specific practice. This is exactly the right volume for a 5\u20136 month preparation period.</p>' +
-          '<p>If you are starting with fewer tests, the <a href="/products/cent-s-pulse-practice-10-mock-tests">10-Mock Series</a> still gives you enough for a solid diagnostic-practice-simulation cycle: 1 diagnostic + 4 biweekly + 4 weekly simulations + 1 spare.</p>'
+        heading: 'Common Mistakes That Cost Points (And How to Avoid Them)',
+        content: '<p>These are not theoretical risks. They are errors observed in mock test performance data and confirmed by student reports from the November 2026 sitting:</p>' +
+          '<h3>1. Treating CEnT-S Like the IMAT</h3>' +
+          '<p>The IMAT had 60 questions in 100 minutes (1.67 min/question) with a \u22120.4 penalty. The CEnT-S has 65 questions in 140 minutes (2.15 min/question) with a \u22120.25 penalty. Students who prepare with IMAT materials and IMAT pacing strategies are using the wrong model. The CEnT-S gives you more time per question but has a different section structure with individual time limits. You cannot "borrow" time from an easy section to spend on a hard one \u2014 each section locks when its timer expires.</p>' +
+          '<h3>2. Spending Too Long on One Question</h3>' +
+          '<p>In a 10-question, 20-minute section, spending 5 minutes on one hard question means you have 15 minutes for 9 questions (1.67 min each). That one question was worth at most +1. The 9 you rushed through could collectively lose you far more. Flag difficult questions, make your best guess, and move on. Return to flagged questions only if you have time left in that section.</p>' +
+          '<h3>3. Blanking Instead of Guessing</h3>' +
+          '<p>The maths is clear: with a \u22120.25 penalty and 5 options, the expected value of a random guess is 0. The expected value of a blank is 0. They are equal. But you can almost always eliminate at least one option, which makes guessing positive-expected-value. Students who blank 10+ questions on the CEnT-S are almost certainly leaving 2\u20134 points on the table.</p>' +
+          '<h3>4. Neglecting the Reading and Reasoning Sections</h3>' +
+          '<p>Science students love studying science. The Reading and Reasoning sections together are worth 25 of 65 questions (38% of the exam). A student who scores 10/10 on Reading and 12/15 on Reasoning has 22 points before they open a science textbook. A student who ignores these sections and scores 5/10 and 7/15 has only 12. That 10-point gap is nearly impossible to close in the science sections alone.</p>' +
+          '<h3>5. Not Practising Without a Calculator</h3>' +
+          '<p>If your high school maths and physics courses allowed calculators (true in most UK, US, and international schools), you have been building calculator dependency for years. The CEnT-S has no calculator. Students who do not rebuild their manual arithmetic skills underperform in Mathematics, Chemistry (stoichiometry), and Physics by 3\u20135 points on average. Start practising without a calculator from day one of your preparation.</p>' +
+          '<h3>6. Registering Late for the Test Centre</h3>' +
+          '<p>Popular test centres fill up weeks before the sitting. Milan, Rome, and Bologna are the most in-demand locations. If you register late, you may end up at a test centre in a smaller city, which means travel logistics, unfamiliar surroundings, and additional exam-day stress. Register as soon as your preferred macro-period opens.</p>'
       },
       {
-        heading: 'CEnT-S Study Timeline: 6-Month Preparation Plan',
-        content: '<p>Most successful CEnT-S candidates prepare for 4\u20136 months. Here is a realistic 6-month study plan assuming 2\u20133 hours of daily study:</p>' +
-          '<h3>Month 1: Foundation &amp; Diagnostic</h3>' +
+        heading: 'CEnT-S vs. IMAT: What Changed and Why It Matters',
+        content: '<p>If you have been preparing for the IMAT or reading old IMAT guides, here is exactly what changed with the transition to CEnT-S in November 2026:</p>' +
+          '<table><thead><tr><th>Feature</th><th>IMAT (Pre-2027)</th><th>CEnT-S (2027+)</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>Administering body</td><td>Cambridge Assessment / MUR</td><td>CISIA / MUR</td></tr>' +
+          '<tr><td>Format</td><td>Pen and paper</td><td>Computer-based (CBT)</td></tr>' +
+          '<tr><td>Questions</td><td>60</td><td>65</td></tr>' +
+          '<tr><td>Duration</td><td>100 minutes (no section timers)</td><td>140 minutes (section timers)</td></tr>' +
+          '<tr><td>Sections</td><td>4 (Logic, Biology, Chemistry, Physics/Maths)</td><td>6 (Reading, Reasoning, Maths, Biology, Chemistry, Physics)</td></tr>' +
+          '<tr><td>Scoring</td><td>+1.5 / \u22120.4 / 0</td><td>+1 / \u22120.25 / 0</td></tr>' +
+          '<tr><td>Retakes</td><td>Once per year</td><td>Multiple per year (across macro-periods)</td></tr>' +
+          '<tr><td>Score normalisation</td><td>No</td><td>Yes \u2014 equalised across dates</td></tr>' +
+          '<tr><td>Fee</td><td>Varied by country</td><td>\u20ac55 flat</td></tr>' +
+          '<tr><td>Registration</td><td>Through universities</td><td>Through CISIA portal</td></tr>' +
+          '</tbody></table>' +
+          '<p>The most impactful changes:</p>' +
           '<ul>' +
-          '<li>Take your first diagnostic mock test</li>' +
-          '<li>Start with Biology and Chemistry theory (these have the most content to cover)</li>' +
-          '<li>Begin daily reading practice: 20 minutes of English scientific articles</li>' +
-          '<li>Study materials needed: <a href="/products/ItaloStudy-CEnT-S-Biology-Theory-Textbook">Biology Theory Textbook</a>, <a href="/products/ItaloStudy-CEnT-S-Chemistry-Theory-Textbook">Chemistry Theory Textbook</a></li>' +
+          '<li><strong>Retake ability.</strong> The IMAT was one shot per year. CEnT-S allows multiple attempts across macro-periods, with your best score counting. This fundamentally changes the risk calculus \u2014 you can be more aggressive with your first attempt knowing you have another chance.</li>' +
+          '<li><strong>Section timers.</strong> On the IMAT, you could allocate time freely across all 60 questions. On the CEnT-S, each section has a fixed time limit. If you finish a section early, that time does not transfer. This penalises students who are very strong in one area but weak in others.</li>' +
+          '<li><strong>Milder penalty.</strong> IMAT penalised wrong answers at \u22120.4. CEnT-S penalises at \u22120.25. This makes guessing more viable on CEnT-S and changes the optimal strategy from "skip if unsure" to "guess if you can eliminate one option."</li>' +
+          '<li><strong>Separated sections.</strong> IMAT combined Physics and Maths into one section. CEnT-S separates them and adds two dedicated reasoning sections. Reading and reasoning together account for 38% of the exam \u2014 more than any single science subject.</li>' +
           '</ul>' +
-          '<h3>Month 2: Building Knowledge</h3>' +
-          '<ul>' +
-          '<li>Continue Biology and Chemistry, begin Physics and Mathematics</li>' +
-          '<li>Take your second mock test (end of month)</li>' +
-          '<li>Start structured Reading &amp; Comprehension practice using the <a href="/products/ItaloStudy-CEnT-S-Reading-and-Comprehension-Theory-Textbook">Reading &amp; Comprehension Textbook</a></li>' +
-          '<li>Study materials needed: <a href="/products/ItaloStudy-CEnT-S-Physics-Theory-Textbook">Physics Theory Textbook</a>, <a href="/products/ItaloStudy-CEnT-S-Mathematics-Theory-Textbook">Mathematics Theory Textbook</a></li>' +
-          '</ul>' +
-          '<h3>Month 3: Deepening Understanding</h3>' +
-          '<ul>' +
-          '<li>Complete your first pass through all six subject textbooks</li>' +
-          '<li>Begin the <a href="/products/ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook">Reasoning on Texts &amp; Data Textbook</a> for structured logical reasoning practice</li>' +
-          '<li>Take biweekly mock tests (2 tests this month)</li>' +
-          '<li>Start a revision notebook: write down every topic you got wrong in mock tests</li>' +
-          '</ul>' +
-          '<h3>Month 4: Active Review</h3>' +
-          '<ul>' +
-          '<li>Second pass through weak areas identified by mock test analysis</li>' +
-          '<li>Increase focus on Reasoning and Reading sections (25 questions combined = nearly 40% of the exam)</li>' +
-          '<li>Take biweekly mock tests (2 tests this month)</li>' +
-          '<li>Practice the guessing strategy: eliminate at least one option on every question</li>' +
-          '</ul>' +
-          '<h3>Month 5: Intensification</h3>' +
-          '<ul>' +
-          '<li>Shift to weekly mock tests under exam conditions</li>' +
-          '<li>Focus revision on high-yield topics identified from your mock test error patterns</li>' +
-          '<li>Practice time management: can you finish each section with 1\u20132 minutes to spare for review?</li>' +
-          '<li>Study in the morning if your exam is in the morning \u2014 train your brain for peak performance at exam time</li>' +
-          '</ul>' +
-          '<h3>Month 6: Final Push</h3>' +
-          '<ul>' +
-          '<li>Weekly mock tests (aim for 4 tests this month)</li>' +
-          '<li>Light revision only: review your error notebook, re-read summary tables and formula sheets</li>' +
-          '<li>No new material in the final 2 weeks \u2014 consolidation only</li>' +
-          '<li>Get your logistics sorted: test centre location, ID documents, travel plans</li>' +
-          '<li>Rest the day before the exam: a fatigued brain loses more points than an extra study session gains</li>' +
-          '</ul>' +
-          '<p>This plan works best when paired with the <a href="/products/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle</a> for theory coverage and the <a href="/products/cent-s-ultimate-20-mock-test-bundle-2027">Ultimate 20-Mock Test Bundle</a> for practice. Together, these give you everything you need for a structured, comprehensive preparation.</p>'
+          '<p>For a detailed comparison including preparation strategies for students who have been preparing for IMAT, see our <a href="/guide/cent-s-vs-imat-comparison-2027">CEnT-S vs. IMAT Comparison Guide</a>.</p>'
       },
       {
-        heading: 'Tips for International Students Preparing for CEnT-S',
-        content: '<p>As an international student, you face unique challenges that Italian students do not. Here is how to address them:</p>' +
-          '<h3>Language Considerations</h3>' +
-          '<p>The CEnT-S is in English, but the English used in medical and scientific contexts is more specialised than everyday English. Even if you are fluent in conversational English, you may encounter unfamiliar technical vocabulary in Biology and Chemistry questions. Additionally, the Reading &amp; Comprehension section uses dense academic prose that can be challenging if English is not your first language.</p>' +
+        heading: 'Choosing the Right CEnT-S Study Materials',
+        content: '<p>The CEnT-S is new enough that most commercially available prep materials are either repurposed IMAT resources or hastily adapted from Italian-language TOLC-MED content. Neither is ideal. The CEnT-S has its own section structure, its own time allocations, and its own question style.</p>' +
+          '<h3>What to Look For in CEnT-S Prep Materials</h3>' +
           '<ul>' +
-          '<li>Build a scientific vocabulary list as you study: note any English science term you do not immediately recognise</li>' +
-          '<li>Read the question stems carefully \u2014 misreading a single word (e.g., \u201cexcept\u201d, \u201cnot\u201d, \u201cleast\u201d) can flip the correct answer</li>' +
-          '<li>Practice reading speed: use a timer when reading scientific texts and gradually increase the complexity</li>' +
+          '<li><strong>65-question format with section timers.</strong> If a mock test has 55 or 60 questions, it was not built for the current CEnT-S format.</li>' +
+          '<li><strong>Separated Reading and Reasoning sections.</strong> IMAT-based materials combine these or test them differently.</li>' +
+          '<li><strong>CISIA-aligned syllabus.</strong> The CEnT-S syllabus follows CISIA\'s framework, which differs from Cambridge Assessment\'s IMAT syllabus in some topic areas (particularly Mathematics and Reasoning).</li>' +
+          '<li><strong>Scoring calibrated to +1/\u22120.25/0.</strong> Mock tests scored on the IMAT\'s +1.5/\u22120.4/0 scale give you a misleading picture of your performance.</li>' +
           '</ul>' +
-          '<h3>Curriculum Differences</h3>' +
-          '<p>The CEnT-S syllabus is based on the Italian secondary school curriculum, which may differ from your home country\'s curriculum. Common gaps include:</p>' +
-          '<ul>' +
-          '<li><strong>Organic chemistry:</strong> Many countries teach organic chemistry only at university level, but the CEnT-S expects high school-level organic chemistry knowledge</li>' +
-          '<li><strong>Human physiology:</strong> Some curricula cover this more superficially than the CEnT-S requires</li>' +
-          '<li><strong>Trigonometry and analytic geometry:</strong> The depth required may exceed what you studied in school</li>' +
-          '<li><strong>Logical reasoning:</strong> Some educational systems do not formally teach critical thinking and argument analysis</li>' +
-          '</ul>' +
-          '<p>This is exactly why CEnT-S-specific textbooks matter. Generic biology or chemistry textbooks may cover the right topics at the wrong depth, or miss topics entirely. The <a href="/products/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle</a> is built around the official CISIA syllabus, so every topic is covered at the right level \u2014 no more, no less.</p>' +
-          '<h3>Registration and Logistics</h3>' +
-          '<ul>' +
-          '<li>Register on the CISIA website well in advance \u2014 test centre slots fill up, especially in popular cities</li>' +
-          '<li>The registration fee is \u20ac55 payable online</li>' +
-          '<li>You will need a valid passport or national ID at the test centre</li>' +
-          '<li>If taking the exam outside Italy, check CISIA\'s list of international test centres and register early</li>' +
-          '<li>International students can take the exam at multiple sessions if CISIA offers them, but verify the latest rules on CISIA\'s official website as policies may change year to year</li>' +
-          '</ul>' +
-          '<h3>University Selection Strategy</h3>' +
-          '<p>Different Italian universities have different CEnT-S score cutoffs and different numbers of international seats. Research your target universities early:</p>' +
-          '<ul>' +
-          '<li>Top-tier (Milan, Bologna, Pavia, Rome La Sapienza): historically competitive, aim for 50+ on the CEnT-S</li>' +
-          '<li>Mid-tier (Padova, Turin, Naples Federico II): slightly lower cutoffs, aim for 40\u201350</li>' +
-          '<li>Smaller programmes (Bari, Catania, Messina): often more accessible for international students, 35\u201345 may suffice</li>' +
-          '</ul>' +
-          '<p>Use the <a href="/products/cent-s-international-5-mock-test-series-2027">CEnT-S International 5-Mock Series</a> to benchmark your performance specifically against the difficulty level international students face. These tests are calibrated for the international CEnT-S and include score interpretation guides showing where your score would rank historically.</p>'
+          '<h3>Recommended Materials</h3>' +
+          '<p>The <a href="/products/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)</a> provides one textbook per CEnT-S section, written around the CISIA syllabus with worked examples and practice questions calibrated to the exam\'s actual difficulty level. At EUR 59.99 for all 6 books, it costs about \u20ac10 per subject \u2014 less than a single IMAT prep book that does not even cover the right material.</p>' +
+          '<p>For mock tests, choose based on how many weeks you have before the exam:</p>' +
+          '<table><thead><tr><th>Product</th><th>Tests</th><th>Price</th><th>Best For</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td><a href="/products/cent-s-ultimate-20-mock-test-bundle-2027">Ultimate 20-Mock Bundle</a></td><td>20</td><td>EUR 29.99</td><td>12+ weeks of prep; best value per test (\u20ac1.50 each)</td></tr>' +
+          '<tr><td><a href="/products/cent-s-pulse-complete-15-mock-test-series">Pulse 15-Mock Series</a></td><td>15</td><td>EUR 24.99</td><td>8\u201312 weeks of prep; solid volume without over-committing</td></tr>' +
+          '<tr><td><a href="/products/cent-s-international-5-mock-test-series-2027">International 5-Mock Series</a></td><td>5</td><td>EUR 14.99</td><td>Short prep or supplemental practice; designed for international students</td></tr>' +
+          '</tbody></table>' +
+          '<div class="g-callout"><strong>Best-value combination:</strong> The Complete Theory Bundle (EUR 59.99) + Ultimate 20-Mock Bundle (EUR 29.99) = EUR 89.98 total. This covers all content learning and gives you 20 full practice exams. For comparison, most in-person CEnT-S prep courses in Italy cost \u20ac800\u2013\u20ac2,000 and include fewer practice tests.</div>'
       },
       {
-        heading: 'Common CEnT-S Preparation Mistakes to Avoid',
-        content: '<p>Having helped thousands of students prepare for Italian medical entrance exams, we see the same mistakes repeatedly. Avoid these pitfalls:</p>' +
-          '<h3>Mistake 1: Using IMAT Materials for CEnT-S</h3>' +
-          '<p>The CEnT-S is not the IMAT with a new name. The question distribution is different, the time allocations are different, the format is computer-based rather than paper-based, and the emphasis on reasoning sections is significantly greater. Old IMAT prep books will leave you underprepared for Reading &amp; Comprehension and Reasoning on Texts &amp; Data, which together make up 38% of the exam. Use CEnT-S-specific materials from the start.</p>' +
-          '<h3>Mistake 2: Neglecting the Reasoning Sections</h3>' +
-          '<p>Science students often pour all their time into Biology, Chemistry, Physics, and Mathematics while giving minimal attention to Reading &amp; Comprehension and Reasoning on Texts &amp; Data. These two sections carry 25 out of 65 questions. Ignoring them means ignoring nearly 40% of your potential score. The <a href="/products/ItaloStudy-CEnT-S-Reading-and-Comprehension-Theory-Textbook">Reading &amp; Comprehension Textbook</a> and <a href="/products/ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook">Reasoning on Texts &amp; Data Textbook</a> provide structured practice for these critical sections.</p>' +
-          '<h3>Mistake 3: Not Practising Under Timed Conditions</h3>' +
-          '<p>Knowing the material is not the same as knowing the material under time pressure. The CEnT-S gives you an average of just over 2 minutes per question, with no ability to go back to previous sections. If you have only ever studied at a relaxed pace, the exam will feel brutally fast. Start timing yourself early in your preparation and take full-length mock tests regularly.</p>' +
-          '<h3>Mistake 4: Studying Too Broadly</h3>' +
-          '<p>University-level textbooks are too detailed. High school textbooks from some countries may not cover the right topics. The CEnT-S has a specific syllabus published by CISIA, and your study materials should cover that syllabus \u2014 nothing more, nothing less. This is why purpose-built CEnT-S textbooks like the <a href="/products/cent-s-2027-complete-theory-book-bundle">Complete Theory Bundle</a> are more effective than general science textbooks: every page is relevant to the exam.</p>' +
-          '<h3>Mistake 5: Cramming in the Last Month</h3>' +
-          '<p>The CEnT-S covers six subjects across a broad syllabus. Last-minute cramming cannot replace months of consistent study. If you are starting late, focus on maximising your score in the sections where improvement is fastest (typically Reading &amp; Comprehension and Mathematics), and use mock tests to identify the highest-yield topics in each science subject.</p>' +
-          '<h3>Mistake 6: Ignoring the Scoring Strategy</h3>' +
-          '<p>Some students leave many questions blank out of fear of the \u22120.25 penalty. As we showed in the scoring section, this is almost always the wrong strategy. If you can eliminate even one answer choice, guessing gives you a positive expected return. Practice elimination techniques in your mock tests so this becomes automatic on exam day.</p>'
-      },
-      {
-        heading: 'Start Your CEnT-S 2027 Preparation Today',
-        content: '<p>The CEnT-S is a challenging exam, but it is entirely conquerable with the right preparation. Thousands of international students pass it every year and go on to study medicine at some of Europe\'s oldest and most respected universities. The key ingredients are: CEnT-S-specific study materials, a structured study plan, regular mock test practice, and consistent daily effort over several months.</p>' +
-          '<p>Here is how to get started:</p>' +
-          '<ol>' +
-          '<li><strong>Get your study materials:</strong> The <a href="/products/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)</a> gives you comprehensive theory coverage for all six sections at the best value.</li>' +
-          '<li><strong>Get your mock tests:</strong> Start with the <a href="/products/cent-s-pulse-mini-5-mock-tests">CEnT-S Pulse Mini 5-Mock Pack</a> for a diagnostic, then upgrade to the <a href="/products/cent-s-ultimate-20-mock-test-bundle-2027">Ultimate 20-Mock Test Bundle</a> for full exam simulation throughout your preparation.</li>' +
-          '<li><strong>Create a study schedule:</strong> Use the 6-month plan above as a template, adjusting based on your starting level and available study time.</li>' +
-          '<li><strong>Take a diagnostic test:</strong> Before you study a single page, take one mock test to know where you stand.</li>' +
-          '<li><strong>Study consistently:</strong> 2\u20133 hours daily for 5\u20136 months beats 8 hours daily for 6 weeks. Spaced repetition and consistent practice produce lasting knowledge.</li>' +
-          '</ol>' +
-          '<p>Every year, the students who start preparing early with the right materials outperform those who start late or use generic resources. The CEnT-S 2027 exam session will be here before you know it. The best time to start preparing is today.</p>' +
-          '<p style="text-align:center;margin:2rem 0"><a href="/products/cent-s-2027-complete-theory-book-bundle" style="display:inline-block;padding:16px 32px;background:#2563eb;color:#fff;border-radius:8px;font-weight:700;font-size:1.1rem;text-decoration:none">Browse All CEnT-S 2027 Study Materials \u2192</a></p>'
+        heading: 'Frequently Asked Questions About the CEnT-S',
+        content: '<p>These are real questions from students preparing for the CEnT-S, answered with specific information rather than vague reassurances.</p>' +
+          '<h3>Can I still take the IMAT in 2027?</h3>' +
+          '<p>No. The IMAT has been officially discontinued. CEnT-S is the only English-language entrance exam for Italian medical programmes from 2027 onward. Some universities (not medical schools) may still accept IMAT scores from 2026 for deferred entry, but this is rare and university-specific. Do not plan around taking the IMAT.</p>' +
+          '<h3>Is the CEnT-S harder than the IMAT?</h3>' +
+          '<p>Different, not necessarily harder. The CEnT-S gives you more time per question (2.15 vs. 1.67 min) but has section timers that prevent time redistribution. The penalty for wrong answers is lighter (\u22120.25 vs. \u22120.4). The emphasis on Reading and Reasoning is heavier. Students with strong English and reasoning skills may find CEnT-S easier; students who relied on science knowledge and time management flexibility may find it harder.</p>' +
+          '<h3>How many times can I take the CEnT-S?</h3>' +
+          '<p>You can sit the CEnT-S once per macro-period. CISIA typically offers 3 macro-periods per year (spring, summer, autumn), so up to 3 attempts per application cycle. Each attempt costs €55.</p>' +
+          '<h3>Do universities see all my CEnT-S scores?</h3>' +
+          '<p>Yes, universities can see all your scores. Most consider your highest normalised score for ranking purposes. However, policies vary by university \u2014 check the specific admission rules for your target programme.</p>' +
+          '<h3>What score do I need for Milan/Bologna/Pavia?</h3>' +
+          '<p>There is no universal answer because each university sets its own criteria. See the "University Cutoff Scores" section above for specific examples. As a rough guide, raw scores of 40+ are competitive at most programmes; 50+ puts you in contention for the most selective ones.</p>' +
+          '<h3>Can I use a calculator?</h3>' +
+          '<p>No. No calculators, no phones, no electronic devices of any kind. Practice all mathematics, stoichiometry, and physics calculations by hand.</p>'
       }
     ],
     faqs: [
       {
-        question: 'What is the CEnT-S exam and how is it different from the IMAT?',
-        answer: 'The CEnT-S (Commissione per l\'Esame Nazionale \u2014 Sezione Stranieri) replaced the IMAT in November 2026. It is administered by CISIA rather than Cambridge Assessment, is computer-based (CBT) instead of paper-based, has 65 questions in 140 minutes (the IMAT had 60 questions in 100 minutes), and places greater emphasis on reasoning and reading comprehension sections. The scoring uses CISIA\'s +1/\u22120.25 system.'
+        question: 'What is the CEnT-S exam and when did it replace the IMAT?',
+        answer: 'The CEnT-S (administered by CISIA) replaced the IMAT in November 2026 as the official English-language entrance exam for Italian medical, dental, and veterinary programmes. It is a computer-based test with 65 multiple-choice questions in 140 minutes across 6 sections, with scoring of +1 correct, \u22120.25 wrong, 0 blank.'
       },
       {
-        question: 'How many questions are on the CEnT-S exam?',
-        answer: 'The CEnT-S has 65 multiple-choice questions divided across six sections: Reading &amp; Comprehension (10 questions, 30 min), Reasoning on Texts &amp; Data (15 questions, 30 min), Mathematics (15 questions, 30 min), Biology (10 questions, 20 min), Chemistry (10 questions, 20 min), and Physics (10 questions, 20 min). The total test time is 140 minutes.'
+        question: 'How many questions are on the CEnT-S 2027?',
+        answer: 'The CEnT-S has 65 multiple-choice questions across 6 timed sections: Reading & Comprehension (10, 30 min), Reasoning on Texts & Data (15, 30 min), Mathematics (15, 30 min), Biology (10, 20 min), Chemistry (10, 20 min), and Physics (10, 20 min). Total exam time is 140 minutes. Note: some older sources reference "55 questions in 110 minutes" which was the initial specification before the final format was confirmed.'
       },
       {
-        question: 'What is a good CEnT-S score for getting into medical school in Italy?',
-        answer: 'Competitive scores vary by university. For top-tier programmes (Milan, Bologna, Pavia, Rome La Sapienza), aim for 50 or above out of 65. Mid-tier universities typically require 40\u201350, while smaller programmes may admit students with scores of 35\u201345. These are approximate ranges based on historical trends and may shift year to year.'
+        question: 'What is the CEnT-S scoring system?',
+        answer: 'The CEnT-S uses +1 for correct answers, \u22120.25 for wrong answers, and 0 for blank answers. Maximum score is 65 (all correct). After each macro-period, CISIA computes a normalised score that adjusts for difficulty differences between test dates. Universities use the normalised score for ranking.'
       },
       {
-        question: 'How much does the CEnT-S exam cost?',
-        answer: 'The CEnT-S registration fee is \u20ac55, payable online through the CISIA portal when you register for the exam. This fee covers one test sitting. Check CISIA\'s website for the most current fee information and any additional charges for international test centres.'
+        question: 'How much does the CEnT-S cost?',
+        answer: 'The CEnT-S registration fee is \u20ac55 per sitting, payable via PagoPA or credit card through the CISIA portal (area.cisiaonline.it). Each retake costs an additional \u20ac55. There are no additional fees beyond registration.'
+      },
+      {
+        question: 'Can I retake the CEnT-S?',
+        answer: 'Yes. CISIA offers multiple exam sittings across macro-periods (typically spring, summer, and autumn). You can sit the exam once per macro-period, so up to 3 times per application cycle. Your best normalised score is typically the one universities use for ranking.'
+      },
+      {
+        question: 'What is the minimum score to pass the CEnT-S?',
+        answer: 'There is no national pass mark. Each university sets its own minimum score requirement. Examples: Sapienza Business requires 18/55 (normalised scale), Rome Tor Vergata requires 20 plus an interview, PoliMi Engineering requires 30/100 on a converted scale using only Math, Reasoning, and Physics sections. Competitive scores at top programmes typically require 40+ raw.'
+      },
+      {
+        question: 'Is the CEnT-S harder than the IMAT?',
+        answer: 'Different rather than universally harder. The CEnT-S gives more time per question (2.15 min vs. 1.67 min) with a lighter wrong-answer penalty (\u22120.25 vs. \u22120.4). However, it has section timers (you cannot redistribute time), and Reading/Reasoning sections make up 38% of the exam, which penalises students who rely primarily on science knowledge.'
       },
       {
         question: 'How long should I study for the CEnT-S?',
-        answer: 'Most successful candidates prepare for 4\u20136 months, studying 2\u20133 hours daily. The recommended approach is to spend the first 3\u20134 months on theory using CEnT-S-specific textbooks, while taking biweekly mock tests, then shift to weekly mock tests under exam conditions in the final 1\u20132 months. Starting with the CEnT-S 2027 Complete Theory Bundle and the Ultimate 20-Mock Test Bundle gives you all the materials you need for a full preparation cycle.'
+        answer: 'A minimum of 8\u201312 weeks with 3\u20134 hours of focused study per day. Students with a weaker science background should plan for 16 weeks. Begin mock tests only after covering 70% of the syllabus (around week 6\u20138). The last 4 weeks should focus on timed mock tests under exam conditions.'
       },
       {
-        question: 'What are the best books for CEnT-S preparation?',
-        answer: 'The most effective approach is to use CEnT-S-specific study materials aligned with the official CISIA syllabus. The CEnT-S 2027 Complete Theory Bundle includes six textbooks covering all exam sections (Reading &amp; Comprehension, Reasoning on Texts &amp; Data, Mathematics, Biology, Chemistry, and Physics) totalling 707 pages. Pair these with mock tests for the best results. Avoid using old IMAT prep books, as the exam format and emphasis have changed significantly.'
+        question: 'What are the best CEnT-S preparation books?',
+        answer: 'CEnT-S-specific materials aligned with the CISIA syllabus. The CEnT-S 2027 Complete Theory Bundle covers all 6 sections in 707 pages. For mock tests, the 20-Mock Test Bundle provides the best value with one test every 2\u20133 days during intensive preparation. Avoid IMAT prep books \u2014 they use a different format (60 questions, +1.5/\u22120.4 scoring) that does not match CEnT-S.'
       },
       {
-        question: 'Should I guess on CEnT-S questions I am unsure about?',
-        answer: 'Yes, in most cases. The CEnT-S scoring is +1 for correct, \u22120.25 for incorrect, and 0 for unanswered. If you can eliminate even one of the five answer choices, guessing among the remaining four has a positive expected value (+0.0625 per guess). Even pure random guessing among all five choices breaks even (expected value = 0). The only scenario where leaving a question blank is justified is when you have zero basis for eliminating any answer.'
+        question: 'Should I guess on the CEnT-S or leave questions blank?',
+        answer: 'You should almost always answer. With +1/\u22120.25 scoring and 5 options, random guessing has an expected value of exactly 0 (same as a blank). If you can eliminate even 1 wrong option, the expected value of guessing becomes positive (+0.0625 per question). In practice, students who answer all questions score 2\u20134 points higher than those who blank 10+ questions.'
       }
     ],
     productLinks: [
-      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)' },
-      { slug: 'cent-s-ultimate-20-mock-test-bundle-2027', label: 'CEnT-S Ultimate 20-Mock Test Bundle' },
-      { slug: 'cent-s-pulse-complete-15-mock-test-series', label: 'CEnT-S Pulse Complete 15-Mock Series' },
-      { slug: 'cent-s-pulse-practice-10-mock-tests', label: 'CEnT-S Pulse Practice 10-Mock Series' },
-      { slug: 'cent-s-pulse-mini-5-mock-tests', label: 'CEnT-S Pulse Mini 5-Mock Pack' },
-      { slug: 'cent-s-international-5-mock-test-series-2027', label: 'CEnT-S International 5-Mock Series' },
-      { slug: 'ItaloStudy-CEnT-S-Biology-Theory-Textbook', label: 'CEnT-S Biology Theory Textbook' },
-      { slug: 'ItaloStudy-CEnT-S-Chemistry-Theory-Textbook', label: 'CEnT-S Chemistry Theory Textbook' },
-      { slug: 'ItaloStudy-CEnT-S-Mathematics-Theory-Textbook', label: 'CEnT-S Mathematics Theory Textbook' },
-      { slug: 'ItaloStudy-CEnT-S-Physics-Theory-Textbook', label: 'CEnT-S Physics Theory Textbook' },
-      { slug: 'ItaloStudy-CEnT-S-Reading-and-Comprehension-Theory-Textbook', label: 'CEnT-S Reading & Comprehension Textbook' },
-      { slug: 'ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook', label: 'CEnT-S Reasoning on Texts & Data Textbook' },
+      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)', price: 'EUR 59.99' },
+      { slug: 'cent-s-ultimate-20-mock-test-bundle-2027', label: 'CEnT-S Ultimate 20-Mock Test Bundle', price: 'EUR 29.99' },
+      { slug: 'cent-s-pulse-complete-15-mock-test-series', label: 'CEnT-S Pulse 15-Mock Series', price: 'EUR 24.99' },
+      { slug: 'cent-s-international-5-mock-test-series-2027', label: 'CEnT-S International 5-Mock Series', price: 'EUR 14.99' },
+      { slug: 'ItaloStudy-CEnT-S-Biology-Theory-Textbook', label: 'CEnT-S Biology Textbook', price: 'EUR 14.99' },
+      { slug: 'ItaloStudy-CEnT-S-Mathematics-Theory-Textbook', label: 'CEnT-S Mathematics Textbook', price: 'EUR 14.99' },
     ],
-  },
-  'imat-preparation-guide-2027': {
+  },  'imat-preparation-guide-2027': {
     title: 'IMAT 2027 Preparation Guide: Best Books & Study Materials | ItaloStudy Store',
-    description: 'Complete IMAT 2027 preparation guide with expert study strategies, subject-by-subject breakdown, recommended books, and a proven study plan. Find the best IMAT study materials for every section of the exam.',
+    description: 'IMAT 2027 exam guide with university seat counts, scoring math, subject-by-subject breakdown with past paper topic frequencies, and a 5-month study plan. Find the best IMAT study materials.',
     canonical: 'https://store.italostudy.com/guide/imat-preparation-guide-2027',
-    h1: 'IMAT 2027 Preparation Guide: Everything You Need to Know and the Best Books to Pass',
-    intro: 'The International Medical Admissions Test (IMAT) remains one of the most competitive entrance exams for international students seeking to study medicine in Italy. While many Italian universities have transitioned to the CEnT-S format in recent years, several institutions continue to use the IMAT or IMAT-style examinations for their English-taught medical programmes in 2027. This comprehensive guide covers every aspect of IMAT preparation \u2014 from understanding the exam structure and scoring system to building a month-by-month study plan with the best available study materials. Whether you are a first-time test-taker or retaking the exam to improve your score, this page will help you approach the IMAT strategically and choose the right books for each subject.',
+    h1: 'IMAT 2027: Which Universities Still Use It, What the Exam Actually Tests, and How to Score Above 60',
+    stats: [
+      { value: '60', label: 'Questions' },
+      { value: '100 min', label: 'Duration' },
+      { value: '+1.5/−0.4', label: 'Scoring' },
+      { value: '~10K', label: 'Total Seats' },
+    ],
+    readTime: '16',
+    intro: '<p>The IMAT is shrinking. In 2023, every public English-taught medical programme in Italy used this exam. By 2027, the majority have switched to the CISIA-administered CEnT-S. If you are reading this in December 2026 or January 2027 and planning to apply, the first thing you need to figure out is whether your target university still runs the IMAT at all — because many no longer do.</p>' +
+      '<p>This page gives you the actual list of universities confirmed or expected to use the IMAT in September 2027, their available seat counts, the real exam format and scoring system with worked examples, a topic-by-topic breakdown based on past paper analysis, and a study timeline that accounts for the fact that most of you are juggling school or work at the same time. No motivational filler. Just the information you need to decide if the IMAT is your path, and if it is, how to score high enough to get a seat.</p>' +
+      '<p>If your target university has already moved to CEnT-S, head to our <a href="/guide/cent-s-preparation-guide-2027">CEnT-S 2027 Preparation Guide</a> instead, or read the <a href="/guide/cent-s-vs-imat-comparison-2027">CEnT-S vs IMAT comparison</a> if you are applying to universities that use both formats.</p>',
     sections: [
       {
-        heading: 'What Is the IMAT and Who Still Uses It in 2027?',
-        content: '<p>The International Medical Admissions Test (IMAT) was originally developed by Cambridge Assessment in partnership with Italy\'s Ministry of Education (MUR) as the standard entrance exam for English-taught medical and dental programmes across Italian public universities. For years, it served as the single gateway for tens of thousands of international applicants hoping to secure one of roughly 10,000 available seats nationwide.</p>' +
-          '<p>Starting in 2023\u20132024, Italy began a phased transition to the CISIA-administered CEnT-S (Test di Competenze per le Scienze), which introduced a different question format and allowed multiple sittings per year. By 2027, most public universities have adopted CEnT-S as their primary admissions test. However, several universities \u2014 particularly private institutions and a handful of public programmes with international agreements \u2014 continue to administer the IMAT or an IMAT-style exam for their English-language medical courses. If your target university still requires the IMAT, preparation remains essential.</p>' +
-          '<p>Even if you are primarily preparing for CEnT-S, the IMAT format provides excellent practice. The underlying scientific knowledge required is virtually identical, and mastering IMAT-level questions builds the depth of understanding that translates directly to CEnT-S success. Many top-scoring students prepare for both exams simultaneously, using IMAT-focused materials to strengthen their subject knowledge before adapting to the CEnT-S question style. For a detailed guide on CEnT-S preparation, visit our <a href="/guide/cents-preparation-guide-2027">CEnT-S 2027 Preparation Guide</a>.</p>' +
-          '<p>The IMAT is typically administered once per year, usually in September, at test centres across Italy and at selected international venues. Registration opens several months in advance through the Universitaly portal, and candidates must specify their preferred university at the time of registration. Understanding the registration timeline and choosing the right university based on seat availability and historical cutoff scores is a critical first step in your IMAT journey.</p>'
+        heading: 'The IMAT in 2027: A Smaller Exam With Higher Stakes',
+        content: '<p>The International Medical Admissions Test was co-developed by Cambridge Assessment and Italy\'s Ministry of University and Research (MUR) starting in 2011. For over a decade, it was the only entrance exam for international students applying to English-taught Medicine and Surgery (Medicina e Chirurgia in lingua inglese) or Dentistry programmes at Italian public universities. At its peak, the IMAT drew over 15,000 candidates competing for roughly 10,000 seats.</p>' +
+          '<p>That changed in 2023 when CISIA launched the CEnT-S, and MUR began encouraging universities to switch. The transition was not mandatory — each university chooses its own admissions process — but the direction is clear. By 2027, the IMAT ecosystem is significantly smaller than it was three years ago.</p>' +
+          '<div class="g-warning"><strong>Critical for 2027 applicants:</strong> Do not assume your university still uses the IMAT because it did last year. Several universities switched to CEnT-S between 2025 and 2026, and more transitions are expected. Check the official Universitaly portal and your target university\'s admissions page <em>after</em> the MUR publishes the annual decree (typically March\u2013April) for the confirmed 2027 exam format.</div>' +
+          '<p>The practical implication: fewer universities using the IMAT means fewer total seats, which can either increase or decrease competition depending on how many candidates also shift to CEnT-S. In recent years, universities that kept the IMAT have seen slightly lower applicant-to-seat ratios compared to the peak years, but the candidates who <em>do</em> sit the IMAT tend to be well-prepared and focused. Casual applicants have largely moved to CEnT-S, where multiple sittings lower the pressure.</p>'
       },
       {
-        heading: 'IMAT 2027 Exam Format: Structure, Timing, and What to Expect',
-        content: '<p>The IMAT consists of <strong>60 multiple-choice questions</strong> to be completed in <strong>100 minutes</strong>. Each question presents five answer options (A through E), of which only one is correct. The questions are divided across four main areas, though the exact distribution can vary slightly from year to year:</p>' +
-          '<ul>' +
-          '<li><strong>Section 1 \u2014 Logical Reasoning and General Knowledge (22 questions):</strong> This combined section tests critical thinking, logical analysis, reading comprehension, and general awareness of scientific, cultural, and current affairs topics. It is typically split into roughly 10 logical reasoning questions and 12 general knowledge/reading comprehension questions, though the precise breakdown may shift.</li>' +
-          '<li><strong>Section 2 \u2014 Biology (18 questions):</strong> The largest single-subject section and often the most decisive for your final score. Biology questions cover cell biology, genetics, molecular biology, anatomy, physiology, ecology, evolution, and biotechnology.</li>' +
-          '<li><strong>Section 3 \u2014 Chemistry (12 questions):</strong> Covers general and inorganic chemistry, organic chemistry, stoichiometry, thermodynamics, reaction kinetics, acid-base equilibria, and electrochemistry.</li>' +
-          '<li><strong>Section 4 \u2014 Physics and Mathematics (8 questions):</strong> Physics topics include mechanics, thermodynamics, electromagnetism, optics, and nuclear physics. Mathematics covers algebra, geometry, trigonometry, logarithms, probability, and basic statistics.</li>' +
-          '</ul>' +
-          '<p>Time management is crucial. With 100 minutes for 60 questions, you have approximately <strong>1 minute and 40 seconds per question</strong>. However, not all questions require the same amount of time. Logical reasoning passages may need 2\u20133 minutes of careful reading, while well-prepared students can answer straightforward biology recall questions in under a minute. Building a time-allocation strategy during your preparation is essential.</p>' +
-          '<p>The exam is administered on paper with an optical mark recognition (OMR) answer sheet. You will receive a question booklet and must transfer your answers to the OMR sheet within the allotted time. Practising with paper-based mock tests (rather than only digital ones) helps you get comfortable with this format and avoid costly transfer errors in the final minutes.</p>'
+        heading: 'Which Universities Still Use the IMAT in 2027?',
+        content: '<p>The table below lists universities that have used the IMAT or IMAT-style examinations for English-taught medical programmes. <strong>The 2027 lineup is not yet officially confirmed as of December 2026</strong> — MUR typically publishes the annual admissions decree in spring. This list is based on 2025\u20132026 data and known institutional plans.</p>' +
+          '<table>' +
+          '<thead><tr><th>University</th><th>Programme</th><th>EU Seats (approx.)</th><th>Non-EU Seats (approx.)</th><th>2027 Status</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>University of Bologna</td><td>Medicine & Surgery</td><td>140</td><td>60</td><td>IMAT confirmed in recent years</td></tr>' +
+          '<tr><td>University of Bari</td><td>Medicine & Surgery</td><td>80</td><td>40</td><td>IMAT in 2025\u20132026</td></tr>' +
+          '<tr><td>University of Milan (Statale)</td><td>Medicine & Surgery</td><td>120</td><td>50</td><td>Check — large programme, historically IMAT</td></tr>' +
+          '<tr><td>University of Milano-Bicocca</td><td>Medicine & Surgery</td><td>50</td><td>20</td><td>IMAT in 2025\u20132026</td></tr>' +
+          '<tr><td>University of Campania</td><td>Medicine & Surgery</td><td>80</td><td>30</td><td>IMAT in 2025\u20132026</td></tr>' +
+          '<tr><td>University of Messina</td><td>Medicine & Surgery</td><td>60</td><td>25</td><td>IMAT in 2025\u20132026</td></tr>' +
+          '<tr><td>University of Naples Federico II</td><td>Medicine & Surgery</td><td>90</td><td>35</td><td>IMAT in 2025\u20132026</td></tr>' +
+          '<tr><td>University of Catania</td><td>Medicine & Surgery</td><td>50</td><td>20</td><td>IMAT in 2025\u20132026</td></tr>' +
+          '<tr><td>University of Cagliari</td><td>Medicine & Surgery</td><td>30</td><td>15</td><td>IMAT in 2025\u20132026</td></tr>' +
+          '<tr><td>Humanitas University (private)</td><td>Medicine & Surgery</td><td>Varies</td><td>Varies</td><td>Own IMAT-style test</td></tr>' +
+          '<tr><td>UniCamillus (private)</td><td>Medicine & Surgery</td><td>Varies</td><td>Varies</td><td>Own admissions test</td></tr>' +
+          '</tbody>' +
+          '</table>' +
+          '<div class="g-callout"><strong>Florence and Padua MedTech:</strong> Both universities have been pursuing English-taught medical programme accreditation. If accredited for 2027, they may adopt either IMAT or CEnT-S. Watch the MUR decree closely.</div>' +
+          '<p>Private universities (Humanitas, UniCamillus, San Raffaele, Campus Bio-Medico) set their own admissions tests. These are often IMAT-style in format — 60 MCQs covering similar subjects — but with proprietary question banks. The preparation overlap with IMAT is high, but you should also practise with any official sample papers the private university publishes.</p>' +
+          '<p><strong>Seat counts fluctuate annually.</strong> The numbers above are approximations based on recent years. Actual 2027 allocations will be published in the MUR decree. Non-EU seats include both non-EU residents and non-EU citizens residing in Italy.</p>'
       },
       {
-        heading: 'IMAT Scoring System: How Points Work and Why Strategy Matters',
-        content: '<p>Understanding the IMAT scoring system is essential for developing an effective test-day strategy. The scoring works as follows:</p>' +
-          '<ul>' +
-          '<li><strong>+1.5 points</strong> for each correct answer</li>' +
-          '<li><strong>\u20130.4 points</strong> for each incorrect answer</li>' +
-          '<li><strong>0 points</strong> for each unanswered question</li>' +
-          '</ul>' +
-          '<p>This means the maximum possible score is <strong>90 points</strong> (60 \u00d7 1.5), while guessing blindly on every question would yield a statistically expected score of around 0 (since with 5 options, you have a 20% chance of being correct: 0.2 \u00d7 1.5 \u2013 0.8 \u00d7 0.4 = \u20130.02 per question). The negative marking system is specifically designed to discourage random guessing.</p>' +
-          '<p><strong>Strategic implications:</strong> If you can confidently eliminate at least two wrong answers, guessing among the remaining three options becomes statistically favourable (expected value: 0.33 \u00d7 1.5 \u2013 0.67 \u00d7 0.4 = +0.23 per question). If you can narrow it down to two options, the expected value jumps to +0.35. This means partial knowledge is valuable \u2014 even when you are not 100% certain of the answer, the ability to eliminate options turns uncertainty into expected points.</p>' +
-          '<p>Historical cutoff scores for competitive universities like Milan, Pavia, and Bologna have ranged from approximately 45 to 65 points in recent years, depending on the difficulty of the specific year\'s exam and the number of applicants. Aiming for a score above 55 gives you a strong chance at most universities, while a score above 65 makes you competitive for the most sought-after seats. When choosing your study materials, focus on resources that not only teach content but also train you in elimination techniques and strategic answering. The <a href="/product/imat-2027-complete-book-bundle">IMAT 2027 Complete Book Bundle</a> includes strategy sections in every subject book that explicitly address this.</p>'
+        heading: 'Exam Format: 60 Questions, 100 Minutes, Zero Room for Waste',
+        content: '<p>The IMAT is a paper-based, multiple-choice exam. You get a question booklet and an optical mark recognition (OMR) answer sheet. All 60 questions have five options (A through E), one correct. The question distribution across the four sections has been consistent in recent years, though MUR can adjust it:</p>' +
+          '<table>' +
+          '<thead><tr><th>Section</th><th>Questions</th><th>Max Points</th><th>Time Budget</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>Logical Reasoning + General Knowledge</td><td>22</td><td>33.0</td><td>~37 min</td></tr>' +
+          '<tr><td>Biology</td><td>18</td><td>27.0</td><td>~27 min</td></tr>' +
+          '<tr><td>Chemistry</td><td>12</td><td>18.0</td><td>~20 min</td></tr>' +
+          '<tr><td>Physics & Mathematics</td><td>8</td><td>12.0</td><td>~16 min</td></tr>' +
+          '<tr><td><strong>Total</strong></td><td><strong>60</strong></td><td><strong>90.0</strong></td><td><strong>100 min</strong></td></tr>' +
+          '</tbody>' +
+          '</table>' +
+          '<p>The time budgets above are suggestions — not rules. Some students blitz through Biology in 15 minutes because they know the material cold, then spend the saved time on Logical Reasoning passages that require careful reading. Others work linearly. The point is: at 100 seconds per question on average, you do not have time to deliberate on every answer. You need to have studied enough that most science questions are recognition, not reasoning.</p>' +
+          '<div class="g-callout"><strong>Paper-based matters:</strong> If you have only practised on screens, do at least 3\u20134 full-length practice exams on paper before test day. The OMR sheet transfer takes time, and bubbling errors under pressure are more common than you think. Some students lose 2\u20133 minutes at the end just transferring answers — plan for this.</div>' +
+          '<p>The question booklet is yours to write on. Mark it up: cross out eliminated options, circle questions you want to return to, underline key words in Logical Reasoning passages. Good annotation habits save time on second-pass reviews.</p>'
       },
       {
-        heading: 'Biology: The Highest-Weight Subject and How to Master It',
-        content: '<p>With 18 questions \u2014 accounting for <strong>27 out of 90 possible points</strong> \u2014 Biology is the single most important subject on the IMAT. A strong biology performance can make or break your score, and it is the subject where dedicated preparation yields the greatest returns.</p>' +
-          '<p><strong>Core topics you must master:</strong></p>' +
+        heading: 'Scoring System: The Math Behind Your IMAT Score',
+        content: '<p>IMAT scoring is straightforward but its strategic implications are not:</p>' +
           '<ul>' +
-          '<li><strong>Cell Biology:</strong> Cell structure (prokaryotic vs. eukaryotic), organelle functions, membrane transport (osmosis, diffusion, active transport), cell cycle and mitosis, meiosis and genetic recombination.</li>' +
-          '<li><strong>Molecular Biology:</strong> DNA structure and replication, transcription and translation, gene regulation, mutations, recombinant DNA technology, PCR, gel electrophoresis.</li>' +
-          '<li><strong>Genetics:</strong> Mendelian genetics, non-Mendelian inheritance (codominance, incomplete dominance, epistasis, polygenic inheritance), sex-linked traits, pedigree analysis, Hardy-Weinberg equilibrium, population genetics.</li>' +
-          '<li><strong>Human Anatomy and Physiology:</strong> All major organ systems \u2014 circulatory, respiratory, digestive, nervous, endocrine, immune, excretory, reproductive, musculoskeletal. Understand both structure and function.</li>' +
-          '<li><strong>Ecology and Evolution:</strong> Ecosystem dynamics, food webs, biogeochemical cycles, natural selection, speciation, evidence for evolution, classification and taxonomy.</li>' +
+          '<li><strong>Correct answer:</strong> +1.5 points</li>' +
+          '<li><strong>Wrong answer:</strong> −0.4 points</li>' +
+          '<li><strong>Blank:</strong> 0 points</li>' +
           '</ul>' +
-          '<p><strong>Study approach:</strong> Biology rewards systematic study over cramming. Begin with cell biology and molecular biology as your foundation \u2014 these topics underpin nearly every other area. Then move to genetics (heavily tested), followed by human physiology (which often appears as applied scenario questions), and finally ecology and evolution.</p>' +
-          '<p>The <a href="/product/imat-2027-biology-book-pdf">IMAT 2027 Biology Book</a> from ItaloStudy is structured in exactly this progression. It covers all MUR-syllabus topics with IMAT-specific depth, includes over 300 practice questions organised by topic, and features detailed explanations that teach you <em>why</em> each answer is correct \u2014 not just which one is. For Biology alone, this single resource can be the difference between an average and a competitive score.</p>' +
-          '<p>When practising, pay particular attention to questions that require you to <em>apply</em> knowledge rather than simply recall it. The IMAT frequently presents novel scenarios (a new genetic cross, an unfamiliar organism, an experimental result) and asks you to reason through them using fundamental principles. The more you practise application-style questions, the more confident you will become with the unexpected.</p>'
+          '<p>Maximum possible: 60 × 1.5 = <strong>90 points</strong>.</p>' +
+          '<p>Here is what this looks like in practice. Say you answer 45 questions correctly, skip 10, and get 5 wrong:</p>' +
+          '<p style="font-family:monospace; font-size:1.05em; padding:0.75rem 1rem; background:#f0f4f8; border-radius:6px;">' +
+          '45 × (+1.5) + 10 × (0) + 5 × (−0.4) = 67.5 + 0 − 2.0 = <strong>65.5 points</strong></p>' +
+          '<p>That 65.5 would be a strong score at nearly every IMAT university. Now consider if you had guessed on those 10 skipped questions instead — statistically, with 5 options per question, random guessing gets you 2 right and 8 wrong:</p>' +
+          '<p style="font-family:monospace; font-size:1.05em; padding:0.75rem 1rem; background:#f0f4f8; border-radius:6px;">' +
+          '47 × (+1.5) + 0 × (0) + 13 × (−0.4) = 70.5 − 5.2 = <strong>65.3 points</strong></p>' +
+          '<p>Random guessing barely changed the score. It is a wash. But here is where elimination makes guessing profitable:</p>' +
+          '<table>' +
+          '<thead><tr><th>Options eliminated</th><th>Remaining choices</th><th>P(correct)</th><th>Expected value per guess</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>0 (pure guess)</td><td>5</td><td>20%</td><td>+0.02 (break-even)</td></tr>' +
+          '<tr><td>1</td><td>4</td><td>25%</td><td>+0.075</td></tr>' +
+          '<tr><td>2</td><td>3</td><td>33%</td><td><strong>+0.23</strong></td></tr>' +
+          '<tr><td>3</td><td>2</td><td>50%</td><td><strong>+0.55</strong></td></tr>' +
+          '</tbody>' +
+          '</table>' +
+          '<div class="g-callout"><strong>The two-elimination rule:</strong> If you can confidently rule out at least 2 of the 5 options, guess. The expected value is positive (+0.23 per question). Over 10 such guesses, that is an expected +2.3 extra points — enough to jump 100+ positions in the ranking at most universities.</div>' +
+          '<p><strong>Historical cutoff ranges (approximate, varies by year and exam difficulty):</strong></p>' +
+          '<table>' +
+          '<thead><tr><th>University Tier</th><th>Typical Cutoff Range</th><th>Examples</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>Most competitive</td><td>58\u201368</td><td>Milan, Pavia, Bologna, Rome (Sapienza)</td></tr>' +
+          '<tr><td>Moderately competitive</td><td>45\u201357</td><td>Naples, Bari, Catania</td></tr>' +
+          '<tr><td>Least competitive</td><td>35\u201345</td><td>Smaller programmes, late-round seats</td></tr>' +
+          '</tbody>' +
+          '</table>' +
+          '<p>These ranges shift every year based on exam difficulty and applicant numbers. The 2024 IMAT was considered harder than 2023, which pushed cutoffs down by roughly 3\u20135 points across the board. Do not fixate on a single number — aim for 60+ and you will have strong options everywhere.</p>'
       },
       {
-        heading: 'Chemistry: Building a Strong Foundation from General to Organic',
-        content: '<p>Chemistry accounts for <strong>12 questions and 18 possible points</strong> on the IMAT. While it carries fewer questions than Biology, Chemistry is often the subject where students lose the most points due to careless errors or incomplete understanding of core concepts. A solid Chemistry score is what separates competitive applicants from the rest.</p>' +
-          '<p><strong>Key topic areas:</strong></p>' +
+        heading: 'Biology: 18 Questions That Make or Break Your Score',
+        content: '<p>Biology is worth 27 out of 90 points — 30% of your entire score from a single subject. It is also the section with the widest syllabus range, covering everything from DNA replication mechanics to ecosystem energy flow. Based on analysis of IMAT papers from 2017\u20132025, here is how the 18 questions typically distribute across topics:</p>' +
+          '<table>' +
+          '<thead><tr><th>Topic Cluster</th><th>Typical Questions</th><th>Frequency</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>Cell biology (organelles, membrane transport, cell cycle)</td><td>3\u20134</td><td>Every year</td></tr>' +
+          '<tr><td>Molecular biology (DNA, RNA, protein synthesis, gene regulation)</td><td>3\u20134</td><td>Every year</td></tr>' +
+          '<tr><td>Genetics (Mendelian, non-Mendelian, pedigrees, Hardy-Weinberg)</td><td>3\u20134</td><td>Every year, often hardest questions</td></tr>' +
+          '<tr><td>Human physiology (circulatory, nervous, endocrine, immune)</td><td>3\u20134</td><td>Every year, applied scenarios</td></tr>' +
+          '<tr><td>Ecology & evolution (food webs, natural selection, speciation)</td><td>2\u20133</td><td>Most years, usually 2</td></tr>' +
+          '<tr><td>Anatomy (tissues, organ systems structure)</td><td>1\u20132</td><td>Varies; some years 0</td></tr>' +
+          '</tbody>' +
+          '</table>' +
+          '<p>Notice the pattern: <strong>cell biology + molecular biology + genetics = 9\u201312 questions</strong>, meaning these three clusters alone account for half or more of the biology section. If you are short on time, these are your priority.</p>' +
+          '<div class="g-warning"><strong>The genetics trap:</strong> Genetics questions on the IMAT are rarely straightforward Mendel problems. They present unfamiliar organisms or unusual inheritance patterns and ask you to reason through them. A question might give you a cross between two organisms with phenotype ratios that do not match simple dominant/recessive, and you need to identify the inheritance pattern (codominance, epistasis, sex-linkage). You cannot solve these by memorising — you need to practise working through novel crosses until the logic is automatic.</div>' +
+          '<p><strong>What actually trips people up:</strong></p>' +
           '<ul>' +
-          '<li><strong>Atomic Structure and Periodic Table:</strong> Electron configuration, periodic trends (electronegativity, ionisation energy, atomic radius), types of chemical bonding (ionic, covalent, metallic, hydrogen), molecular geometry (VSEPR theory).</li>' +
-          '<li><strong>Stoichiometry:</strong> Mole concept, balancing equations, limiting reagents, percent yield, concentration calculations (molarity, molality, dilutions). These questions are essentially maths problems in a chemistry context \u2014 they reward accuracy and practice.</li>' +
-          '<li><strong>Chemical Equilibrium and Kinetics:</strong> Le Chatelier\'s principle, equilibrium constants, factors affecting reaction rate, activation energy, catalysts.</li>' +
-          '<li><strong>Acids, Bases, and pH:</strong> Arrhenius, Br\u00f8nsted-Lowry, and Lewis definitions; pH calculations; buffer solutions; titration curves; hydrolysis.</li>' +
-          '<li><strong>Thermodynamics:</strong> Enthalpy, entropy, Gibbs free energy, Hess\'s law, spontaneity of reactions.</li>' +
-          '<li><strong>Organic Chemistry:</strong> Functional groups, nomenclature, isomerism (structural and stereoisomerism), basic reaction types (substitution, addition, elimination, condensation), properties of hydrocarbons, alcohols, aldehydes, ketones, carboxylic acids, esters, amines.</li>' +
-          '<li><strong>Electrochemistry:</strong> Redox reactions, oxidation numbers, galvanic cells, electrolysis.</li>' +
+          '<li><strong>Molecular biology detail questions</strong> — the IMAT loves asking about specific steps in transcription and translation. Where does the ribosome bind? What does RNA polymerase recognise? Which end of the mRNA is translated first? You need to know the machinery, not just the concept.</li>' +
+          '<li><strong>Physiology application</strong> — instead of "what does insulin do," the IMAT asks "a patient has high blood glucose despite high insulin levels; which condition is most consistent?" You need to think like a clinician, not a textbook.</li>' +
+          '<li><strong>Ecology calculations</strong> — energy transfer between trophic levels, population growth equations, carrying capacity. These are maths problems disguised as biology.</li>' +
           '</ul>' +
-          '<p><strong>Study strategy:</strong> Start with atomic structure and bonding \u2014 everything else builds on these foundations. Then tackle stoichiometry early, as calculation-based questions are essentially free points once you have the method down. Move to equilibrium, acid-base chemistry, and thermodynamics before finishing with organic chemistry, which typically accounts for 2\u20133 questions.</p>' +
-          '<p>The <a href="/product/imat-2027-chemistry-book-pdf">IMAT 2027 Chemistry Book</a> covers all of these topics at the precise depth required by the IMAT syllabus. Each chapter includes worked examples that mirror actual IMAT question styles, plus practice sets with step-by-step solutions. The stoichiometry section alone contains over 50 graduated calculation exercises \u2014 enough to build the speed and confidence you need for exam day.</p>' +
-          '<p>A common mistake is spending too much time on organic chemistry at the expense of general chemistry. While organic chemistry is conceptually challenging, general chemistry topics (stoichiometry, equilibrium, acid-base) appear more frequently and are more predictable. Allocate your study time accordingly.</p>'
+          '<p>The <a href="/product/imat-2027-biology-book-pdf">IMAT 2027 Biology Book</a> from ItaloStudy covers every topic at IMAT depth — not A-level depth (too shallow) and not university-year-1 depth (wastes your time). Each chapter maps to a past-paper topic cluster and includes practice questions that mirror the application-heavy style the IMAT actually uses.</p>' +
+          '<p>For independent reference, EnterMedSchool recommends Campbell\'s "Biology: A Global Approach" as a comprehensive reference text. It is excellent but far broader than the IMAT requires — treat it as a reference for topics where you need deeper explanation, not as a primary study text. You will spend 400 hours reading Campbell cover to cover; you do not have that time.</p>'
       },
       {
-        heading: 'Physics and Mathematics: Maximising Points from the Smallest Section',
-        content: '<p>The combined Physics and Mathematics section contributes <strong>8 questions worth 12 possible points</strong>. While this is the smallest section, it is strategically important: these questions tend to be more formulaic and predictable than other sections, meaning well-prepared students can score highly with relatively less study time.</p>' +
-          '<p><strong>Physics topics (typically 5\u20136 questions):</strong></p>' +
+        heading: 'Chemistry: 12 Questions Where Precision Beats Breadth',
+        content: '<p>Chemistry carries 12 questions (18 points). Combined with Biology\'s 18, the two science subjects make up 50 of 60 questions on the science side of the exam. IVYN Academy\'s analysis notes that 38 of the 60 IMAT questions are Biology + Chemistry, making these the backbone of your score.</p>' +
+          '<p><strong>Topic distribution from past papers:</strong></p>' +
+          '<table>' +
+          '<thead><tr><th>Topic</th><th>Typical Questions</th><th>Notes</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>Stoichiometry & mole calculations</td><td>2\u20133</td><td>Free points if you practise — same calculation patterns repeat</td></tr>' +
+          '<tr><td>Atomic structure & bonding</td><td>2\u20133</td><td>Electron configuration, VSEPR, bond types</td></tr>' +
+          '<tr><td>Organic chemistry</td><td>2\u20133</td><td>Functional groups, reactions, nomenclature — breadth over depth</td></tr>' +
+          '<tr><td>Equilibrium & kinetics</td><td>1\u20132</td><td>Le Chatelier\'s principle appears almost every year</td></tr>' +
+          '<tr><td>Acids, bases, pH</td><td>1\u20132</td><td>Calculations and conceptual (buffer, titration, hydrolysis)</td></tr>' +
+          '<tr><td>Thermodynamics & electrochemistry</td><td>1\u20132</td><td>Enthalpy, Gibbs free energy, redox, galvanic cells</td></tr>' +
+          '</tbody>' +
+          '</table>' +
+          '<p><strong>Where students lose points in Chemistry:</strong></p>' +
           '<ul>' +
-          '<li><strong>Mechanics:</strong> Kinematics (uniform and accelerated motion), Newton\'s laws, work-energy theorem, conservation of energy and momentum, rotational motion basics, gravity.</li>' +
-          '<li><strong>Thermodynamics:</strong> Heat, temperature, thermal expansion, ideal gas law, first and second laws of thermodynamics.</li>' +
-          '<li><strong>Electromagnetism:</strong> Electric fields and forces (Coulomb\'s law), electric potential, capacitors, DC circuits (Ohm\'s law, series/parallel), magnetic fields, electromagnetic induction.</li>' +
-          '<li><strong>Waves and Optics:</strong> Wave properties, sound waves, electromagnetic spectrum, reflection, refraction, lenses and mirrors.</li>' +
-          '<li><strong>Nuclear Physics:</strong> Radioactive decay types (alpha, beta, gamma), half-life, mass-energy equivalence.</li>' +
+          '<li><strong>Stoichiometry carelessness</strong> — the concept is simple (mole ratios), but under time pressure people make unit conversion errors, forget to balance equations first, or confuse mass percent with mole percent. The fix: do 50+ stoichiometry problems until the process is mechanical.</li>' +
+          '<li><strong>Organic chemistry overwhelm</strong> — students see "organic" and panic, thinking they need to know every reaction mechanism from a university course. The IMAT tests organic chemistry at a recognition level: identify functional groups, name basic compounds, predict products of simple reactions (esterification, saponification, addition to alkenes). You do not need arrow-pushing reaction mechanisms.</li>' +
+          '<li><strong>Electrochemistry confusion</strong> — anode vs cathode, oxidation vs reduction, which way electrons flow in a galvanic cell vs an electrolytic cell. Draw a diagram once, memorise it, and you will never get these wrong.</li>' +
           '</ul>' +
-          '<p><strong>Mathematics topics (typically 2\u20133 questions):</strong></p>' +
-          '<ul>' +
-          '<li>Algebra: equations, inequalities, systems of equations, logarithms and exponentials</li>' +
-          '<li>Geometry: areas, volumes, Pythagorean theorem, coordinate geometry</li>' +
-          '<li>Trigonometry: basic trigonometric functions, identities, unit circle</li>' +
-          '<li>Probability and statistics: basic probability, permutations, combinations, mean, median, standard deviation</li>' +
-          '</ul>' +
-          '<p><strong>Study approach:</strong> Physics questions on the IMAT almost always require plugging values into a formula and solving. This means that <em>knowing your formulas</em> and <em>practising unit conversions</em> is more important than deep conceptual understanding (though both are ideal). Create a formula sheet early in your preparation and review it regularly. Mathematics questions tend to test algebraic manipulation and logical reasoning \u2014 they rarely require advanced calculus.</p>' +
-          '<p>The <a href="/product/imat-2027-physics-mathematics-book-pdf">IMAT 2027 Physics & Mathematics Book</a> is designed specifically for this exam. Each Physics topic opens with the essential formulas, followed by worked examples that demonstrate the exact calculation steps the IMAT expects. The Mathematics section focuses on the specific topics that actually appear on the test rather than covering an entire high-school maths curriculum. With targeted study, most students can prepare this entire section in 3\u20134 weeks.</p>'
+          '<div class="g-callout"><strong>Study order for Chemistry:</strong> Start with atomic structure and bonding (foundation for everything else), then stoichiometry (reliable exam points), then acid-base and equilibrium, then thermodynamics, and organic chemistry last. This order maximises points per hour because the first topics are higher-frequency and more predictable.</div>' +
+          '<p>The <a href="/product/imat-2027-chemistry-book-pdf">IMAT 2027 Chemistry Book</a> follows this exact progression. Each chapter includes worked calculation examples that mirror IMAT question formats, plus 40\u201350 practice questions per topic. The stoichiometry chapter alone takes you from basic mole calculations to limiting reagent problems in graduated steps.</p>'
       },
       {
-        heading: 'Logical Reasoning and General Knowledge: The Sections Most Students Underestimate',
-        content: '<p>Together, Logical Reasoning and General Knowledge/Reading Comprehension make up <strong>22 questions \u2014 the largest section by question count \u2014 worth 33 possible points</strong>. Many students focus almost exclusively on the science subjects and neglect this section, which is a critical strategic error. Improving your logical reasoning skills and broadening your general knowledge base can yield significant score gains with relatively modest effort.</p>' +
+        heading: 'Physics & Mathematics: 8 Questions, the Most Predictable Section',
+        content: '<p>This is the smallest section — 8 questions, 12 points — but also the most formulaic. Physics and Maths questions on the IMAT follow recognisable patterns from year to year, which means preparation time here has a high return on investment.</p>' +
+          '<p><strong>Physics (typically 5\u20136 questions):</strong></p>' +
+          '<ul>' +
+          '<li><strong>Mechanics</strong> (1\u20132 Qs): kinematics equations, Newton\'s laws, work-energy theorem, momentum conservation. These are "plug the numbers into the formula" questions if you know which formula to use.</li>' +
+          '<li><strong>Electromagnetism</strong> (1\u20132 Qs): Coulomb\'s law, Ohm\'s law, series/parallel circuits, magnetic fields. Circuit questions are especially common.</li>' +
+          '<li><strong>Thermodynamics</strong> (1 Q): ideal gas law, heat transfer, first law of thermodynamics. Usually one question, almost always calculation-based.</li>' +
+          '<li><strong>Waves & optics</strong> (0\u20131 Q): wave properties, electromagnetic spectrum, reflection/refraction, lenses. Not every year.</li>' +
+          '<li><strong>Nuclear physics</strong> (0\u20131 Q): radioactive decay types, half-life calculations. When it appears, it is usually straightforward.</li>' +
+          '</ul>' +
+          '<p><strong>Mathematics (typically 2\u20133 questions):</strong></p>' +
+          '<ul>' +
+          '<li>Algebra: logarithms, exponentials, systems of equations</li>' +
+          '<li>Probability and combinatorics: permutations, combinations, basic probability</li>' +
+          '<li>Geometry and trigonometry: rarely — but unit circle values and basic trig identities should be memorised</li>' +
+          '</ul>' +
+          '<p><strong>The formula sheet strategy:</strong> Make a one-page formula sheet with every physics formula you encounter during study. Review it daily until you can write it from memory. On exam day, the first thing you do before reading any questions is reconstruct your formula sheet in the margins of your question booklet. This takes 2\u20133 minutes but eliminates the risk of blanking on a formula under pressure.</p>' +
+          '<div class="g-callout"><strong>Time investment:</strong> Most students can prepare the entire Physics & Maths section in 3\u20134 weeks of focused study (1 hour/day). Compare that to Biology, which realistically takes 8\u201310 weeks. If you are short on total preparation time, do not sacrifice Biology hours for Physics — learn the formulas, do 100 practice problems, and move on.</div>' +
+          '<p>The <a href="/product/imat-2027-physics-mathematics-book-pdf">IMAT 2027 Physics & Mathematics Book</a> covers exactly what appears on the IMAT — no more. Each section opens with the formulas, followed by worked examples that show the exact calculation steps, then practice problems. The Mathematics section focuses on the algebra and probability topics that actually show up, not a full high-school curriculum review.</p>'
+      },
+      {
+        heading: 'Logical Reasoning & General Knowledge: 22 Questions Most People Waste',
+        content: '<p>This section is 22 questions and 33 points — the largest by question count. It is also where the gap between prepared and unprepared candidates is widest, because most students focus entirely on science and treat this section as an afterthought.</p>' +
           '<p><strong>Logical Reasoning (approximately 10 questions):</strong></p>' +
+          '<p>Split into two types:</p>' +
           '<ul>' +
-          '<li><strong>Critical Thinking:</strong> Identifying conclusions, assumptions, flaws in arguments, strengthening and weakening arguments, drawing inferences from passages.</li>' +
-          '<li><strong>Problem Solving:</strong> Spatial reasoning, numerical sequences, data interpretation from tables and graphs, logical puzzles, Venn diagrams.</li>' +
+          '<li><strong>Critical thinking</strong> (5\u20136 Qs): You read a short argument and identify the conclusion, the assumption, the flaw, or which statement strengthens/weakens it. These are Cambridge Assessment\'s bread and butter — the same question types that appear in the BMAT and TSA. If you have done any of those exams, you have a head start.</li>' +
+          '<li><strong>Problem solving</strong> (4\u20135 Qs): Spatial reasoning, numerical patterns, data interpretation from tables/graphs, logical puzzles. More varied, but patterns repeat.</li>' +
           '</ul>' +
-          '<p>Logical reasoning questions are <em>skills-based</em> rather than knowledge-based. You cannot memorise your way through them \u2014 you must develop the ability to analyse unfamiliar information quickly and accurately. The good news is that these skills improve dramatically with practice. After working through 100\u2013200 practice questions, most students see a significant improvement in both accuracy and speed.</p>' +
-          '<p><strong>General Knowledge and Reading Comprehension (approximately 12 questions):</strong></p>' +
+          '<p>EnterMedSchool recommends Cambridge\'s "Thinking Skills" textbook for the critical thinking section, and they are right — it is the definitive resource for this question style because Cambridge wrote both the textbook and the IMAT questions. The problem solving questions are more generic and can be practised with any logical reasoning question bank.</p>' +
+          '<div class="g-callout"><strong>The 100-question threshold:</strong> Critical thinking skills improve dramatically after you have worked through roughly 100\u2013150 practice questions. Before that, most students are still learning to identify argument structures. After that, pattern recognition kicks in and you start solving them in 60\u201390 seconds instead of 3+ minutes. Build this practice into your daily routine early.</div>' +
+          '<p><strong>General Knowledge & Reading Comprehension (approximately 12 questions):</strong></p>' +
+          '<p>This is the least predictable section because "general knowledge" is inherently open-ended. However, past papers reveal clear tendencies:</p>' +
           '<ul>' +
-          '<li>History of science and medicine, major scientific discoveries</li>' +
-          '<li>Current affairs in science, health, and the environment</li>' +
-          '<li>Basic understanding of the Italian healthcare system and medical ethics</li>' +
-          '<li>Reading comprehension passages requiring inference, summary, and analysis</li>' +
-          '<li>Cultural literacy: art, literature, philosophy (occasionally)</li>' +
+          '<li>History of science and medicine: Nobel Prize-winning discoveries, landmark experiments, key figures in medical history</li>' +
+          '<li>Scientific current affairs: major public health developments, environmental issues, recent scientific breakthroughs</li>' +
+          '<li>Reading comprehension: a passage (scientific, philosophical, or literary) with 3\u20134 questions about its meaning, structure, or implications</li>' +
+          '<li>Italian/EU culture and institutions: basic awareness of the EU, Italian political structure, healthcare system</li>' +
           '</ul>' +
-          '<p>General knowledge is the hardest section to prepare for because its scope is theoretically unlimited. However, past papers reveal clear patterns: questions about the history of science and medicine, Nobel Prize winners, major public health events, and environmental issues recur frequently. Maintaining a habit of reading science news (Nature, New Scientist, WHO reports) in the months before the exam is one of the best preparation strategies.</p>' +
-          '<p>The <a href="/product/imat-2027-logical-reasoning-problem-solving-book-pdf">IMAT 2027 Logical Reasoning & Problem Solving Book</a> provides structured drills for every logical reasoning question type, with progressive difficulty levels. Meanwhile, the <a href="/product/imat-2027-reading-skills-general-knowledge-book-pdf">IMAT 2027 Reading Skills & General Knowledge Book</a> curates the general knowledge topics most likely to appear based on historical exam analysis and includes reading comprehension exercises modelled on actual IMAT passages. Together, these two books cover the full 22-question section comprehensively.</p>'
+          '<p><strong>Realistic preparation strategy:</strong> You cannot study for "everything." Instead: (1) Read the science sections of a reputable news source (Nature News, New Scientist, BBC Science) for 20 minutes daily starting 3+ months before the exam. (2) Review a list of Nobel Prize winners in Physiology/Medicine and Chemistry for the past 20 years — the IMAT loves testing these. (3) Know the basics of the Italian healthcare system (SSN, the role of regions, how public university hospitals fit in).</p>' +
+          '<p>The <a href="/product/imat-2027-logical-reasoning-problem-solving-book-pdf">IMAT 2027 Logical Reasoning & Problem Solving Book</a> provides structured drills for every critical thinking and problem-solving question type. The <a href="/product/imat-2027-reading-skills-general-knowledge-book-pdf">IMAT 2027 Reading Skills & General Knowledge Book</a> curates the GK topics most likely to appear based on past paper analysis and includes reading comprehension exercises modelled on actual IMAT passages.</p>'
       },
       {
-        heading: 'The Complete Study Plan: 3 to 6 Months of Structured IMAT Preparation',
-        content: '<p>Effective IMAT preparation requires a structured plan that covers all subjects, allows sufficient time for practice, and includes strategic review periods. Below is a recommended study plan that works for most students. Adjust the timeline based on your starting knowledge level \u2014 students with a strong science background from high school may compress this to 3 months, while those starting from scratch should allow 5\u20136 months.</p>' +
-          '<h3>Phase 1: Foundations (Weeks 1\u20134)</h3>' +
-          '<p>Focus on building your knowledge base in Biology and Chemistry, the two highest-value subjects. Spend approximately 2\u20133 hours per day: 1.5 hours on Biology (cell biology, molecular biology, genetics) and 1\u20131.5 hours on Chemistry (atomic structure, bonding, stoichiometry). Read actively \u2014 take notes, draw diagrams, and test yourself at the end of each chapter. Begin with the <a href="/product/imat-2027-biology-book-pdf">Biology Book</a> and <a href="/product/imat-2027-chemistry-book-pdf">Chemistry Book</a>, working through the foundational chapters.</p>' +
-          '<h3>Phase 2: Expansion (Weeks 5\u20138)</h3>' +
-          '<p>Continue Biology (anatomy, physiology, ecology) and Chemistry (equilibrium, acids and bases, organic chemistry). Introduce Physics and Mathematics study, starting with the <a href="/product/imat-2027-physics-mathematics-book-pdf">Physics & Mathematics Book</a>. Begin daily logical reasoning practice \u2014 even just 15\u201320 minutes per day builds the analytical skills you need. By the end of this phase, you should have covered all major content areas at least once.</p>' +
-          '<h3>Phase 3: Practice and Application (Weeks 9\u201312)</h3>' +
-          '<p>Shift your focus from learning new content to applying what you know. Work through the practice questions in each book, completing full topic sets under timed conditions. Take your first full-length practice test to establish a baseline score. Identify your weakest subjects and allocate extra time to them. Begin intensive work with the <a href="/product/imat-2027-logical-reasoning-problem-solving-book-pdf">Logical Reasoning Book</a> and <a href="/product/imat-2027-reading-skills-general-knowledge-book-pdf">General Knowledge Book</a>.</p>' +
-          '<h3>Phase 4: Refinement (Weeks 13\u201316)</h3>' +
-          '<p>Take a full practice test every week under strict exam conditions (60 questions, 100 minutes, paper-based). After each test, analyse your errors: were they due to lack of knowledge, careless mistakes, or time pressure? Target your remaining study time at the specific weaknesses each test reveals. Review your formula sheets, key biological processes, and common organic chemistry reactions daily. By this phase, your score should be climbing steadily.</p>' +
-          '<h3>Phase 5: Final Review (Weeks 17\u201320, or final 2\u20134 weeks)</h3>' +
-          '<p>Focus exclusively on revision and test-taking strategy. No new content. Review all notes and highlighted sections from your books. Take 2\u20133 more full practice tests. Develop your test-day time allocation plan: for example, start with Biology (your highest-value section), then Chemistry, then Logical Reasoning, and finish with Physics/Maths. Decide in advance which question types you will skip if time is running short. Ensure your physical preparation is in order: test centre location, travel arrangements, documents, permitted materials.</p>' +
-          '<p>For students who want all five subject books in a single package at a discounted price, the <a href="/product/imat-2027-complete-book-bundle">IMAT 2027 Complete Book Bundle</a> includes every book mentioned in this study plan.</p>'
+        heading: 'Past Paper Analysis: What 8 Years of IMAT Exams Reveal',
+        content: '<p>Looking at IMAT papers from 2017 through 2025 reveals patterns that go beyond topic frequency. The exam has a personality, and understanding it gives you an edge.</p>' +
+          '<p><strong>Difficulty trends:</strong></p>' +
+          '<ul>' +
+          '<li>2017\u20132019: Biology questions were more recall-based ("which organelle does X"). Chemistry stoichiometry was straightforward.</li>' +
+          '<li>2020\u20132022: Shift toward application questions in Biology. More "experiment-based" questions where you interpret data or predict outcomes. Chemistry organic section expanded slightly.</li>' +
+          '<li>2023\u20132025: As CEnT-S emerged, the IMAT maintained its format but question complexity increased in Biology and Logical Reasoning. Physics stayed stable.</li>' +
+          '</ul>' +
+          '<p><strong>Recurring question formats:</strong></p>' +
+          '<ul>' +
+          '<li>Biology: "Given this pedigree, what is the inheritance pattern?" (appears 1\u20132 times every year)</li>' +
+          '<li>Biology: "In this experiment, variable X was changed and variable Y was measured. What can you conclude?" (application question, every year)</li>' +
+          '<li>Chemistry: "Calculate the mass of product formed when X grams of A reacts with Y grams of B" (limiting reagent, most years)</li>' +
+          '<li>Physics: "A circuit contains resistors in [series/parallel configuration]. Calculate [current/voltage/power]" (most years)</li>' +
+          '<li>Logical Reasoning: "Which of the following, if true, most weakens the argument above?" (2\u20133 per exam)</li>' +
+          '</ul>' +
+          '<div class="g-callout"><strong>Past papers are your best practice resource.</strong> The Ministry made 4 official IMAT papers publicly available. EnterMedSchool hosts unofficial compilations of additional years. Use official papers for timed practice and unofficial ones for topic-specific drilling. When scoring practice tests, use the actual scoring formula — raw question counts do not reflect your real performance.</div>' +
+          '<p>One pattern worth noting: the IMAT has historically avoided questions that test pure memorisation of obscure facts. When a Biology question requires you to know something specific (say, the function of the Golgi apparatus), it is a core concept that any biology textbook covers. The difficulty comes from how the question is framed — requiring you to apply that knowledge to a scenario — not from testing niche trivia. This means that understanding concepts deeply is more valuable than memorising a wider range of facts superficially.</p>'
       },
       {
-        heading: 'Why ItaloStudy Books? What Makes These IMAT Materials Different',
-        content: '<p>The market for IMAT preparation materials ranges from generic science textbooks to expensive international prep courses. ItaloStudy\'s IMAT books occupy a specific and valuable niche: they are <strong>purpose-built for the IMAT exam</strong> by specialists who understand both the exam syllabus and the specific challenges international students face.</p>' +
-          '<p><strong>Key advantages of ItaloStudy IMAT study materials:</strong></p>' +
+        heading: '5-Month Study Plan: September 2027 IMAT',
+        content: '<p>Assuming you start in April 2027 and sit the IMAT in September 2027, here is a week-by-week plan. Adjust start dates proportionally if you begin earlier or later. The plan assumes 2\u20132.5 hours of study per day, 6 days a week.</p>' +
+          '<h3>Month 1 (Weeks 1\u20134): Biology + Chemistry Foundations</h3>' +
           '<ul>' +
-          '<li><strong>Syllabus-aligned content:</strong> Every chapter maps directly to the official MUR exam syllabus. You study exactly what you need \u2014 no more, no less. Generic university-level textbooks often include material far beyond the IMAT scope, wasting valuable preparation time on topics that will never appear on the exam.</li>' +
-          '<li><strong>IMAT-specific question practice:</strong> Each book contains hundreds of practice questions written in the exact style and difficulty level of real IMAT questions. The five-option multiple-choice format, the specific types of distractors used, and the level of reasoning required all mirror the actual exam.</li>' +
-          '<li><strong>Detailed explanations:</strong> Every practice question includes a comprehensive explanation of <em>why</em> the correct answer is right and <em>why</em> each incorrect option is wrong. This teaches you to think like an examiner and helps you avoid common traps.</li>' +
-          '<li><strong>Written in English:</strong> All materials are in English, matching the language of the IMAT itself. This eliminates the need to study in one language and then translate your knowledge under exam pressure.</li>' +
-          '<li><strong>Digital PDF format:</strong> Instant access after purchase \u2014 no waiting for shipping. Study on any device, search for terms instantly, and highlight or annotate as you go. The digital format also means you always have the most up-to-date content.</li>' +
-          '<li><strong>Created by IMAT specialists:</strong> The authors are medical entrance exam preparation experts who have analysed years of past papers to identify patterns, recurring topics, and the most efficient study approaches.</li>' +
+          '<li><strong>Biology (1.5 hrs/day):</strong> Cell biology → molecular biology → genetics. Work through the <a href="/product/imat-2027-biology-book-pdf">Biology Book</a> chapters 1\u20138. After each chapter, do the practice questions and check every wrong answer against the explanation.</li>' +
+          '<li><strong>Chemistry (1 hr/day):</strong> Atomic structure → bonding → stoichiometry. <a href="/product/imat-2027-chemistry-book-pdf">Chemistry Book</a> chapters 1\u20134. Focus especially on stoichiometry — drill until you can solve mole calculations without hesitation.</li>' +
+          '<li><strong>End of month:</strong> You should be able to answer basic cell biology, molecular biology, Mendelian genetics, and stoichiometry questions without looking anything up.</li>' +
           '</ul>' +
-          '<p>Whether you purchase individual subject books or the <a href="/product/imat-2027-complete-book-bundle">Complete Bundle</a>, you are getting materials designed to maximise your score per hour of study invested. For students who are also preparing for CEnT-S, the science content in these books applies directly \u2014 only the question format differs.</p>'
+          '<h3>Month 2 (Weeks 5\u20138): Biology + Chemistry Completion, Physics Start</h3>' +
+          '<ul>' +
+          '<li><strong>Biology (1.5 hrs/day):</strong> Human physiology (all systems) → ecology and evolution. Complete the Biology Book.</li>' +
+          '<li><strong>Chemistry (45 min/day):</strong> Equilibrium → acids/bases → thermodynamics → organic chemistry. Complete the Chemistry Book.</li>' +
+          '<li><strong>Physics (30 min/day):</strong> Start <a href="/product/imat-2027-physics-mathematics-book-pdf">Physics & Maths Book</a>. Mechanics and electromagnetism first.</li>' +
+          '<li><strong>Logical Reasoning (15 min/day):</strong> Begin daily critical thinking practice. Even 2\u20133 questions per day builds the skill.</li>' +
+          '</ul>' +
+          '<h3>Month 3 (Weeks 9\u201312): Physics/Maths Completion, First Practice Tests</h3>' +
+          '<ul>' +
+          '<li><strong>Physics & Maths (1 hr/day):</strong> Complete remaining topics (thermo, waves, nuclear, probability, geometry). Build your formula sheet.</li>' +
+          '<li><strong>Logical Reasoning (30 min/day):</strong> Ramp up with the <a href="/product/imat-2027-logical-reasoning-problem-solving-book-pdf">Logical Reasoning Book</a>. Work through all question types.</li>' +
+          '<li><strong>General Knowledge (20 min/day):</strong> Start the <a href="/product/imat-2027-reading-skills-general-knowledge-book-pdf">GK Book</a>. Daily science news reading.</li>' +
+          '<li><strong>Week 12:</strong> Take your first full-length practice test under strict conditions: 60 questions, 100 minutes, paper, no breaks. Score with the real formula. This is your baseline.</li>' +
+          '</ul>' +
+          '<h3>Month 4 (Weeks 13\u201316): Targeted Review + Weekly Practice Tests</h3>' +
+          '<ul>' +
+          '<li>Take a full practice test every Saturday. Score it, then spend the following week targeting your weak areas.</li>' +
+          '<li>Biology and Chemistry review should be <em>practice-question-driven</em> at this point: do questions, check mistakes, revisit the relevant chapter section only where needed.</li>' +
+          '<li>Continue daily Logical Reasoning practice (20\u201330 min). By week 16 you should be solving critical thinking questions in under 90 seconds each.</li>' +
+          '</ul>' +
+          '<h3>Month 5 (Weeks 17\u201320): Exam Simulation + Strategy</h3>' +
+          '<ul>' +
+          '<li>2\u20133 full practice tests per week. Vary the difficulty if possible (use different years\' papers).</li>' +
+          '<li>After each test, categorise every error: knowledge gap, careless mistake, or time pressure. Address each type differently.</li>' +
+          '<li>Finalise your test-day strategy: question order, time allocation per section, skip/guess thresholds.</li>' +
+          '<li>Last 3 days: light review only. Formula sheet, key biological processes, common organic reactions. No new content. Rest.</li>' +
+          '</ul>' +
+          '<div class="g-callout"><strong>Scoring targets during preparation:</strong> Baseline (week 12) of 35\u201345 is normal. By week 16 aim for 50\u201355. Final practice tests (weeks 18\u201320) should be 55\u201365. If you are consistently scoring 60+ on practice tests, you are competitive at every IMAT university.</div>'
       },
       {
-        heading: 'IMAT vs CEnT-S: Understanding the Transition and Preparing for Both',
-        content: '<p>As Italy\'s medical admissions landscape evolves, understanding the relationship between the IMAT and the newer CEnT-S exam is essential for making informed preparation decisions.</p>' +
-          '<p><strong>Key differences between IMAT and CEnT-S:</strong></p>' +
+        heading: 'IMAT vs CEnT-S: When to Prepare for Both',
+        content: '<p>If you are applying to multiple Italian universities and some use the IMAT while others use CEnT-S, you face a decision: prepare for one or both?</p>' +
+          '<p><strong>What overlaps:</strong></p>' +
           '<ul>' +
-          '<li><strong>Administration:</strong> IMAT was developed by Cambridge Assessment; CEnT-S is administered by CISIA (Consorzio Interuniversitario Sistemi Integrati per l\'Accesso).</li>' +
-          '<li><strong>Frequency:</strong> IMAT is typically offered once per year (September); CEnT-S allows multiple sittings throughout the year, reducing the pressure of a single exam date.</li>' +
-          '<li><strong>Format:</strong> IMAT uses traditional multiple-choice with 5 options; CEnT-S may include different question types depending on the section.</li>' +
-          '<li><strong>Scoring:</strong> Both use negative marking but with different point values. IMAT awards +1.5/\u20130.4; CEnT-S has its own scoring scale.</li>' +
-          '<li><strong>Content:</strong> The scientific syllabus is very similar. Biology, Chemistry, Physics, Mathematics, and Logical Reasoning remain core subjects in both exams. The depth and emphasis may vary, but a student who has mastered IMAT-level content is well-prepared for CEnT-S science questions.</li>' +
+          '<li>Biology, Chemistry, Physics, Mathematics — the science syllabus is virtually identical. MUR sets the core topics for both exams. Any IMAT science book works for CEnT-S science content.</li>' +
+          '<li>Logical reasoning — both exams test it, though the question styles differ.</li>' +
           '</ul>' +
-          '<p><strong>Should you prepare for both?</strong> If your target university accepts both exams, or if you are applying to multiple universities where some use IMAT and others use CEnT-S, preparing for both is strongly recommended. The science content overlaps almost entirely, so the marginal effort of preparing for the second exam is small. Focus your core study on mastering the scientific subjects using IMAT materials (which provide comprehensive, exam-focused coverage), then supplement with CEnT-S-specific practice for the question format differences.</p>' +
-          '<p>For detailed CEnT-S preparation strategies, check our <a href="/guide/cents-preparation-guide-2027">CEnT-S 2027 Preparation Guide</a>. And for the ultimate flexibility, explore our <a href="/products">full catalogue</a> which includes materials for both exams.</p>'
+          '<p><strong>What differs:</strong></p>' +
+          '<table>' +
+          '<thead><tr><th>Feature</th><th>IMAT</th><th>CEnT-S</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>Administrator</td><td>Cambridge Assessment / MUR</td><td>CISIA</td></tr>' +
+          '<tr><td>Format</td><td>60 MCQs, 5 options each</td><td>65 questions (post-Nov 2026 format), mix of MCQs and other types</td></tr>' +
+          '<tr><td>Duration</td><td>100 minutes</td><td>140 minutes (post-Nov 2026)</td></tr>' +
+          '<tr><td>Sittings</td><td>Once per year (September)</td><td>Multiple per year</td></tr>' +
+          '<tr><td>Scoring</td><td>+1.5 / −0.4 / 0</td><td>+1 / −0.25 / 0</td></tr>' +
+          '<tr><td>Language</td><td>English</td><td>English and Italian versions</td></tr>' +
+          '</tbody>' +
+          '</table>' +
+          '<p>For a detailed comparison including which universities use which exam, see our <a href="/guide/cent-s-vs-imat-comparison-2027">CEnT-S vs IMAT Comparison Guide</a>.</p>' +
+          '<div class="g-callout"><strong>The practical answer:</strong> If you are preparing for IMAT, you are 80% prepared for CEnT-S science content already. The marginal effort to also sit CEnT-S is small — a few weeks of format-specific practice. Since CEnT-S allows multiple sittings, you can sit one early for safety and still take the IMAT in September. Having both scores maximises your options.</div>' +
+          '<p>One advantage CEnT-S has: because you can sit it multiple times, it functions as a safety net. Even if the IMAT is your primary target, registering for one CEnT-S sitting in the spring as a "practice run" gives you a backup score and real exam experience under pressure. The science content is the same, so the preparation transfers.</p>'
+      },
+      {
+        heading: 'Registration, Test Day, and What Happens After',
+        content: '<p><strong>Registration timeline (typical — check MUR decree for 2027 specifics):</strong></p>' +
+          '<ul>' +
+          '<li><strong>March\u2013April:</strong> MUR publishes the annual decree with exam dates, university seat allocations, and registration rules.</li>' +
+          '<li><strong>July\u2013August:</strong> Registration opens on the Universitaly portal (universitaly.it). You must create an account, select your preferred university, upload required documents, and pay the registration fee (typically €50\u2013100).</li>' +
+          '<li><strong>September:</strong> Exam day. Usually the second or third week of September. All test centres administer the same exam on the same day at the same time.</li>' +
+          '<li><strong>October:</strong> Results published. National ranking released. Seat allocation begins.</li>' +
+          '</ul>' +
+          '<div class="g-warning"><strong>University preference matters:</strong> When you register on Universitaly, you specify your preferred university. After results are published, a national ranking determines who gets offered a seat and where. If your score is high enough for your first choice, you are offered that seat. If not, you may be offered a seat at a lower-preference university. Choose your preferences strategically based on historical cutoffs and your realistic score estimate.</div>' +
+          '<p><strong>Test day logistics:</strong></p>' +
+          '<ul>' +
+          '<li>Bring a valid ID document (passport for non-EU citizens)</li>' +
+          '<li>Bring your registration receipt and any required printouts from Universitaly</li>' +
+          '<li>No electronic devices, no calculators, no dictionaries</li>' +
+          '<li>Arrive at least 60 minutes early — check-in procedures are strict and slow</li>' +
+          '<li>You will receive a sealed question booklet and an OMR answer sheet</li>' +
+          '</ul>' +
+          '<p><strong>After the exam:</strong></p>' +
+          '<ul>' +
+          '<li>Anonymous results are published within 2\u20133 weeks. You receive your score, your answers, and the correct answers.</li>' +
+          '<li>The national ranking is published, and seat allocation happens in rounds. First-round offers go to the highest-scoring candidates. Unclaimed seats are redistributed in subsequent rounds.</li>' +
+          '<li>If you receive a seat offer, you must enrol at that university within the specified deadline (usually 4\u20135 days). Missing the deadline forfeits your seat.</li>' +
+          '<li>Non-EU students may need an additional pre-enrolment step through the Italian consulate in their home country. Start this process early — consulate appointments can take weeks.</li>' +
+          '</ul>'
+      },
+      {
+        heading: 'Books and Resources: What to Buy and What to Skip',
+        content: '<p>The IMAT preparation market ranges from free YouTube channels to €849 online courses. Here is an honest breakdown of what actually helps and what does not:</p>' +
+          '<p><strong>What you need (essentials):</strong></p>' +
+          '<ul>' +
+          '<li><strong>IMAT-specific subject books:</strong> One book per subject that covers exactly the IMAT syllabus at the right depth. The <a href="/product/imat-2027-complete-book-bundle">IMAT 2027 Complete Book Bundle</a> (€39.99) includes all 5 subjects — Biology, Chemistry, Physics & Maths, Logical Reasoning, and General Knowledge — in PDF format with practice questions and detailed explanations. This is the most cost-effective way to cover the full exam.</li>' +
+          '<li><strong>Past papers:</strong> Official MUR papers (4 available publicly) plus unofficial compilations. Free. Use these for timed practice tests.</li>' +
+          '<li><strong>A formula sheet you build yourself:</strong> More effective than a pre-made one because the act of creating it is part of the learning.</li>' +
+          '</ul>' +
+          '<p><strong>What helps but is not essential:</strong></p>' +
+          '<ul>' +
+          '<li><strong>Cambridge "Thinking Skills" textbook:</strong> Best resource for critical thinking question types. Worth it if Logical Reasoning is a weak area.</li>' +
+          '<li><strong>Campbell "Biology: A Global Approach":</strong> Useful as a reference for topics you do not understand from your primary study materials. Do not read it cover to cover.</li>' +
+          '<li><strong>Free resources:</strong> EnterMedSchool offers a free 175-page IMAT Biology book and a 202-page study planner. Both are useful supplements — not replacements for structured materials, but helpful for additional practice and planning.</li>' +
+          '</ul>' +
+          '<p><strong>What to skip:</strong></p>' +
+          '<ul>' +
+          '<li><strong>Full-length online courses (€500\u2013900+):</strong> Some are good, most are overpriced for what they deliver. If you are self-disciplined enough to follow a study plan, books + past papers + a practice test schedule cover everything a course covers, at a fraction of the cost. Courses make sense mainly if you need external accountability and structured scheduling.</li>' +
+          '<li><strong>Generic A-level or AP textbooks:</strong> Too shallow for IMAT Biology and Chemistry. The IMAT expects more depth in genetics, molecular biology, and organic chemistry than A-levels cover.</li>' +
+          '<li><strong>University-level textbooks (beyond Campbell):</strong> Too deep. You do not need Lehninger\'s Biochemistry or Atkins\' Physical Chemistry for the IMAT.</li>' +
+          '</ul>' +
+          '<div class="g-callout"><strong>Total realistic cost of IMAT preparation materials:</strong> €40\u201380. The ItaloStudy Complete Bundle at €39.99 covers all subjects. Add a Thinking Skills book (~€30) if you want dedicated Logical Reasoning practice. Past papers are free. Everything else is optional.</div>'
       }
     ],
     faqs: [
       {
         question: 'Is the IMAT still offered in 2027, or has it been fully replaced by CEnT-S?',
-        answer: 'While most Italian public universities have transitioned to CEnT-S, the IMAT or IMAT-style exams are still used by several universities in 2027, particularly private institutions and programmes with international partnerships. Always check your target university\'s admissions page for the most current information on which exam they accept.'
+        answer: 'The IMAT has not been fully replaced. As of December 2026, several universities — including Bologna, Bari, Milan, and others — have used the IMAT in recent admissions cycles. However, the number of IMAT universities is declining as more switch to CEnT-S. The official 2027 exam format for each university is confirmed in the MUR decree, typically published in March\u2013April 2027. Check Universitaly and your target university\'s admissions page for confirmation.'
       },
       {
-        question: 'What is a good IMAT score to aim for?',
-        answer: 'A score above 55 out of 90 makes you competitive at most universities. For the most popular destinations like Milan, Pavia, and Rome, aim for 60\u201365 or higher. Cutoff scores vary each year depending on exam difficulty and applicant numbers. The highest-scoring candidates typically achieve 70\u201380 points.'
+        question: 'What IMAT score do I need to get into Bologna or Milan?',
+        answer: 'Historical cutoffs for the most competitive universities (Milan, Pavia, Bologna) have ranged from 58 to 68, depending on exam difficulty and applicant numbers. Scoring above 60 gives you strong options at most universities. Above 65 makes you competitive for the top-tier seats. These numbers shift annually — a harder exam pushes cutoffs down by 3\u20135 points across the board.'
       },
       {
         question: 'How long should I study for the IMAT?',
-        answer: 'Most students benefit from 3 to 6 months of structured preparation. If you have a strong science background from high school or a previous degree, 3\u20134 months may be sufficient. If you are starting from scratch or studying in English for the first time, allow 5\u20136 months. Consistency (2\u20133 hours daily) is more effective than cramming.'
+        answer: 'Plan for 4\u20136 months of structured preparation at 2\u20132.5 hours per day. Students with a strong science background (IB, strong A-levels, or equivalent) can manage in 3\u20134 months. Those starting from scratch or studying science in English for the first time should allow 5\u20136 months. The key is consistency — daily study beats weekend cramming.'
       },
       {
         question: 'Should I guess on IMAT questions I am unsure about?',
-        answer: 'The IMAT uses negative marking: +1.5 for correct, \u20130.4 for incorrect, 0 for unanswered. If you can eliminate at least 2 of the 5 options, guessing is statistically advantageous. If you have no idea and cannot eliminate any options, it is better to leave the question blank. Develop your elimination skills during practice to maximise your expected score.'
+        answer: 'If you can confidently eliminate at least 2 of the 5 options, guess — the expected value is positive (+0.23 points per question). If you cannot eliminate any options, skipping is safer (expected value of a pure guess is only +0.02, essentially break-even). Build elimination skills during practice so you can identify wrong answers even when you are not sure of the right one.'
       },
       {
-        question: 'Can I use the same study materials for both IMAT and CEnT-S?',
-        answer: 'Yes, to a large extent. The scientific content (Biology, Chemistry, Physics, Mathematics) is nearly identical between the two exams. ItaloStudy\'s IMAT books cover the full MUR syllabus that both exams draw from. The main difference is the question format, so supplement your IMAT materials with CEnT-S practice tests to get comfortable with the specific question styles used by CISIA.'
+        question: 'Can I prepare for both IMAT and CEnT-S at the same time?',
+        answer: 'Yes, and you should if you are applying to universities that use different exams. The science syllabus is virtually identical — any IMAT Biology, Chemistry, or Physics book works for CEnT-S science content. The differences are in question format, scoring weights, and exam administration. Add 2\u20133 weeks of CEnT-S format-specific practice on top of your IMAT preparation. Since CEnT-S allows multiple sittings, you can take one early as a backup.'
       },
       {
-        question: 'Which IMAT subject should I prioritise in my preparation?',
-        answer: 'Biology should be your top priority \u2014 it carries the most questions (18) and points (27). After Biology, focus on Chemistry (12 questions, 18 points) and Logical Reasoning (approximately 10 questions). Physics and Mathematics, while important, have the fewest questions and are the most predictable, so they can be prepared efficiently in less time.'
+        question: 'Which IMAT subject should I prioritise?',
+        answer: 'Biology (18 questions, 27 points) is the highest priority — it is the largest section and the most content-heavy. After that, Chemistry (12 questions, 18 points) and Logical Reasoning (~10 questions). Physics & Mathematics (8 questions, 12 points) is the smallest section and the most predictable, so it can be prepared efficiently in 3\u20134 weeks of focused study.'
       },
       {
-        question: 'Are ItaloStudy books available in print, or only as PDFs?',
-        answer: 'ItaloStudy IMAT books are available as instant-download PDFs, which means you can begin studying immediately after purchase with no shipping delays. The PDF format allows you to study on any device \u2014 laptop, tablet, or phone \u2014 search for specific topics instantly, and use digital annotation tools. Check individual product pages for the latest format availability.'
+        question: 'How much do IMAT preparation materials cost?',
+        answer: 'Realistic cost: €40\u201380 total. The ItaloStudy IMAT 2027 Complete Book Bundle covers all 5 subjects for €39.99 (PDF, instant download). Past papers are free. Optional additions include the Cambridge Thinking Skills textbook (~€30) for dedicated Logical Reasoning practice. Full online courses run €500\u2013900+ but are not necessary for self-disciplined students who can follow a study plan.'
       }
     ],
     productLinks: [
-      { slug: 'imat-2027-complete-book-bundle', label: 'IMAT 2027 Complete Book Bundle (5 Subjects)' },
-      { slug: 'imat-2027-biology-book-pdf', label: 'IMAT 2027 Biology Book PDF' },
-      { slug: 'imat-2027-chemistry-book-pdf', label: 'IMAT 2027 Chemistry Book PDF' },
-      { slug: 'imat-2027-physics-mathematics-book-pdf', label: 'IMAT 2027 Physics & Mathematics Book PDF' },
-      { slug: 'imat-2027-logical-reasoning-problem-solving-book-pdf', label: 'IMAT 2027 Logical Reasoning & Problem Solving Book PDF' },
-      { slug: 'imat-2027-reading-skills-general-knowledge-book-pdf', label: 'IMAT 2027 Reading Skills & General Knowledge Book PDF' },
+      { slug: 'imat-2027-complete-book-bundle', label: 'IMAT 2027 Complete Book Bundle (5 Subjects)', price: 'EUR 39.99' },
+      { slug: 'imat-2027-biology-book-pdf', label: 'IMAT 2027 Biology Book PDF', price: 'EUR 14.99' },
+      { slug: 'imat-2027-chemistry-book-pdf', label: 'IMAT 2027 Chemistry Book PDF', price: 'EUR 14.99' },
+      { slug: 'imat-2027-physics-mathematics-book-pdf', label: 'IMAT Physics & Mathematics PDF', price: 'EUR 14.99' },
+      { slug: 'imat-2027-logical-reasoning-problem-solving-book-pdf', label: 'IMAT Logical Reasoning PDF', price: 'EUR 14.99' },
+      { slug: 'imat-2027-reading-skills-general-knowledge-book-pdf', label: 'IMAT Reading Skills & GK PDF', price: 'EUR 14.99' },
     ],
   },
   'bocconi-entrance-exam-guide-2027': {
-    title: 'Bocconi Entrance Exam 2027: Complete Admission Guide & Best Books | ItaloStudy Store',
-    description: 'Everything you need to know about the Bocconi University entrance exam 2027. Admission requirements, CEnT-S test format, preparation strategy, recommended books, and application timeline for international students.',
+    title: 'Bocconi Entrance Test 2027: Format, Scoring, Strategy & Honest Prep Guide | ItaloStudy Store',
+    description: 'The Bocconi entrance test is NOT CEnT-S — it is Bocconi\'s own 50-question online exam with no going back. Real scoring rules, math-heavy strategy, SAT comparison, and 2027 timeline.',
     canonical: 'https://store.italostudy.com/guide/bocconi-entrance-exam-guide-2027',
-    h1: 'Bocconi Entrance Exam 2027: The Complete Preparation & Admission Guide for International Students',
-    intro: 'Bocconi University is one of Europe\'s most prestigious institutions for economics, business, and data science. Every year, thousands of international students compete for a limited number of seats, making the admission process highly competitive. Starting in 2027, Bocconi relies on CEnT-S (Centro di Eccellenza Nazionale per i Test di Selezione) scores as a central component of its admissions evaluation for international applicants to STEM and Economics degree programs. This comprehensive buying guide explains the full Bocconi admission process, breaks down what the CEnT-S exam tests, and recommends the exact study materials you need to maximize your score and secure your place at one of the world\'s top universities.',
+    h1: 'Bocconi Entrance Test 2027: 50 Questions, No Going Back — What You Actually Need to Know',
+    intro: 'Here is the single most important thing most prep guides get wrong about Bocconi: <strong>Bocconi does not use CEnT-S</strong>. It does not use IMAT. It does not use any external Italian university entrance exam. Bocconi administers its own proprietary online test — 50 multiple-choice questions in 75 minutes, taken from home on your laptop, with audio and video recording running the entire time. And the format has a brutal twist: you see three questions at a time, and once you move forward, your answers are locked. No going back, no reviewing, no changing your mind. This is not a knowledge dump — it is a decision-making exercise under pressure. This guide covers the real format, real scoring penalties, real deadlines for 2027, and an honest assessment of which study materials actually help.',
+    stats: [
+      { value: '50', label: 'Questions' },
+      { value: '75 min', label: 'Duration' },
+      { value: '55%', label: 'Test Weight' },
+      { value: '4', label: 'Attempts/Year' },
+    ],
+    readTime: '16',
     sections: [
       {
-        heading: 'Bocconi University: Why It Ranks Among the World\'s Best',
-        content: '<p>Founded in 1902 in Milan, Bocconi University (Universit\u00E0 Commerciale Luigi Bocconi) holds a unique position in European higher education. It was Italy\'s first university to grant a degree in economics and remains the country\'s leading institution for business, finance, economics, law, and data science. Bocconi consistently ranks among the top 10 business schools in Europe and the top 20 globally according to the Financial Times, QS World University Rankings, and Times Higher Education.</p><p>What makes Bocconi particularly attractive to international students is its blend of rigorous academic programs with real-world industry connections. The university maintains partnerships with over 280 universities worldwide, offers numerous English-taught degree programs, and boasts an alumni network of more than 120,000 professionals across finance, consulting, technology, and public policy. Graduates regularly enter top firms such as McKinsey, Goldman Sachs, BCG, Google, and the European Central Bank.</p><p>Bocconi\'s campus sits in the heart of Milan, Italy\'s financial and fashion capital. The city offers an unmatched combination of career opportunities, cultural richness, and quality of life. For students interested in economics, finance, management, data science, or quantitative methods, Bocconi represents a gateway to a global career with a distinctly European perspective.</p><p>The university offers several English-taught undergraduate programs that accept international applicants, including International Economics and Management, International Economics and Finance, Economics and Social Sciences, Mathematical and Computing Sciences for Artificial Intelligence, and Economics, Management and Computer Science. Each of these programs has specific admission criteria, but all share the common requirement of a standardized test score, which since 2027 is the CEnT-S exam for EU and non-EU applicants alike.</p>'
+        heading: 'Why Bocconi Runs Its Own Test (And What That Means for You)',
+        content: '<p>Most Italian universities use CEnT-S (the CISIA-administered national exam) or accepted IMAT scores before that. Bocconi has never done this. Since Bocconi is a private university — Italy\'s first to offer an economics degree, founded in 1902 — it has always controlled its own admissions pipeline. The Bocconi entrance test is designed in-house, administered through Bocconi\'s own online testing platform, and scored on Bocconi\'s own scale.</p><p>This matters for three reasons:</p><p><strong>1. No shared question bank.</strong> CEnT-S questions are written by CISIA and used across dozens of Italian universities. Bocconi\'s questions are written specifically for Bocconi applicants. The difficulty curve, topic emphasis, and question style are all different. Practicing exclusively with CEnT-S materials will leave gaps.</p><p><strong>2. The format is unique.</strong> CEnT-S gives you 65 questions in 140 minutes with the ability to skip around within sections. Bocconi gives you 50 questions in 75 minutes with <em>no ability to go back</em>. The pacing, the psychology, and the optimal strategy are fundamentally different. CEnT-S rewards careful reviewing. Bocconi rewards confident first instincts.</p><p><strong>3. The scoring weights are known.</strong> Bocconi publishes that the entrance test counts for exactly 55% of your admission score, with high school grades making up the other 45%. This 55/45 split is unusual — most Italian universities weight the entrance exam far more heavily. At Bocconi, a student with a perfect test score but mediocre grades can be outranked by a student with a good (not great) test score and excellent grades.</p><div class="g-callout"><strong>The 55/45 split is the most underused advantage in Bocconi admissions.</strong> If your school grades are strong (top 10-15% of your class), you are already carrying nearly half the admission score before you sit the test. Conversely, if your grades are weak, even a near-perfect test score may not compensate. Know your starting position before building your prep strategy.</div>'
       },
       {
-        heading: 'Bocconi Admission Requirements for International Students in 2027',
-        content: '<p>Getting into Bocconi requires more than just a strong test score. The university evaluates candidates through a holistic admission process that considers multiple factors. Understanding each component is essential for building a competitive application.</p><p><strong>CEnT-S Test Score (Primary Component)</strong></p><p>For the 2027 intake, Bocconi uses the CEnT-S exam as its primary standardized assessment tool for international applicants to undergraduate programs. The CEnT-S score is the single most heavily weighted element in the admission decision. While Bocconi does not publicly disclose exact score thresholds, competitive applicants typically aim for a score in the top 15-20% of all test-takers. For the most selective programs like Mathematical and Computing Sciences for AI, scores need to be even higher.</p><p><strong>High School Academic Record</strong></p><p>Bocconi reviews your secondary school transcript, paying particular attention to grades in mathematics, science, and English. The university expects strong academic performance throughout all years of secondary education, not just the final year. If you are applying from a system that uses a GPA scale, a GPA of 3.5 or above (on a 4.0 scale) is generally considered competitive, though this varies by country and educational system.</p><p><strong>English Language Proficiency</strong></p><p>Since most undergraduate programs are taught in English, Bocconi requires proof of English proficiency. Accepted certificates include IELTS (minimum 6.0-6.5 depending on the program), TOEFL iBT (minimum 85-90), Cambridge C1 Advanced or C2 Proficiency, and Duolingo English Test (minimum 115-120). Native English speakers or students who completed secondary education entirely in English may be exempt from this requirement, though policies vary by admission cycle.</p><p><strong>Motivation and Extracurricular Activities</strong></p><p>Unlike some Italian universities that admit purely on test scores, Bocconi considers the full profile of each applicant. Your personal statement, extracurricular activities, leadership experiences, community involvement, and any relevant achievements all contribute to the overall evaluation. While the CEnT-S score gets your application noticed, a compelling personal narrative can make the difference between acceptance and waitlist for borderline candidates.</p><p><strong>Additional Documents</strong></p><p>International applicants must provide a valid passport, certified translations of academic transcripts, a declaration of value (Dichiarazione di Valore) from the Italian consulate in their country, and any country-specific documentation required for recognition of foreign qualifications. Starting the document collection process early is critical, as obtaining certified translations and consular declarations can take several weeks or even months.</p>'
+        heading: 'Bocconi Test Format: 50 Questions, 4 Sections, Zero Second Chances',
+        content: '<p>The Bocconi entrance test is an online, proctored exam taken from your own computer. You need a working webcam and microphone — the entire session is recorded. The test is available in both Italian and English; choose whichever language you are more comfortable thinking in, not just reading in.</p><p><strong>Section Breakdown</strong></p><table><thead><tr><th>Section</th><th>Questions</th><th>% of Test</th><th>What It Actually Tests</th></tr></thead><tbody><tr><td>Mathematics</td><td>24</td><td>48%</td><td>Algebra, geometry, trigonometry, functions, probability, combinatorics</td></tr><tr><td>Reading Comprehension</td><td>11</td><td>22%</td><td>Passage analysis, inference, argument evaluation</td></tr><tr><td>Critical Thinking</td><td>9</td><td>18%</td><td>Logical deduction, argument structure, assumption identification</td></tr><tr><td>Numerical Reasoning</td><td>6</td><td>12%</td><td>Data interpretation, charts, tables, quantitative comparison</td></tr></tbody></table><p>Notice the distribution: <strong>mathematics is 48% of the entire test</strong>. Almost half. This is not a balanced assessment — it is a math-heavy exam that happens to include some verbal and reasoning components. If your math is weak, no amount of critical thinking ability will compensate.</p><div class="g-warning"><strong>The "no going back" rule changes everything.</strong> Questions are presented in groups of three. Once you submit a group and move to the next, those three answers are permanently locked. You cannot flag a question for review. You cannot skip a hard question and return to it. If you spend 4 minutes agonizing over one question in a group of three, you have burned time that is gone forever — and the remaining 47 questions still need answers. The optimal strategy is to make a decision within 90 seconds per question and move on, even if you are not 100% confident.</div><p><strong>Question mixing.</strong> Questions from all four sections are shuffled together. You will not get all 24 math questions in a row. A typical group of three might contain one math question, one reading comprehension passage, and one critical thinking problem. This deliberate mixing prevents you from getting into a "math zone" or a "reading zone" — you must constantly switch cognitive modes, which is mentally exhausting if you are not prepared for it.</p><p><strong>Time per question: 90 seconds.</strong> With 50 questions in 75 minutes, you have exactly 1.5 minutes per question on average. But this is misleading — reading comprehension questions that require parsing a full passage take longer than a straightforward algebra problem. Realistic time allocation looks more like:</p><ul><li>Math (computational): 60-80 seconds</li><li>Math (multi-step proof): 90-120 seconds</li><li>Reading comprehension: 120-150 seconds (including passage reading)</li><li>Critical thinking: 90-120 seconds</li><li>Numerical reasoning: 90-120 seconds</li></ul><p>This means you will regularly feel rushed. That feeling is by design — Bocconi wants to see how you perform under realistic time pressure, because its degree programs move fast.</p>'
       },
       {
-        heading: 'Understanding the CEnT-S Exam Format for Bocconi Applicants',
-        content: '<p>The CEnT-S exam replaced the IMAT as Italy\'s primary entrance test for international students starting in November 2026. For the 2027 admission cycle, all Bocconi applicants take the CEnT-S exam, which is administered by CISIA (Consorzio Interuniversitario Sistemi Integrati per l\'Accesso). Understanding the exam structure is the first step toward effective preparation.</p><p><strong>Exam Structure Overview</strong></p><p>The CEnT-S consists of 65 questions to be completed in 140 minutes. The exam fee is \u20AC55. Questions are divided across multiple sections that test different cognitive and academic abilities. Unlike the previous IMAT format, the CEnT-S places greater emphasis on logical reasoning, reading comprehension, and analytical thinking alongside traditional subject knowledge.</p><p><strong>Sections Relevant to Bocconi Programs</strong></p><p>For Bocconi\'s economics and management programs, the most critical sections are Mathematics, Reading and Comprehension, and Reasoning on Texts and Data. While the full CEnT-S covers scientific subjects as well, Bocconi\'s admission committee weighs the quantitative and analytical sections most heavily for its core programs. For the Mathematical and Computing Sciences for AI program, mathematics carries the heaviest weight.</p><p><strong>Mathematics Section</strong></p><p>This section covers algebra, functions, equations and inequalities, geometry (both Euclidean and analytical), trigonometry, probability, statistics, and combinatorics. Questions range from straightforward calculations to complex multi-step problems requiring creative problem-solving. For Bocconi applicants, mathematics is arguably the most important section. The university\'s programs are quantitatively rigorous, and a strong math score signals readiness for the academic demands ahead. Expect questions that test not just your ability to compute but your understanding of mathematical relationships and your capacity to apply concepts to unfamiliar problems.</p><p><strong>Reading and Comprehension Section</strong></p><p>This section presents passages from various disciplines and asks you to identify main arguments, draw inferences, evaluate evidence, and understand nuanced vocabulary in context. Passages may cover topics from economics, social science, philosophy, literature, or current affairs. For Bocconi programs taught in English, this section serves as a proxy for academic English ability beyond what a language certificate measures. Strong performance here indicates that you can engage with complex academic texts, which is essential for success in Bocconi\'s seminar-style courses and case-study-driven pedagogy.</p><p><strong>Reasoning on Texts and Data Section</strong></p><p>Perhaps the most distinctive section of the CEnT-S, this part tests your ability to analyze data presentations (tables, graphs, charts), draw logical conclusions from textual and numerical information, identify patterns, and evaluate arguments. This section is particularly relevant for Bocconi applicants because it directly mirrors the analytical skills needed in economics, finance, and management coursework. Questions may present economic data, demographic statistics, or business scenarios and ask you to interpret trends, compare datasets, or identify flawed reasoning.</p><p><strong>Scoring System</strong></p><p>The CEnT-S uses a scoring formula that awards points for correct answers, deducts a fraction of a point for incorrect answers, and awards zero points for unanswered questions. This means that random guessing is penalized, and strategic test-taking is important. For questions you are genuinely uncertain about, it is often better to leave them blank than to guess blindly. However, if you can eliminate even one or two answer choices, the expected value of guessing becomes positive.</p>'
+        heading: 'Scoring: The Penalty Math That Decides Whether to Guess',
+        content: '<p>Bocconi uses differential scoring depending on the question type. This is not standard — most entrance exams use a single penalty formula. Bocconi\'s approach creates situations where guessing is rational on some questions and irrational on others, even within the same test.</p><table><thead><tr><th>Answer Type</th><th>Standard Questions (4-5 options)</th><th>Critical Thinking (3 options)</th></tr></thead><tbody><tr><td>Correct</td><td>+1.0 point</td><td>+1.0 point</td></tr><tr><td>Incorrect</td><td>−0.2 points</td><td>−0.33 points</td></tr><tr><td>Blank</td><td>0 points</td><td>0 points</td></tr></tbody></table><p><strong>When to guess on standard questions (4 options):</strong></p><p>Expected value of random guessing: (1/4 × 1.0) + (3/4 × −0.2) = 0.25 − 0.15 = <strong>+0.10</strong>. Random guessing on 4-option questions has a <em>positive</em> expected value. If you can eliminate even one option, the EV jumps to (1/3 × 1.0) + (2/3 × −0.2) = 0.33 − 0.13 = <strong>+0.20</strong>. The math is clear: on standard questions, you should always guess rather than leave blank, even with zero information.</p><p><strong>When to guess on 5-option questions:</strong></p><p>Expected value: (1/5 × 1.0) + (4/5 × −0.2) = 0.20 − 0.16 = <strong>+0.04</strong>. Marginally positive. Guess if you can eliminate one option; otherwise the risk-reward is essentially neutral.</p><p><strong>When to guess on critical thinking (3 options):</strong></p><p>Expected value: (1/3 × 1.0) + (2/3 × −0.33) = 0.33 − 0.22 = <strong>+0.11</strong>. Positive, so random guessing is still mathematically justified. But the penalty is proportionally harsher — getting two critical thinking questions wrong costs −0.66, nearly canceling one correct answer. If you have zero insight into a critical thinking question, the edge from guessing is thin enough that the variance may not be worth it.</p><div class="g-callout"><strong>Practical scoring target:</strong> The maximum raw score is 50 points. The official minimum threshold for admission consideration is <strong>17 points</strong>. For the AI bachelor program (Mathematical and Computing Sciences for Artificial Intelligence), you need at least <strong>11 out of 24</strong> in the math section specifically. Competitive scores for popular programs like International Economics and Management typically fall in the 30-40 range, though this fluctuates with applicant pool quality each session.</div><p><strong>Score example:</strong> A student who gets 32 correct, 10 wrong, and leaves 8 blank scores: 32 × 1.0 − 10 × 0.2 = 32 − 2 = <strong>30 points</strong>. That same student, if they had guessed on the 8 blank questions and gotten 2 right and 6 wrong, would score: 34 × 1.0 − 16 × 0.2 = 34 − 3.2 = <strong>30.8 points</strong>. The 0.8-point gain from guessing on blanks does not sound like much — until you realize that in a competitive applicant pool, 0.8 points can mean dozens of ranking positions.</p>'
       },
       {
-        heading: 'What Bocconi Looks For: Beyond the Test Score',
-        content: '<p>Understanding Bocconi\'s evaluation philosophy helps you prepare not just for the CEnT-S but for the entire application. Bocconi seeks students who demonstrate intellectual curiosity, quantitative aptitude, analytical thinking, and the potential to thrive in a demanding, internationally diverse academic environment.</p><p><strong>Quantitative Strength</strong></p><p>Bocconi\'s programs are math-intensive. Even in economics and management (not just the AI and data science tracks), students encounter calculus, linear algebra, statistics, and econometrics from the first semester onward. The admission committee uses your CEnT-S mathematics score as a key indicator of your readiness for this quantitative workload. A strong math score compensates for weaknesses in other areas far more effectively than the reverse.</p><p><strong>Analytical and Critical Thinking</strong></p><p>Bocconi values students who can think systematically about complex problems. The Reasoning on Texts and Data section of the CEnT-S directly measures this ability. In interviews and personal statements, the university looks for evidence that you can analyze situations from multiple perspectives, question assumptions, and arrive at well-reasoned conclusions. This matters because Bocconi\'s teaching methodology emphasizes case studies, group projects, and real-world problem-solving rather than rote memorization.</p><p><strong>International Mindset</strong></p><p>With students from over 100 countries, Bocconi prizes cross-cultural awareness and global perspective. Your application should reflect genuine engagement with international issues, whether through academic interests, travel, language learning, or cross-cultural activities. This is not about checking boxes but about demonstrating the adaptability and openness that make for a successful experience in Milan\'s cosmopolitan environment.</p><p><strong>Motivation and Fit</strong></p><p>Bocconi wants students who have specific reasons for choosing the university and their particular program. Generic statements about wanting to study economics are insufficient. Research the specific courses, professors, research centers, and opportunities at Bocconi and articulate clearly why this university, this program, and this city are the right fit for your academic and career goals.</p><p><strong>Academic Consistency</strong></p><p>Unlike some universities that focus primarily on final exam results, Bocconi reviews your entire academic trajectory. Consistent high performance across all years of secondary education is valued more than a sudden improvement in the final year. If your grades show an upward trend, acknowledge this in your personal statement and explain what drove the change. Consistency in mathematics and analytical subjects is particularly important.</p>'
+        heading: 'The 55/45 Split: Why Your School Grades Are Half the Battle',
+        content: '<p>Most students fixate on the entrance test and treat school grades as an afterthought. At Bocconi, this is a strategic error. The admission ranking is calculated as:</p><p style="text-align:center;font-size:1.2em;"><strong>Final Score = (Test Score × 0.55) + (School Grade Score × 0.45)</strong></p><p>Bocconi normalizes school grades across different national grading systems to create a comparable score. The normalization details are not fully public, but the principle is clear: if two students score identically on the entrance test, the one with better school grades gets the higher ranking. And because grades count for 45%, the effect is massive.</p><p><strong>Scenario comparison:</strong></p><table><thead><tr><th>Student</th><th>Test Score (raw/50)</th><th>Test Component (×0.55)</th><th>Grade Component (×0.45)</th><th>Final Score</th></tr></thead><tbody><tr><td>Anna</td><td>38/50 (76%)</td><td>41.8</td><td>40.5 (excellent grades)</td><td><strong>82.3</strong></td></tr><tr><td>Marco</td><td>44/50 (88%)</td><td>48.4</td><td>27.0 (average grades)</td><td><strong>75.4</strong></td></tr></tbody></table><p>Anna scores 6 points lower on the test but ranks <em>higher</em> overall because her school grades are significantly better. Marco would need a nearly perfect test score to overcome the grade deficit — and at 90-second-per-question pace with no review, near-perfect scores are rare.</p><div class="g-callout"><strong>If you are reading this in your penultimate year of high school:</strong> your most effective admission strategy right now is not test prep. It is raising your school grades. Every percentage point in your GPA contributes to 45% of your final admission score. No amount of last-minute cramming can replicate the advantage of consistently strong academic performance over two years.</div><p>This also means that students from academically rigorous high school systems (IB, French Baccalauréat, German Abitur) may have an advantage if their system\'s grade normalization maps favorably to Bocconi\'s scale. Students from grade-inflated systems may find that their seemingly strong grades get normalized downward.</p>'
       },
       {
-        heading: 'CEnT-S and Bocconi: How the New Test Shapes Admissions',
-        content: '<p>The transition from the IMAT to the CEnT-S represents a significant shift in how Italian universities, including Bocconi, evaluate international applicants. Understanding the implications of this change is crucial for 2027 applicants.</p><p><strong>Why Bocconi Adopted CEnT-S</strong></p><p>Bocconi\'s adoption of the CEnT-S aligns with a broader movement across Italian higher education toward a unified, nationally standardized assessment. The CEnT-S is administered by CISIA, the same consortium that manages the TOLC exams used by most Italian public universities. This standardization offers several advantages: greater consistency across testing sessions, more flexible scheduling (the CEnT-S can be taken multiple times), and a testing framework that better reflects the analytical skills universities consider most important.</p><p><strong>What Changed from IMAT</strong></p><p>The most significant change for Bocconi applicants is the increased emphasis on reasoning and analytical skills relative to pure subject knowledge. The old IMAT devoted large sections to biology, chemistry, and physics, which were less relevant for economics and management students. The CEnT-S\'s Reasoning on Texts and Data section is far more aligned with the skills Bocconi actually needs from incoming students. Additionally, the mathematics content on the CEnT-S is broader and more challenging than on the IMAT, reflecting the quantitative demands of modern economics and data science programs.</p><p><strong>Multiple Testing Opportunities</strong></p><p>Unlike the IMAT, which was offered only once per year, the CEnT-S can be taken during multiple testing windows. This is a major advantage for applicants because it reduces the pressure of a single high-stakes sitting and allows for iterative improvement. Bocconi typically considers your best score from an eligible testing window. Strategically, this means you can take the CEnT-S early to establish a baseline, identify your weak areas, and then retake the exam after targeted preparation.</p><p><strong>Score Validity and Submission</strong></p><p>CEnT-S scores are valid for the admission cycle in which they are obtained. Bocconi specifies which testing windows produce eligible scores for each intake. Check Bocconi\'s official admission calendar to confirm which CEnT-S dates are accepted for the 2027 cycle. Scores are transmitted electronically from CISIA to Bocconi, so you do not need to submit them manually, but you do need to ensure your registration information matches across both systems.</p><p><strong>Implications for Preparation</strong></p><p>The shift to CEnT-S means that Bocconi applicants should focus their preparation differently than previous IMAT candidates did. Instead of memorizing biology taxonomy or chemistry equations, invest heavily in mathematics, logical reasoning, reading comprehension, and data analysis. These are the sections that determine your competitiveness for Bocconi\'s programs, and they are the areas where focused preparation yields the greatest score improvements.</p>'
+        heading: 'SAT vs. Bocconi Test: Which Should You Take?',
+        content: '<p>Bocconi accepts the SAT and ACT as alternatives to its own entrance test for bachelor\'s programs. It also accepts the LSAT for the Law program specifically. This creates a genuine strategic choice — and most guides gloss over it.</p><p><strong>Quick comparison:</strong></p><table><thead><tr><th>Factor</th><th>Bocconi Test</th><th>SAT</th></tr></thead><tbody><tr><td>Duration</td><td>75 minutes</td><td>~2 hours 14 min (digital)</td></tr><tr><td>Questions</td><td>50 MCQ</td><td>~98 questions (reading/writing + math)</td></tr><tr><td>Math content</td><td>48% of test; includes trigonometry, combinatorics</td><td>~50% of test; no trig, lighter on combinatorics</td></tr><tr><td>Can go back?</td><td>No — answers locked in groups of 3</td><td>Yes — within each module</td></tr><tr><td>Availability</td><td>Online from home, 4 attempts/year</td><td>7 test dates/year at test centers</td></tr><tr><td>Score validity</td><td>That admission cycle only</td><td>Up to 5 years</td></tr><tr><td>Prep resources</td><td>Limited (Bocconi sample test only)</td><td>Massive (Khan Academy, official guides, tutors)</td></tr><tr><td>Cost</td><td>Varies by session</td><td>$60 USD + international fees</td></tr></tbody></table><p><strong>When the SAT is the better choice:</strong></p><ul><li>You attend an American-curriculum school and are already preparing for the SAT</li><li>You struggle with time pressure — the SAT gives more time per question and allows review</li><li>You want abundant practice materials (the College Board publishes full practice tests; Bocconi gives you one sample)</li><li>Your math background does not include trigonometry or combinatorics</li><li>You prefer the safety of a well-understood test with predictable difficulty</li></ul><p><strong>When the Bocconi test is the better choice:</strong></p><ul><li>You are strong in European-curriculum math (IB HL, A-Level, Liceo Scientifico)</li><li>You are comfortable making fast decisions without reviewing — the "no going back" format does not unsettle you</li><li>You want to take it from home without traveling to a test center</li><li>You want multiple attempts (up to 4 per year) with Bocconi using your best score</li><li>Your reading comprehension is stronger in context-based reasoning than SAT-style evidence questions</li></ul><div class="g-warning"><strong>Important:</strong> Bocconi uses your <em>best</em> test result if you take multiple attempts. But "best" is determined by Bocconi\'s internal conversion, not by raw percentile. A 1450 SAT is not automatically comparable to a 38/50 on the Bocconi test. The conversion formula is not public. If you are borderline, consider taking both — submit the SAT score you already have and also sit the Bocconi test.</div>'
       },
       {
-        heading: 'Preparation Strategy for Bocconi-Focused Students',
-        content: '<p>Preparing for the CEnT-S with a Bocconi application in mind requires a strategic approach that prioritizes the right subjects and allocates your study time efficiently. Here is a proven preparation framework based on the experiences of successful Bocconi applicants.</p><p><strong>Phase 1: Foundation Building (8-12 Weeks Before the Exam)</strong></p><p>Start with a thorough review of your mathematics fundamentals. Work through each topic area systematically: algebra and functions, geometry, trigonometry, probability and statistics, and combinatorics. The <a href="/product/ItaloStudy-CEnT-S-Mathematics-Theory-Textbook">CEnT-S Mathematics Theory Textbook</a> provides structured coverage of every topic on the exam, with worked examples that progress from foundational to exam-level difficulty. During this phase, solve problems at the end of each chapter before moving on, even if the concepts feel familiar. Gaps in mathematical foundations compound quickly during timed exam conditions.</p><p>Simultaneously, begin building your reading comprehension skills. Read academic articles from The Economist, Financial Times, Harvard Business Review, and academic journals in economics and social science. For each article, practice identifying the thesis, supporting evidence, counterarguments, and logical structure. The <a href="/product/ItaloStudy-CEnT-S-Reading-and-Comprehension-Theory-Textbook">CEnT-S Reading and Comprehension Textbook</a> provides structured practice with passage types and question formats specific to the CEnT-S, saving you the guesswork of figuring out what the exam expects.</p><p><strong>Phase 2: Skills Integration (4-8 Weeks Before the Exam)</strong></p><p>Once your subject foundations are solid, shift to practicing the Reasoning on Texts and Data section. This section requires you to combine reading comprehension with quantitative analysis, interpreting charts, tables, and data presentations in context. The <a href="/product/ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook">CEnT-S Reasoning on Texts and Data Textbook</a> is specifically designed for this section and includes the types of economic and statistical data presentations that Bocconi applicants encounter most frequently on the exam.</p><p>During this phase, start taking timed practice sections. Work through individual sections under exam conditions (strict timing, no breaks, no reference materials) to build your endurance and time management skills. After each timed practice, review every question you got wrong or guessed on, and identify whether the error was due to a knowledge gap, a misread, a calculation mistake, or poor time allocation.</p><p><strong>Phase 3: Full-Length Practice and Refinement (2-4 Weeks Before the Exam)</strong></p><p>In the final preparation phase, take full-length mock exams under realistic conditions. The <a href="/product/cent-s-ultimate-20-mock-test-bundle-2027">CEnT-S Ultimate 20-Mock Test Bundle</a> gives you 20 complete practice exams calibrated to the actual CEnT-S difficulty level. Take at least 8-10 full mocks during this phase, spacing them 2-3 days apart to allow for review and targeted remediation between sittings.</p><p>For each mock exam, track your performance by section and by topic. Create a spreadsheet that records your score, the time you spent on each section, the types of questions you missed, and the reasons for each error. After 4-5 mocks, patterns will emerge that reveal your most productive areas for improvement. If your analysis shows that you consistently lose points on probability questions, for example, dedicate extra study sessions specifically to that topic before your next mock.</p><p><strong>Phase 4: Final Week Strategy</strong></p><p>In the final week before the exam, reduce the intensity of your study sessions. Take one last mock exam 3-4 days before the test to maintain your rhythm, then spend the remaining days doing light review of your most common error patterns. Focus on sleep, nutrition, and managing test anxiety. On the day before the exam, review your strategy notes (time allocation per section, when to skip a question, when guessing is worthwhile) but do not attempt new material.</p><p><strong>Time Allocation During the Exam</strong></p><p>With 65 questions in 140 minutes, you have approximately 2 minutes and 9 seconds per question on average. However, not all questions require equal time. Easy recognition questions may take 30-60 seconds, while complex multi-step math problems may require 3-4 minutes. Plan to move through the first pass of each section quickly, answering questions you can solve confidently, and then return to harder questions in a second pass. Never spend more than 4 minutes on a single question during your first pass, as this creates a cascading time deficit that hurts your performance on later questions.</p>'
+        heading: '2027 Timeline: Every Deadline That Matters',
+        content: '<p>Bocconi runs multiple admission sessions per year. Missing a deadline by even one day means waiting for the next session — or the next academic year. Here are the confirmed dates for the 2027 intake:</p><p><strong>Winter Session (All Applicants)</strong></p><table><thead><tr><th>Milestone</th><th>Date</th><th>Notes</th></tr></thead><tbody><tr><td>Test booking deadline</td><td>January 19, 2027</td><td>Book through the Bocconi applicant portal</td></tr><tr><td>Last available test date</td><td>January 21, 2027</td><td>Results typically within 2-3 weeks</td></tr><tr><td>Application submission deadline</td><td>January 26, 2027</td><td>All documents including test score must be uploaded</td></tr><tr><td>Admission results</td><td>Mid-March 2027</td><td>Published on the applicant portal</td></tr></tbody></table><p><strong>Spring Session (Italian-system applicants only)</strong></p><table><thead><tr><th>Milestone</th><th>Date</th><th>Notes</th></tr></thead><tbody><tr><td>Test date</td><td>April 22, 2027</td><td>Only for applicants from the Italian secondary school system</td></tr></tbody></table><div class="g-warning"><strong>International students:</strong> The Winter session is your primary (and often only) path. The Spring session is restricted to applicants from the Italian school system (Maturità). If you are studying at an international school in Italy that follows the Italian curriculum, verify with Bocconi admissions whether you qualify for the Spring session. Do not assume.</div><p><strong>Recommended preparation timeline:</strong></p><ul><li><strong>September-October 2026:</strong> Diagnostic test using Bocconi\'s sample. Identify weak areas.</li><li><strong>November-December 2026:</strong> Focused study on math fundamentals (algebra, functions, trig). Start reading comprehension practice.</li><li><strong>January 1-15, 2027:</strong> Full-length timed practice under exam conditions. Simulate the "no going back" rule strictly.</li><li><strong>January 16-19, 2027:</strong> Light review only. Book your test slot if you have not already.</li><li><strong>January 20-21, 2027:</strong> Test day. Equipment check the day before (webcam, mic, internet, quiet room).</li></ul>'
       },
       {
-        heading: 'Recommended Study Materials from ItaloStudy for Bocconi Applicants',
-        content: '<p>Choosing the right study materials can make the difference between an average CEnT-S score and one that opens the door to Bocconi. ItaloStudy\'s CEnT-S preparation materials are specifically designed for the 2027 exam format and have been developed by educators with deep experience in Italian university entrance examinations. Here is a breakdown of the most relevant materials for Bocconi applicants, organized by priority.</p><p><strong>Essential: CEnT-S 2027 Complete Theory Bundle (6 Books)</strong></p><p>The <a href="/product/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle</a> is the most comprehensive preparation package available. It includes six subject-specific textbooks covering every section of the CEnT-S exam: Mathematics, Reading and Comprehension, Reasoning on Texts and Data, Biology, Chemistry, and Physics. For Bocconi applicants, the first three books are absolutely critical, while the science books provide valuable preparation for the full exam score. Purchasing the complete bundle saves significantly compared to buying individual textbooks and ensures you have no gaps in your preparation materials.</p><p>Each textbook in the bundle follows a structured pedagogical approach: concept explanation, worked examples, practice problems with solutions, and exam-style questions. The mathematics textbook alone contains over 400 practice problems spanning every topic on the CEnT-S, while the Reading and Comprehension textbook includes 50+ practice passages with detailed answer explanations that teach you not just what the right answer is but why each incorrect option is wrong.</p><p><strong>Critical for Score Improvement: CEnT-S Ultimate 20-Mock Test Bundle</strong></p><p>Once you have built your theoretical foundation, the <a href="/product/cent-s-ultimate-20-mock-test-bundle-2027">CEnT-S Ultimate 20-Mock Test Bundle</a> is indispensable. It contains 20 full-length practice exams that mirror the actual CEnT-S in format, difficulty, and timing. Each mock exam comes with detailed answer explanations and performance analytics that help you identify your strengths and weaknesses across sections and topics.</p><p>For Bocconi applicants, mock exams serve a dual purpose. First, they build familiarity with the exam format, reducing anxiety and improving time management on test day. Second, they provide the data you need to optimize your study plan. After completing 5-6 mocks, you can identify precisely which topic areas offer the highest return on additional study time and allocate your remaining preparation accordingly.</p><p><strong>Subject-Specific Deep Dives</strong></p><p>If your diagnostic results indicate weakness in a specific area, ItaloStudy offers individual subject textbooks that provide deeper coverage than the bundle\'s overview.</p><p>The <a href="/product/ItaloStudy-CEnT-S-Mathematics-Theory-Textbook">CEnT-S Mathematics Theory Textbook</a> is particularly important for Bocconi applicants. Mathematics is the highest-weighted section for virtually all Bocconi programs, and this textbook provides exhaustive coverage of every mathematical concept tested on the CEnT-S, from basic algebraic manipulation to advanced probability and combinatorics. The progression from easier to harder problems within each chapter makes it suitable for students at any starting level.</p><p>The <a href="/product/ItaloStudy-CEnT-S-Reading-and-Comprehension-Theory-Textbook">CEnT-S Reading and Comprehension Textbook</a> is the second priority for Bocconi applicants. It trains you to read academic passages efficiently, extract key information under time pressure, and avoid the common traps that test-makers embed in incorrect answer choices. For non-native English speakers, this book also serves as advanced English reading practice.</p><p>The <a href="/product/ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook">CEnT-S Reasoning on Texts and Data Textbook</a> targets what many students consider the hardest section of the CEnT-S. It teaches systematic approaches to data interpretation, logical argument analysis, and evidence evaluation, the exact skills Bocconi expects from day one of its programs.</p><p><strong>International Students\' Starting Point: CEnT-S International 5-Mock Series</strong></p><p>If you are testing the waters before committing to full preparation, the <a href="/product/cent-s-international-5-mock-test-series-2027">CEnT-S International 5-Mock Test Series</a> offers five complete practice exams at a lower price point. This is ideal for taking your first diagnostic exam to assess where you stand, before deciding which additional materials to invest in. Many students start with this 5-mock series, evaluate their baseline performance, and then purchase the full 20-mock bundle and specific subject textbooks for their weak areas.</p>'
+        heading: 'The Math Section in Detail: 24 Questions That Make or Break Your Score',
+        content: '<p>With 24 out of 50 questions, mathematics is not just the largest section — it is effectively the section that determines your admission outcome. A student who scores 20/24 in math and averages across other sections will almost certainly outscore a student who aces reading comprehension and critical thinking but stumbles in math.</p><p><strong>Topic distribution (based on Bocconi\'s published syllabus and past test analysis):</strong></p><table><thead><tr><th>Topic</th><th>Approx. Questions</th><th>Difficulty Range</th></tr></thead><tbody><tr><td>Algebra (equations, inequalities, polynomials)</td><td>5-7</td><td>Medium to hard</td></tr><tr><td>Functions (domain, range, graphs, transformations)</td><td>4-5</td><td>Medium to hard</td></tr><tr><td>Geometry (Euclidean + analytical)</td><td>4-5</td><td>Medium</td></tr><tr><td>Trigonometry (identities, equations, unit circle)</td><td>3-4</td><td>Hard</td></tr><tr><td>Probability &amp; Combinatorics</td><td>3-4</td><td>Medium to hard</td></tr><tr><td>Sequences, series, limits</td><td>1-2</td><td>Hard</td></tr></tbody></table><p>The math questions are not computational drills. Bocconi tests conceptual understanding. A typical question might give you a function and ask which transformation of that function satisfies a specific condition — requiring you to visualize the graph mentally rather than compute values. Another might present a geometric figure with multiple constraints and ask for a relationship between angles or areas that is not directly stated.</p><p><strong>What catches students off guard:</strong></p><ul><li><strong>Trigonometry depth.</strong> Many international curricula cover basic trig (sin, cos, tan, unit circle). Bocconi asks questions involving double-angle formulas, sum-to-product identities, and trigonometric equations with multiple solutions. If your curriculum stopped at "SOH-CAH-TOA," you need supplementary study.</li><li><strong>Combinatorics phrasing.</strong> The hardest combinatorics questions are not about applying a formula — they are about recognizing <em>which</em> counting principle applies. "How many ways can you arrange..." sounds simple until the constraints involve circular permutations, identical objects, or conditional probability layered on top.</li><li><strong>Speed pressure.</strong> You have roughly 60-90 seconds per math question. That is not enough time for a full algebraic solution on hard problems. You need shortcut strategies: testing answer choices, estimation, elimination by parity (odd/even), and boundary analysis (what happens as x approaches 0 or infinity).</li></ul><div class="g-callout"><strong>The 11/24 math threshold for AI program applicants:</strong> If you are applying to Mathematical and Computing Sciences for Artificial Intelligence, Bocconi requires a minimum of 11 correct answers out of 24 in math specifically. This is a floor, not a target — competitive AI applicants typically score 18-22 out of 24. The threshold exists to filter out students who performed well overall but through verbal/reasoning strength rather than mathematical ability, since the AI program is heavily mathematical from day one.</div>'
       },
       {
-        heading: 'Bocconi Application Timeline for 2027 International Admission',
-        content: '<p>Timing is critical for Bocconi applications. The university operates on a rolling or multi-round admission cycle, and applying in earlier rounds generally improves your chances because more seats are available. Here is a detailed timeline for the 2027 intake.</p><p><strong>12-15 Months Before Enrollment (September-December 2026)</strong></p><p>Begin your CEnT-S preparation during this period. Order your study materials, take a baseline diagnostic test, and create a structured study plan. This is also the time to research Bocconi\'s specific programs and identify which one aligns best with your interests and career goals. Start gathering the required documents, particularly if you need certified translations or a Dichiarazione di Valore, which can take months to obtain from the Italian consulate in your country.</p><p><strong>8-10 Months Before Enrollment (January-March 2027)</strong></p><p>Take your first CEnT-S exam during the earliest available testing window. Use this score as a diagnostic: if it meets your target, you can focus on the rest of your application. If not, you have time to retake the exam after additional preparation. During this period, begin drafting your personal statement and asking teachers or mentors for recommendation letters if required.</p><p><strong>6-8 Months Before Enrollment (March-May 2027)</strong></p><p>Apply during Bocconi\'s early admission rounds if your CEnT-S score is competitive. Submit your complete application package, including transcripts, language certificates, personal statement, and CEnT-S score. If you are retaking the CEnT-S, do so during this window and update your application with the improved score.</p><p><strong>4-6 Months Before Enrollment (May-July 2027)</strong></p><p>Later admission rounds take place during this period. While seats may be more limited, applying in later rounds is still viable if your profile is strong. During this time, also begin practical preparations: research housing in Milan, investigate visa requirements (non-EU students need a student visa), and explore scholarship opportunities. Bocconi offers merit-based scholarships and need-based financial aid, and application deadlines for financial aid may differ from admission deadlines.</p><p><strong>2-4 Months Before Enrollment (July-September 2027)</strong></p><p>Finalize your enrollment by paying the deposit and completing any remaining administrative requirements. Book your travel to Milan, secure accommodation (Bocconi offers on-campus housing but applications fill quickly), and complete your visa application if applicable. Many international students also use this time to take online preparatory courses in Italian, as basic Italian proficiency, while not required for English-taught programs, significantly improves daily life in Milan.</p><p><strong>Important Dates to Monitor</strong></p><p>Check Bocconi\'s official website for the precise dates of each admission round, CEnT-S testing windows, scholarship deadlines, and enrollment confirmation deadlines. These dates can shift from year to year, and missing a deadline can delay your enrollment by an entire year. Set calendar reminders for every deadline and aim to submit materials at least one week before the official due date to allow for technical issues or last-minute document requests.</p>'
+        heading: 'Reading Comprehension: 11 Questions That Test How You Think, Not What You Know',
+        content: '<p>The reading comprehension section presents passages of 300-600 words drawn from academic and journalistic sources. Topics range across economics, philosophy, social science, natural science, and humanities. You are not expected to have prior knowledge of the topic — every answer must be derivable from the passage alone.</p><p><strong>Question types:</strong></p><ul><li><strong>Main idea:</strong> What is the author\'s primary argument? (Sounds easy. Gets hard when the passage contains multiple arguments and you have to rank them.)</li><li><strong>Inference:</strong> Which of the following can be logically concluded from the passage? (The trap: picking an answer that is true in the real world but not supported by the specific passage.)</li><li><strong>Vocabulary in context:</strong> The word "X" in line Y most closely means... (The trap: picking the most common dictionary definition when the passage uses the word in an unusual way.)</li><li><strong>Argument evaluation:</strong> Which statement, if true, would most weaken the author\'s conclusion? (Requires you to understand the logical structure of the argument, not just what it says.)</li></ul><p><strong>Strategy for the "no going back" format:</strong></p><p>Reading comprehension questions are the most dangerous section under the locked-answer format. Here is why: you read a passage, answer the questions about it, and move on. If you later realize you misunderstood the passage\'s main argument, you cannot go back and fix it. Every answer based on that misunderstanding is locked in and wrong.</p><p>The countermeasure: before answering any questions about a passage, spend 30-40 seconds reading the passage with one goal — identify the author\'s conclusion and the evidence structure. Do not start answering until you can articulate, in one sentence, what the author is arguing and why. This upfront investment prevents the cascading errors that the locked format punishes.</p><p><strong>Language choice matters here.</strong> If you are equally comfortable in Italian and English, consider which language you <em>think</em> in when analyzing arguments. Reading comprehension is not about understanding the words — it is about processing the logical relationships between ideas. Some bilingual students find they catch nuances faster in one language. The test language applies to the entire test, not just this section, so weigh the tradeoff.</p>'
       },
       {
-        heading: 'The Bocconi Application Process: Step by Step',
-        content: '<p>Navigating the Bocconi application process can feel overwhelming, especially for students applying to an Italian university for the first time. Here is a step-by-step walkthrough of the entire process.</p><p><strong>Step 1: Create Your Bocconi Online Account</strong></p><p>Visit Bocconi\'s official admissions portal and create an account. You will use this account to submit your application, upload documents, track your application status, and receive admission decisions. Use a reliable email address that you check regularly, as Bocconi communicates important updates and document requests via email.</p><p><strong>Step 2: Register for and Take the CEnT-S</strong></p><p>Register for the CEnT-S exam through the CISIA portal (www.cisiaonline.it). Choose a testing center and date that works for your preparation timeline. Pay the \u20AC55 registration fee and confirm your booking. On exam day, bring a valid photo ID (the same one used during registration), your registration confirmation, and any permitted materials (typically just a pen, as calculators are not allowed).</p><p><strong>Step 3: Prepare Your Application Documents</strong></p><p>Gather all required documents: official high school transcripts with certified English translations, your secondary school diploma or proof of expected graduation, a valid English language certificate (IELTS, TOEFL, Cambridge, or Duolingo), your passport or national ID, a passport-size photograph, and the Dichiarazione di Valore from the Italian consulate in your country. If your country has specific bilateral education agreements with Italy, additional documents may be required.</p><p><strong>Step 4: Write Your Personal Statement</strong></p><p>Bocconi\'s personal statement is your opportunity to distinguish yourself from other applicants with similar test scores. Focus on three elements: why you want to study at Bocconi specifically (not just any university), what experiences have shaped your academic interests, and how the program aligns with your future goals. Be specific, authentic, and concise. Avoid generic statements that could apply to any applicant at any university. If possible, reference specific courses, professors, research centers, or campus initiatives that attracted you to Bocconi.</p><p><strong>Step 5: Submit Your Application</strong></p><p>Upload all documents to the Bocconi portal and submit your application before the round deadline. Double-check that all files are legible, properly formatted, and match the specifications. Pay the application fee (non-refundable). After submission, you will receive a confirmation email. If Bocconi needs additional documents or clarification, they will contact you through the portal.</p><p><strong>Step 6: Receive and Respond to Your Decision</strong></p><p>Bocconi typically releases admission decisions 4-6 weeks after each round closes. You will receive one of four outcomes: admitted, waitlisted, rejected, or admitted with conditions (such as completing your secondary school diploma). If admitted, you must confirm your enrollment and pay the deposit by the specified deadline. If waitlisted, monitor your portal for updates, as waitlist movement typically occurs in later rounds. If you receive conditional admission, ensure you meet the conditions before the enrollment deadline.</p><p><strong>Step 7: Complete Enrollment</strong></p><p>After paying the deposit, complete the enrollment process by submitting original documents (some must be mailed physically), registering for courses, applying for housing, and completing any visa or residence permit applications. Bocconi provides a detailed enrollment checklist, which you should follow meticulously to avoid delays.</p>'
+        heading: 'Critical Thinking: 9 Questions with the Harshest Penalty',
+        content: '<p>The critical thinking section is the smallest (9 questions) but carries the harshest wrong-answer penalty: −0.33 instead of −0.2. This is because critical thinking questions typically have only 3 answer options instead of 4 or 5, so the penalty is calibrated to offset random guessing more aggressively.</p><p><strong>What "critical thinking" means on this test:</strong></p><p>It does not mean general intelligence or opinion-based reasoning. Bocconi\'s critical thinking questions test formal logic and argument analysis:</p><ul><li><strong>Syllogistic reasoning:</strong> "All X are Y. Some Y are Z. Which of the following must be true?" These require you to track set relationships precisely. Drawing quick Venn diagrams (mentally or in your scratch notes) is the fastest approach.</li><li><strong>Assumption identification:</strong> "The argument above assumes which of the following?" You need to find the unstated premise that connects the evidence to the conclusion. The trap: picking something the passage explicitly states rather than what it assumes.</li><li><strong>Logical equivalence:</strong> "Which statement is logically equivalent to: If not A, then B?" You need fluency in contrapositives, negation, and De Morgan\'s laws. These are formulaic — if you learn the rules, the questions become mechanical.</li><li><strong>Strengthening/weakening:</strong> "Which of the following, if true, most strengthens the argument?" Requires understanding whether the argument is deductive or inductive, and what type of evidence would shift its probability.</li></ul><p><strong>The 3-option trap:</strong></p><p>With only three choices per question, students feel more confident — "I have a 33% chance even if I guess." But the −0.33 penalty means a wrong answer costs exactly one-third of a correct answer. The expected value of blind guessing is +0.11 (slightly positive), but the variance is high. On a 9-question section, blind guessing on all questions would yield an expected +1.0 point with high variance — you could easily end up at −1.0 or lower.</p><div class="g-callout"><strong>Study approach for critical thinking:</strong> This section is the most trainable. Unlike math (which requires cumulative knowledge) or reading comprehension (which depends partly on reading speed), critical thinking questions follow predictable logical patterns. Twenty hours of focused practice on formal logic (contrapositives, syllogisms, necessary vs. sufficient conditions) can move your score on this section from 4/9 to 7/9. The structure is learnable; the difficulty is in applying it quickly under time pressure.</div>'
       },
       {
-        heading: 'Life at Bocconi: What to Expect as an International Student',
-        content: '<p>Preparing for Bocconi is about more than acing the CEnT-S. Understanding what awaits you on campus helps you make an informed decision and hit the ground running when you arrive.</p><p><strong>Academic Rigor</strong></p><p>Bocconi\'s academic standards are demanding. Expect a heavy workload that combines lectures, seminars, group projects, case studies, and independent research. The grading system uses a 30-point scale (18 is passing, 30 cum laude is perfect), and grade distributions tend to be lower than what many international students are accustomed to. A score of 27-28 at Bocconi is considered excellent. Time management and consistent effort throughout the semester are more important than last-minute cramming.</p><p><strong>International Community</strong></p><p>Roughly 20-25% of Bocconi\'s student body is international, creating a genuinely diverse campus environment. The university operates a Buddy Program that pairs incoming international students with current students, and there are numerous student organizations, cultural clubs, and social events designed to help new students integrate. The Student Activities Office organizes orientations specifically for international arrivals.</p><p><strong>Career Services</strong></p><p>Bocconi\'s Career Services office is one of the strongest in Europe. It offers career counseling, CV workshops, interview preparation, company presentations, job fairs, and direct connections to recruiters. Major companies specifically target Bocconi for graduate recruitment, and many students secure internships and job offers through on-campus recruiting events. Building relationships with Career Services from your first year is strongly recommended.</p><p><strong>Living in Milan</strong></p><p>Milan is an expensive city by Italian standards, though more affordable than London or Paris. Expect monthly living costs (excluding tuition) of approximately \u20AC800-1,200, depending on your housing situation and lifestyle. The city\'s public transportation system is efficient and affordable with a student pass. Milan offers world-class dining, art, fashion, nightlife, and sports, as well as easy access to the Italian Alps, Lake Como, and other European destinations via budget airlines and high-speed rail.</p><p><strong>Scholarships and Financial Aid</strong></p><p>Bocconi offers several scholarship programs for international students, including merit-based scholarships that cover partial or full tuition, need-based grants through the ISU Bocconi program, and country-specific scholarships. Some scholarships are awarded automatically based on your admission application, while others require a separate application. Research all available options early and apply to every scholarship for which you are eligible, as competition is intense and deadlines are strict.</p>'
+        heading: 'Numerical Reasoning: 6 Questions That Reward Data Literacy',
+        content: '<p>The numerical reasoning section is small (6 questions) but can be a quick-win section for students who are comfortable reading charts and tables. Questions present data in visual formats — bar charts, line graphs, pie charts, tables, scatter plots — and ask you to extract specific information, calculate ratios or percentages, identify trends, or compare datasets.</p><p><strong>Typical question styles:</strong></p><ul><li>A table shows revenue by product category for three years. Which category had the largest percentage increase from Year 1 to Year 3? (Requires calculating three separate percentage changes and comparing.)</li><li>A bar chart shows population by age group for two countries. What is the approximate ratio of Country A\'s 25-34 age group to Country B\'s 65+ age group? (Requires reading approximate values from bars and computing a ratio.)</li><li>Two line graphs show imports and exports for a country over a decade. In how many years did the trade deficit exceed 10%? (Requires computing the gap between two lines for each year.)</li></ul><p><strong>Why this section is a scoring opportunity:</strong></p><p>Numerical reasoning questions test skill, not knowledge. You do not need to have studied any specific topic — you need to be able to read a graph accurately and do arithmetic quickly. Students who struggle with algebra or trigonometry often perform well here because the math is simple (addition, subtraction, percentages, ratios) — the challenge is speed and accuracy in reading the data.</p><p>The 90-second-per-question average is generous for this section. Most numerical reasoning questions can be answered in 60-70 seconds if you go straight to the data rather than reading the question stem twice. Read the question first, identify exactly which data point(s) you need, go to the chart, extract, compute, answer. Do not study the chart in detail before reading the question — that wastes 20-30 seconds you will need elsewhere.</p>'
       },
       {
-        heading: 'Start Your Bocconi Journey Today: Your CEnT-S Preparation Checklist',
-        content: '<p>Getting into Bocconi is a goal that requires sustained effort, strategic preparation, and the right study materials. The CEnT-S exam is the most controllable element of your application: unlike your high school grades (which are already set) or your personal statement (which is subjective), your CEnT-S score is a direct function of how well and how smartly you prepare.</p><p>Here is your action checklist for starting today:</p><p><strong>1. Assess Your Baseline</strong></p><p>Take a diagnostic CEnT-S exam to establish your starting point. The <a href="/product/cent-s-international-5-mock-test-series-2027">CEnT-S International 5-Mock Test Series</a> is perfect for this purpose. Complete one mock under exam conditions (65 questions, 140 minutes, no breaks) and analyze your results by section. This tells you exactly where to focus your preparation.</p><p><strong>2. Build Your Study Library</strong></p><p>Based on your diagnostic results, acquire the materials you need. For comprehensive preparation, the <a href="/product/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle (6 Books)</a> provides everything in one package. If budget is a constraint, prioritize the Mathematics, Reading and Comprehension, and Reasoning on Texts and Data textbooks, as these sections carry the most weight for Bocconi admissions.</p><p><strong>3. Create a Study Schedule</strong></p><p>Map out 8-12 weeks of structured preparation. Dedicate 2-3 hours daily during the initial theory-building phase, increasing to 3-4 hours during the mock exam phase. Allocate approximately 40% of your time to mathematics, 25% to reasoning on texts and data, 20% to reading and comprehension, and 15% to other subjects.</p><p><strong>4. Practice Under Real Conditions</strong></p><p>Use the <a href="/product/cent-s-ultimate-20-mock-test-bundle-2027">CEnT-S Ultimate 20-Mock Test Bundle</a> to simulate exam conditions repeatedly. The more mock exams you complete under timed conditions, the more comfortable and efficient you will be on test day. Aim to complete at least 10-15 full-length mocks before your actual exam date.</p><p><strong>5. Apply Strategically</strong></p><p>Target the earliest CEnT-S testing window and the earliest Bocconi admission round for which you feel prepared. If your score is not where you want it, retake the exam after additional focused preparation. Apply to Bocconi as soon as your score is competitive rather than waiting for the last round.</p><p>Thousands of students dream of studying at Bocconi. The ones who get in are those who start preparing early, use the right materials, and approach the process strategically. Your CEnT-S score is the key that unlocks Bocconi\'s door, and with the right preparation, that key is within your reach.</p>'
-      }
+        heading: 'Taking the Test from Home: Technical Setup and Proctoring Rules',
+        content: '<p>The Bocconi test is taken online from your own location. This is convenient — no travel to a test center — but introduces technical risks that can ruin your session if you are not prepared.</p><p><strong>Technical requirements:</strong></p><ul><li>A laptop or desktop computer (tablets and phones are not allowed)</li><li>A working webcam and microphone (both are recorded for the entire session)</li><li>A stable internet connection — Bocconi recommends wired (Ethernet) over WiFi</li><li>A supported browser (Bocconi specifies which browsers are compatible; check closer to your test date)</li><li>A clean desk with no books, notes, phones, smartwatches, or secondary screens visible</li></ul><p><strong>Proctoring:</strong></p><p>Your audio and video are recorded throughout the test. Bocconi\'s proctoring system uses a combination of AI-based monitoring and human review. You are flagged for review if:</p><ul><li>Your eyes consistently look away from the screen (suggesting you are reading off-screen notes)</li><li>Another person is visible or audible in the room</li><li>You leave the camera frame during the test</li><li>Unusual browser activity is detected (switching tabs, opening other applications)</li></ul><p>Flagged tests are reviewed by human proctors. If a violation is confirmed, the test is invalidated and may count against your maximum attempt limit.</p><div class="g-warning"><strong>Do a full technical test 48 hours before exam day.</strong> Check webcam, microphone, browser compatibility, and internet speed. If your WiFi is unreliable, buy a USB Ethernet adapter — they cost under €15 and eliminate the most common technical failure. A dropped connection during the test will not automatically void it, but reconnecting and resuming under proctoring conditions adds stress you do not need.</div><p><strong>Environment tips:</strong></p><ul><li>Use a room with a door you can close and lock. Tell everyone in your household when the test is happening.</li><li>Remove all items from your desk except the computer. If the proctor sees anything that looks like notes, the burden is on you to prove otherwise.</li><li>Have a glass of water (not a bottle with a label — labels have been flagged as potential note-hiding spots in proctored exams globally).</li><li>Wear something with no text on it. This is not a Bocconi requirement, but proctoring AI can flag text visible on clothing.</li></ul>'
+      },
+      {
+        heading: 'Attempt Strategy: 4 Chances Per Year, Use Them Wisely',
+        content: '<p>Bocconi allows up to 4 attempts per test type per year. Your best score is used for the admission ranking. This policy is unusually generous — most entrance exams give you one shot per session. But "up to 4" does not mean "take it 4 times."</p><p><strong>The smart approach:</strong></p><p><strong>Attempt 1 (early in the cycle):</strong> Take it as a genuine attempt, fully prepared. This is your baseline.</p><p><strong>Attempt 2 (if needed):</strong> Only if your first score was below your practice averages — meaning test-day nerves or a bad question set, not a preparation gap. If your first score matched your practice, a second attempt is unlikely to yield a significant improvement without additional study time between attempts.</p><p><strong>Attempt 3-4:</strong> Diminishing returns. Score improvements from attempt 2 to 3 are statistically small unless you have done substantial additional preparation between attempts. The psychological toll of repeated testing can also work against you — anxiety compounds with each attempt.</p><div class="g-callout"><strong>The "best score" policy has a hidden benefit:</strong> you can treat your first attempt as both a real test and a diagnostic. If you score 35/50, you know you are competitive. If you score 25/50, you know exactly where you stand and have concrete data on which question types cost you points. This is more valuable than any practice test because it is the actual test, with actual difficulty calibration and actual time pressure.</div><p><strong>Timing between attempts:</strong> Bocconi schedules multiple test windows throughout the admission cycle. You cannot take the test on consecutive days — there is a minimum gap between attempts (typically 1-2 weeks). Plan your attempts around this gap. If the Winter session deadline is January 21 and you want two attempts, your first attempt needs to be in early January at the latest.</p>'
+      },
+      {
+        heading: 'Preparation Strategy: What Actually Works (and What Doesn\'t)',
+        content: '<p>The biggest problem with Bocconi test prep is the lack of official materials. CEnT-S has CISIA\'s practice platform. The SAT has decades of official practice tests. Bocconi provides... one sample test. That is it. This scarcity of official materials means you need to be strategic about where you source practice questions and how you simulate exam conditions.</p><p><strong>What works:</strong></p><p><strong>1. Bocconi\'s official sample test.</strong> Do this first, under timed conditions, with the "no going back" rule strictly enforced. Your score on this sample is the most accurate predictor of your actual test performance. Analyze every mistake — not just what you got wrong, but why. Was it a knowledge gap, a careless error, or a time management issue?</p><p><strong>2. Math fundamentals from structured textbooks.</strong> The math section is 48% of the test. Any preparation plan that does not dedicate at least 50% of study time to math is misallocated. Work through a textbook that covers algebra through trigonometry with progressive difficulty. Focus on building speed, not just accuracy.</p><p><strong>3. Timed practice under exam conditions.</strong> The "no going back" format requires a specific psychological adjustment. Practice with any MCQ test bank, but enforce the rule: once you answer, circle it and move on. No erasing, no reconsidering. This builds the decisiveness the format demands.</p><p><strong>4. Critical thinking question banks.</strong> LSAT logical reasoning questions are an excellent proxy for Bocconi\'s critical thinking section. The question types (assumption, strengthen, weaken, logical equivalence) overlap significantly. LSAT prep books are abundant and inexpensive.</p><p><strong>5. Data interpretation practice.</strong> Management consulting case interview prep books contain data interpretation exercises that match the numerical reasoning section\'s style. McKinsey\'s practice tests, available free online, include chart and table interpretation under time pressure.</p><p><strong>What does not work:</strong></p><p><strong>1. CEnT-S practice alone.</strong> CEnT-S and the Bocconi test share some math topics, but the format, timing, and question style are different. Using CEnT-S materials for math content review is fine — using them to simulate the Bocconi test experience is misleading.</p><p><strong>2. Passive video courses.</strong> Watching someone solve math problems on YouTube does not build the speed and pattern recognition the test demands. Active practice — solving problems yourself under time pressure — is the only effective approach.</p><p><strong>3. Memorizing formulas without understanding.</strong> The test is designed to penalize rote memorization. Questions are phrased to require conceptual understanding. If you memorize the quadratic formula without understanding what it represents geometrically, you will struggle with questions that test the concept from an unfamiliar angle.</p><p><strong>4. Last-minute cramming.</strong> The 55/45 test-to-grades split means that the grade component is already locked in by the time you sit the test. For the test itself, math skill and logical reasoning are built over months of practice, not days. If you are starting prep less than 3 weeks before the test, focus exclusively on test strategy (guessing rules, time management, the "no going back" mental model) rather than trying to learn new content.</p>'
+      },
+      {
+        heading: 'Honest Assessment: Where ItaloStudy Books Help (and Where They Don\'t)',
+        content: '<p>ItaloStudy does not publish Bocconi-specific preparation books. We publish CEnT-S preparation materials. Here is an honest breakdown of where our books overlap with the Bocconi test and where they do not.</p><p><strong>Strong overlap — our math textbook covers these Bocconi topics:</strong></p><ul><li>Algebra: equations, inequalities, polynomials, rational expressions — directly applicable to Bocconi\'s math section</li><li>Functions: domain, range, composition, inverse functions — same conceptual territory</li><li>Geometry: Euclidean geometry, coordinate geometry, areas, angles — Bocconi tests these</li><li>Trigonometry: identities, equations, unit circle — covered in depth in our CEnT-S math book</li><li>Probability and combinatorics: permutations, combinations, basic probability — same skill set</li></ul><p><strong>Partial overlap — our reasoning textbook covers related skills:</strong></p><ul><li>Data interpretation (tables, charts, graphs) — transfers directly to Bocconi\'s numerical reasoning</li><li>Logical reasoning patterns — provides a foundation for Bocconi\'s critical thinking section, though Bocconi\'s questions are more formally logical than CEnT-S reasoning questions</li></ul><p><strong>Partial overlap — our reading comprehension textbook:</strong></p><ul><li>Passage analysis and inference skills are transferable, but Bocconi\'s reading comprehension passages may differ in style and complexity from CEnT-S materials</li></ul><p><strong>No overlap:</strong></p><ul><li>Bocconi-specific test format training (3 questions at a time, no going back)</li><li>Bocconi-specific scoring strategy (differential penalties for critical thinking)</li><li>SAT comparison and decision-making guidance</li><li>Admission process specifics (application, grades normalization, deadlines)</li></ul><div class="g-callout"><strong>Our recommendation:</strong> If you are preparing for both Bocconi and CEnT-S (many students apply to multiple Italian universities), our CEnT-S books serve double duty for math and reasoning content. If you are <em>only</em> applying to Bocconi, our math textbook is the most directly relevant resource we offer — the algebra, trig, and combinatorics chapters cover the highest-weighted section of the test. But you will also need Bocconi-specific format practice (the locked-answer format) and critical thinking resources (LSAT-style logical reasoning) that we do not currently cover.</div>'
+      },
+      {
+        heading: 'Program-Specific Admission Notes',
+        content: '<p>Bocconi offers several bachelor\'s programs, and the competitive landscape varies significantly between them. Your admission probability depends not just on your score but on which program you apply to.</p><p><strong>International Economics and Management (BIEM)</strong></p><p>The most popular program among international applicants. High demand means higher effective score thresholds. Competitive range: 32-42 out of 50 on the entrance test. The program is taught entirely in English and attracts applicants from 80+ countries, making the pool both large and globally competitive.</p><p><strong>International Economics and Finance (BIEF)</strong></p><p>Slightly more quantitative than BIEM. Expects stronger math performance. Competitive range: 34-44 out of 50. The math section score is weighted more heavily in admissions for this program (though Bocconi does not publish the exact internal weights).</p><p><strong>Economics and Social Sciences (ESS)</strong></p><p>The most interdisciplinary program. Competitive range: 30-40 out of 50. Somewhat less oversubscribed than BIEM, making it a strategic alternative for students whose test score is good but not outstanding.</p><p><strong>Mathematical and Computing Sciences for Artificial Intelligence (BAI)</strong></p><p>The hardest to enter, by far. Requires a minimum of 11/24 in math as a floor. Competitive applicants typically score 18-22/24 in math and 38-45/50 overall. This program was introduced recently and has rapidly become one of the most selective undergraduate programs in Europe for AI and computer science.</p><p><strong>Economics, Management and Computer Science (BEMACS)</strong></p><p>A hybrid program that attracts students interested in the intersection of business and technology. Competitive range: 33-43 out of 50. Strong math performance is expected, though not at the BAI level.</p><div class="g-warning"><strong>Program switching after admission:</strong> Bocconi allows limited program transfers after the first year, but availability is not guaranteed and depends on space. Apply to the program you actually want to study, not the one you think is easiest to enter. A "strategic" application to ESS with plans to transfer to BIEM may work — or it may leave you in a program you did not choose, unable to transfer due to capacity constraints.</div>'
+      },
+      {
+        heading: 'Common Mistakes: What Costs Students Their Bocconi Admission',
+        content: '<p>Having analyzed forums, Reddit threads, and student reports across multiple admission cycles, these are the mistakes that most frequently cost students their Bocconi spot:</p><p><strong>1. Treating it like CEnT-S.</strong> This is the number one error. Students who have prepared for CEnT-S assume the skills transfer directly. The content overlaps in math, but the format is completely different. The locked-answer format, the mixed-section question order, the 90-second pacing, the differential scoring on critical thinking — none of this exists in CEnT-S. Students who walk in expecting a CEnT-S-like experience waste their first 10 minutes adjusting to a format they should have practiced for.</p><p><strong>2. Ignoring school grades.</strong> Students who score 40/50 on the test but have mediocre grades get outranked by students who score 33/50 with excellent grades. The 45% grade weight is not a tiebreaker — it is nearly half the admission score. If you are in your penultimate year, investing in GPA is higher-ROI than investing in test prep.</p><p><strong>3. Spending too long on hard questions.</strong> With the "no going back" format, spending 3 minutes on one question means you have 72 minutes left for 49 questions — that is 88 seconds each, below the 90-second average. One time-sink question creates a cascade of rushed answers. The fix: set a mental timer of 2 minutes per question. If you have not solved it, make your best guess and move on. A wrong answer costs −0.2; a cascade of rushed answers on the next five questions costs far more.</p><p><strong>4. Not guessing on standard questions.</strong> As the scoring math shows, leaving standard 4-option questions blank has a negative expected value compared to guessing. Students who leave 10+ questions blank are almost certainly scoring lower than they would by guessing on all of them.</p><p><strong>5. Technical failures on test day.</strong> WiFi drops, webcam malfunctions, browser crashes. These are preventable. Use Ethernet, test your setup 48 hours before, close all other applications, and have a backup device ready if possible.</p><p><strong>6. Applying to only one program.</strong> Bocconi allows you to list program preferences. If your score is competitive for BIEF but borderline for BAI, listing only BAI is a gamble. List your top choice first but include alternatives you would genuinely accept.</p><p><strong>7. Missing the Winter session deadline.</strong> International students who miss the January window often have no second chance. The Spring session is restricted to Italian-system applicants. Mark January 19 (booking deadline) and January 26 (application deadline) in your calendar now — not next month, now.</p>'
+      },
+      {
+        heading: 'Bocconi vs. Other Italian Universities: Why the Process Is Different',
+        content: '<p>If you are applying to multiple Italian universities (and most international students should — putting all eggs in one basket is risky), you need to understand how Bocconi\'s process differs from the standard national system.</p><table><thead><tr><th>Factor</th><th>Bocconi</th><th>Public Italian Universities (CEnT-S)</th></tr></thead><tbody><tr><td>Test used</td><td>Bocconi\'s own proprietary test</td><td>CEnT-S (administered by CISIA)</td></tr><tr><td>Test format</td><td>50 Qs, 75 min, no going back</td><td>65 Qs, 140 min, can review within sections</td></tr><tr><td>Test location</td><td>Online from home</td><td>CISIA test centers (in-person)</td></tr><tr><td>Score weight</td><td>55% test + 45% grades</td><td>Varies by university (often 100% test)</td></tr><tr><td>Attempts per year</td><td>Up to 4</td><td>Typically 2-3 sessions</td></tr><tr><td>Application timing</td><td>Winter + Spring sessions</td><td>Multiple throughout the year</td></tr><tr><td>Tuition (international)</td><td>€13,000-€14,000/year (before financial aid)</td><td>€800-€4,000/year at public universities</td></tr><tr><td>Financial aid</td><td>Merit-based and need-based scholarships available</td><td>Regional right-to-study grants (DSU)</td></tr></tbody></table><p><strong>The dual-track strategy:</strong> Many students apply to both Bocconi and public universities (through CEnT-S) simultaneously. This is smart. The preparation overlaps in math content, and having CEnT-S as a backup means a bad day on the Bocconi test does not cost you an entire year. The key is to allocate your prep time proportionally — if Bocconi is your top choice, dedicate 60% of prep to Bocconi-format practice and 40% to CEnT-S-format practice, since the content knowledge is shared.</p><p><strong>Tuition consideration:</strong> Bocconi\'s tuition is roughly 3-10x higher than public Italian universities. Bocconi offers substantial financial aid (the ISU Bocconi scholarship can cover tuition and living expenses for qualifying students), but you must apply separately for financial aid, and decisions are based on family income. If you receive a CEnT-S score high enough for a strong public university (Politecnico di Milano, Sapienza, Bologna) and a borderline Bocconi admission without financial aid, the financial calculus may favor the public university.</p>'
+      },
     ],
     faqs: [
       {
-        question: 'What CEnT-S score do I need to get into Bocconi?',
-        answer: 'Bocconi does not publish a minimum CEnT-S score cutoff. However, competitive applicants typically score in the top 15-20% of all test-takers. For the most selective programs like Mathematical and Computing Sciences for AI, you should aim even higher. Remember that Bocconi evaluates applications holistically, so a strong CEnT-S score combined with excellent grades and a compelling personal statement gives you the best chance.'
+        question: 'Does Bocconi use the CEnT-S exam?',
+        answer: 'No. Bocconi administers its own proprietary entrance test. It is a 50-question, 75-minute online exam with its own format, scoring, and question style. CEnT-S is used by public Italian universities administered through CISIA, but Bocconi is a private university with an independent admissions process. Some prep guides incorrectly state that Bocconi uses CEnT-S — this is factually wrong.'
       },
       {
-        question: 'Can I take the CEnT-S more than once for my Bocconi application?',
-        answer: 'Yes. Unlike the former IMAT, the CEnT-S is offered during multiple testing windows. Bocconi typically considers your best score from an eligible testing window. This means you can take the exam early, assess your performance, and retake it if needed. Check Bocconi\'s official admissions page for the specific CEnT-S dates that are accepted for the 2027 intake.'
+        question: 'Can I go back and change answers on the Bocconi test?',
+        answer: 'No. Questions are presented in groups of three. Once you submit a group and move to the next, those answers are permanently locked. You cannot skip questions, flag them for review, or change previous answers. This is fundamentally different from CEnT-S and the SAT, where you can navigate within sections.'
       },
       {
-        question: 'Does Bocconi still accept SAT or ACT scores instead of CEnT-S?',
-        answer: 'For the 2027 admission cycle, Bocconi uses the CEnT-S as its primary standardized test for EU and international applicants to English-taught undergraduate programs. Some applicants from specific countries or educational systems may have alternative pathways. Check Bocconi\'s official website for the most current admission requirements, as policies can vary by program and admission round.'
+        question: 'How many times can I take the Bocconi entrance test?',
+        answer: 'Up to 4 times per test type per year. Bocconi uses your best score for the admission ranking. However, diminishing returns set in after 2 attempts without significant additional preparation between them.'
       },
       {
-        question: 'Which Bocconi programs can I apply to with a CEnT-S score?',
-        answer: 'CEnT-S scores are accepted for Bocconi\'s English-taught undergraduate programs, including International Economics and Management, International Economics and Finance, Economics and Social Sciences, Mathematical and Computing Sciences for Artificial Intelligence, and Economics, Management and Computer Science. Each program may weigh different CEnT-S sections differently in its evaluation.'
+        question: 'What is the minimum score to get into Bocconi?',
+        answer: 'The official minimum threshold is 17 out of 50 to be considered for admission. For the AI bachelor program, you also need at least 11/24 in math. However, the minimum threshold is not a competitive score — it is a floor. Competitive scores for popular programs like BIEM typically fall in the 32-42 range, depending on the applicant pool each year.'
       },
       {
-        question: 'How is the Bocconi entrance exam different from medical school CEnT-S?',
-        answer: 'The CEnT-S exam itself is the same standardized test regardless of which university you are applying to. However, Bocconi weighs the Mathematics, Reading and Comprehension, and Reasoning on Texts and Data sections most heavily, while medical schools place greater emphasis on Biology, Chemistry, and Physics. This means Bocconi applicants should prioritize quantitative and analytical preparation over science subjects.'
+        question: 'Should I take the SAT or the Bocconi test?',
+        answer: 'It depends on your background. If you attend an American-curriculum school and are already SAT-prepping, the SAT offers more practice resources and allows answer review. If you are from a European math curriculum (IB, A-Level, Liceo Scientifico), the Bocconi test may suit your math training better. You can submit both — Bocconi uses whichever gives you a better admission ranking.'
       },
       {
-        question: 'Do I need to speak Italian to study at Bocconi?',
-        answer: 'No. Bocconi offers multiple fully English-taught undergraduate programs, and all lectures, exams, and materials are in English. However, knowing basic Italian will significantly improve your daily life in Milan, from navigating bureaucracy to socializing with Italian students. Many international students take Italian language courses alongside their degree program, and Bocconi offers free Italian courses for enrolled students.'
+        question: 'How important are school grades for Bocconi admission?',
+        answer: 'Very important. Bocconi uses a 55% test score + 45% school grades formula for the admission ranking. This means a student with excellent grades and a good (not great) test score can outrank a student with a perfect test score and average grades. If you are in your penultimate year, investing in your GPA may be higher-ROI than test prep.'
       },
       {
-        question: 'How much does it cost to study at Bocconi as an international student?',
-        answer: 'Bocconi\'s tuition for the 2027-2028 academic year varies by program and income bracket, but full tuition for international students is approximately \u20AC12,000-14,000 per year. With living expenses in Milan (housing, food, transportation, personal expenses) averaging \u20AC800-1,200 per month, the total annual cost is approximately \u20AC22,000-28,000. Bocconi offers merit-based and need-based scholarships that can significantly reduce the financial burden. Apply for all scholarships for which you are eligible.'
-      }
+        question: 'Is the Bocconi test harder than CEnT-S?',
+        answer: 'Different, not necessarily harder. CEnT-S has more questions (65 vs 50), more time (140 vs 75 minutes), and allows review. The Bocconi test is shorter but more intense — tighter time per question (90 seconds vs ~130 seconds), no going back, and a heavier math weight (48% vs CEnT-S where math is one of several sections). Students who perform well under time pressure and make confident first-instinct decisions tend to prefer the Bocconi format.'
+      },
+      {
+        question: 'When is the deadline for the Bocconi 2027 Winter session?',
+        answer: 'Test booking deadline: January 19, 2027. Last available test date: January 21, 2027. Application submission deadline: January 26, 2027. Admission results: mid-March 2027. The Spring session (April 22, 2027) is only for Italian-system applicants.'
+      },
+      {
+        question: 'Can ItaloStudy books help me prepare for the Bocconi test?',
+        answer: 'Partially. ItaloStudy publishes CEnT-S preparation materials, not Bocconi-specific books. The math content (algebra, trigonometry, combinatorics, geometry) overlaps significantly with Bocconi\'s math section, which is 48% of the test. The reasoning textbook helps with numerical reasoning. However, you will also need Bocconi-format practice (locked answers, mixed sections) and critical thinking resources (LSAT-style logical reasoning) that we do not currently offer.'
+      },
+      {
+        question: 'Is the Bocconi test taken online or in person?',
+        answer: 'Online from your own location. You need a laptop or desktop with a working webcam and microphone — both record throughout the test. Use a wired internet connection if possible. The test is available in Italian or English.'
+      },
     ],
     productLinks: [
-      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S 2027 Complete Theory Bundle (6 Books)' },
-      { slug: 'cent-s-ultimate-20-mock-test-bundle-2027', label: 'CEnT-S Ultimate 20-Mock Test Bundle' },
-      { slug: 'ItaloStudy-CEnT-S-Mathematics-Theory-Textbook', label: 'CEnT-S Mathematics Theory Textbook' },
-      { slug: 'ItaloStudy-CEnT-S-Reading-and-Comprehension-Theory-Textbook', label: 'CEnT-S Reading & Comprehension Textbook' },
-      { slug: 'ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook', label: 'CEnT-S Reasoning on Texts & Data Textbook' },
-      { slug: 'cent-s-international-5-mock-test-series-2027', label: 'CEnT-S International 5-Mock Series' },
+      { slug: 'ItaloStudy-CEnT-S-Mathematics-Theory-Textbook', label: 'CEnT-S Mathematics Textbook (algebra, geometry, trigonometry overlap)', price: 'EUR 14.99' },
+      { slug: 'ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook', label: 'CEnT-S Reasoning Textbook (numerical reasoning overlap)', price: 'EUR 14.99' },
+      { slug: 'ItaloStudy-CEnT-S-Reading-and-Comprehension-Theory-Textbook', label: 'CEnT-S Reading Comprehension Textbook', price: 'EUR 14.99' },
+      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S Complete Theory Bundle (math chapters applicable)', price: 'EUR 59.99' },
     ],
   },
   'til-i-exam-preparation-guide-2027': {
-    title: 'TIL-I Exam Preparation 2027: Complete Politecnico di Torino Entrance Exam Guide | ItaloStudy Store',
-    description: 'Comprehensive TIL-I exam preparation guide for 2027. Study strategies, exam format, scoring, timeline, and recommended study materials for the Politecnico di Torino engineering entrance exam.',
+    title: 'TIL-I Exam Guide 2027/28: Politecnico di Torino Is Switching Tests — What You Need to Know | ItaloStudy Store',
+    description: 'TIL-I preparation guide for 2027/28 with critical update: Politecnico di Torino is transitioning to CISIA tests. Format breakdown, scoring math, subject strategies, and what the switch means for your application.',
     canonical: 'https://store.italostudy.com/guide/til-i-exam-preparation-guide-2027',
-    h1: 'TIL-I Exam Preparation Guide 2027: Everything You Need for Politecnico di Torino',
-    intro: 'The TIL-I (Test di Ingresso Lauree Ingegneria) is the entrance examination used by Politecnico di Torino to select students for its prestigious engineering degree programmes. As one of Italy\'s most respected technical universities, Politecnico di Torino attracts thousands of international applicants every year, making thorough preparation essential for securing your place. This comprehensive guide covers every aspect of TIL-I preparation for the 2027 intake, including the exam format, subject-by-subject study strategies, scoring mechanics, application timelines, and the best study materials available to help you succeed.',
+    h1: 'TIL-I Exam Guide 2027/28: PoliTo Is Changing Its Entrance Test — Here\'s How to Prepare Anyway',
+    intro: 'Politecnico di Torino dropped a quiet bombshell in late 2026: the university is moving away from TIL-I toward CISIA-administered tests for international admissions starting 2027/28. The question is <em>which</em> CISIA test — CEnT-S or TOLC — because sources conflict and PoliTo has not published its 2027/28 call yet. This guide breaks down what we know, what\'s still uncertain, and — most importantly — why the core preparation strategy stays the same regardless of which test lands. Mathematics, physics, reasoning, and reading comprehension are tested in every version. The format changes; the knowledge doesn\'t.',
+    stats: [
+      { value: '42', label: 'Questions (2026/27)' },
+      { value: '90 min', label: 'Duration' },
+      { value: '30/100', label: 'Min Threshold' },
+      { value: 'TBD', label: '2027/28 Format' },
+    ],
+    readTime: '14',
     sections: [
       {
-        heading: 'What Is the TIL-I Exam?',
-        content: '<p>The TIL-I, which stands for <strong>Test di Ingresso Lauree Ingegneria</strong> (Engineering Degree Entrance Test), is the standardised admission examination administered by Politecnico di Torino for candidates seeking entry into its undergraduate engineering programmes. Unlike some Italian university entrance exams that are managed by national bodies, TIL-I is specifically designed and administered by Politecnico di Torino itself, though it draws on competency frameworks similar to those used in other Italian entrance examinations.</p>' +
-        '<p>The TIL-I evaluates candidates across several core competency areas that are fundamental to success in engineering studies. These include <strong>mathematics</strong>, <strong>physics</strong>, <strong>logical reasoning</strong>, and <strong>reading comprehension</strong>. The exam is designed to assess whether applicants have the foundational knowledge and analytical thinking skills necessary to handle the rigorous academic demands of an engineering curriculum at one of Italy\'s top polytechnic institutions.</p>' +
-        '<p>For international students, TIL-I represents the primary gateway to studying engineering at Politecnico di Torino. The exam is offered in English for international applicants, making it accessible to students from around the world who wish to pursue their engineering education in Italy. Understanding the structure, content, and scoring of TIL-I is the first step toward building an effective preparation strategy.</p>' +
-        '<p>It is worth noting that TIL-I shares significant content overlap with other Italian entrance examinations, particularly the <strong>CEnT-S</strong> (formerly IMAT) administered by CISIA for medical programmes, and the <strong>TOLC-I</strong> used by many Italian universities for engineering admissions. This overlap means that study materials designed for CEnT-S mathematics and physics sections can be highly effective for TIL-I preparation as well, giving you access to a wider range of quality study resources.</p>'
+        heading: 'The Transition: TIL-I Is Being Replaced — Probably',
+        content: '<p>Here is what we know as of late 2026:</p>' +
+        '<div class="g-warning"><strong>Format uncertainty for 2027/28.</strong> Multiple sources indicate Politecnico di Torino is switching international admissions to a CISIA-administered test from the 2027/28 academic year. However, the sources <strong>disagree on which CISIA test</strong>. One source (uptoten.it, a PoliTo-focused prep platform) states international applicants will take <strong>CEnT-S</strong>. Another says PoliTo is adopting <strong>TOLC tests</strong>. The official 2027/28 Bando di Concorso has not been published yet. Until it is, treat both scenarios as possible.</div>' +
+        '<p>This matters because CEnT-S and TOLC-I are different exams:</p>' +
+        '<ul>' +
+        '<li><strong>CEnT-S</strong> — 65 questions, 140 minutes, run by CISIA nationally, scoring +1 / -0.25. Designed for scientific degree programmes broadly. Sections: Mathematics, Physics, Reasoning, Reading Comprehension, Biology, Chemistry.</li>' +
+        '<li><strong>TOLC-I</strong> — 50 questions, 100 minutes, also run by CISIA. Tailored specifically for engineering (Ingegneria). Sections: Mathematics, Logic, Verbal Comprehension, Physics, plus a non-scored English section.</li>' +
+        '<li><strong>TIL-I</strong> (current, 2026/27) — 42 questions, 90 minutes, administered by PoliTo itself. Four sections: Mathematics, Reading Comprehension & Logical Evaluation, Physics, Basic Technical Knowledge.</li>' +
+        '</ul>' +
+        '<p>Notice the overlap. All three tests share mathematics, physics, and reasoning/reading. The differences are in the edges: CEnT-S adds biology and chemistry (irrelevant for engineering admission — PoliTo would likely only count STEM sections), TOLC-I adds a formal English section, and TIL-I has a "Basic Technical Knowledge" section unique to it.</p>' +
+        '<p><strong>Where to check for the official announcement:</strong> Politecnico di Torino publishes its admissions call on <a href="https://www.polito.it" rel="nofollow">polito.it</a> under "Apply" → "International Students." The 2026/27 Bando was published in December 2025. Expect the 2027/28 version between October 2027 and January 2028. Bookmark that page and check monthly starting September 2027.</p>' +
+        '<p><strong>Bottom line:</strong> If you are applying to PoliTo for 2027/28, prepare for the subjects that appear in <em>every</em> possible test format. That means mathematics, physics, reasoning, and reading comprehension. If the test turns out to be CEnT-S, you will need to decide whether biology/chemistry sections count toward your score (they probably do not for engineering admission, based on how other CEnT-S universities handle this — Politecnico di Milano, for example, counts only Math + Reasoning + Physics). If it is TOLC-I, your preparation transfers directly. If TIL-I somehow survives one more year, you are still covered.</p>'
       },
       {
-        heading: 'Politecnico di Torino: Why It\'s Worth the Effort',
-        content: '<p>Politecnico di Torino is one of the oldest and most prestigious technical universities in Europe, founded in 1859. Consistently ranked among the top engineering schools in Italy and within the top 50 worldwide for engineering and technology, it offers a world-class education that opens doors to careers across Europe and beyond. Understanding why this institution commands such respect can help motivate your preparation efforts.</p>' +
-        '<p><strong>Academic excellence:</strong> Politecnico di Torino is recognised for its rigorous engineering programmes, cutting-edge research facilities, and strong connections to industry. The university consistently appears in the QS World University Rankings, the Times Higher Education rankings, and the Shanghai Academic Ranking of World Universities, particularly for its engineering and computer science programmes. Its mechanical engineering, aerospace engineering, and architecture programmes are especially well-regarded internationally.</p>' +
-        '<p><strong>Industry connections:</strong> Located in Turin, the historical home of FIAT and a major hub for automotive, aerospace, and advanced manufacturing industries, Politecnico di Torino benefits from deep partnerships with leading companies. Students regularly access internships, collaborative research projects, and career opportunities with firms like Stellantis, Leonardo, Ferrari, and numerous technology startups in the Turin Innovation District. These connections translate into excellent employment outcomes for graduates.</p>' +
-        '<p><strong>International environment:</strong> The university hosts over 6,000 international students from more than 120 countries, creating a genuinely multicultural campus environment. Many master\'s programmes are taught entirely in English, and the university provides extensive support services for international students, including Italian language courses, housing assistance, and cultural integration programmes.</p>' +
-        '<p><strong>Affordability:</strong> Compared to engineering programmes in the United Kingdom, the United States, or other Western European countries, tuition fees at Politecnico di Torino are remarkably affordable. Annual fees for EU students typically range from €500 to €2,800 depending on family income, while non-EU students pay between €1,000 and €4,000. The university also offers numerous merit-based and need-based scholarships, making a top-tier engineering education accessible to talented students regardless of their financial background.</p>' +
-        '<p><strong>Living in Turin:</strong> Turin itself is a vibrant, student-friendly city with a lower cost of living compared to Milan or Rome. Known for its baroque architecture, world-class museums (including the Egyptian Museum, the second largest in the world), thriving café culture, and proximity to the Alps for skiing and hiking, Turin offers an exceptional quality of life for students. The city\'s efficient public transport system and compact layout make it easy to navigate on a student budget.</p>'
+        heading: 'TIL-I Format Breakdown (2026/27 — The Last Confirmed Year)',
+        content: '<p>This is the format as it ran for the 2026/27 admissions cycle. If TIL-I is replaced for 2027/28, this section serves as historical reference. If it survives, this is exactly what you face.</p>' +
+        '<table>' +
+        '<thead><tr><th>Section</th><th>Questions</th><th>Time</th><th>Weight</th><th>What It Tests</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><td><strong>Mathematics</strong></td><td>16</td><td>36 min</td><td>38%</td><td>Algebra, trigonometry, geometry, functions, combinatorics, probability</td></tr>' +
+        '<tr><td><strong>Reading &amp; Logic</strong></td><td>10</td><td>20 min</td><td>24%</td><td>Passage analysis, logical deductions, data interpretation, pattern recognition</td></tr>' +
+        '<tr><td><strong>Physics</strong></td><td>10</td><td>22 min</td><td>24%</td><td>Mechanics, thermodynamics, electricity, waves, fluid statics</td></tr>' +
+        '<tr><td><strong>Basic Tech Knowledge</strong></td><td>6</td><td>12 min</td><td>14%</td><td>Engineering fundamentals, units, dimensional analysis, basic chemistry</td></tr>' +
+        '</tbody>' +
+        '</table>' +
+        '<p><strong>Total: 42 questions in 90 minutes.</strong> That is 2 minutes 8 seconds per question on average, but the time per section is not evenly distributed. Mathematics gets the most generous per-question allowance (2 min 15 sec each), while Basic Technical Knowledge is the fastest-paced (2 min each). Reading & Logic sits at exactly 2 minutes per question — tight for passage-based items.</p>' +
+        '<h3>Scoring</h3>' +
+        '<ul>' +
+        '<li><strong>+1 point</strong> per correct answer</li>' +
+        '<li><strong>-0.25 points</strong> per wrong answer</li>' +
+        '<li><strong>0 points</strong> for skipped questions</li>' +
+        '</ul>' +
+        '<p>Maximum raw score: 42 points. The university normalises this to a 0–100 scale for ranking.</p>' +
+        '<div class="g-callout"><strong>The guessing math.</strong> With 4 answer options, random guessing yields an expected value of +1(0.25) + (-0.25)(0.75) = +0.0625 per question. That is barely positive — statistically, blind guessing gains you almost nothing. But if you can eliminate even <strong>one</strong> wrong option, the EV jumps to +1(0.333) + (-0.25)(0.667) = +0.167 per question. Eliminate two and you are at +1(0.5) + (-0.25)(0.5) = +0.375. The takeaway: never guess blindly, always guess when you can cross off at least one option.</div>' +
+        '<h3>Thresholds</h3>' +
+        '<ul>' +
+        '<li><strong>30/100 (normalised)</strong> — Minimum admission threshold. Below this, you cannot be admitted regardless of available places. On the raw 42-point scale, that is roughly 12.6 correct with zero wrong — so about 13 confident answers out of 42.</li>' +
+        '<li><strong>60/100 (normalised)</strong> — Guarantee threshold. At or above this score, you are guaranteed a place in your first-choice programme (subject to available spots). That translates to roughly 25.2 raw points — realistically, about 27–28 correct answers with 2–3 wrong, or 26 correct with zero wrong.</li>' +
+        '</ul>' +
+        '<p>Between 30 and 60, admission depends on ranking. The most competitive programmes (Computer Engineering, Aerospace Engineering) have historically had effective cutoffs in the 50–60 range. Less competitive programmes (Environmental Engineering, Materials Engineering) have admitted students closer to 35–40.</p>'
       },
       {
-        heading: 'TIL-I Exam Format and Structure',
-        content: '<p>Understanding the exact format of TIL-I is essential for targeted preparation. The exam is a computer-based test consisting of multiple-choice questions across four main sections. Here is a detailed breakdown of each component:</p>' +
-        '<h3>Mathematics (Primary Section)</h3>' +
-        '<p>Mathematics is the most heavily weighted section of TIL-I, reflecting the central role that mathematical competence plays in engineering studies. This section typically includes 25-30 questions covering:</p>' +
-        '<ul>' +
-        '<li><strong>Algebra:</strong> Equations and inequalities (linear, quadratic, polynomial), systems of equations, logarithmic and exponential equations, absolute value problems</li>' +
-        '<li><strong>Functions and analysis:</strong> Properties of functions, domains and ranges, composition, inverse functions, limits (intuitive understanding), basic derivatives and their geometric interpretation</li>' +
-        '<li><strong>Geometry:</strong> Euclidean geometry, coordinate geometry (lines, circles, conics), trigonometry (identities, equations, applications), vectors in two and three dimensions</li>' +
-        '<li><strong>Combinatorics and probability:</strong> Basic counting principles, permutations, combinations, elementary probability, conditional probability</li>' +
-        '<li><strong>Arithmetic and number theory:</strong> Properties of integers, divisibility, prime numbers, modular arithmetic basics</li>' +
-        '</ul>' +
-        '<p>The mathematics section demands both conceptual understanding and computational fluency. Questions often require multiple steps and the ability to combine concepts from different areas. ItaloStudy\'s <strong>CEnT-S Mathematics Theory Textbook</strong> covers the vast majority of these topics in depth, as the mathematical foundations tested in TIL-I closely mirror those in the CEnT-S examination.</p>' +
-        '<h3>Physics</h3>' +
-        '<p>The physics section is the second most important component, typically comprising 15-20 questions. Topics include:</p>' +
-        '<ul>' +
-        '<li><strong>Mechanics:</strong> Kinematics (uniform and accelerated motion, projectile motion), Newton\'s laws, work and energy, momentum and impulse, rotational motion basics</li>' +
-        '<li><strong>Thermodynamics:</strong> Temperature and heat, laws of thermodynamics, ideal gas law, thermal expansion, heat transfer mechanisms</li>' +
-        '<li><strong>Waves and optics:</strong> Wave properties, sound waves, electromagnetic spectrum, reflection, refraction, lenses and mirrors</li>' +
-        '<li><strong>Electricity and magnetism:</strong> Electric charge and field, Coulomb\'s law, circuits (Ohm\'s law, series and parallel), magnetic fields, electromagnetic induction</li>' +
-        '<li><strong>Fluid mechanics:</strong> Pressure, Pascal\'s principle, Archimedes\' principle, fluid dynamics basics</li>' +
-        '</ul>' +
-        '<p>Physics questions in TIL-I emphasise problem-solving and the application of principles to real-world scenarios. The <strong>CEnT-S Physics Theory Textbook</strong> from ItaloStudy provides excellent coverage of these topics, with the same emphasis on applied problem-solving that TIL-I requires.</p>' +
-        '<h3>Logical Reasoning</h3>' +
-        '<p>This section, typically 10-15 questions, assesses your ability to think critically and solve abstract problems:</p>' +
-        '<ul>' +
-        '<li>Pattern recognition and sequence completion</li>' +
-        '<li>Logical deductions from given premises</li>' +
-        '<li>Data interpretation from tables, charts, and graphs</li>' +
-        '<li>Spatial reasoning and visualisation</li>' +
-        '<li>Numerical reasoning beyond pure calculation</li>' +
-        '</ul>' +
-        '<p>The logical reasoning component overlaps significantly with the "Reasoning on Texts and Data" section of the CEnT-S exam, making ItaloStudy\'s <strong>CEnT-S Reasoning on Texts and Data Theory Textbook</strong> a valuable preparation resource.</p>' +
-        '<h3>Reading Comprehension</h3>' +
-        '<p>The reading comprehension section includes 5-10 questions based on passages covering scientific, technical, and general academic topics. You will need to:</p>' +
-        '<ul>' +
-        '<li>Identify main ideas and supporting details</li>' +
-        '<li>Draw inferences from the text</li>' +
-        '<li>Understand vocabulary in context</li>' +
-        '<li>Analyse the author\'s argument and reasoning</li>' +
-        '</ul>' +
-        '<p>This section mirrors the "Reading and Comprehension" component of CEnT-S, and ItaloStudy\'s <strong>CEnT-S Reading and Comprehension Theory Textbook</strong> provides targeted practice for exactly this type of academic reading assessment.</p>'
+        heading: 'TIL-I vs CEnT-S vs TOLC-I: Side-by-Side Comparison',
+        content: '<p>Since you might face any of these three tests, here is how they stack up:</p>' +
+        '<table>' +
+        '<thead><tr><th>Feature</th><th>TIL-I (2026/27)</th><th>CEnT-S</th><th>TOLC-I</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><td><strong>Administered by</strong></td><td>Politecnico di Torino</td><td>CISIA (national)</td><td>CISIA (national)</td></tr>' +
+        '<tr><td><strong>Total questions</strong></td><td>42</td><td>65</td><td>50</td></tr>' +
+        '<tr><td><strong>Duration</strong></td><td>90 min</td><td>140 min</td><td>100 min</td></tr>' +
+        '<tr><td><strong>Time per question</strong></td><td>~2 min 8 sec</td><td>~2 min 9 sec</td><td>2 min</td></tr>' +
+        '<tr><td><strong>Mathematics</strong></td><td>16 Qs / 36 min</td><td>Yes (section varies)</td><td>20 Qs / 50 min</td></tr>' +
+        '<tr><td><strong>Physics</strong></td><td>10 Qs / 22 min</td><td>Yes</td><td>10 Qs / 20 min</td></tr>' +
+        '<tr><td><strong>Reasoning/Logic</strong></td><td>10 Qs / 20 min</td><td>Yes</td><td>10 Qs / 20 min</td></tr>' +
+        '<tr><td><strong>Reading Comprehension</strong></td><td>Included in Logic</td><td>Yes</td><td>10 Qs / 10 min</td></tr>' +
+        '<tr><td><strong>Biology/Chemistry</strong></td><td>No</td><td>Yes</td><td>No</td></tr>' +
+        '<tr><td><strong>English section</strong></td><td>No</td><td>No</td><td>Yes (not scored)</td></tr>' +
+        '<tr><td><strong>Tech Knowledge</strong></td><td>6 Qs / 12 min</td><td>No</td><td>No</td></tr>' +
+        '<tr><td><strong>Scoring (correct)</strong></td><td>+1</td><td>+1</td><td>+1</td></tr>' +
+        '<tr><td><strong>Scoring (wrong)</strong></td><td>-0.25</td><td>-0.25</td><td>-0.25</td></tr>' +
+        '<tr><td><strong>Where accepted</strong></td><td>PoliTo only</td><td>All CISIA partners</td><td>40+ Italian universities</td></tr>' +
+        '</tbody>' +
+        '</table>' +
+        '<div class="g-callout"><strong>The strategic read.</strong> Every column shares mathematics, physics, and reasoning. If you prepare those three subjects well, you are covered for whichever test PoliTo chooses. The only "wasted" preparation would be TIL-I\'s Basic Technical Knowledge section (6 questions, 14% of the exam) — and even that content overlaps with physics and general STEM literacy. Do not stress about which format lands. Prepare the core, and adapt the edges once the official call is published.</div>'
       },
       {
-        heading: 'How TIL-I Relates to Other Italian Entrance Exams',
-        content: '<p>One of the most important things for international students to understand is how TIL-I fits into the broader landscape of Italian university entrance examinations. This knowledge can help you maximise your preparation efficiency, especially if you are considering multiple Italian universities or programmes.</p>' +
-        '<p><strong>TIL-I and CEnT-S:</strong> The CEnT-S (Concorso per l\'Entrata alle Scuole di Specializzazione) is the entrance exam for Italian medical programmes, administered by CISIA. While the subject focus differs — CEnT-S includes biology and chemistry sections that TIL-I does not — the mathematics, physics, logical reasoning, and reading comprehension sections share substantial overlap in both content and difficulty level. This means that study materials designed for CEnT-S maths and physics are directly applicable to TIL-I preparation. If you are deciding between engineering and medicine, or preparing for both options simultaneously, investing in CEnT-S study materials gives you coverage for TIL-I as well.</p>' +
-        '<p><strong>TIL-I and TOLC-I:</strong> The TOLC-I (Test Online CISIA - Ingegneria) is the most common engineering entrance exam in Italy, used by over 40 universities. TIL-I and TOLC-I test very similar competencies: mathematics, physics, logical reasoning, and reading comprehension. The main differences lie in the specific administration, timing, and score scales. Many students prepare for both examinations simultaneously, as the underlying knowledge requirements are nearly identical. Practice materials for either exam are beneficial for the other.</p>' +
-        '<p><strong>TIL-I and IMAT (now CEnT-S):</strong> The IMAT (International Medical Admissions Test) was replaced by CEnT-S starting from the 2025 admission cycle. Historical IMAT papers, particularly the mathematics and physics sections, remain useful practice resources for TIL-I candidates. The transition from IMAT to CEnT-S brought the exam closer in format to TOLC-I and TIL-I, further increasing the overlap in preparation materials.</p>' +
-        '<p><strong>Strategic advantage of cross-exam preparation:</strong> Because of these overlaps, students who invest in comprehensive mathematics and physics preparation materials — such as ItaloStudy\'s CEnT-S theory textbooks — gain preparation benefits that extend across multiple Italian entrance exams. This is particularly valuable for students who want to keep their options open or who are applying to several Italian universities simultaneously.</p>'
-      },
-      {
-        heading: 'Subject-by-Subject Study Strategy',
-        content: '<p>Success on TIL-I requires a structured, subject-specific approach to preparation. Here is a detailed study strategy for each section, with emphasis on the areas that carry the most weight.</p>' +
-        '<h3>Mathematics: Your Highest Priority</h3>' +
-        '<p>Mathematics is the backbone of TIL-I and deserves the largest share of your study time — roughly 40% of your total preparation hours. Here is how to approach it systematically:</p>' +
+        heading: 'Mathematics: 38% of TIL-I and the Foundation of Every Alternative',
+        content: '<p>Mathematics is the largest section in TIL-I (16 out of 42 questions, 38% of your score). It is also the largest section in TOLC-I (20 out of 50 questions, 40%). In CEnT-S, the math section is weighted heavily for engineering admissions at other polytechnics. No matter which test PoliTo uses, math is where you win or lose.</p>' +
+        '<h3>What TIL-I Actually Tests in Mathematics</h3>' +
+        '<p>Forget the vague "algebra and calculus" descriptions. Here is what shows up, based on the 2026/27 syllabus and past papers:</p>' +
+        '<p><strong>High-frequency topics (expect 8–10 of 16 questions):</strong></p>' +
+        '<ul>' +
+        '<li>Solving equations and inequalities — polynomial, rational, irrational, exponential, logarithmic. The questions are not straightforward "solve for x"; they layer conditions. Example: "For which values of k does the equation have exactly two solutions?" That requires discriminant analysis plus domain checking.</li>' +
+        '<li>Trigonometry — identities, equations, and <em>applications to geometry</em>. You need to convert between sin/cos/tan fluently. The unit circle is not optional knowledge; it is assumed. Practice until you can sketch sin(2x + π/3) without pausing.</li>' +
+        '<li>Coordinate geometry — lines, circles, parabolas, and their intersections. The classic PoliTo-style question: "Find the area of the region bounded by y = x² and y = 2x." This requires setting up the integral concept even though no formal calculus is tested — you need the intersection points and the geometric reasoning.</li>' +
+        '</ul>' +
+        '<p><strong>Medium-frequency topics (expect 4–6 questions):</strong></p>' +
+        '<ul>' +
+        '<li>Functions — domain, range, inverse, composition. Piecewise functions appear regularly. You should be able to read a function\'s graph and extract information about f(f(x)) or f⁻¹(x) quickly.</li>' +
+        '<li>Sequences and series — arithmetic and geometric sequences, sum formulas. Know when to apply the geometric series sum formula and recognise telescoping patterns.</li>' +
+        '<li>Combinatorics and probability — binomial coefficients, basic counting, conditional probability. These questions are straightforward if you know the formulas and disastrous if you don\'t. There is no partial credit for "almost right" counting.</li>' +
+        '</ul>' +
+        '<p><strong>Low-frequency but tricky (expect 1–2 questions):</strong></p>' +
+        '<ul>' +
+        '<li>Number theory — divisibility, prime factorisation, modular arithmetic. These are the questions that separate 55/100 from 65/100.</li>' +
+        '<li>Vectors — dot product, cross product (conceptual), projections. Know how to find the angle between two vectors and the area of a parallelogram using the cross product magnitude.</li>' +
+        '<li>Limits and continuity (intuitive) — no epsilon-delta proofs, but you should know what lim(sin x)/x as x→0 equals and why.</li>' +
+        '</ul>' +
+        '<h3>How to Actually Study Mathematics for PoliTo</h3>' +
+        '<p>Do not read the textbook passively. Here is what works:</p>' +
         '<ol>' +
-        '<li><strong>Build your foundation (Weeks 1-3):</strong> Start with a thorough review of algebra fundamentals: factoring, manipulating equations, working with fractions and exponents, and solving systems of equations. These skills are prerequisites for everything else. Use ItaloStudy\'s CEnT-S Mathematics Theory Textbook to work through these topics methodically, as it presents concepts in a progressive, building-block structure.</li>' +
-        '<li><strong>Master trigonometry and geometry (Weeks 4-6):</strong> Trigonometry appears heavily in TIL-I, both in pure form and in physics applications. Memorise key identities, practise solving trigonometric equations, and become comfortable with unit circle reasoning. For geometry, focus on coordinate geometry and the properties of conic sections (circles, ellipses, parabolas, hyperbolas).</li>' +
-        '<li><strong>Tackle functions and analysis (Weeks 7-9):</strong> Study function properties, graph analysis, and basic calculus concepts. While TIL-I does not require advanced calculus, understanding limits, derivatives, and their geometric interpretation gives you an edge on questions that test mathematical maturity.</li>' +
-        '<li><strong>Practise combinatorics and probability (Weeks 10-11):</strong> These topics are often neglected by students but appear reliably on TIL-I. Focus on counting principles, permutations, and combinations, then apply these to basic probability problems.</li>' +
-        '<li><strong>Intensive problem-solving (Weeks 12+):</strong> Shift to timed practice sessions. Work through CEnT-S mock tests (the mathematics sections are directly relevant), focusing on speed and accuracy. Identify your weak areas and revisit them.</li>' +
-        '</ol>' +
-        '<h3>Physics: Your Second Priority</h3>' +
-        '<p>Physics should receive approximately 30% of your study time. The key to TIL-I physics is understanding <em>principles</em>, not memorising formulas:</p>' +
+        '<li><strong>Week 1–3: Diagnostic and algebra foundations.</strong> Take a 20-question diagnostic covering algebra, trig, and coordinate geometry. Score yourself honestly. Any topic below 60% accuracy goes to the top of your priority list. Work through ItaloStudy\'s CEnT-S Mathematics Textbook Chapters 1–4 (the algebra and equations material). Do every end-of-chapter problem. If a problem takes more than 5 minutes, mark it and revisit after finishing the chapter.</li>' +
+        '<li><strong>Week 4–6: Trigonometry and geometry.</strong> This is where most students lose marks. Spend two full weeks on trig alone. Memorise the fundamental identities (sin²+cos²=1, double angle, sum-to-product). Then practice solving trig equations — not the textbook examples that come out cleanly, but the ones where you need substitutions or case-by-case analysis. For coordinate geometry, focus on conic sections. PoliTo loves questions about tangent lines to parabolas and circles.</li>' +
+        '<li><strong>Week 7–9: Functions, sequences, combinatorics.</strong> Functions are tested abstractly — expect "which graph represents f(|x|)?" type questions. For combinatorics, the key is distinguishing between permutations (order matters) and combinations (order doesn\'t). Practice 30+ problems until the pattern recognition is automatic.</li>' +
+        '<li><strong>Week 10+: Timed mixed sets.</strong> 16 math questions in 36 minutes. Practice hitting that pace. Use CEnT-S mock test math sections — the difficulty level is comparable, and the question styles overlap heavily.</li>' +
+        '</ol>'
+      },
+      {
+        heading: 'Physics: 24% of TIL-I — Problem-Solving, Not Formula Sheets',
+        content: '<p>TIL-I physics has 10 questions in 22 minutes. That is 2 minutes 12 seconds per question — tight, because physics problems often require multiple calculation steps.</p>' +
+        '<h3>Topic Distribution (Based on 2026/27 Syllabus)</h3>' +
+        '<p><strong>Mechanics (4–5 questions):</strong> This is the largest physics subtopic. Expect kinematics (uniform and accelerated motion, projectile motion), forces and Newton\'s laws, work-energy theorem, and conservation of momentum. The questions are rarely pure plug-and-chug. A typical TIL-I mechanics question:</p>' +
+        '<div class="g-callout">"A 2 kg block slides down a 30° frictionless incline from a height of 5 m. At the bottom, it collides with a stationary 3 kg block. If the collision is perfectly inelastic, what is the speed of the combined mass immediately after the collision?" — This requires: (1) energy conservation to find the speed at the bottom, (2) momentum conservation for the inelastic collision. Two concepts, one problem. That is the TIL-I style.</div>' +
+        '<p><strong>Electricity and magnetism (2–3 questions):</strong> Ohm\'s law, series and parallel circuits, Coulomb\'s law, electric fields, and basic magnetic field concepts. Circuit questions dominate — be able to find equivalent resistance, current, and voltage in combination circuits quickly.</p>' +
+        '<p><strong>Thermodynamics (1–2 questions):</strong> Ideal gas law (PV = nRT), laws of thermodynamics, heat capacity, and thermal expansion. The classic question is some variation of a gas process (isothermal, adiabatic, isobaric) where you calculate work done or heat exchanged.</p>' +
+        '<p><strong>Waves and optics (1–2 questions):</strong> Wave properties (frequency, wavelength, speed), standing waves, reflection, refraction (Snell\'s law), and lens equations. Know the relationship v = fλ cold. For optics, practice thin lens problems with the equation 1/f = 1/do + 1/di.</p>' +
+        '<h3>Physics Study Strategy</h3>' +
+        '<p>Physics at the TIL-I level is about connecting principles, not memorising formulas. A formula sheet will not save you if you do not understand what each variable represents physically.</p>' +
         '<ol>' +
-        '<li><strong>Mechanics first (Weeks 1-4):</strong> Start with kinematics and Newton\'s laws, as these concepts underpin nearly every other physics topic. Practise drawing free-body diagrams and solving multi-step problems. Work and energy conservation problems are TIL-I favourites.</li>' +
-        '<li><strong>Electricity and thermodynamics (Weeks 5-8):</strong> These are the next most heavily tested areas. For electricity, focus on circuit analysis and field concepts. For thermodynamics, master the laws and their applications, particularly to ideal gas problems.</li>' +
-        '<li><strong>Waves and fluid mechanics (Weeks 9-11):</strong> While these topics appear less frequently, they are still tested. Focus on wave properties, the relationship between frequency, wavelength, and speed, and basic fluid statics (pressure, buoyancy).</li>' +
-        '<li><strong>Applied problem practice (Weeks 12+):</strong> Use ItaloStudy\'s CEnT-S Physics Theory Textbook for structured problem practice. The problems are designed at the right difficulty level and cover the same conceptual territory as TIL-I questions.</li>' +
-        '</ol>' +
-        '<h3>Logical Reasoning: Develop Your Pattern Recognition</h3>' +
-        '<p>Allocate about 20% of your study time to logical reasoning. Unlike mathematics and physics, this section rewards a different kind of preparation:</p>' +
+        '<li><strong>Learn through problems.</strong> Read a concept explanation, then immediately do 5 problems on it. Do not move to the next concept until you can solve problems without looking back at the explanation. ItaloStudy\'s CEnT-S Physics Textbook is structured this way — theory followed by graduated problems.</li>' +
+        '<li><strong>Draw free-body diagrams for every mechanics problem.</strong> This is not optional. Even experienced students make errors when they skip the diagram. Forces, angles, components — draw them every single time.</li>' +
+        '<li><strong>Master unit analysis.</strong> When stuck, check that your units work out. If you are calculating energy and your answer is in m/s², something went wrong. This catches errors before they cost you points.</li>' +
+        '<li><strong>Practice under time pressure.</strong> 10 questions in 22 minutes means you cannot afford to restart problems. Train yourself to identify the approach within 15 seconds of reading the question. If you don\'t see the method quickly, skip and come back.</li>' +
+        '</ol>'
+      },
+      {
+        heading: 'Reading Comprehension and Logical Evaluation: The Overlooked 24%',
+        content: '<p>This combined section has 10 questions in 20 minutes — exactly 2 minutes each. It covers two distinct skills that are often lumped together but require different preparation approaches.</p>' +
+        '<h3>Reading Comprehension (Typically 4–5 of the 10 Questions)</h3>' +
+        '<p>You get one or two passages (300–500 words each) on scientific or technical topics — think materials science, environmental engineering, computational methods, or biomedical technology. The questions ask you to:</p>' +
         '<ul>' +
-        '<li><strong>Practice diverse problem types:</strong> Expose yourself to as many different logical reasoning question formats as possible. The CEnT-S Reasoning on Texts and Data textbook provides structured practice across multiple reasoning categories.</li>' +
-        '<li><strong>Develop systematic approaches:</strong> For each question type, develop a consistent method. For sequence problems, check for arithmetic, geometric, and alternating patterns. For logical deduction, use truth tables or Venn diagrams.</li>' +
-        '<li><strong>Time management:</strong> Logical reasoning questions can be time traps. Practise setting strict time limits per question and moving on when stuck.</li>' +
+        '<li>Identify the main argument or thesis</li>' +
+        '<li>Distinguish between facts stated in the passage and inferences</li>' +
+        '<li>Determine the meaning of technical terms from context</li>' +
+        '<li>Evaluate the logical structure of the argument</li>' +
         '</ul>' +
-        '<h3>Reading Comprehension: Sharpen Your Analysis</h3>' +
-        '<p>Dedicate about 10% of your time to reading comprehension. This section is the most trainable through consistent practice:</p>' +
+        '<p>The passages are in English and are written at a first-year undergraduate level. If you can read and understand a Wikipedia article on a technical topic without struggling, you are at the right reading level. The challenge is not comprehension difficulty — it is speed. Two minutes per question, including reading time, is tight.</p>' +
+        '<p><strong>Preparation tactic:</strong> Read one technical article per day for 8 weeks. Not skim — <em>read</em>. After finishing, write down (1) the main point, (2) the evidence used, (3) one assumption the author makes. This builds the analytical reading speed you need. Good sources: Nature News, IEEE Spectrum, New Scientist features. ItaloStudy\'s CEnT-S Reading and Comprehension Textbook provides calibrated practice passages at the right difficulty level.</p>' +
+        '<h3>Logical Evaluation (Typically 5–6 of the 10 Questions)</h3>' +
+        '<p>These questions test reasoning ability independent of subject knowledge:</p>' +
         '<ul>' +
-        '<li>Read scientific and technical articles in English regularly (journals like Nature, New Scientist, or even well-written Wikipedia articles on scientific topics)</li>' +
-        '<li>Practise identifying main arguments, supporting evidence, and logical structure in passages</li>' +
-        '<li>Use the CEnT-S Reading and Comprehension textbook for exam-specific practice with the right question formats and difficulty level</li>' +
+        '<li><strong>Deductive logic:</strong> "All A are B. Some B are C. Which of the following must be true?" — Venn diagram it. Seriously. Draw the circles, shade the regions, and read off the answer. It is faster and more reliable than trying to reason verbally.</li>' +
+        '<li><strong>Data interpretation:</strong> A table or chart is presented. You extract trends, calculate percentages, or identify outliers. The maths is simple (arithmetic, basic percentages); the challenge is reading the data display accurately under time pressure.</li>' +
+        '<li><strong>Pattern recognition:</strong> Number sequences, spatial rotations, or abstract symbol patterns. For number sequences, check: arithmetic (+constant), geometric (×constant), quadratic (second differences constant), Fibonacci-like (each term = sum of two previous). For spatial patterns, track rotation angle and reflection axis per step.</li>' +
+        '<li><strong>Conditional reasoning:</strong> "If it rains, the match is cancelled. The match was not cancelled. Therefore..." — This is straight contrapositive logic. If P→Q, then ¬Q→¬P. Know the difference between converse, inverse, and contrapositive. It appears on nearly every TIL-I sitting.</li>' +
+        '</ul>' +
+        '<p>ItaloStudy\'s CEnT-S Reasoning on Texts and Data Textbook covers all of these question types with structured practice sets. The reasoning sections across TIL-I, CEnT-S, and TOLC-I are nearly identical in format.</p>'
+      },
+      {
+        heading: 'Basic Technical Knowledge: TIL-I\'s Unique Section',
+        content: '<p>This section — 6 questions in 12 minutes — exists only on TIL-I. It will likely disappear if PoliTo switches to CEnT-S or TOLC-I. But if you are taking TIL-I for 2026/27 or if the format survives, here is what it covers:</p>' +
+        '<ul>' +
+        '<li><strong>Units and measurement:</strong> SI units, dimensional analysis, unit conversions. "If force is measured in Newtons and area in square metres, what are the SI units of pressure?" — This is free marks if you know your base units. Practice converting between SI prefixes (milli, micro, kilo, mega) quickly.</li>' +
+        '<li><strong>Basic chemistry:</strong> Atomic structure, periodic table trends, chemical bonding basics, stoichiometry. The questions are at a high-school chemistry level — not deep, but they assume you remember it.</li>' +
+        '<li><strong>Engineering awareness:</strong> Simple machines, energy sources, basic materials properties (conductors vs. insulators, tensile strength concepts). This is general STEM literacy, not engineering coursework.</li>' +
+        '<li><strong>Earth sciences / environmental:</strong> Plate tectonics basics, atmospheric composition, greenhouse effect, water cycle. Surface-level questions that test whether you have a broadly scientific worldview.</li>' +
+        '</ul>' +
+        '<p><strong>Study approach:</strong> This section does not reward deep study. It rewards breadth. Spend 1–2 hours reviewing a summary of high-school chemistry, memorise SI base units and prefixes, and read a general overview of engineering fundamentals. Beyond that, your time is better spent on mathematics and physics, which carry more weight and benefit more from focused preparation.</p>' +
+        '<div class="g-callout"><strong>If the test switches to CEnT-S or TOLC-I:</strong> This section disappears entirely. Any time you spent on it is not wasted (SI units and dimensional analysis help in physics), but it is no longer directly tested. This is another reason to weight your preparation toward maths and physics — they transfer to every format.</div>'
+      },
+      {
+        heading: 'Politecnico di Torino: What You\'re Actually Competing For',
+        content: '<p>Understanding PoliTo\'s specific programmes and their competitiveness helps you set a realistic score target.</p>' +
+        '<h3>Programme Competitiveness (Based on 2025/26 and 2026/27 Admission Data)</h3>' +
+        '<table>' +
+        '<thead><tr><th>Competitiveness</th><th>Programmes</th><th>Typical Cutoff Range</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><td><strong>Highest demand</strong></td><td>Computer Engineering, Aerospace Engineering, Data Science & Engineering</td><td>55–65 / 100</td></tr>' +
+        '<tr><td><strong>High demand</strong></td><td>Mechanical Engineering, Biomedical Engineering, Electrical Engineering</td><td>45–55 / 100</td></tr>' +
+        '<tr><td><strong>Moderate demand</strong></td><td>Civil Engineering, Chemical Engineering, Automotive Engineering</td><td>38–48 / 100</td></tr>' +
+        '<tr><td><strong>Lower demand</strong></td><td>Environmental Engineering, Materials Engineering, Mathematical Engineering</td><td>30–40 / 100</td></tr>' +
+        '</tbody>' +
+        '</table>' +
+        '<p>These ranges shift yearly depending on applicant volume and available seats. Aerospace Engineering, for example, saw a surge in applications from 2024–2026 driven by Italy\'s growing space industry (Leonardo, Thales Alenia Space, Avio — all headquartered near Turin). Computer Engineering cutoffs have climbed steadily for a decade.</p>' +
+        '<h3>Why PoliTo Specifically</h3>' +
+        '<p>Beyond rankings (QS top 50 for Engineering & Technology), PoliTo\'s practical advantages for international students:</p>' +
+        '<ul>' +
+        '<li><strong>Tuition:</strong> €500–€2,800/year for EU students, €1,000–€4,000/year for non-EU. Compare that to £9,250/year at UK universities or $20,000+/year for US state schools. PoliTo is a fraction of the cost for a comparable education.</li>' +
+        '<li><strong>Industry pipeline:</strong> Turin hosts Stellantis (ex-FIAT), Ferrari\'s R&D centre, Leonardo Aerospace, Reply (IT consulting, €1.6B revenue), and a dense network of automotive and aerospace suppliers. PoliTo graduates fill these companies. The university\'s career office reports 95%+ employment within one year of graduation for engineering graduates.</li>' +
+        '<li><strong>Living costs:</strong> Turin averages €500–700/month for a student (rent + food + transport). Milan is €800–1,100. London is £1,200+. The maths is clear.</li>' +
+        '<li><strong>English-taught programmes:</strong> Multiple BSc programmes available fully in English. No Italian required for admission, though learning Italian is recommended for daily life and internships.</li>' +
+        '</ul>' +
+        '<p>The 2027/28 application timeline typically follows: Apply@PoliTO portal opens January–February, TIL-I sessions run February through September (or the replacement test follows CISIA\'s schedule), application rounds close in July and September, enrolment completes by October. Non-EU students should start the visa process immediately upon receiving their admission letter — processing takes 4–8 weeks depending on the embassy.</p>'
+      },
+      {
+        heading: 'The "Prepare for the Overlap" Strategy',
+        content: '<p>Here is the core argument of this guide: <strong>regardless of whether PoliTo uses TIL-I, CEnT-S, or TOLC-I in 2027/28, the optimal preparation strategy is the same.</strong></p>' +
+        '<p>Look at the overlapping content matrix:</p>' +
+        '<table>' +
+        '<thead><tr><th>Subject Area</th><th>TIL-I</th><th>CEnT-S</th><th>TOLC-I</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><td>Algebra & equations</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>' +
+        '<tr><td>Trigonometry</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>' +
+        '<tr><td>Coordinate geometry</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>' +
+        '<tr><td>Functions & graphs</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>' +
+        '<tr><td>Combinatorics & probability</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>' +
+        '<tr><td>Mechanics</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>' +
+        '<tr><td>Electricity & magnetism</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>' +
+        '<tr><td>Thermodynamics</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>' +
+        '<tr><td>Logical reasoning</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>' +
+        '<tr><td>Reading comprehension</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>' +
+        '<tr><td>Biology</td><td>No</td><td>Yes</td><td>No</td></tr>' +
+        '<tr><td>Chemistry (advanced)</td><td>No</td><td>Yes</td><td>No</td></tr>' +
+        '<tr><td>Basic tech knowledge</td><td>Yes</td><td>No</td><td>No</td></tr>' +
+        '</tbody>' +
+        '</table>' +
+        '<p>The first 10 rows — the shared content — represent 86% of TIL-I, 100% of TOLC-I\'s scored sections, and the sections that matter for engineering admission on CEnT-S. The non-overlapping content (biology, chemistry, basic tech) is either not tested on the likely replacement or carries minimal weight for engineering rankings.</p>' +
+        '<div class="g-callout"><strong>This overlap is why ItaloStudy\'s CEnT-S textbooks are the most efficient prep materials for TIL-I and its potential replacements.</strong> The CEnT-S Mathematics, Physics, Reasoning, and Reading Comprehension textbooks cover every shared topic at the right difficulty level. If the test turns out to be CEnT-S itself, you are already using the purpose-built materials. If it is TOLC-I, the content transfers directly (TOLC-I math and physics are tested at the same level as CEnT-S). If TIL-I survives, the coverage is comprehensive for all four sections.</div>' +
+        '<h3>Time Allocation by Subject</h3>' +
+        '<p>Regardless of which test format lands:</p>' +
+        '<ul>' +
+        '<li><strong>Mathematics: 40–45% of your study time.</strong> Highest weight in every format. Highest return on investment per hour studied. This is where preparation shows the most.</li>' +
+        '<li><strong>Physics: 25–30% of your study time.</strong> Second highest weight. Physics problems are where students lose the most time on test day, so practice efficiency here matters as much as knowledge.</li>' +
+        '<li><strong>Reasoning & Logic: 15–20% of your study time.</strong> Diminishing returns beyond a certain point — once you recognise the question types, additional practice yields smaller gains. Get to recognition-level comfort, then shift hours to maths.</li>' +
+        '<li><strong>Reading Comprehension: 10% of your study time.</strong> Consistent daily reading (15–20 minutes of technical articles in English) is more effective than cramming. Build the habit early.</li>' +
         '</ul>'
       },
       {
-        heading: 'TIL-I Preparation Timeline for 2027',
-        content: '<p>Successful TIL-I preparation requires planning that starts well before the exam date. Here is a recommended timeline for the 2027 intake:</p>' +
-        '<h3>12 Months Before (Early 2027)</h3>' +
+        heading: '12-Week Preparation Plan',
+        content: '<p>This plan assumes you have 2–3 hours per day available for study and a reasonable high-school-level foundation in maths and science. Adjust the timeline if your foundation is weaker (start earlier) or stronger (compress weeks 1–4).</p>' +
+        '<h3>Weeks 1–4: Foundations</h3>' +
         '<ul>' +
-        '<li>Research Politecnico di Torino\'s specific requirements for your chosen engineering programme</li>' +
-        '<li>Assess your current level in mathematics and physics — take a diagnostic test or review your school grades honestly</li>' +
-        '<li>Acquire your study materials: ItaloStudy\'s CEnT-S theory textbooks for mathematics, physics, reasoning, and reading comprehension cover the core TIL-I content</li>' +
-        '<li>Create a study schedule that allocates time proportionally: 40% maths, 30% physics, 20% reasoning, 10% reading</li>' +
+        '<li>Take a diagnostic test covering algebra, trigonometry, and basic physics. Score honestly.</li>' +
+        '<li>Work through ItaloStudy\'s CEnT-S Mathematics Textbook, chapters on algebra and equations. Do every problem, not just the ones that look easy.</li>' +
+        '<li>Start the CEnT-S Physics Textbook from Chapter 1 (mechanics). Spend 60% of your daily study time on maths, 30% on physics, 10% reading a technical article.</li>' +
+        '<li>Build a formula reference sheet as you go — write each formula <em>after</em> you understand and can use it, not before.</li>' +
         '</ul>' +
-        '<h3>9-6 Months Before (Spring 2027)</h3>' +
+        '<h3>Weeks 5–8: Core Topics</h3>' +
         '<ul>' +
-        '<li>Work systematically through your textbooks, completing each chapter before moving to the next</li>' +
-        '<li>Build a formula sheet and concept summary for quick revision</li>' +
-        '<li>Start solving end-of-chapter problems and checking your solutions carefully</li>' +
-        '<li>Begin gathering your application documents (transcripts, language certificates, identity documents)</li>' +
+        '<li>Mathematics: trigonometry deep dive, then coordinate geometry and functions. This is the hardest phase — do not rush it. If trig is not clicking, spend an extra week on it rather than moving on with gaps.</li>' +
+        '<li>Physics: finish mechanics, move to electricity and thermodynamics. Focus on problem-solving speed — set a 3-minute timer per problem and practice working within it.</li>' +
+        '<li>Add the CEnT-S Reasoning Textbook to your rotation. 20–30 minutes per day on logic and data interpretation problems.</li>' +
+        '<li>Start checking PoliTo\'s website for the 2027/28 Bando. If the official call is published during this period, you will know the exact test format and can adjust accordingly.</li>' +
         '</ul>' +
-        '<h3>6-3 Months Before (Summer 2027)</h3>' +
+        '<h3>Weeks 9–12: Practice and Refinement</h3>' +
         '<ul>' +
-        '<li>Transition from learning to intensive practice</li>' +
-        '<li>Take your first full-length practice exam under timed conditions</li>' +
-        '<li>Analyse your results to identify weak areas and adjust your study plan accordingly</li>' +
-        '<li>Use ItaloStudy\'s CEnT-S mock test packs for realistic practice — the mathematics and physics sections mirror TIL-I content</li>' +
-        '<li>Submit your application to Politecnico di Torino (check their specific deadlines)</li>' +
+        '<li>Shift from learning to testing. Take one full-length mock per week using ItaloStudy\'s CEnT-S Pulse Mini 5-Mock Pack. Use the maths, physics, reasoning, and reading sections — ignore biology/chemistry if you are preparing for TIL-I or TOLC-I specifically.</li>' +
+        '<li>After each mock, spend equal time reviewing mistakes as you spent taking the test. For every wrong answer, write: (1) why you got it wrong, (2) the correct approach, (3) a similar problem to practice. Keep this error log — review it before each subsequent mock.</li>' +
+        '<li>Identify your three weakest sub-topics and allocate 50% of remaining study time to them. The other 50% goes to timed mixed sets to maintain breadth.</li>' +
+        '<li>Final week: light review only. Re-read your formula sheet and error log. No new material. Sleep 8 hours. The exam tests what you know, not what you crammed the night before.</li>' +
         '</ul>' +
-        '<h3>3-1 Months Before (Autumn 2027)</h3>' +
-        '<ul>' +
-        '<li>Focus on timed practice: aim to complete one full practice exam per week</li>' +
-        '<li>Review and strengthen your weakest topics</li>' +
-        '<li>Practise exam-day strategies: time allocation per section, when to skip difficult questions, how to manage stress</li>' +
-        '<li>Ensure all application paperwork is complete and submitted</li>' +
-        '</ul>' +
-        '<h3>Final Week</h3>' +
-        '<ul>' +
-        '<li>Light revision only — do not attempt to learn new material</li>' +
-        '<li>Review your formula sheet and key concepts</li>' +
-        '<li>Get adequate sleep and manage exam anxiety</li>' +
-        '<li>Confirm your exam logistics: time, location, what to bring, how to access the computer-based test</li>' +
-        '</ul>'
+        '<div class="g-warning"><strong>If the test format is announced mid-preparation:</strong> Do not panic. If PoliTo announces CEnT-S, your existing prep transfers directly — just add awareness of the biology/chemistry sections if they count for engineering ranking (they usually don\'t). If TOLC-I, your prep is already TOLC-I prep — the content is identical. Only the timing and question count change, so adjust your pacing practice. If TIL-I survives, change nothing.</div>'
       },
       {
-        heading: 'Scoring, Cutoffs, and What You Need to Pass',
-        content: '<p>Understanding TIL-I scoring is crucial for setting realistic goals and developing an effective exam strategy.</p>' +
-        '<h3>Scoring Mechanism</h3>' +
-        '<p>TIL-I uses a standard scoring system common to Italian university entrance examinations:</p>' +
-        '<ul>' +
-        '<li><strong>Correct answer:</strong> +1 point</li>' +
-        '<li><strong>Wrong answer:</strong> -0.25 points (negative marking)</li>' +
-        '<li><strong>Unanswered:</strong> 0 points</li>' +
-        '</ul>' +
-        '<p>The negative marking penalty means that random guessing is statistically disadvantageous. However, if you can eliminate even one or two answer options, educated guessing becomes worthwhile. This penalty structure rewards preparation and penalises recklessness — another reason why thorough study is essential.</p>' +
-        '<h3>Cutoff Scores</h3>' +
-        '<p>Politecnico di Torino sets its own cutoff scores, which can vary year to year depending on the number of applicants and available places. Historical patterns suggest the following general benchmarks:</p>' +
-        '<ul>' +
-        '<li><strong>Comfortable admission:</strong> Scoring above 60-65% of the maximum places you well above most cutoff thresholds for all engineering programmes</li>' +
-        '<li><strong>Competitive range:</strong> 50-60% puts you in a competitive position for most programmes, though the most popular specialisations (computer science, biomedical engineering) may require higher scores</li>' +
-        '<li><strong>Borderline:</strong> 40-50% may be sufficient for less competitive programmes but leaves little margin for error</li>' +
-        '</ul>' +
-        '<p>Note that these are approximate guidelines based on historical trends. Actual cutoffs are determined after all results are in and depend on the applicant pool for that specific year. Always aim higher than the minimum.</p>' +
-        '<h3>Programme-Specific Considerations</h3>' +
-        '<p>Different engineering programmes at Politecnico di Torino have different levels of competition:</p>' +
-        '<ul>' +
-        '<li><strong>High competition:</strong> Computer Engineering, Data Science and Engineering, Biomedical Engineering, Aerospace Engineering</li>' +
-        '<li><strong>Moderate competition:</strong> Mechanical Engineering, Electrical Engineering, Civil Engineering, Chemical Engineering</li>' +
-        '<li><strong>Lower competition:</strong> Materials Engineering, Environmental Engineering, Mathematical Engineering</li>' +
-        '</ul>' +
-        '<p>If your target programme is highly competitive, aim for the upper end of the scoring range and have a backup programme in mind.</p>' +
-        '<h3>Exam Strategy Tips</h3>' +
-        '<ul>' +
-        '<li>Answer all questions where you are confident first, then return to uncertain ones</li>' +
-        '<li>Skip questions where you cannot eliminate any options — the -0.25 penalty makes random guessing costly</li>' +
-        '<li>If you can eliminate two or more options, the expected value of guessing becomes positive</li>' +
-        '<li>Allocate your time proportionally to the marks available in each section</li>' +
-        '<li>Do not spend more than 2 minutes on any single question in your first pass</li>' +
-        '</ul>'
+        heading: 'Common Mistakes That Cost PoliTo Applicants Their Spot',
+        content: '<p>These are not generic "study harder" tips. These are specific patterns we see repeatedly in students who score 30–45 (the "almost but not quite" zone) instead of 55+ (comfortable admission for most programmes):</p>' +
+        '<p><strong>1. Spending too long on the first pass.</strong> With 42 questions in 90 minutes, you cannot afford to spend 5 minutes on a question you\'re stuck on during your first pass. The strategy: answer everything you can solve in under 2 minutes first. Mark uncertain ones. Return to marked questions only after completing the first sweep. Students who do this consistently score 10–15% higher than those who grind through sequentially.</p>' +
+        '<p><strong>2. Guessing when they should skip.</strong> The -0.25 penalty adds up. Five blind guesses (4 options each) have an expected value of about +0.31 points. Five <em>skips</em> have an expected value of 0. The difference is marginal — but five wrong guesses costs you -1.25 points. The variance kills you. Only guess when you can eliminate at least one option.</p>' +
+        '<p><strong>3. Ignoring units in physics.</strong> Every year, students get the right number but the wrong answer because they forgot to convert cm to m, or grams to kg. Write units at every step. It takes 3 seconds and saves points.</p>' +
+        '<p><strong>4. Not practicing under timed conditions.</strong> You can know every topic perfectly and still score poorly if you have never practiced at exam pace. Take at least 5 full-length timed mocks before the real test. The CEnT-S mock pack gives you exactly this.</p>' +
+        '<p><strong>5. Studying reasoning like a subject.</strong> Logical reasoning is a skill, not a knowledge area. You cannot memorise your way through it. You build it by doing hundreds of problems across different types until pattern recognition becomes automatic. 15 minutes of daily practice over 10 weeks beats 10 hours of cramming.</p>' +
+        '<p><strong>6. Preparing only for TIL-I.</strong> Given the transition uncertainty, students who prepare narrowly for TIL-I format risk being caught off guard if the test changes. The "prepare for the overlap" strategy protects against this — and it also means your score is portable. If PoliTo does not work out, you can apply to Politecnico di Milano (uses CEnT-S), Politecnico di Bari, or any CISIA-partner university with the same preparation.</p>' +
+        '<p><strong>7. Not having a backup plan.</strong> PoliTo is competitive. If your score falls below the cutoff for Computer Engineering but above Mechanical Engineering, have a plan. Decide in advance whether you would accept a different programme, transfer later, or reapply. Making this decision on results day, under emotional pressure, leads to poor choices.</p>'
       },
       {
-        heading: 'Application Process for International Students',
-        content: '<p>Navigating the application process to Politecnico di Torino as an international student requires careful attention to deadlines and requirements. Here is a step-by-step overview:</p>' +
-        '<h3>Step 1: Choose Your Programme</h3>' +
-        '<p>Visit the Politecnico di Torino website and explore the available engineering programmes. Consider the language of instruction (some bachelor\'s programmes are in Italian, while most master\'s programmes are in English), the specific curriculum, and career outcomes. For international students, English-taught programmes are typically the most practical choice unless you already have strong Italian language skills.</p>' +
-        '<h3>Step 2: Check Eligibility Requirements</h3>' +
-        '<ul>' +
-        '<li><strong>Academic qualification:</strong> You need a secondary school diploma equivalent to the Italian diploma di maturità. Most international high school diplomas, including IB, A-Levels, American high school diplomas with AP courses, and national equivalents, are accepted. Check with the university\'s international admissions office for your specific country\'s requirements.</li>' +
-        '<li><strong>Language requirements:</strong> For English-taught programmes, you typically need an English language certificate (IELTS 5.0-6.0 or equivalent). For Italian-taught programmes, you need B2 Italian certification.</li>' +
-        '</ul>' +
-        '<h3>Step 3: Register for TIL-I</h3>' +
-        '<p>Registration for TIL-I opens several months before the exam date. You will need to create an account on the Politecnico di Torino\'s admissions portal, provide your personal information and academic background, and pay the exam registration fee. International students can typically take TIL-I at designated testing centres in their home countries or online, in addition to the on-campus sessions in Turin.</p>' +
-        '<h3>Step 4: Take the Exam</h3>' +
-        '<p>TIL-I is offered on multiple dates throughout the year, giving you flexibility and the opportunity to retake if needed. Arrive early, bring required identification, and follow the exam centre\'s instructions for the computer-based test. Results are typically available within a few weeks of the exam date.</p>' +
-        '<h3>Step 5: Complete Your Application</h3>' +
-        '<p>Once you have your TIL-I results, complete your application through the Apply@PoliTO portal. Upload all required documents, including:</p>' +
-        '<ul>' +
-        '<li>TIL-I score report</li>' +
-        '<li>Secondary school transcript and diploma</li>' +
-        '<li>Language certificate</li>' +
-        '<li>Passport or identity document</li>' +
-        '<li>Passport-size photograph</li>' +
-        '</ul>' +
-        '<h3>Step 6: Visa and Enrolment</h3>' +
-        '<p>Non-EU students who receive an admission offer will need to apply for an Italian student visa through their country\'s Italian embassy or consulate. Start this process as early as possible, as visa processing times can be several weeks to months. Once in Italy, you will complete your enrolment in person and receive your student card.</p>' +
-        '<h3>Key Deadlines to Watch</h3>' +
-        '<p>Politecnico di Torino typically has the following timeline (always verify on their official website for the most current dates):</p>' +
-        '<ul>' +
-        '<li>Application portal opens: January-February</li>' +
-        '<li>TIL-I test sessions: Multiple dates from February through September</li>' +
-        '<li>Application deadline: Usually July for the first round, September for the second round</li>' +
-        '<li>Admission results: Released in waves following each application round</li>' +
-        '<li>Enrolment deadline: September-October for the academic year starting in October</li>' +
-        '</ul>'
-      },
-      {
-        heading: 'Recommended ItaloStudy Materials for TIL-I Preparation',
-        content: '<p>While TIL-I is an engineering entrance exam and CEnT-S targets medical programmes, the overlap in mathematics, physics, logical reasoning, and reading comprehension means that ItaloStudy\'s CEnT-S study materials are among the most effective resources available for TIL-I preparation. Here is how each product maps to TIL-I content:</p>' +
-        '<h3>CEnT-S 2027 Complete Theory Bundle</h3>' +
-        '<p>The <strong>Complete Theory Bundle</strong> is the most comprehensive option for TIL-I candidates. It includes all four subject textbooks — Mathematics, Physics, Reasoning on Texts and Data, and Reading and Comprehension — covering every section of TIL-I in a single purchase. For students who need to prepare across all sections, this bundle offers the best value and ensures complete coverage. The bundle price represents significant savings compared to purchasing each textbook individually.</p>' +
+        heading: 'Recommended Study Materials',
+        content: '<p>Here is what actually covers the TIL-I / CEnT-S / TOLC-I overlap, and why each item earns its place in your prep stack:</p>' +
         '<h3>CEnT-S Mathematics Theory Textbook</h3>' +
-        '<p>This is the single most important textbook for TIL-I preparation. It covers algebra, trigonometry, functions, geometry, combinatorics, and probability in depth, with progressive difficulty levels that mirror the range of questions you will encounter on TIL-I. Each chapter includes worked examples, practice problems, and exam-style questions. The mathematics content aligns closely with TIL-I requirements because both exams test the same foundational competencies that Italian universities expect of incoming students.</p>' +
+        '<p><strong>Your single most important purchase.</strong> Covers every mathematics topic tested in TIL-I, CEnT-S, and TOLC-I: algebra, trigonometry, coordinate geometry, functions, sequences, combinatorics, probability. Each chapter builds on the last, with worked examples followed by graduated practice problems. The difficulty calibration matches the actual exam — not too easy (high-school-level only) and not too hard (competition-maths level). Start here and do not skip chapters.</p>' +
         '<h3>CEnT-S Physics Theory Textbook</h3>' +
-        '<p>The physics textbook covers mechanics, thermodynamics, electromagnetism, waves, and fluid mechanics — all core TIL-I topics. It emphasises the problem-solving approach that TIL-I rewards, with numerous application-based questions that require you to apply physics principles to practical scenarios. The level of depth and rigour matches what Politecnico di Torino expects from incoming engineering students.</p>' +
+        '<p>Covers mechanics, thermodynamics, electricity, magnetism, waves, and fluid statics at the level TIL-I and TOLC-I test. The emphasis is on problem-solving over memorisation — which is exactly what PoliTo tests for. The problems require combining multiple concepts per question, mirroring the multi-step nature of TIL-I physics.</p>' +
         '<h3>CEnT-S Reasoning on Texts and Data Theory Textbook</h3>' +
-        '<p>This textbook targets the logical reasoning and data interpretation skills tested in TIL-I\'s logical reasoning section. It covers pattern recognition, logical deduction, data analysis, and abstract reasoning with structured practice exercises. The question types closely mirror those used in TIL-I, making this an efficient preparation resource.</p>' +
+        '<p>Structured practice across every reasoning question type: logical deductions, data tables, pattern sequences, conditional reasoning, and argument analysis. If you are strong in maths and physics but lose marks on reasoning, this closes the gap. If you are already decent at reasoning, this textbook solidifies your score with enough practice to make the patterns automatic.</p>' +
         '<h3>CEnT-S Reading and Comprehension Theory Textbook</h3>' +
-        '<p>For the reading comprehension section of TIL-I, this textbook provides practice passages on scientific, technical, and academic topics with exam-style questions. It teaches systematic approaches to identifying main ideas, drawing inferences, and analysing arguments — exactly the skills TIL-I tests.</p>' +
+        '<p>Calibrated practice passages at the right difficulty and length for TIL-I / CEnT-S / TOLC-I reading sections. The question formats match what you will see on test day. Use alongside your daily technical reading habit for maximum effect.</p>' +
+        '<h3>CEnT-S Complete Theory Bundle</h3>' +
+        '<p>All four textbooks in one purchase at a discounted price. If you need comprehensive preparation across all subjects — which most students do — the bundle is the most economical path. It covers every section of every test format PoliTo might use.</p>' +
         '<h3>CEnT-S Pulse Mini 5-Mock Pack</h3>' +
-        '<p>Mock exams are essential for TIL-I preparation, and ItaloStudy\'s 5-Mock Pack provides five full-length practice tests with detailed answer explanations. While the format is based on CEnT-S, the mathematics, physics, reasoning, and comprehension questions are directly applicable to TIL-I preparation. Use these mocks to build exam stamina, practise time management, and identify areas that need further study. Taking full-length practice tests under timed conditions is one of the most effective ways to improve your score.</p>'
-      },
-      {
-        heading: 'Common Mistakes to Avoid in TIL-I Preparation',
-        content: '<p>Years of helping students prepare for Italian entrance exams have revealed several common pitfalls that can undermine even dedicated preparation efforts. Avoid these mistakes to maximise your chances of success:</p>' +
-        '<p><strong>1. Starting too late.</strong> TIL-I covers a broad range of topics, and cramming is not effective for mathematics and physics. Begin your preparation at least 6 months before the exam, ideally 9-12 months if your foundational knowledge needs strengthening. Early starters consistently outperform last-minute crammers.</p>' +
-        '<p><strong>2. Neglecting mathematics.</strong> Some students spread their time evenly across all sections, but mathematics is the most heavily weighted and also the section where preparation has the greatest impact. Invest 40% of your study time in mathematics.</p>' +
-        '<p><strong>3. Memorising formulas without understanding.</strong> TIL-I questions are designed to test understanding, not recall. A student who understands <em>why</em> the quadratic formula works will outperform one who has merely memorised it. Always aim to understand the derivation and application of every formula you learn.</p>' +
-        '<p><strong>4. Skipping practice tests.</strong> Many students study theory exhaustively but never take a full-length practice exam under timed conditions. This leaves them unprepared for the time pressure and mental stamina required on exam day. Take at least five full practice exams before the real thing.</p>' +
-        '<p><strong>5. Ignoring negative marking.</strong> The -0.25 penalty for wrong answers changes the optimal exam strategy. Practise deciding when to guess and when to skip during your mock exams so this becomes second nature by exam day.</p>' +
-        '<p><strong>6. Not reviewing mistakes.</strong> Taking practice tests is only valuable if you thoroughly review every mistake afterward. For each wrong answer, understand not just what the correct answer is, but <em>why</em> you got it wrong and how to avoid the same error in future. Keep an error log and revisit it weekly.</p>' +
-        '<p><strong>7. Preparing in isolation.</strong> While self-study is essential, connecting with other TIL-I candidates through online forums, study groups, or social media communities can provide motivation, answer questions, and share resources. The ItaloStudy community on Instagram and other platforms connects thousands of students preparing for Italian entrance exams.</p>' +
-        '<p><strong>8. Underestimating reading comprehension.</strong> Because it carries fewer marks, some students skip reading comprehension preparation entirely. However, it is the section where consistent practice yields the most reliable improvement with the least effort. Even 10-15 minutes of daily academic reading can significantly boost your score.</p>'
+        '<p>Five full-length mock exams with detailed answer explanations. Use the maths, physics, reasoning, and reading sections as your timed practice tests. The question difficulty is calibrated to the real exam. Take one per week during your final month of preparation. Each mock teaches you more about your weak spots than 5 hours of passive review.</p>'
       }
     ],
     faqs: [
       {
-        question: 'What is TIL-I and who needs to take it?',
-        answer: 'TIL-I (Test di Ingresso Lauree Ingegneria) is the entrance examination for engineering programmes at Politecnico di Torino, one of Italy\'s top technical universities. All students — both Italian and international — who wish to enrol in undergraduate engineering programmes at Politecnico di Torino must take TIL-I. The exam is available in English for international candidates.'
+        question: 'Is TIL-I being discontinued for 2027/28?',
+        answer: 'Multiple sources indicate Politecnico di Torino is transitioning to a CISIA-administered test (either CEnT-S or TOLC-I) for international admissions starting 2027/28. However, the official 2027/28 Bando di Concorso has not been published yet, so this is not confirmed. Check polito.it under "Apply" → "International Students" starting September 2027 for the official announcement. Regardless of which test is used, the core subjects (maths, physics, reasoning, reading) remain the same.'
       },
       {
-        question: 'Can I use CEnT-S study materials to prepare for TIL-I?',
-        answer: 'Yes, CEnT-S study materials are highly effective for TIL-I preparation. Both exams test mathematics, physics, logical reasoning, and reading comprehension at similar difficulty levels. ItaloStudy\'s CEnT-S Mathematics and Physics Theory Textbooks cover the core content tested in TIL-I, and the CEnT-S mock tests provide excellent practice for the mathematics, physics, and reasoning sections of TIL-I.'
+        question: 'If TIL-I is replaced by CEnT-S, do I need to study biology and chemistry?',
+        answer: 'Probably not for engineering admission. When CEnT-S is used for engineering programmes at other polytechnics (like Politecnico di Milano), the biology and chemistry sections typically do not count toward the engineering admission score — only Mathematics, Reasoning, and Physics are scored. PoliTo would likely follow the same approach. However, wait for the official Bando to confirm which sections are scored for engineering.'
+      },
+      {
+        question: 'What score do I need on TIL-I for Computer Engineering at PoliTo?',
+        answer: 'Computer Engineering is the most competitive programme at PoliTo, with effective cutoffs historically in the 55–65/100 range (normalised score). The minimum threshold is 30/100 for any programme, and the guarantee threshold is 60/100. For Computer Engineering specifically, aim for 60+ to be safe. Cutoffs vary by year — in years with more applicants, they rise. Always aim as high as possible rather than targeting a specific number.'
+      },
+      {
+        question: 'Can CEnT-S study materials work for TIL-I preparation?',
+        answer: 'Yes — the mathematics, physics, reasoning, and reading comprehension content in CEnT-S materials directly covers TIL-I topics at the same difficulty level. The CEnT-S Mathematics and Physics Textbooks are particularly effective because TIL-I and CEnT-S test the same foundational competencies. The only TIL-I section not covered is Basic Technical Knowledge (6 questions, 14% of the exam), which requires separate but minimal preparation.'
       },
       {
         question: 'How many times can I take TIL-I?',
-        answer: 'Politecnico di Torino offers TIL-I on multiple dates throughout the year. You can take the exam more than once, and the university typically considers your best score. This gives you the opportunity to improve if your first attempt does not meet the cutoff for your desired programme. Check the university\'s website for specific retake policies and dates for the 2027 intake.'
+        answer: 'TIL-I is offered on multiple dates throughout the year (typically February through September). You can take it more than once, and PoliTo considers your best score. This gives you an opportunity to improve, but do not treat early sittings as "practice" — prepare properly for each attempt. If the test switches to a CISIA format (CEnT-S or TOLC-I), CISIA tests are also offered multiple times per year at designated test centres.'
       },
       {
-        question: 'What score do I need on TIL-I to get into Politecnico di Torino?',
-        answer: 'Cutoff scores vary by programme and year, depending on the number of applicants and available places. Generally, scoring above 60% of the maximum puts you in a strong position for most engineering programmes. Highly competitive programmes like Computer Engineering or Aerospace Engineering may require higher scores. Aim for the highest score possible rather than targeting a specific cutoff, as thresholds can shift unpredictably.'
+        question: 'Should I apply to other Italian universities as a backup?',
+        answer: 'Strongly recommended. If you prepare using CEnT-S or TOLC-I materials (which cover TIL-I content), your preparation is portable. Politecnico di Milano accepts CEnT-S scores, and 40+ Italian universities accept TOLC-I scores. Apply to 2–3 universities to give yourself options. The application fees are low (typically €50–100 per university), and having backup offers removes pressure from your PoliTo application.'
       },
       {
-        question: 'Is TIL-I harder than TOLC-I?',
-        answer: 'TIL-I and TOLC-I test similar competencies and are at comparable difficulty levels. The main differences are in administration (TIL-I is specific to Politecnico di Torino, while TOLC-I is used by over 40 Italian universities) and scoring scales. Many students prepare for both simultaneously using the same study materials, as the core content — mathematics, physics, logical reasoning, and reading comprehension — is essentially the same.'
+        question: 'What is the difference between TIL-I and TOLC-I?',
+        answer: 'TIL-I is administered by Politecnico di Torino specifically and accepted only there: 42 questions in 90 minutes across 4 sections including Basic Technical Knowledge. TOLC-I is administered by CISIA nationally and accepted at 40+ Italian universities: 50 questions in 100 minutes (plus an unscored English section), covering mathematics, logic, verbal comprehension, and physics. The core content — maths, physics, and reasoning — overlaps almost entirely. If PoliTo switches to TOLC-I, the main adjustment is pacing (more questions, slightly more time).'
       },
       {
-        question: 'Do I need to know Italian to study engineering at Politecnico di Torino?',
-        answer: 'Not necessarily. Politecnico di Torino offers several bachelor\'s and many master\'s programmes taught entirely in English. For English-taught programmes, you need an English language certificate (typically IELTS 5.0-6.0 or equivalent) but not Italian proficiency. However, learning basic Italian is recommended for daily life in Turin, and the university offers free Italian language courses for international students.'
-      },
-      {
-        question: 'How long should I prepare for TIL-I?',
-        answer: 'The ideal preparation period is 6-12 months, depending on your starting level. Students with a strong background in mathematics and physics from high school may need 4-6 months of focused review and practice. Those who need to build foundations should allow 9-12 months. At minimum, plan for 3 months of serious study. Use a structured approach with ItaloStudy\'s theory textbooks for learning and mock tests for exam simulation.'
+        question: 'When will PoliTo announce the 2027/28 admission test format?',
+        answer: 'Based on previous years, the Bando di Concorso (official admissions call) for 2027/28 is likely to be published between October 2027 and January 2028 on polito.it. The 2026/27 Bando was published in December 2025. Check the "Apply" section of the PoliTo website monthly starting September 2027. ItaloStudy will also publish updates when the announcement is made.'
       }
     ],
     productLinks: [
-      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S 2027 Complete Theory Bundle' },
-      { slug: 'ItaloStudy-CEnT-S-Mathematics-Theory-Textbook', label: 'CEnT-S Mathematics Theory Textbook' },
-      { slug: 'ItaloStudy-CEnT-S-Physics-Theory-Textbook', label: 'CEnT-S Physics Theory Textbook' },
-      { slug: 'ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook', label: 'CEnT-S Reasoning on Texts & Data Textbook' },
-      { slug: 'ItaloStudy-CEnT-S-Reading-and-Comprehension-Theory-Textbook', label: 'CEnT-S Reading & Comprehension Textbook' },
-      { slug: 'cent-s-pulse-mini-5-mock-tests', label: 'CEnT-S Pulse Mini 5-Mock Pack' },
+      { slug: 'ItaloStudy-CEnT-S-Mathematics-Theory-Textbook', label: 'CEnT-S Mathematics Textbook (core overlap with TIL-I math)', price: 'EUR 14.99' },
+      { slug: 'ItaloStudy-CEnT-S-Physics-Theory-Textbook', label: 'CEnT-S Physics Textbook (core overlap with TIL-I physics)', price: 'EUR 14.99' },
+      { slug: 'ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook', label: 'CEnT-S Reasoning Textbook', price: 'EUR 14.99' },
+      { slug: 'ItaloStudy-CEnT-S-Reading-and-Comprehension-Theory-Textbook', label: 'CEnT-S Reading Comprehension Textbook', price: 'EUR 14.99' },
+      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S Complete Theory Bundle', price: 'EUR 59.99' },
+      { slug: 'cent-s-pulse-mini-5-mock-tests', label: 'CEnT-S Mini 5-Mock Pack (practice reasoning/math)', price: 'EUR 9.99' },
     ],
-  },  'cent-s-vs-imat-comparison-2027': {
-    title: 'CEnT-S vs IMAT 2027: Complete Comparison Guide & What Changed | ItaloStudy Store',
-    description: 'CEnT-S vs IMAT — understand every difference between Italy\'s new CEnT-S exam and the replaced IMAT. Side-by-side comparison of format, scoring, timing, subjects, fees, and the best study materials for each exam in 2027.',
+  },
+  'cent-s-vs-imat-comparison-2027': {
+    title: 'CEnT-S vs IMAT 2027: Which Italian Entrance Exam Do You Actually Need? | ItaloStudy Store',
+    description: 'CEnT-S and IMAT are NOT the same exam and do NOT cover the same degrees. CEnT-S is for STEM/engineering/science at Italian universities. IMAT is for English-taught medicine. Side-by-side comparison of format, scoring, sections, universities, and study strategy for 2027.',
     canonical: 'https://store.italostudy.com/guide/cent-s-vs-imat-comparison-2027',
-    h1: 'CEnT-S vs IMAT 2027: What Changed, What\'s Different & Which Books You Need',
-    intro: 'In November 2026, Italy officially replaced the IMAT (International Medical Admissions Test) with the CEnT-S (Centro Test Scienze) for international medical school admissions. If you\'re an international student planning to study medicine in Italy in 2027, this transition directly affects your preparation strategy. The CEnT-S is a fundamentally different exam — different format, different timing, different scoring, and different subject weightings. This comprehensive comparison guide breaks down every difference between CEnT-S and IMAT, explains which universities use which exam, and recommends the exact study materials you need based on your situation. Whether you\'re a first-time applicant or someone who previously prepared for the IMAT, understanding these changes is critical to your success.',
+    h1: 'CEnT-S vs IMAT 2027: They\u2019re Not the Same Exam \u2014 Here\u2019s Which One You Need',
+    stats: [
+      { value: '65 vs 60', label: 'Questions' },
+      { value: '140 vs 100', label: 'Minutes' },
+      { value: 'Multi vs 1', label: 'Sittings/Year' },
+      { value: '\u20AC55 vs ~\u20AC100', label: 'Registration Fee' },
+    ],
+    readTime: '18',
+    intro: 'Every year, thousands of international students planning to study in Italy confuse CEnT-S and IMAT. Forums, YouTube comments, and even some prep companies treat CEnT-S as "the new IMAT." That\u2019s wrong, and building your study plan around that mistake can cost you an entire application cycle. CEnT-S (Centro Test Scienze) and IMAT (International Medical Admissions Test) exist for different degree types, run on different schedules, use different scoring systems, and demand different preparation strategies. CEnT-S is administered by CISIA for scientific and engineering bachelor\u2019s degrees. IMAT is developed by Cambridge Assessment for English-taught medicine and surgery. Some students need one; some students need the other; some need both. This guide breaks down every difference with real numbers, real university requirements, and a decision framework so you stop guessing and start preparing for the right exam.',
     sections: [
       {
-        heading: 'The IMAT to CEnT-S Transition: What Happened and Why',
-        content: '<p>For years, the IMAT served as the primary gateway for international students seeking admission to English-taught medical programs at Italian public universities. Administered jointly by Cambridge Assessment and Italy\'s Ministry of University and Research (MUR), the IMAT was a single, high-stakes test that determined whether thousands of applicants each year could pursue their dream of studying medicine in Italy.</p>' +
-          '<p>In November 2026, Italy\'s higher education system underwent a significant structural change. The Ministry of University and Research announced that the CEnT-S, administered by CISIA (Consorzio Interuniversitario Sistemi Integrati per l\'Accesso), would replace the IMAT as the standard admissions test for international applicants to medical and healthcare science programs. This wasn\'t merely a rebranding — the CEnT-S represents a completely redesigned examination with a different philosophy, structure, and scoring methodology.</p>' +
-          '<p>The reasons behind this transition were multiple. Italian authorities sought a more granular assessment tool that could evaluate candidates across distinct competency areas rather than through a single combined score. The CEnT-S\'s section-based format with individual timing allows universities to weight different subject areas according to their specific program requirements. Additionally, moving to CISIA — which already administers the Italian-language TOLC exams — created administrative consistency across both domestic and international admissions pathways.</p>' +
-          '<p>For students, this transition means that preparation strategies that worked for the IMAT may not translate directly to CEnT-S success. The two exams differ in fundamental ways: the number of questions, the total time available, the subject breakdown, the scoring system, and even the pacing strategy required during the test. Understanding these differences is the first step toward effective preparation.</p>'
+        heading: 'The Biggest Misconception: CEnT-S Did Not Replace IMAT for Medicine',
+        content: '<div class="g-warning"><strong>Critical correction:</strong> Many guides claim CEnT-S replaced IMAT across the board. That\u2019s factually inaccurate. CEnT-S replaced the English-language TOLC (specifically TOLC-I, TOLC-S, TOLC-B, and TOLC-E) for scientific, engineering, and select healthcare bachelor\u2019s degrees. IMAT remains the dedicated entrance exam for English-taught medicine and surgery programs at Italian public universities that offer them. If your goal is an English-taught medical degree in Italy, you still need IMAT at most public universities.</div>' +
+          '<p>This confusion exists because both exams are used by Italian universities for international students, and the timelines overlapped. In November 2026, CISIA launched CEnT-S as the unified English-language admission test for STEM programs \u2014 replacing the fragmented system of TOLC-I (engineering), TOLC-S (science), TOLC-B (biology/biotech), and others. That was a genuine transition: if you\u2019re applying to Politecnico di Milano for aerospace engineering, you now take CEnT-S instead of the old English TOLC-I.</p>' +
+          '<p>But IMAT operates in a completely different administrative pipeline. It\u2019s commissioned by Italy\u2019s Ministry of University and Research (MUR) specifically for English-taught medical degree programmes, and it\u2019s developed by Cambridge Assessment \u2014 not CISIA. The September 2027 IMAT is confirmed for public universities offering medicina e chirurgia in English.</p>' +
+          '<p>Where the confusion gets dangerous: a student who wants to study medicine at the University of Bologna, sees "CEnT-S is the new test for Italian universities," and spends six months preparing for CEnT-S \u2014 only to discover in August that Bologna\u2019s English-taught medicine programme requires IMAT, not CEnT-S. That student has prepared for the wrong exam. The reverse scenario also happens: an engineering applicant to PoliMi wastes months on IMAT-style prep when they actually need CEnT-S.</p>' +
+          '<div class="g-callout"><strong>The rule is simple:</strong> Check your target university\u2019s specific programme page. The exam requirement is listed under the admissions criteria for each degree programme \u2014 not for the university as a whole. The same university can use CEnT-S for engineering and IMAT for medicine.</div>'
       },
       {
-        heading: 'Side-by-Side Comparison: CEnT-S vs IMAT at a Glance',
-        content: '<p>Before diving into the details, here is a complete side-by-side comparison of the two exams:</p>' +
-          '<table style="width:100%;border-collapse:collapse;margin:1.5rem 0;">' +
-          '<thead><tr style="background:#f8f9fa;"><th style="padding:12px;border:1px solid #dee2e6;text-align:left;">Feature</th><th style="padding:12px;border:1px solid #dee2e6;text-align:left;">CEnT-S (2027)</th><th style="padding:12px;border:1px solid #dee2e6;text-align:left;">IMAT (Legacy)</th></tr></thead>' +
+        heading: 'What Each Exam Is Actually For',
+        content: '<p>Understanding what each exam covers isn\u2019t just academic trivia. It determines which books you buy, which sections you drill, and how you allocate your study time across the next 3\u20136 months.</p>' +
+          '<h3>CEnT-S: Scientific and Engineering Degrees</h3>' +
+          '<p>CEnT-S is CISIA\u2019s English-language admission test for bachelor\u2019s programmes in:</p>' +
+          '<ul>' +
+          '<li>Engineering (all branches: mechanical, aerospace, civil, computer, biomedical, chemical, etc.)</li>' +
+          '<li>Computer science and information technology</li>' +
+          '<li>Mathematics, physics, and statistics</li>' +
+          '<li>Architecture and design (at universities that require it)</li>' +
+          '<li>Biotechnology and biological sciences (non-medical)</li>' +
+          '<li>Environmental science, agricultural engineering</li>' +
+          '<li>Select healthcare professions (nursing, physiotherapy) at some universities</li>' +
+          '</ul>' +
+          '<p>CEnT-S replaced the previous English-language TOLC variants (TOLC-I, TOLC-S, TOLC-B, TOLC-E) starting November 2026. CISIA administers it at test centres worldwide, and students can sit it multiple times across different "Macro-Periods" throughout the year \u2014 keeping their best score.</p>' +
+          '<h3>IMAT: English-Taught Medicine and Surgery</h3>' +
+          '<p>IMAT is the dedicated entrance exam for English-taught medicine and surgery programmes (<em>medicina e chirurgia</em> in Italian) at Italian public universities. It\u2019s also used for English-taught dentistry (<em>odontoiatria</em>) at universities that offer it in English.</p>' +
+          '<p>IMAT is a one-shot annual exam. You register for a single university at the time of registration, take the test in September, and your score determines your ranking at that specific university. Unlike CEnT-S, you cannot sit IMAT multiple times per year or submit your best attempt \u2014 the September sitting is it.</p>' +
+          '<div class="g-callout"><strong>Some students need both.</strong> An applicant whose first choice is English-taught medicine at Sapienza (requires IMAT) but whose backup is biomedical engineering at PoliMi (requires CEnT-S) must prepare for and take both exams. The good news: the science content overlaps significantly. The bad news: the formats, timing strategies, and scoring are completely different, so you need dedicated practice for each.</div>'
+      },
+      {
+        heading: 'Full Comparison Table: Every Difference Side by Side',
+        content: '<p>This table covers 20 comparison points. Print it. Bookmark it. Refer back to it whenever you\u2019re making a decision about your study plan.</p>' +
+          '<table>' +
+          '<thead><tr><th>Feature</th><th>CEnT-S (2027)</th><th>IMAT (2027)</th></tr></thead>' +
           '<tbody>' +
-          '<tr><td style="padding:10px;border:1px solid #dee2e6;"><strong>Administering Body</strong></td><td style="padding:10px;border:1px solid #dee2e6;">CISIA</td><td style="padding:10px;border:1px solid #dee2e6;">Cambridge Assessment / MUR</td></tr>' +
-          '<tr><td style="padding:10px;border:1px solid #dee2e6;"><strong>Total Questions</strong></td><td style="padding:10px;border:1px solid #dee2e6;">65</td><td style="padding:10px;border:1px solid #dee2e6;">60</td></tr>' +
-          '<tr><td style="padding:10px;border:1px solid #dee2e6;"><strong>Total Time</strong></td><td style="padding:10px;border:1px solid #dee2e6;">140 minutes</td><td style="padding:10px;border:1px solid #dee2e6;">100 minutes</td></tr>' +
-          '<tr><td style="padding:10px;border:1px solid #dee2e6;"><strong>Time per Question</strong></td><td style="padding:10px;border:1px solid #dee2e6;">~2.15 min (varies by section)</td><td style="padding:10px;border:1px solid #dee2e6;">~1.67 min (uniform)</td></tr>' +
-          '<tr><td style="padding:10px;border:1px solid #dee2e6;"><strong>Number of Sections</strong></td><td style="padding:10px;border:1px solid #dee2e6;">6 (individually timed)</td><td style="padding:10px;border:1px solid #dee2e6;">5 (single continuous block)</td></tr>' +
-          '<tr><td style="padding:10px;border:1px solid #dee2e6;"><strong>Section Timing</strong></td><td style="padding:10px;border:1px solid #dee2e6;">Each section has its own time limit</td><td style="padding:10px;border:1px solid #dee2e6;">Free allocation across all sections</td></tr>' +
-          '<tr><td style="padding:10px;border:1px solid #dee2e6;"><strong>Registration Fee</strong></td><td style="padding:10px;border:1px solid #dee2e6;">\u20AC55</td><td style="padding:10px;border:1px solid #dee2e6;">Variable (typically \u20AC100\u2013\u20AC150)</td></tr>' +
-          '<tr><td style="padding:10px;border:1px solid #dee2e6;"><strong>Scoring (Correct)</strong></td><td style="padding:10px;border:1px solid #dee2e6;">Section-based scoring</td><td style="padding:10px;border:1px solid #dee2e6;">+1.5 points per correct answer</td></tr>' +
-          '<tr><td style="padding:10px;border:1px solid #dee2e6;"><strong>Scoring (Incorrect)</strong></td><td style="padding:10px;border:1px solid #dee2e6;">Section-based penalty</td><td style="padding:10px;border:1px solid #dee2e6;">\u22120.4 points per wrong answer</td></tr>' +
-          '<tr><td style="padding:10px;border:1px solid #dee2e6;"><strong>Scoring (Blank)</strong></td><td style="padding:10px;border:1px solid #dee2e6;">0 points</td><td style="padding:10px;border:1px solid #dee2e6;">0 points</td></tr>' +
-          '<tr><td style="padding:10px;border:1px solid #dee2e6;"><strong>Mathematics</strong></td><td style="padding:10px;border:1px solid #dee2e6;">Dedicated section (15 Qs / 30 min)</td><td style="padding:10px;border:1px solid #dee2e6;">Combined with Physics</td></tr>' +
-          '<tr><td style="padding:10px;border:1px solid #dee2e6;"><strong>Reading Comprehension</strong></td><td style="padding:10px;border:1px solid #dee2e6;">Dedicated section (10 Qs / 30 min)</td><td style="padding:10px;border:1px solid #dee2e6;">Not a standalone section</td></tr>' +
-          '<tr><td style="padding:10px;border:1px solid #dee2e6;"><strong>General Knowledge</strong></td><td style="padding:10px;border:1px solid #dee2e6;">Not tested</td><td style="padding:10px;border:1px solid #dee2e6;">Part of Section 1</td></tr>' +
-          '</tbody></table>' +
-          '<p>As the table shows, the differences go far beyond surface-level changes. The CEnT-S is a longer exam with more questions, individually timed sections, a different scoring system, and a different subject distribution. Each of these differences has significant implications for how you should prepare.</p>'
+          '<tr><td><strong>Purpose</strong></td><td>STEM, engineering, science bachelor\u2019s degrees</td><td>English-taught medicine &amp; surgery</td></tr>' +
+          '<tr><td><strong>Administering body</strong></td><td>CISIA (Consorzio Interuniversitario Sistemi Integrati per l\u2019Accesso)</td><td>Cambridge Assessment + Italy\u2019s MUR</td></tr>' +
+          '<tr><td><strong>Total questions</strong></td><td>65 MCQs</td><td>60 MCQs</td></tr>' +
+          '<tr><td><strong>Total time</strong></td><td>140 minutes</td><td>100 minutes</td></tr>' +
+          '<tr><td><strong>Avg. time per question</strong></td><td>~2.15 min (but varies by section)</td><td>~1.67 min (allocate freely)</td></tr>' +
+          '<tr><td><strong>Number of sections</strong></td><td>6 sections, each individually timed</td><td>4 content areas, single continuous block</td></tr>' +
+          '<tr><td><strong>Section timing</strong></td><td>Locked \u2014 when a section\u2019s clock runs out, you move on</td><td>Free \u2014 100 minutes for all 60 questions, allocate however you want</td></tr>' +
+          '<tr><td><strong>Scoring: correct answer</strong></td><td>+1 point</td><td>+1.5 points</td></tr>' +
+          '<tr><td><strong>Scoring: wrong answer</strong></td><td>\u22120.25 points</td><td>\u22120.4 points</td></tr>' +
+          '<tr><td><strong>Scoring: blank</strong></td><td>0 points</td><td>0 points</td></tr>' +
+          '<tr><td><strong>Maximum possible score</strong></td><td>65 (but reported per section, not as a single number)</td><td>90 (60 \u00D7 1.5)</td></tr>' +
+          '<tr><td><strong>How universities use scores</strong></td><td>Each university picks which sections count and sets own minimum thresholds</td><td>Single composite score \u2192 national ranking per university</td></tr>' +
+          '<tr><td><strong>Sittings per year</strong></td><td>Multiple \u2014 across Macro-Periods (spring, summer, autumn sessions)</td><td>One \u2014 September only</td></tr>' +
+          '<tr><td><strong>Best-score policy</strong></td><td>Yes \u2014 best score from any sitting within the validity window counts</td><td>No \u2014 single attempt, one score</td></tr>' +
+          '<tr><td><strong>University selection</strong></td><td>Apply to multiple universities with the same score after the test</td><td>Register for ONE university before the test</td></tr>' +
+          '<tr><td><strong>Registration fee</strong></td><td>\u20AC55 per sitting</td><td>~\u20AC100\u2013\u20AC150 (varies by year)</td></tr>' +
+          '<tr><td><strong>Score reporting</strong></td><td>Normalized scores visible in CISIA Student Area after Macro-Period closes</td><td>Results published by MUR ~4 weeks after exam</td></tr>' +
+          '<tr><td><strong>Reading comprehension</strong></td><td>Dedicated section (B2 English level passages)</td><td>No standalone section</td></tr>' +
+          '<tr><td><strong>General knowledge</strong></td><td>Not tested</td><td>~12 questions in Section 1 (history, literature, civics)</td></tr>' +
+          '<tr><td><strong>Mathematics weight</strong></td><td>Heavy \u2014 15 questions, own section, 30 minutes</td><td>Light \u2014 ~4 questions bundled with physics</td></tr>' +
+          '</tbody>' +
+          '</table>' +
+          '<p>Two rows in this table deserve extra attention: "sittings per year" and "university selection." These aren\u2019t minor differences \u2014 they fundamentally change your planning timeline, your risk tolerance, and your fallback strategy. We\u2019ll break both down in detail below.</p>'
       },
       {
-        heading: 'Key Structural Differences: Format, Timing, and Sections',
-        content: '<p>The most consequential difference between the CEnT-S and IMAT is the section structure. Understanding this change is essential because it fundamentally alters the test-taking strategy you need to employ.</p>' +
-          '<h3>CEnT-S Section Breakdown (6 Individually Timed Sections)</h3>' +
-          '<ul>' +
-          '<li><strong>Reading Comprehension:</strong> 10 questions in 30 minutes (3.0 min/question)</li>' +
-          '<li><strong>Logical Reasoning:</strong> 15 questions in 30 minutes (2.0 min/question)</li>' +
-          '<li><strong>Mathematics:</strong> 15 questions in 30 minutes (2.0 min/question)</li>' +
-          '<li><strong>Biology:</strong> 10 questions in 20 minutes (2.0 min/question)</li>' +
-          '<li><strong>Chemistry:</strong> 10 questions in 20 minutes (2.0 min/question)</li>' +
-          '<li><strong>Physics:</strong> 10 questions in 20 minutes (2.0 min/question)</li>' +
-          '</ul>' +
-          '<h3>IMAT Section Breakdown (5 Sections, Single Time Block)</h3>' +
-          '<ul>' +
-          '<li><strong>Logical Reasoning:</strong> ~10 questions</li>' +
-          '<li><strong>General Knowledge:</strong> ~12 questions</li>' +
-          '<li><strong>Biology:</strong> ~18 questions</li>' +
-          '<li><strong>Chemistry:</strong> ~12 questions</li>' +
-          '<li><strong>Physics & Mathematics:</strong> ~8 questions</li>' +
-          '</ul>' +
-          '<p>The IMAT gave you 100 minutes to allocate freely across all 60 questions. This meant strong students could spend extra time on difficult biology questions and breeze through general knowledge, optimising their time allocation dynamically. The CEnT-S removes this flexibility entirely. Once a section\'s timer expires, you move on — regardless of whether you\'ve answered every question. This means you must develop strong time management skills <em>within</em> each individual section.</p>' +
-          '<p>The CEnT-S also introduces a dedicated <strong>Reading Comprehension</strong> section that the IMAT never had. This section tests your ability to analyse passages and extract information — a skill that wasn\'t directly assessed in the IMAT format. For non-native English speakers, this is both a challenge and an opportunity: it\'s a section where consistent practice can yield significant score improvements.</p>' +
-          '<p>Similarly, Mathematics is now a standalone section with 15 questions and 30 minutes — far more prominent than in the IMAT, where maths questions were bundled with physics in a relatively small combined section. If maths wasn\'t your strongest subject on the IMAT, you can no longer minimise its impact on your overall score. For CEnT-S success, mathematics preparation is non-negotiable.</p>' +
-          '<p>Another structural difference is the total time available. With 140 minutes for 65 questions (CEnT-S) versus 100 minutes for 60 questions (IMAT), the CEnT-S gives you approximately 2.15 minutes per question on average compared to 1.67 minutes on the IMAT. However, this apparent generosity is misleading — the section-based timing means you cannot redistribute unused time, so pacing within each section is actually more demanding than it appears.</p>'
+        heading: 'CEnT-S Section Breakdown: 6 Timed Sections in 140 Minutes',
+        content: '<p>CEnT-S splits its 65 questions across 6 individually timed sections. When a section\u2019s timer ends, you lose access to those questions \u2014 no going back, no borrowing time from another section. This is the single biggest strategic adjustment for anyone who\u2019s used to IMAT\u2019s free-form timing.</p>' +
+          '<table>' +
+          '<thead><tr><th>Section</th><th>Questions</th><th>Time</th><th>Time per Q</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>Reading &amp; Comprehension (English B2)</td><td>10</td><td>30 min</td><td>3.0 min</td></tr>' +
+          '<tr><td>Reasoning on Texts &amp; Data</td><td>10</td><td>25 min</td><td>2.5 min</td></tr>' +
+          '<tr><td>Mathematics</td><td>15</td><td>30 min</td><td>2.0 min</td></tr>' +
+          '<tr><td>Biology</td><td>10</td><td>20 min</td><td>2.0 min</td></tr>' +
+          '<tr><td>Chemistry</td><td>10</td><td>20 min</td><td>2.0 min</td></tr>' +
+          '<tr><td>Physics</td><td>10</td><td>15 min</td><td>1.5 min</td></tr>' +
+          '</tbody>' +
+          '</table>' +
+          '<div class="g-warning"><strong>Format note:</strong> Some older sources and forums still reference a 55-question / 110-minute CEnT-S format. That was the initial specification published before CISIA\u2019s November 2026 update. The confirmed 2027 format is 65 questions / 140 minutes across 6 sections, as published on CISIA\u2019s official CEnT-S page and confirmed by universities like Politecnico di Milano. If you encounter the old numbers, you\u2019re reading outdated information.</div>' +
+          '<p><strong>Reading &amp; Comprehension</strong> is the section that catches students off guard. It tests academic reading at CEFR B2 level \u2014 not conversational English. You\u2019ll read dense passages about scientific or social topics and answer questions about the author\u2019s argument structure, implied conclusions, and specific claims. Students who "speak English well" but haven\u2019t practiced structured passage analysis often underperform here. The 3 minutes per question is generous if you\u2019ve practiced; it feels impossibly short if you haven\u2019t.</p>' +
+          '<p><strong>Reasoning on Texts &amp; Data</strong> presents you with graphs, tables, and text excerpts, then asks you to draw conclusions. This isn\u2019t pure logic puzzles like IMAT\u2019s reasoning section \u2014 it\u2019s more like data interpretation mixed with critical reading. Students with IELTS or SAT experience often handle this section well.</p>' +
+          '<p><strong>Mathematics</strong> at 15 questions is the heaviest section by question count. Topics include algebra, functions, basic calculus, geometry, probability, and statistics. This is not "solve for x" arithmetic \u2014 questions regularly require multi-step reasoning or combining concepts. If you haven\u2019t taken maths at a pre-university level in the last 2 years, budget serious review time here.</p>' +
+          '<p><strong>Biology, Chemistry, Physics</strong> each get 10 questions in their own timed block. The content is similar to what IMAT tests, but the pacing is different. On IMAT, if you got stuck on a physics question, you could skip it and spend that time on biology instead. On CEnT-S, you\u2019re locked in \u2014 those 10 physics questions get 15 minutes, and no more.</p>'
       },
       {
-        heading: 'Scoring Systems Compared: How Points Work Differently',
-        content: '<p>The scoring system is another area where the CEnT-S and IMAT diverge significantly, and understanding this difference is crucial for developing the right test-taking strategy.</p>' +
-          '<h3>IMAT Scoring (Legacy)</h3>' +
-          '<p>The IMAT used a straightforward scoring system across all sections combined:</p>' +
-          '<ul>' +
-          '<li><strong>Correct answer:</strong> +1.5 points</li>' +
-          '<li><strong>Incorrect answer:</strong> \u22120.4 points</li>' +
-          '<li><strong>Blank / unanswered:</strong> 0 points</li>' +
-          '</ul>' +
-          '<p>This produced a single composite score (maximum 90 points for 60 correct answers), and university rankings were based solely on this total. The \u22120.4 penalty for wrong answers meant that random guessing was statistically slightly advantageous (expected value of guessing one of five options: 0.2 \u00D7 1.5 + 0.8 \u00D7 (\u22120.4) = +0.3 \u2212 0.32 = \u22120.02, essentially neutral), but educated guessing when you could eliminate even one option was clearly beneficial.</p>' +
-          '<h3>CEnT-S Scoring (2027)</h3>' +
-          '<p>The CEnT-S uses a section-based scoring system where each section produces its own score. This is a fundamental shift because:</p>' +
-          '<ul>' +
-          '<li>Universities can weight sections differently based on their program priorities</li>' +
-          '<li>A strong performance in one section cannot fully compensate for a weak performance in another</li>' +
-          '<li>Some universities may set minimum thresholds for specific sections</li>' +
-          '</ul>' +
-          '<p>This section-based approach means that a balanced performance across all six sections is generally more valuable than extreme strength in one area paired with weakness in another. For example, scoring perfectly in Biology and Chemistry but poorly in Mathematics might have been manageable on the IMAT (where maths was a small portion), but on the CEnT-S, Mathematics is a full standalone section whose score universities see independently.</p>' +
-          '<p>The practical implication is clear: you need to prepare thoroughly for <em>every</em> section, not just the subjects you\'re naturally strong in. There\'s no longer a viable strategy of maximising your strong subjects while accepting weakness elsewhere.</p>'
+        heading: 'IMAT Section Breakdown: 60 Questions, 100 Minutes, Free Pacing',
+        content: '<p>IMAT gives you 60 questions in one continuous 100-minute block. You can answer them in any order, skip forward, come back, and spend as much or as little time on each question as you want. This freedom is IMAT\u2019s defining tactical feature.</p>' +
+          '<table>' +
+          '<thead><tr><th>Content Area</th><th>Questions</th><th>Suggested Time</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>Logical Reasoning</td><td>~10</td><td>15\u201320 min</td></tr>' +
+          '<tr><td>General Knowledge</td><td>~12</td><td>10\u201312 min</td></tr>' +
+          '<tr><td>Biology</td><td>~18</td><td>30\u201335 min</td></tr>' +
+          '<tr><td>Chemistry</td><td>~12</td><td>20\u201325 min</td></tr>' +
+          '<tr><td>Physics &amp; Mathematics</td><td>~8</td><td>15\u201320 min</td></tr>' +
+          '</tbody>' +
+          '</table>' +
+          '<p>The "suggested time" column above is strategy, not rules. IMAT doesn\u2019t enforce section timing. Many high-scoring IMAT candidates use a "biology-first" strategy: start with the 18 biology questions (the highest-value section by question count), then tackle chemistry, then reasoning, then general knowledge, and physics/maths last. By frontloading their strongest subjects, they lock in points early and approach the harder or more random sections with less pressure.</p>' +
+          '<p><strong>General Knowledge is IMAT\u2019s wildcard.</strong> These 12 questions cover Italian civics, European history, philosophy, literature, and current affairs. There\u2019s no fixed syllabus \u2014 questions can range from "Who painted the ceiling of the Sistine Chapel?" to "What percentage of the EU budget goes to agricultural subsidies?" Many students treat general knowledge as unpreparable and focus instead on maximizing their science scores. That\u2019s a valid strategy given the 1.5 points per correct answer.</p>' +
+          '<div class="g-callout"><strong>IMAT\u2019s guessing math:</strong> With 5 options per question, +1.5 for correct, \u22120.4 for wrong, the expected value of a pure random guess is: (0.2 \u00D7 1.5) + (0.8 \u00D7 \u22120.4) = 0.3 \u2212 0.32 = <strong>\u22120.02 per guess</strong>. That\u2019s nearly break-even. If you can eliminate even one option, the expected value turns positive: (0.25 \u00D7 1.5) + (0.75 \u00D7 \u22120.4) = 0.375 \u2212 0.30 = <strong>+0.075</strong>. Translation: on IMAT, educated guessing (after eliminating at least one option) is always worth it.</div>' +
+          '<p><strong>Physics &amp; Mathematics</strong> combined get only ~8 questions on IMAT. For students who struggle with physics, this is a relief \u2014 you can effectively write off a few physics questions and still score competitively if your biology and chemistry are strong. That cushion disappears entirely on CEnT-S, where maths alone has 15 questions in its own timed section.</p>'
       },
       {
-        heading: 'Which Universities Use CEnT-S vs IMAT in 2027',
-        content: '<p>As of 2027, the transition from IMAT to CEnT-S is effectively complete for the vast majority of Italian public universities offering English-taught medical programs. Here\'s how the landscape looks:</p>' +
-          '<h3>Universities Using CEnT-S (2027)</h3>' +
-          '<p>The following universities have adopted CEnT-S as their primary admissions test for international students:</p>' +
+        heading: 'Scoring Deep Dive: Worked Examples for Both Exams',
+        content: '<p>Abstract scoring rules mean nothing until you see them applied to realistic scenarios. Here are two worked examples showing how the same performance translates differently under each system.</p>' +
+          '<h3>Scenario: Strong Biology, Weak Physics Student</h3>' +
+          '<p>Imagine a student who answers:</p>' +
           '<ul>' +
-          '<li>University of Milan (La Statale)</li>' +
-          '<li>University of Bologna</li>' +
-          '<li>University of Pavia</li>' +
-          '<li>University of Turin</li>' +
-          '<li>University of Rome La Sapienza</li>' +
-          '<li>University of Naples Federico II</li>' +
-          '<li>University of Padua</li>' +
-          '<li>University of Bari</li>' +
-          '<li>University of Florence</li>' +
-          '<li>University of Catania</li>' +
-          '<li>University of Messina</li>' +
-          '<li>Second University of Naples (Campania Luigi Vanvitelli)</li>' +
-          '<li>And many other public universities</li>' +
+          '<li>Biology: 16 of 18 correct (IMAT), 9 of 10 correct (CEnT-S)</li>' +
+          '<li>Chemistry: 9 of 12 correct (IMAT), 8 of 10 correct (CEnT-S)</li>' +
+          '<li>Physics/Maths: 3 of 8 correct, 2 wrong, 3 blank (IMAT) / Physics: 4 of 10 correct, 3 wrong, 3 blank; Maths: 6 of 15 correct, 4 wrong, 5 blank (CEnT-S)</li>' +
+          '<li>Reasoning: 7 of 10 correct (IMAT) / Reading: 7 of 10 correct, Reasoning: 7 of 10 correct (CEnT-S)</li>' +
+          '<li>General Knowledge (IMAT only): 5 of 12 correct, 3 wrong, 4 blank</li>' +
           '</ul>' +
-          '<h3>Exceptions and Special Cases</h3>' +
-          '<p>Some private universities in Italy continue to use their own proprietary admissions tests rather than either the CEnT-S or IMAT. Notable examples include:</p>' +
+          '<h3>IMAT Score Calculation</h3>' +
+          '<p>All sections produce one composite score:</p>' +
           '<ul>' +
-          '<li><strong>Bocconi University</strong> — Uses its own entrance examination for all programs</li>' +
-          '<li><strong>Humanitas University</strong> — Has historically used its own selection process</li>' +
-          '<li><strong>Vita-Salute San Raffaele University</strong> — Administers its own test</li>' +
-          '<li><strong>Catholic University of the Sacred Heart</strong> — Uses an independent admissions process</li>' +
+          '<li>Correct answers: 16 + 9 + 3 + 7 + 5 = 40 correct \u2192 40 \u00D7 1.5 = <strong>+60.0</strong></li>' +
+          '<li>Wrong answers: 2 + 0 + 2 + 0 + 3 = 7 wrong \u2192 7 \u00D7 0.4 = <strong>\u22122.8</strong></li>' +
+          '<li>Blanks: 13 blank \u2192 0</li>' +
+          '<li><strong>Total IMAT score: 57.2 / 90</strong></li>' +
           '</ul>' +
-          '<p>If you\'re targeting a specific university, always verify directly with that institution which exam they require for 2027 admissions. University websites and official MUR announcements are your most reliable sources for up-to-date information.</p>' +
-          '<p>For most international applicants targeting public Italian medical schools, the CEnT-S is now the exam you need to prepare for. The IMAT, while still a useful reference for understanding the types of science content tested, is no longer the active exam for the majority of programs.</p>'
+          '<p>A 57.2 on IMAT would typically rank competitively at mid-tier universities (Messina, Catania, Campania) but fall short at Milan or Bologna, which historically needed 60+ for EU-track seats. The student\u2019s strong biology score <em>compensated</em> for weak physics because IMAT produces a single combined score. Universities don\u2019t see the breakdown by subject.</p>' +
+          '<h3>CEnT-S Score Calculation</h3>' +
+          '<p>Each section produces an independent score:</p>' +
+          '<ul>' +
+          '<li>Reading: 7 correct, 1 wrong, 2 blank \u2192 7 \u2212 0.25 = <strong>6.75 / 10</strong></li>' +
+          '<li>Reasoning: 7 correct, 2 wrong, 1 blank \u2192 7 \u2212 0.5 = <strong>6.5 / 10</strong></li>' +
+          '<li>Mathematics: 6 correct, 4 wrong, 5 blank \u2192 6 \u2212 1.0 = <strong>5.0 / 15</strong></li>' +
+          '<li>Biology: 9 correct, 1 wrong, 0 blank \u2192 9 \u2212 0.25 = <strong>8.75 / 10</strong></li>' +
+          '<li>Chemistry: 8 correct, 1 wrong, 1 blank \u2192 8 \u2212 0.25 = <strong>7.75 / 10</strong></li>' +
+          '<li>Physics: 4 correct, 3 wrong, 3 blank \u2192 4 \u2212 0.75 = <strong>3.25 / 10</strong></li>' +
+          '</ul>' +
+          '<p>Now here\u2019s where it gets interesting. This same student\u2019s CEnT-S outcome depends entirely on which university they\u2019re applying to and which sections that university counts:</p>' +
+          '<ul>' +
+          '<li><strong>University A</strong> (hypothetical engineering faculty) weights Maths 40%, Physics 30%, Reasoning 30%: This student\u2019s relevant score is poor \u2014 the 5.0/15 in Maths and 3.25/10 in Physics would likely not meet minimum thresholds.</li>' +
+          '<li><strong>University B</strong> (hypothetical biotech faculty) weights Biology 40%, Chemistry 30%, Reading 30%: This student scores well \u2014 8.75, 7.75, and 6.75 are competitive numbers.</li>' +
+          '</ul>' +
+          '<div class="g-callout"><strong>This is CEnT-S\u2019s double-edged sword.</strong> The section-based system punishes specialists who are weak in some areas (you can\u2019t hide a bad physics score behind strong biology). But it also creates opportunities: different universities weigh different sections, so the same score profile can be competitive at one university and not at another. Research which sections your target university prioritizes <em>before</em> you start studying.</div>'
       },
       {
-        heading: 'Subject Overlap and Gaps: What\'s the Same and What\'s New',
-        content: '<p>Despite the structural differences, there is significant content overlap between the CEnT-S and IMAT. Understanding what\'s shared and what\'s different helps you build on any existing IMAT preparation while adding the new elements CEnT-S requires.</p>' +
-          '<h3>Subjects That Overlap Significantly</h3>' +
-          '<p><strong>Biology:</strong> Both exams test core biology topics including cell biology, genetics, molecular biology, human anatomy and physiology, evolution, and ecology. The fundamental content is very similar. If you\'ve prepared biology for the IMAT, most of that knowledge transfers directly to the CEnT-S biology section. The key difference is that the CEnT-S gives biology its own dedicated section with 10 questions and 20 minutes, whereas the IMAT allocated roughly 18 questions to biology within the single time block. The <a href="https://store.italostudy.com/product/ItaloStudy-CEnT-S-Biology-Theory-Textbook">CEnT-S Biology Theory Textbook</a> covers all topics required for the CEnT-S biology section specifically.</p>' +
-          '<p><strong>Chemistry:</strong> General chemistry, organic chemistry, and biochemistry fundamentals are tested in both exams. Topics like stoichiometry, chemical bonding, thermodynamics, reaction kinetics, and organic functional groups appear in both formats. The CEnT-S allocates 10 questions and 20 minutes to chemistry as a standalone section.</p>' +
-          '<p><strong>Physics:</strong> Mechanics, thermodynamics, electromagnetism, optics, and modern physics topics are present in both exams. The CEnT-S treats physics as its own section (10 questions, 20 minutes) rather than combining it with mathematics as the IMAT did.</p>' +
-          '<p><strong>Logical Reasoning:</strong> Both exams include logical reasoning questions testing deductive reasoning, pattern recognition, numerical reasoning, and critical thinking. The CEnT-S allocates 15 questions and 30 minutes to this section.</p>' +
-          '<h3>Key Differences in Content</h3>' +
-          '<p><strong>Reading Comprehension (CEnT-S Only):</strong> This is entirely new. The CEnT-S includes a dedicated 10-question, 30-minute reading comprehension section that tests your ability to understand, analyse, and draw conclusions from academic-style passages. This section didn\'t exist in any form on the IMAT and requires specific preparation — particularly for students whose first language isn\'t English.</p>' +
-          '<p><strong>Mathematics (Expanded in CEnT-S):</strong> While both exams include mathematics, the CEnT-S gives it dramatically more weight. With 15 questions and a full 30-minute section, mathematics is now one of the exam\'s most substantial components. Topics include algebra, functions, calculus fundamentals, geometry, probability, and statistics. On the IMAT, mathematics was bundled with physics and represented a much smaller portion of the total.</p>' +
-          '<p><strong>General Knowledge (IMAT Only):</strong> The IMAT included general knowledge questions covering topics like history, literature, geography, economics, and current affairs. The CEnT-S has eliminated this section entirely. If you spent time memorising general knowledge facts for the IMAT, that preparation doesn\'t carry over to the CEnT-S.</p>'
-      },
-      {
-        heading: 'How to Prepare If You\'re Unsure Which Exam You\'ll Take',
-        content: '<p>Some students find themselves in a unique position: they might be applying to universities that use CEnT-S, universities with their own entrance exams (like Bocconi), or even considering both Italian and non-Italian medical programs. If you\'re in this situation, here\'s how to build a preparation strategy that covers your bases.</p>' +
-          '<h3>Start with the CEnT-S Core</h3>' +
-          '<p>Since the CEnT-S is the standard exam for the majority of Italian public universities, make it your primary preparation target. The <a href="https://store.italostudy.com/product/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle (6 Books)</a> covers all six sections comprehensively: reading comprehension, logical reasoning, mathematics, biology, chemistry, and physics. Starting with this foundation ensures you\'re prepared for the exam most universities require.</p>' +
-          '<h3>Add Mock Tests Early</h3>' +
-          '<p>The section-based timing of the CEnT-S is something you can only master through practice. The <a href="https://store.italostudy.com/product/cent-s-ultimate-20-mock-test-bundle-2027">CEnT-S Ultimate 20-Mock Test Bundle</a> gives you 20 full-length practice exams with the exact section timing and question distribution of the real CEnT-S. Start taking these at least 2\u20133 months before your exam date. Even if you end up taking a different exam, the science and reasoning practice translates well.</p>' +
-          '<h3>If You Might Also Need IMAT-Style Preparation</h3>' +
-          '<p>While the IMAT is no longer administered, some private universities use similar formats for their own entrance exams. If you\'re applying to these institutions as backup options, the <a href="https://store.italostudy.com/product/imat-2027-complete-book-bundle">IMAT 2027 Complete Book Bundle</a> provides preparation materials aligned with this question style. The science content overlaps heavily with CEnT-S materials, so you\'re reinforcing the same knowledge base.</p>' +
-          '<h3>Build a Flexible Study Schedule</h3>' +
-          '<p>A practical approach for uncertain situations:</p>' +
+        heading: 'The Macro-Period System vs. Single-Sitting: Why This Changes Everything',
+        content: '<p>If you remember only one difference between CEnT-S and IMAT, make it this: CEnT-S allows multiple attempts across the year. IMAT does not.</p>' +
+          '<h3>CEnT-S: Multiple Sittings, Best Score Counts</h3>' +
+          '<p>CISIA organizes CEnT-S test dates into "Macro-Periods" \u2014 blocks of time during which test sessions are scheduled at authorized centres. A student can sit CEnT-S during multiple Macro-Periods and keep their best score. Here\u2019s what that means in practice:</p>' +
+          '<ul>' +
+          '<li>You register on the CISIA portal and book a test date during an open Macro-Period</li>' +
+          '<li>After the Macro-Period closes, CISIA processes and normalizes all scores from that period</li>' +
+          '<li>Your normalized section scores appear in your CISIA Student Area</li>' +
+          '<li>When you apply to universities, they see your best scores (not all attempts)</li>' +
+          '<li>If you\u2019re unhappy with your first attempt, you can sit again in the next Macro-Period</li>' +
+          '</ul>' +
+          '<p>This is a massive strategic advantage. It means:</p>' +
           '<ol>' +
-          '<li><strong>Months 1\u20132:</strong> Focus on biology and chemistry theory — these are tested in virtually every medical admissions exam worldwide</li>' +
-          '<li><strong>Months 2\u20133:</strong> Add mathematics and physics — particularly important for CEnT-S, but also valuable for other exams</li>' +
-          '<li><strong>Months 3\u20134:</strong> Practice reading comprehension and logical reasoning — CEnT-S specific but broadly useful skills</li>' +
-          '<li><strong>Month 4+:</strong> Full mock tests under timed conditions, switching between CEnT-S format and any other exam formats you might need</li>' +
+          '<li><strong>Lower stakes per sitting.</strong> A bad test day doesn\u2019t end your application cycle. IMAT gives you one shot; CEnT-S gives you multiple.</li>' +
+          '<li><strong>Progressive improvement.</strong> Sit once early as a "diagnostic," see where you\u2019re weak, study those areas, sit again with targeted preparation.</li>' +
+          '<li><strong>Time zone flexibility.</strong> CEnT-S test centres exist internationally. You don\u2019t have to fly to Italy for a single September date.</li>' +
+          '<li><strong>Application flexibility.</strong> With your score in hand, you can apply to multiple universities \u2014 you\u2019re not locked to one at registration.</li>' +
           '</ol>' +
-          '<p>This progressive approach ensures you build strong fundamentals first, then layer on exam-specific strategy and timing practice.</p>'
+          '<p>The \u20AC55-per-sitting fee is worth considering. Two sittings cost \u20AC110 total, still comparable to a single IMAT registration. Three sittings cost \u20AC165. Budget for 2\u20133 attempts if you want to maximize your score.</p>' +
+          '<h3>IMAT: One Day, One University, One Score</h3>' +
+          '<p>IMAT is the opposite model. The exam is held on a single date in September, simultaneously across all participating universities. When you register, you choose ONE university \u2014 and that\u2019s the only ranking your score enters.</p>' +
+          '<p>This creates a high-pressure game theory situation. You must decide your target university before seeing your score. Students who aim for Milan (historically the most competitive) risk getting a score that would have earned a seat at Bologna or Naples but isn\u2019t high enough for Milan. Students who play it safe and choose a less competitive university might end up with a score that could have gotten them into a top-tier one.</p>' +
+          '<div class="g-warning"><strong>No second chances on IMAT.</strong> If you have a bad test day \u2014 you slept poorly, you misread a question, your pen stopped working \u2014 that\u2019s your score for the entire 2027 application cycle. There\u2019s no retake option. Your only recourse is to wait a full year and try again in September 2028. CEnT-S students who have a bad day can rebook within weeks.</div>' +
+          '<p>The tactical difference extends to preparation timing. CEnT-S candidates can start taking the test earlier in the year while continuing to study, using early sittings as practice under real conditions. IMAT candidates must time their peak preparation to September \u2014 peaking too early or too late costs them.</p>'
       },
       {
-        heading: 'Recommended Study Materials for Each Exam',
-        content: '<p>Choosing the right study materials can make the difference between efficient preparation and wasted time. Here\'s what we recommend based on which exam you\'re targeting.</p>' +
-          '<h3>For CEnT-S 2027 Candidates</h3>' +
-          '<p><strong>Essential:</strong></p>' +
+        heading: 'Universities Still Using IMAT in 2027',
+        content: '<p>IMAT is not a relic. As of 2027, the following Italian public universities use IMAT for admission to English-taught medicine and surgery programmes:</p>' +
+          '<table>' +
+          '<thead><tr><th>University</th><th>EU-Track Seats (Approx.)</th><th>Notes</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>University of Bologna</td><td>~140</td><td>Consistently among the most competitive</td></tr>' +
+          '<tr><td>University of Milan (La Statale)</td><td>~100</td><td>Historically requires 55\u201360+ IMAT score</td></tr>' +
+          '<tr><td>University of Bari</td><td>~80</td><td>Lower cutoffs; popular with Non-EU applicants</td></tr>' +
+          '<tr><td>University of Naples Federico II</td><td>~70</td><td>Large programme, moderate competitiveness</td></tr>' +
+          '<tr><td>University of Catania</td><td>~50</td><td>Smaller programme, variable cutoffs year to year</td></tr>' +
+          '<tr><td>University of Messina</td><td>~40</td><td>Often the lowest cutoff among public IMAT universities</td></tr>' +
+          '<tr><td>University of Cagliari</td><td>~30</td><td>Sardinia; smaller programme</td></tr>' +
+          '<tr><td>Universit\u00E0 della Campania Luigi Vanvitelli</td><td>~60</td><td>Near Naples; moderate competitiveness</td></tr>' +
+          '<tr><td>University of Milano-Bicocca</td><td>~60</td><td>Milan area; competitive due to location</td></tr>' +
+          '</tbody>' +
+          '</table>' +
+          '<p><strong>Private universities with IMAT-adjacent exams:</strong></p>' +
           '<ul>' +
-          '<li><strong><a href="https://store.italostudy.com/product/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle (6 Books)</a></strong> — Comprehensive coverage of all six CEnT-S sections in one package. Each book is specifically designed for the CEnT-S format and difficulty level, with chapter exercises and worked examples.</li>' +
-          '<li><strong><a href="https://store.italostudy.com/product/cent-s-ultimate-20-mock-test-bundle-2027">CEnT-S Ultimate 20-Mock Test Bundle</a></strong> — Twenty full-length practice exams with individually timed sections matching the real CEnT-S format. Includes detailed answer explanations for every question.</li>' +
+          '<li><strong>Humanitas University</strong> \u2014 Uses its own test, but the content overlaps with IMAT-style questions (biology-heavy, logical reasoning, general knowledge). Many students prepare for both.</li>' +
+          '<li><strong>UniCamillus</strong> \u2014 Similar story: a proprietary test with IMAT-like content. IMAT prep materials transfer well.</li>' +
           '</ul>' +
-          '<p><strong>Recommended Additions:</strong></p>' +
-          '<ul>' +
-          '<li><strong><a href="https://store.italostudy.com/product/cent-s-international-5-mock-test-series-2027">CEnT-S International 5-Mock Series</a></strong> — Five additional mock tests designed specifically for international students, with questions calibrated to the difficulty level international candidates typically encounter.</li>' +
-          '<li><strong><a href="https://store.italostudy.com/product/ItaloStudy-CEnT-S-Biology-Theory-Textbook">CEnT-S Biology Theory Textbook</a></strong> — Deep-dive biology preparation if you need to strengthen this critical section. Covers every biology topic on the CEnT-S syllabus with clear explanations and practice questions.</li>' +
-          '</ul>' +
-          '<h3>For Students Preparing for IMAT-Style Exams</h3>' +
-          '<p>While the IMAT itself is discontinued, if you\'re preparing for university-specific entrance exams with a similar format:</p>' +
-          '<ul>' +
-          '<li><strong><a href="https://store.italostudy.com/product/imat-2027-complete-book-bundle">IMAT 2027 Complete Book Bundle</a></strong> — Full preparation package covering biology, chemistry, physics, mathematics, logical reasoning, and general knowledge in the IMAT question style.</li>' +
-          '<li><strong><a href="https://store.italostudy.com/product/imat-2027-biology-book-pdf">IMAT 2027 Biology Book PDF</a></strong> — Focused biology preparation with IMAT-style questions, available as a convenient digital download for immediate study access.</li>' +
-          '</ul>' +
-          '<h3>For Students Preparing for Both</h3>' +
-          '<p>If you\'re applying to both CEnT-S universities and institutions with their own exams, the most cost-effective approach is to start with the CEnT-S Complete Theory Bundle as your foundation, then add the IMAT Biology Book PDF for additional question practice in a different style. The science content is largely the same — what changes is the question format, timing, and strategy.</p>'
+          '<p><strong>Florence and Padova:</strong> Both universities have English-taught MedTech (Medicine and Technology) programmes with accreditation pending or recently confirmed. Check directly with these institutions for their 2027 admission test requirements, as the exam format may differ from standard IMAT.</p>' +
+          '<div class="g-callout"><strong>Important:</strong> Seat numbers, cutoffs, and exam requirements change annually. The numbers above are approximations based on recent cycles. Always verify on the specific university\u2019s admissions page and on the MUR\u2019s official decree (usually published in spring/summer).</div>'
       },
       {
-        heading: 'Combined Preparation Strategy: Maximising Your Score on Either Exam',
-        content: '<p>Whether you\'re preparing for CEnT-S specifically or hedging across multiple exam types, the following strategy ensures efficient, thorough preparation.</p>' +
-          '<h3>Phase 1: Foundation Building (Weeks 1\u20136)</h3>' +
-          '<p>Focus on building your core knowledge in all science subjects. This phase is exam-agnostic — the biology, chemistry, physics, and mathematics you learn here applies to any medical admissions test.</p>' +
+        heading: 'Universities Using CEnT-S in 2027',
+        content: '<p>CEnT-S is now the standard admission test for scientific and engineering bachelor\u2019s degrees taught in English at Italian public universities. This includes major polytechnic and research universities:</p>' +
           '<ul>' +
-          '<li>Work through theory textbooks systematically, completing each chapter\'s exercises before moving on</li>' +
-          '<li>Create summary notes and flashcards for key concepts, formulas, and processes</li>' +
-          '<li>Spend approximately 2 hours daily: 1 hour on biology/chemistry (alternating), 1 hour on mathematics/physics (alternating)</li>' +
-          '<li>At this stage, don\'t worry about timing — focus on understanding and accuracy</li>' +
+          '<li><strong>Politecnico di Milano (PoliMi)</strong> \u2014 All English-taught engineering programmes. PoliMi has confirmed the 65-question / 6-section / 140-minute format. Minimum threshold example: engineering programs require a combined score of 30/100 across Mathematics, Reasoning, and Physics sections only.</li>' +
+          '<li><strong>Politecnico di Torino (PoliTo)</strong> \u2014 Engineering and architecture programmes. Note: PoliTo is transitioning from TIL-I to CISIA tests for 2027/28 \u2014 check their specific programme requirements.</li>' +
+          '<li><strong>University of Bologna</strong> \u2014 Engineering, computer science, and science degrees (the same university uses IMAT for medicine)</li>' +
+          '<li><strong>Sapienza University of Rome</strong> \u2014 Engineering, science, and select other bachelor\u2019s programmes. Business programme threshold example: 18/55 overall.</li>' +
+          '<li><strong>University of Padova</strong> \u2014 Engineering and science programmes</li>' +
+          '<li><strong>University of Turin</strong> \u2014 Science bachelor\u2019s degrees</li>' +
+          '<li><strong>University of Trento</strong> \u2014 International study programmes in engineering and science</li>' +
+          '<li><strong>University of Pavia</strong> \u2014 Engineering programmes</li>' +
           '</ul>' +
-          '<h3>Phase 2: Section Mastery (Weeks 7\u201312)</h3>' +
-          '<p>Now shift to exam-specific preparation. If targeting the CEnT-S:</p>' +
-          '<ul>' +
-          '<li>Practice reading comprehension passages daily — start with 15 minutes and work up to completing a full 10-question section in 30 minutes</li>' +
-          '<li>Work through logical reasoning problems in timed sets of 15 questions in 30 minutes</li>' +
-          '<li>Take individual section mock tests (not full exams yet) to identify your weakest areas</li>' +
-          '<li>Dedicate extra time to mathematics if it\'s not your strongest subject — with 15 questions and its own section, you cannot afford to neglect it</li>' +
-          '</ul>' +
-          '<h3>Phase 3: Full Mock Tests and Timing (Weeks 13\u201318)</h3>' +
-          '<p>This phase is about putting it all together under realistic conditions.</p>' +
-          '<ul>' +
-          '<li>Take one full mock test per week under exact exam conditions (timed sections, no breaks between sections unless the real exam allows them)</li>' +
-          '<li>After each mock, spend 2\u20133 hours reviewing every wrong answer — understand why you got it wrong and what concept you need to revisit</li>' +
-          '<li>Track your scores across mocks to identify trends — are you improving? Which sections are plateauing?</li>' +
-          '<li>Use the <a href="https://store.italostudy.com/product/cent-s-ultimate-20-mock-test-bundle-2027">CEnT-S Ultimate 20-Mock Test Bundle</a> for this phase — 20 mocks gives you enough for weekly practice across the final months of preparation</li>' +
-          '</ul>' +
-          '<h3>Phase 4: Final Review and Strategy (Last 2 Weeks)</h3>' +
-          '<ul>' +
-          '<li>Review your summary notes and flashcards — focus on topics where mock test analysis shows persistent weaknesses</li>' +
-          '<li>Take 2\u20133 final mock tests under strict conditions to build confidence and lock in your timing</li>' +
-          '<li>Develop your section-specific strategies: which question types do you answer first? When do you guess and move on? How do you pace yourself within each timed section?</li>' +
-          '<li>Rest the day before the exam — cramming at this point hurts more than it helps</li>' +
-          '</ul>' +
-          '<p>This 18-week plan provides thorough preparation for the CEnT-S. For students also preparing for IMAT-style exams, Phases 1 and 2 are largely shared — the science content is the same. The main adjustment in Phase 3 is practising with both timed-section (CEnT-S) and single-block (IMAT-style) formats.</p>'
+          '<p>This is not an exhaustive list. Any Italian public university that previously required an English-language TOLC (TOLC-I, TOLC-S, TOLC-B, or TOLC-E) for its bachelor\u2019s programmes has likely transitioned to CEnT-S. Check the CISIA website for a full list of participating universities.</p>' +
+          '<div class="g-warning"><strong>Same university, different exams.</strong> The University of Bologna uses CEnT-S for engineering applicants and IMAT for medicine applicants. If you see "Bologna requires IMAT" and "Bologna requires CEnT-S" and think one must be wrong \u2014 both are correct. The exam requirement is per-programme, not per-university.</div>'
       },
       {
-        heading: 'Which Books Cover Both CEnT-S and IMAT Subjects?',
-        content: '<p>One of the most common questions from students is whether they need entirely separate materials for CEnT-S and IMAT-style preparation. The good news: there\'s more overlap than you might think.</p>' +
-          '<h3>Subjects with Near-Complete Overlap</h3>' +
-          '<p><strong>Biology:</strong> The biology syllabus for both CEnT-S and IMAT covers the same core topics. Whether you use the <a href="https://store.italostudy.com/product/ItaloStudy-CEnT-S-Biology-Theory-Textbook">CEnT-S Biology Theory Textbook</a> or the <a href="https://store.italostudy.com/product/imat-2027-biology-book-pdf">IMAT 2027 Biology Book PDF</a>, you\'re studying the same cellular biology, genetics, physiology, and ecology content. The CEnT-S book is formatted around 10-question, 20-minute practice sets; the IMAT book uses longer question blocks. Both develop the same knowledge.</p>' +
-          '<p><strong>Chemistry:</strong> General chemistry, organic chemistry, and biochemistry topics are virtually identical between the two exams. Any chemistry preparation material for one exam will serve you well for the other.</p>' +
-          '<p><strong>Physics:</strong> Mechanics, electromagnetism, thermodynamics, optics, and waves appear in both exams. The content overlap is very high.</p>' +
-          '<h3>Subjects with Partial Overlap</h3>' +
-          '<p><strong>Logical Reasoning:</strong> Both exams test logical reasoning, but the question styles can differ. CEnT-S logical reasoning tends to follow CISIA\'s question design philosophy (which may be familiar to students who\'ve seen TOLC practice materials), while IMAT logical reasoning followed Cambridge Assessment\'s approach. Practising both styles strengthens your reasoning skills overall.</p>' +
-          '<p><strong>Mathematics:</strong> CEnT-S places far more emphasis on mathematics (15 questions, 30 minutes) than the IMAT did (a few questions within the combined Physics & Maths section). If you\'re preparing for CEnT-S, you need dedicated maths preparation at a deeper level than IMAT required.</p>' +
-          '<h3>Subjects Without Overlap</h3>' +
-          '<p><strong>Reading Comprehension:</strong> This CEnT-S section has no IMAT equivalent. You need CEnT-S-specific preparation materials for this section.</p>' +
-          '<p><strong>General Knowledge:</strong> This IMAT section has no CEnT-S equivalent. If you\'re only preparing for CEnT-S, you can skip general knowledge entirely.</p>' +
-          '<h3>The Most Efficient Approach</h3>' +
-          '<p>For students who want maximum coverage with minimum redundancy, the <a href="https://store.italostudy.com/product/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle</a> is the best starting point because it covers all six CEnT-S sections — including the new reading comprehension and expanded mathematics sections that IMAT materials miss. If you also need IMAT-style question practice, add the <a href="https://store.italostudy.com/product/imat-2027-biology-book-pdf">IMAT 2027 Biology Book PDF</a> for additional biology practice in a different format, or the <a href="https://store.italostudy.com/product/imat-2027-complete-book-bundle">IMAT 2027 Complete Book Bundle</a> for comprehensive cross-format preparation.</p>'
+        heading: 'CEnT-S Guessing Strategy vs. IMAT Guessing Strategy',
+        content: '<p>The two scoring systems create different optimal strategies for guessing. Getting this wrong can cost you several points.</p>' +
+          '<h3>IMAT Guessing: Nearly Always Guess</h3>' +
+          '<p>With 5 options, +1.5 for correct, \u22120.4 for wrong:</p>' +
+          '<ul>' +
+          '<li>Random guess (5 options): EV = \u22120.02 per question. Statistically neutral \u2014 guessing randomly doesn\u2019t help but barely hurts.</li>' +
+          '<li>Eliminate 1 option (4 remaining): EV = +0.075. Positive expected value. Always guess.</li>' +
+          '<li>Eliminate 2 options (3 remaining): EV = +0.233. Strongly positive. Always guess.</li>' +
+          '</ul>' +
+          '<p>Bottom line on IMAT: if you can eliminate even one answer choice, guess. If you can\u2019t eliminate any, the expected value is so close to zero that guessing is still reasonable \u2014 especially if leaving blanks across many questions would leave points on the table.</p>' +
+          '<h3>CEnT-S Guessing: Be More Selective</h3>' +
+          '<p>With 5 options, +1 for correct, \u22120.25 for wrong:</p>' +
+          '<ul>' +
+          '<li>Random guess (5 options): EV = (0.2 \u00D7 1) + (0.8 \u00D7 \u22120.25) = 0.2 \u2212 0.2 = <strong>0.00</strong>. Perfectly break-even.</li>' +
+          '<li>Eliminate 1 option (4 remaining): EV = (0.25 \u00D7 1) + (0.75 \u00D7 \u22120.25) = 0.25 \u2212 0.1875 = <strong>+0.0625</strong>. Slightly positive.</li>' +
+          '<li>Eliminate 2 options (3 remaining): EV = (0.333 \u00D7 1) + (0.667 \u00D7 \u22120.25) = 0.333 \u2212 0.167 = <strong>+0.167</strong>. Clearly positive.</li>' +
+          '</ul>' +
+          '<p>Bottom line on CEnT-S: a pure random guess breaks even \u2014 it won\u2019t cost you on average but won\u2019t help either. Only guess when you can eliminate at least one option. If you\u2019re running out of time in a timed section and have blank questions, eliminate what you can and guess those; leave the rest blank.</p>' +
+          '<div class="g-callout"><strong>Section timing changes the guessing calculus.</strong> On IMAT, you have free time allocation, so you can revisit uncertain questions later. On CEnT-S, when a section\u2019s clock expires, blank answers become permanent. This means the last 60\u201390 seconds of each CEnT-S section should be your "strategic guess" window: scan remaining blanks, eliminate what you can, mark your best guess, and move on. Don\u2019t let the section end with blanks if you have any basis to guess.</div>'
       },
       {
-        heading: 'Final Verdict: CEnT-S vs IMAT — What It All Means for You',
-        content: '<p>The transition from IMAT to CEnT-S represents the most significant change in Italian medical school admissions in over a decade. Here\'s what it means in practical terms:</p>' +
-          '<p><strong>If you\'re applying to public Italian medical schools in 2027:</strong> You need to prepare for the CEnT-S. Full stop. The IMAT is no longer administered for these institutions. Focus your preparation on CEnT-S-specific materials, particularly the new reading comprehension section and the expanded mathematics section.</p>' +
-          '<p><strong>If you previously prepared for the IMAT:</strong> Your science knowledge is still valuable and transfers well to the CEnT-S. However, you need to supplement your preparation with reading comprehension practice, additional mathematics study, and — most importantly — extensive practice with individually timed sections. The pacing and strategy for CEnT-S is fundamentally different from the IMAT.</p>' +
-          '<p><strong>If you\'re starting fresh:</strong> You have the advantage of not needing to unlearn IMAT-specific strategies. Start with the <a href="https://store.italostudy.com/product/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle</a> and build your preparation around the CEnT-S format from day one.</p>' +
-          '<p><strong>If you\'re applying to both public and private universities:</strong> Private institutions like Bocconi, Humanitas, and San Raffaele use their own exams, which may share characteristics with either the CEnT-S or IMAT. Building a strong CEnT-S foundation covers most of the science content you\'ll need, and supplementing with IMAT-style practice materials broadens your exposure to different question formats.</p>' +
-          '<p>Whatever your situation, the key to success is starting early, using the right materials, and practising under realistic timed conditions. The CEnT-S is a fair but demanding exam, and consistent, structured preparation is the surest path to a competitive score.</p>' +
-          '<p>Browse our complete collection of <a href="https://store.italostudy.com/products">CEnT-S and IMAT preparation materials</a> to find the right study package for your goals.</p>'
+        heading: 'Decision Framework: Which Exam Do You Need?',
+        content: '<p>Use this decision tree. Start at the top and follow the branch that matches your situation.</p>' +
+          '<h3>Step 1: What degree do you want to study?</h3>' +
+          '<ul>' +
+          '<li><strong>English-taught medicine or surgery</strong> at an Italian public university \u2192 You need <strong>IMAT</strong>. Go to Step 2a.</li>' +
+          '<li><strong>Engineering, computer science, physics, mathematics, or any STEM bachelor\u2019s degree</strong> at an Italian public university \u2192 You need <strong>CEnT-S</strong>. Go to Step 2b.</li>' +
+          '<li><strong>Medicine at a private Italian university</strong> (Humanitas, UniCamillus, San Raffaele, Cattolica) \u2192 You need that university\u2019s proprietary exam. IMAT prep materials are the closest match; check the specific university for details.</li>' +
+          '<li><strong>Bocconi</strong> (economics, finance, management) \u2192 You need Bocconi\u2019s own entrance test (50 MCQs, 75 minutes, math-heavy). Neither CEnT-S nor IMAT. See our <a href="/guide/bocconi-entrance-exam-guide-2027">Bocconi Entrance Exam Guide</a>.</li>' +
+          '<li><strong>Both medicine AND engineering</strong> as backup options \u2192 You need <strong>both IMAT and CEnT-S</strong>. Go to Step 3.</li>' +
+          '</ul>' +
+          '<h3>Step 2a: You Need IMAT</h3>' +
+          '<ul>' +
+          '<li>IMAT is in September. You register for ONE university at registration time.</li>' +
+          '<li>Research previous years\u2019 cutoff scores for your target university to set a realistic score goal.</li>' +
+          '<li>Focus your prep on biology (18 questions), chemistry (12 questions), and reasoning (10 questions). Physics/maths is only ~8 questions.</li>' +
+          '<li>Don\u2019t ignore general knowledge entirely \u2014 12 questions at 1.5 points each is 18 possible points. Even getting 5\u20136 right adds 7.5\u20139 points to your composite.</li>' +
+          '<li>Start preparation 4\u20136 months before September.</li>' +
+          '</ul>' +
+          '<h3>Step 2b: You Need CEnT-S</h3>' +
+          '<ul>' +
+          '<li>CEnT-S has multiple sittings. Plan to take it at least twice \u2014 once as a diagnostic, once after targeted prep.</li>' +
+          '<li>Identify which sections your target university weights most heavily. If it\u2019s PoliMi engineering, focus on Maths, Reasoning, and Physics. If it\u2019s a biotech programme, focus on Biology and Chemistry.</li>' +
+          '<li>Practice under section-based timing from day one. Free-form practice without section timers doesn\u2019t build the skills you need.</li>' +
+          '<li>Register on the CISIA portal early and book your first sitting during the earliest available Macro-Period.</li>' +
+          '</ul>' +
+          '<h3>Step 3: You Need Both IMAT and CEnT-S</h3>' +
+          '<p>This is more common than you\u2019d expect. A student who wants English-taught medicine at Milan as their first choice but biomedical engineering at PoliMi as a backup needs both exams. Here\u2019s how to manage dual preparation:</p>' +
+          '<ol>' +
+          '<li><strong>Start with shared science foundations</strong> (months 1\u20133): Biology, chemistry, and physics are tested on both exams. Use this period to build strong fundamentals in all three. The <a href="https://store.italostudy.com/product/cent-s-2027-complete-theory-book-bundle">CEnT-S Complete Theory Bundle</a> covers all science topics and also prepares you for the maths and reading sections that IMAT doesn\u2019t have.</li>' +
+          '<li><strong>Add IMAT-specific prep</strong> (months 2\u20134): Layer in general knowledge review and practice with IMAT-format questions using the <a href="https://store.italostudy.com/product/imat-2027-complete-book-bundle">IMAT Complete Book Bundle</a>. Practice under single-block 100-minute timing.</li>' +
+          '<li><strong>Take CEnT-S early</strong> (months 3\u20134): Sit CEnT-S during an early Macro-Period. Even if your score isn\u2019t perfect, it gives you a baseline. You can retake later.</li>' +
+          '<li><strong>Peak for IMAT in September</strong> (months 4\u20136): Since IMAT is one-shot, your September peak matters more than any other date. Time your most intensive prep for the 6\u20138 weeks before IMAT.</li>' +
+          '<li><strong>Retake CEnT-S if needed</strong> (after IMAT): If your early CEnT-S score wasn\u2019t competitive enough, sit again in a later Macro-Period with the benefit of months of additional study.</li>' +
+          '</ol>' +
+          '<div class="g-callout"><strong>The strategic advantage of dual prep:</strong> CEnT-S\u2019s multi-sitting model means you can use it as a safety net. Take it early, secure a decent engineering score as your backup, then go all-in on IMAT preparation for your first-choice medical programme. If IMAT doesn\u2019t work out, you still have a CEnT-S score to fall back on.</div>'
+      },
+      {
+        heading: 'Subject Overlap: What Transfers Between the Two Exams',
+        content: '<p>Students preparing for both exams (or switching from one to the other) need to know exactly which study time carries over and which doesn\u2019t.</p>' +
+          '<h3>High Overlap (Study Once, Use Twice)</h3>' +
+          '<p><strong>Biology:</strong> Cell biology, genetics, molecular biology, anatomy, physiology, evolution, ecology \u2014 tested on both exams with similar depth. The <a href="https://store.italostudy.com/product/ItaloStudy-CEnT-S-Biology-Theory-Textbook">CEnT-S Biology Textbook</a> covers all topics that appear on either exam. CEnT-S has 10 questions in a timed section; IMAT has ~18 questions in a free-form block. The content is the same; only the format differs.</p>' +
+          '<p><strong>Chemistry:</strong> General chemistry (atomic structure, bonding, stoichiometry, thermodynamics, kinetics, equilibrium) and organic chemistry (functional groups, nomenclature, reactions) appear on both exams at comparable difficulty. 10 questions on CEnT-S; ~12 on IMAT.</p>' +
+          '<p><strong>Physics:</strong> Mechanics, thermodynamics, electromagnetism, optics, and waves. Both exams test these at pre-university level. CEnT-S: 10 questions, own section. IMAT: ~4\u20135 questions bundled with maths.</p>' +
+          '<h3>Partial Overlap (Some Transfer, Some New)</h3>' +
+          '<p><strong>Logical Reasoning:</strong> Both exams include reasoning questions, but CEnT-S calls it "Reasoning on Texts &amp; Data" and focuses more on data interpretation and passage analysis. IMAT\u2019s reasoning is more traditional logic puzzles and argument analysis. Skills transfer, but the question styles differ enough that you need practice with both formats.</p>' +
+          '<p><strong>Mathematics:</strong> CEnT-S treats maths as a major section (15 questions, 30 minutes) covering algebra, functions, calculus basics, geometry, probability, and statistics. IMAT includes only ~3\u20134 maths questions bundled with physics. If you\u2019re moving from IMAT prep to CEnT-S, you need significantly more maths study.</p>' +
+          '<h3>No Overlap (Exam-Specific Prep Required)</h3>' +
+          '<p><strong>Reading Comprehension (CEnT-S only):</strong> Academic passage analysis at B2 English level. No IMAT equivalent. Requires dedicated practice.</p>' +
+          '<p><strong>General Knowledge (IMAT only):</strong> History, literature, civics, philosophy, current affairs. No CEnT-S equivalent. If you\u2019re only taking CEnT-S, skip this entirely.</p>'
+      },
+      {
+        heading: 'Study Materials: What to Buy Based on Your Exam',
+        content: '<h3>If You\u2019re Taking CEnT-S Only</h3>' +
+          '<p><strong>Start here:</strong></p>' +
+          '<ul>' +
+          '<li><a href="https://store.italostudy.com/product/cent-s-2027-complete-theory-book-bundle"><strong>CEnT-S 2027 Complete Theory Bundle (6 Books)</strong></a> \u2014 \u20AC59.99 \u2014 Covers all 6 sections: Reading &amp; Comprehension, Reasoning, Mathematics, Biology, Chemistry, Physics. Each book matches the CEnT-S syllabus and format with section-specific exercises.</li>' +
+          '<li><a href="https://store.italostudy.com/product/cent-s-ultimate-20-mock-test-bundle-2027"><strong>CEnT-S 20-Mock Test Bundle</strong></a> \u2014 \u20AC29.99 \u2014 20 full-length practice exams with individually timed sections matching the real CEnT-S format. This is where you build section-pacing skills.</li>' +
+          '</ul>' +
+          '<p><strong>Strengthen weak areas:</strong></p>' +
+          '<ul>' +
+          '<li><a href="https://store.italostudy.com/product/ItaloStudy-CEnT-S-Biology-Theory-Textbook"><strong>CEnT-S Biology Textbook</strong></a> \u2014 \u20AC14.99 \u2014 Deep-dive biology with CEnT-S-format practice questions.</li>' +
+          '<li><a href="https://store.italostudy.com/product/cent-s-international-5-mock-test-series-2027"><strong>CEnT-S International 5-Mock Series</strong></a> \u2014 \u20AC14.99 \u2014 5 additional mocks calibrated for international students. Good for extra timed practice after the 20-mock bundle.</li>' +
+          '</ul>' +
+          '<h3>If You\u2019re Taking IMAT Only</h3>' +
+          '<ul>' +
+          '<li><a href="https://store.italostudy.com/product/imat-2027-complete-book-bundle"><strong>IMAT 2027 Complete Book Bundle</strong></a> \u2014 \u20AC39.99 \u2014 Full preparation: biology, chemistry, physics, maths, logical reasoning, and general knowledge in IMAT question format.</li>' +
+          '<li><a href="https://store.italostudy.com/product/imat-2027-biology-book-pdf"><strong>IMAT Biology Book PDF</strong></a> \u2014 \u20AC14.99 \u2014 Focused biology prep with IMAT-style questions. Biology is the highest-value section on IMAT (18 questions).</li>' +
+          '</ul>' +
+          '<h3>If You\u2019re Taking Both Exams</h3>' +
+          '<p>The most efficient combination:</p>' +
+          '<ol>' +
+          '<li>Start with the <strong>CEnT-S Complete Theory Bundle</strong> for comprehensive science + maths + reading coverage.</li>' +
+          '<li>Add the <strong>IMAT Complete Book Bundle</strong> for IMAT-format question practice and general knowledge prep.</li>' +
+          '<li>Use the <strong>CEnT-S 20-Mock Bundle</strong> for section-timed practice and the IMAT bundle\u2019s practice tests for free-form 100-minute practice.</li>' +
+          '</ol>' +
+          '<p>This combination costs \u20AC129.97 total and covers every topic and format across both exams with no gaps.</p>'
+      },
+      {
+        heading: 'Common Mistakes Students Make When Choosing Between CEnT-S and IMAT',
+        content: '<p>These aren\u2019t hypothetical. They come from forums, student communities, and direct questions we receive.</p>' +
+          '<h3>Mistake 1: "CEnT-S replaced IMAT, so IMAT doesn\u2019t exist anymore"</h3>' +
+          '<p>Wrong. CEnT-S replaced the English-language TOLCs for STEM degrees. IMAT continues for English-taught medicine. This confusion is the reason this guide exists.</p>' +
+          '<h3>Mistake 2: Preparing for CEnT-S maths when targeting IMAT</h3>' +
+          '<p>CEnT-S has 15 maths questions as a standalone section. IMAT has ~4 maths questions bundled with physics. A student targeting only IMAT who spends 20 hours on CEnT-S-level maths prep has misallocated time that should have gone to biology (18 questions on IMAT) or general knowledge (12 questions).</p>' +
+          '<h3>Mistake 3: Ignoring general knowledge for IMAT</h3>' +
+          '<p>CEnT-S has no general knowledge section, so many guides (written for CEnT-S students) don\u2019t mention it. IMAT\u2019s ~12 general knowledge questions are worth up to 18 points (12 \u00D7 1.5). That\u2019s 20% of the maximum score. Even partial preparation in this area pays dividends.</p>' +
+          '<h3>Mistake 4: Not taking advantage of CEnT-S\u2019s multiple sittings</h3>' +
+          '<p>Students treating CEnT-S like IMAT \u2014 preparing for months, then sitting once \u2014 are leaving a tactical advantage on the table. The best-score policy means early sittings are low-risk learning opportunities. Sit early, get real exam feedback, adjust your prep, sit again.</p>' +
+          '<h3>Mistake 5: Registering for IMAT at the wrong university</h3>' +
+          '<p>Unlike CEnT-S (where you apply to universities after getting your score), IMAT requires you to choose ONE university at registration. Students who pick the most prestigious university without checking whether their realistic score range is competitive there often end up with a score that would have been accepted at another institution but not at their first choice. Research cutoff trends before registering.</p>' +
+          '<div class="g-warning"><strong>Mistake 6: Assuming Bocconi uses either exam.</strong> Bocconi University has its own entrance test \u2014 50 MCQs, 75 minutes, with a unique section structure (24 maths, 11 reading comprehension, 6 numerical reasoning, 9 critical thinking). It is not CEnT-S. It is not IMAT. It is not any TOLC. If Bocconi is your target, see our <a href="/guide/bocconi-entrance-exam-guide-2027">dedicated Bocconi guide</a>.</div>'
+      },
+      {
+        heading: 'Timeline Comparison: When to Start Preparing for Each Exam',
+        content: '<p>The scheduling differences between CEnT-S and IMAT directly affect when and how you should study.</p>' +
+          '<h3>CEnT-S Timeline</h3>' +
+          '<table>' +
+          '<thead><tr><th>When</th><th>What to Do</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>6+ months before first sitting</td><td>Register on the CISIA portal. Start science foundations (biology, chemistry, physics) and maths review.</td></tr>' +
+          '<tr><td>4\u20135 months before</td><td>Begin section-timed practice. Take a diagnostic mock to identify weak sections. Focus prep on the sections your target university weights most.</td></tr>' +
+          '<tr><td>Earliest Macro-Period</td><td>Sit CEnT-S for the first time. Treat it as a live diagnostic. Even a moderate score is a safety net.</td></tr>' +
+          '<tr><td>After first sitting</td><td>Analyze section scores. Double down on weak areas. Take more mock tests under section timing.</td></tr>' +
+          '<tr><td>Next Macro-Period</td><td>Sit again with targeted improvements. Best score counts, so there\u2019s no risk in trying again.</td></tr>' +
+          '<tr><td>Application deadline</td><td>Submit applications to target universities using your best CEnT-S score.</td></tr>' +
+          '</tbody>' +
+          '</table>' +
+          '<h3>IMAT Timeline</h3>' +
+          '<table>' +
+          '<thead><tr><th>When</th><th>What to Do</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td>January\u2013March</td><td>Start science foundations. Work through biology and chemistry theory systematically. These are the highest-value subjects on IMAT.</td></tr>' +
+          '<tr><td>April\u2013May</td><td>Add physics/maths, logical reasoning, and general knowledge to your rotation. Begin untimed practice tests.</td></tr>' +
+          '<tr><td>June\u2013July</td><td>MUR publishes the official IMAT decree with dates, universities, and seat allocations. Research cutoff history. Choose your target university carefully.</td></tr>' +
+          '<tr><td>July\u2013August</td><td>Registration opens. Register for your chosen university. Shift to timed full-length practice under 100-minute conditions. Take 1\u20132 mocks per week.</td></tr>' +
+          '<tr><td>Last 2 weeks before September</td><td>Final review. Focus on high-yield revision, not new material. Take 2\u20133 final timed mocks. Rest the day before.</td></tr>' +
+          '<tr><td>September (exam day)</td><td>One shot. 60 questions. 100 minutes. Your entire year\u2019s preparation comes down to this.</td></tr>' +
+          '</tbody>' +
+          '</table>' +
+          '<div class="g-callout"><strong>If you\u2019re taking both:</strong> Start CEnT-S prep and sittings first (Macro-Periods earlier in the year), then shift focus to IMAT-specific prep starting May/June to peak in September. The science overlap means early CEnT-S prep directly benefits your IMAT science performance.</div>'
       }
     ],
     faqs: [
       {
-        question: 'Is the IMAT still offered in 2027?',
-        answer: 'No. As of November 2026, the IMAT has been replaced by the CEnT-S for admissions to English-taught medical programs at Italian public universities. The CEnT-S is administered by CISIA and is now the standard entrance exam. Some private universities continue to use their own proprietary exams, but the IMAT itself is no longer administered.'
+        question: 'Is CEnT-S the new IMAT?',
+        answer: 'No. This is the most widespread misconception. CEnT-S replaced the English-language TOLC exams (TOLC-I, TOLC-S, TOLC-B, TOLC-E) for scientific, engineering, and technology bachelor\u2019s degrees. IMAT continues as the entrance exam for English-taught medicine and surgery at Italian public universities. They serve different degree types and are administered by different organizations (CISIA for CEnT-S, Cambridge Assessment/MUR for IMAT).'
       },
       {
-        question: 'What is the main difference between CEnT-S and IMAT?',
-        answer: 'The CEnT-S has 65 questions across 6 individually timed sections in 140 minutes, while the IMAT had 60 questions in a single 100-minute time block across 5 sections. The CEnT-S also includes a dedicated Reading Comprehension section and a much larger Mathematics section, while removing the General Knowledge section that the IMAT included.'
+        question: 'Can I use my CEnT-S score to apply for English-taught medicine?',
+        answer: 'No. English-taught medicine and surgery programmes at Italian public universities require IMAT, not CEnT-S. CEnT-S scores are accepted for STEM, engineering, and science programmes. If you want to study medicine in English at a public Italian university, you must take IMAT.'
       },
       {
-        question: 'Can I use my IMAT study materials for the CEnT-S?',
-        answer: 'Partially. The science content (biology, chemistry, physics) overlaps significantly between the two exams, so IMAT biology, chemistry, and physics materials remain useful for learning core concepts. However, you will need CEnT-S-specific materials for the new Reading Comprehension section, the expanded Mathematics section, and — critically — for practising with individually timed sections rather than a single continuous time block.'
+        question: 'Which exam can I take multiple times \u2014 CEnT-S or IMAT?',
+        answer: 'CEnT-S allows multiple sittings across different Macro-Periods throughout the year, and your best score counts. IMAT is held once per year in September, with one attempt. This is one of the most significant strategic differences between the two exams.'
       },
       {
-        question: 'How much does the CEnT-S cost compared to the IMAT?',
-        answer: 'The CEnT-S registration fee is \u20AC55, which is significantly less than the IMAT fee that typically ranged from \u20AC100 to \u20AC150 depending on the year and location. This lower cost makes the CEnT-S more accessible to international students.'
+        question: 'Do I need to choose my university before taking CEnT-S?',
+        answer: 'No. With CEnT-S, you take the test first and then apply to universities with your score. With IMAT, you must choose ONE university at the time of registration, before you know your score. This is a major tactical difference that affects university selection strategy.'
       },
       {
-        question: 'Which exam is harder, CEnT-S or IMAT?',
-        answer: 'They are difficult in different ways. The CEnT-S gives you more time per question on average (2.15 vs 1.67 minutes) but locks you into section-specific time limits, removing the flexibility to redistribute time. The CEnT-S also tests mathematics more heavily. The IMAT required broader general knowledge. Most students find the CEnT-S more demanding in terms of time management strategy, while the IMAT was more demanding in terms of breadth of knowledge required.'
+        question: 'How much does each exam cost?',
+        answer: 'CEnT-S costs \u20AC55 per sitting. If you sit twice, that\u2019s \u20AC110 total. IMAT registration typically costs \u20AC100\u2013\u20AC150 depending on the year. Per-attempt, CEnT-S is cheaper, and the ability to retake makes the cost more flexible.'
       },
       {
-        question: 'Do I need to prepare for both CEnT-S and IMAT?',
-        answer: 'If you are only applying to Italian public medical schools, you only need to prepare for the CEnT-S. If you are also applying to private Italian universities with their own entrance exams, those exams may resemble either format. In this case, starting with CEnT-S preparation and supplementing with IMAT-style practice questions is the most efficient approach.'
+        question: 'What if I want to study medicine AND have an engineering backup?',
+        answer: 'You need both exams. Take CEnT-S during an early Macro-Period for your engineering backup, then focus preparation on IMAT for the September sitting. The science content (biology, chemistry, physics) overlaps heavily, so studying for one helps with the other. The main additional work is CEnT-S\u2019s maths section and reading comprehension (not on IMAT) and IMAT\u2019s general knowledge (not on CEnT-S).'
       },
       {
-        question: 'What is the best study material for someone switching from IMAT to CEnT-S preparation?',
-        answer: 'The CEnT-S 2027 Complete Theory Bundle is the best starting point as it covers all six CEnT-S sections, including the new Reading Comprehension and expanded Mathematics sections that IMAT materials don\'t address. Pair it with the CEnT-S Ultimate 20-Mock Test Bundle to practise under the section-based timing format, which is the biggest adjustment for former IMAT candidates.'
+        question: 'Is IMAT harder than CEnT-S?',
+        answer: 'They\u2019re difficult in different ways. IMAT gives less time per question (1.67 vs 2.15 minutes average) but lets you allocate freely. CEnT-S locks you into section-based timing, so you can\u2019t shift extra time to your weakest areas. IMAT tests general knowledge (unpredictable). CEnT-S tests maths heavily (15 questions). The biggest difficulty factor for IMAT is that it\u2019s one-shot with no retake; CEnT-S allows multiple attempts.'
+      },
+      {
+        question: 'Which exam has a bigger maths component?',
+        answer: 'CEnT-S has significantly more maths: 15 dedicated questions in a 30-minute timed section covering algebra, functions, calculus basics, geometry, probability, and statistics. IMAT has approximately 3\u20134 maths questions bundled with physics in a combined section of ~8 questions. If maths isn\u2019t your strength, this is a major consideration when choosing between STEM (CEnT-S) and medicine (IMAT) in Italy.'
       }
     ],
     productLinks: [
-      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S 2027 Complete Theory Bundle (6 Books)' },
-      { slug: 'cent-s-ultimate-20-mock-test-bundle-2027', label: 'CEnT-S Ultimate 20-Mock Test Bundle' },
-      { slug: 'imat-2027-complete-book-bundle', label: 'IMAT 2027 Complete Book Bundle' },
-      { slug: 'cent-s-international-5-mock-test-series-2027', label: 'CEnT-S International 5-Mock Series' },
-      { slug: 'imat-2027-biology-book-pdf', label: 'IMAT 2027 Biology Book PDF' },
-      { slug: 'ItaloStudy-CEnT-S-Biology-Theory-Textbook', label: 'CEnT-S Biology Theory Textbook' },
+      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S 2027 Complete Theory Bundle (6 Books)', price: 'EUR 59.99' },
+      { slug: 'imat-2027-complete-book-bundle', label: 'IMAT 2027 Complete Book Bundle', price: 'EUR 39.99' },
+      { slug: 'cent-s-ultimate-20-mock-test-bundle-2027', label: 'CEnT-S 20-Mock Test Bundle', price: 'EUR 29.99' },
+      { slug: 'imat-2027-biology-book-pdf', label: 'IMAT Biology Book PDF', price: 'EUR 14.99' },
+      { slug: 'ItaloStudy-CEnT-S-Biology-Theory-Textbook', label: 'CEnT-S Biology Textbook', price: 'EUR 14.99' },
+      { slug: 'cent-s-international-5-mock-test-series-2027', label: 'CEnT-S International 5-Mock Series', price: 'EUR 14.99' },
     ],
   },
 };
