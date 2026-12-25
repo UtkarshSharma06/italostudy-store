@@ -5,7 +5,7 @@ import { useAuth } from '@/lib/auth';
 import StoreHeader from '@/components/store/StoreHeader';
 import StoreFooter from '@/components/store/StoreFooter';
 import CartOverlay from '@/components/store/CartOverlay';
-import SocialProofToasts from '@/components/store/SocialProofToasts';
+
 import SEOHead from '@/components/SEOHead';
 import { BookCard } from '@/components/store/BookCard';
 import { useCurrency } from '@/hooks/useCurrencyContext';
@@ -905,7 +905,7 @@ export default function StoreBlog() {
         syncCart={syncCart}
         navigate={navigate}
       />
-      <SocialProofToasts products={featuredBooks} />
+
     </div>
   );
 }

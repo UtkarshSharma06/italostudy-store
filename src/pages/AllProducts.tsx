@@ -10,7 +10,7 @@ import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import CartOverlay from '@/components/store/CartOverlay';
-import SocialProofToasts from '@/components/store/SocialProofToasts';
+
 import { StoreGridSkeleton, CategorySidebarSkeleton } from '@/components/SkeletonLoader';
 import StoreHeader from '@/components/store/StoreHeader';
 import StoreFooter from '@/components/store/StoreFooter';
@@ -536,7 +536,7 @@ export default function AllProducts() {
             </AnimatePresence>
 
             <CartOverlay isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
-            <SocialProofToasts products={products} />
+
         </div>
     );
 }

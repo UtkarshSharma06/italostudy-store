@@ -54,8 +54,16 @@
       "destination": "/api/store-ssr"
     },
     {
+      "source": "/guide",
+      "destination": "/api/store-ssr"
+    },
+    {
+      "source": "/guide/:slug",
+      "destination": "/api/store-ssr"
+    },
+    {
       "source": "/(orders|auth|checkout|wishlist|payment/callback|reset-password|store/orders|store/auth|store/checkout|store/wishlist|store/payment/callback|store/reset-password)",
-      "destination": "/index.html"
+      "destination": "/app.html"
     },
     {
       "source": "/((?!api/|assets/|images/|payments/|auth|checkout|wishlist|orders|payment|reset-password|store/auth|store/checkout|store/wishlist|store/orders|store/payment|store/reset-password|favicon|logo|square\\.png|manifest\\.webmanifest|robots\\.txt|ads\\.txt|OneSignalSDKWorker\\.js|registerSW\\.js|sw\\.js|workbox-).*)",
@@ -63,7 +71,7 @@
     },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/app.html"
     }
   ]
 }
