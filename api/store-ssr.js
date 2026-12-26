@@ -256,7 +256,6 @@ export default async function handler(req, res) {
   <h1 style="font-size:clamp(1.5rem,4vw,2rem);font-weight:800;color:#e2e8f0;margin:0 0 12px;letter-spacing:-0.02em">Italian University Entrance Exam Guides</h1>
   <p style="color:#94a3b8;font-size:0.9375rem;line-height:1.6;margin-bottom:28px">Research-backed preparation guides with real exam data, university-specific cutoffs, and honest book recommendations. No fluff.</p>
   <div style="display:flex;flex-direction:column;gap:12px">${listHtml}</div>
-  ${renderStoreSsrFooter()}
 </div></div>`;
       let html = injectHeadTags(template, {
         title: 'Study Guides for Italian University Entrance Exams | ItaloStudy Store',
@@ -439,7 +438,6 @@ ${guideCss}
   ${productLinksHtml}
   ${faqsHtml}
   <div class="g-footer-links"><h3>More Guides</h3><ul>${otherGuides}</ul></div>
-  ${renderStoreSsrFooter()}
 </article>
 </div>`;
 

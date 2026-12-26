@@ -168,6 +168,17 @@ export default function StoreHeader({
                     >
                         Blog
                     </Link>
+                    <a
+                        href="/guide"
+                        className={cn(
+                            'px-3.5 py-1.5 rounded-full transition-colors',
+                            location.pathname.startsWith('/guide')
+                                ? 'bg-[#F3EEFF] text-[#6D28D9] font-semibold'
+                                : 'hover:text-[#6D28D9]'
+                        )}
+                    >
+                        Guides
+                    </a>
                     <Link
                         to="/orders"
                         className={cn(
@@ -416,6 +427,16 @@ export default function StoreHeader({
                                     </svg>
                                     Blog &amp; Guides
                                 </button>
+                                <a
+                                    href="/guide"
+                                    onClick={() => { setInternalMobileMenuOpen(false); }}
+                                    className="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-slate-700 hover:bg-purple-50 hover:text-[#6D28D9] transition-colors flex items-center gap-3"
+                                >
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-[#6D28D9]" aria-hidden="true">
+                                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                                    </svg>
+                                    Study Guides
+                                </a>
                                 <button
                                     type="button"
                                     onClick={() => { navigate('/orders'); setInternalMobileMenuOpen(false); }}

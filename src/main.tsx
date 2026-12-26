@@ -9,24 +9,30 @@ import "./index.css";
 const rootEl = document.getElementById("root")!;
 const isGuidePage = window.location.pathname.startsWith('/guide');
 
-if (isGuidePage && rootEl.querySelector('#ssr-store-content')) {
-    // Guide pages are fully server-rendered static content — no React needed
-} else {
-    const app = (
-        <BrowserRouter>
-            <HelmetProvider>
-                <AuthProvider>
-                    <CurrencyProvider>
-                        <App />
-                    </CurrencyProvider>
-                </AuthProvider>
-            </HelmetProvider>
-        </BrowserRouter>
-    );
-
-    if (rootEl.hasChildNodes() && rootEl.querySelector('#ssr-store-content')) {
-        hydrateRoot(rootEl, app);
-    } else {
-        createRoot(rootEl).render(app);
+// For guide pages: capture SSR content before React clears it
+if (isGuidePage) {
+    const ssrEl = rootEl.querySelector('#ssr-store-content');
+    if (ssrEl) {
+        window.__SSR_GUIDE_HTML__ = ssrEl.parentElement === rootEl
+            ? rootEl.innerHTML
+            : ssrEl.outerHTML;
     }
+}
+
+const app = (
+    <BrowserRouter>
+        <HelmetProvider>
+            <AuthProvider>
+                <CurrencyProvider>
+                    <App />
+                </CurrencyProvider>
+            </AuthProvider>
+        </HelmetProvider>
+    </BrowserRouter>
+);
+
+if (!isGuidePage && rootEl.hasChildNodes() && rootEl.querySelector('#ssr-store-content')) {
+    hydrateRoot(rootEl, app);
+} else {
+    createRoot(rootEl).render(app);
 }
