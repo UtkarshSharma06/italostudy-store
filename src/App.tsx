@@ -17,6 +17,7 @@ import GuidePage from "./pages/GuidePage";
 import { useState, useEffect } from "react";
 import { supabase } from "./integrations/supabase/client";
 import { Loader2, ShoppingBag, Clock } from "lucide-react";
+import { Analytics } from '@vercel/analytics/react';
 
 function MaintenanceScreen() {
   return (
@@ -117,6 +118,7 @@ function App() {
         <Route path="/store/:slug" element={<ProductDetail />} />
       </Routes>
       <Toaster position="top-center" richColors />
+      <Analytics />
     </>
   );
 }
