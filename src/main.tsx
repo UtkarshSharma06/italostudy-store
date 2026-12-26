@@ -7,16 +7,15 @@ import App from "./App.tsx";
 import "./index.css";
 
 const rootEl = document.getElementById("root")!;
-const isGuidePage = window.location.pathname.startsWith('/guide');
+const isGuidePage = /^\/guide(\/|$)/.test(window.location.pathname);
 
-// For guide pages: capture SSR content before React clears it
-if (isGuidePage) {
-    const ssrEl = rootEl.querySelector('#ssr-store-content');
-    if (ssrEl) {
-        window.__SSR_GUIDE_HTML__ = ssrEl.parentElement === rootEl
-            ? rootEl.innerHTML
-            : ssrEl.outerHTML;
-    }
+// createRoot clears the server HTML, so keep the guide body for GuidePage to render.
+const ssrGuide = isGuidePage ? rootEl.querySelector('#ssr-store-content.gx') : null;
+if (ssrGuide) {
+    window.__SSR_GUIDE__ = {
+        path: window.location.pathname.replace(/\/+$/, ''),
+        html: ssrGuide.outerHTML,
+    };
 }
 
 const app = (

@@ -37,7 +37,11 @@ export default defineConfig(({ mode }) => ({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2}'],
+        // Every page is server-rendered: no cached HTML shell may answer a navigation.
+        navigateFallback: null,
+        globPatterns: ['**/*.{js,css,ico,png,svg,webp,woff,woff2}'],
+        globIgnores: ['**/node_modules/**/*', 'guides/**'],
+        cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
       devOptions: {

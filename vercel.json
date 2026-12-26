@@ -73,5 +73,11 @@
       "source": "/(.*)",
       "destination": "/app.html"
     }
+  ],
+  "headers": [
+    {
+      "source": "/guides/(.*)\\.pdf",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
   ]
 }

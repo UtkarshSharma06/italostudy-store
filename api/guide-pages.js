@@ -49,7 +49,7 @@ const GUIDE_PAGES = {
           '</tbody></table>' +
           '<p>Notice how the aggressive guesser who answers all 65 questions and gets 25 wrong (38% error rate) still scores higher than the cautious student who skips 15 questions. The \u22120.25 penalty is mild enough that random guessing among 5 options has an expected value of exactly zero: (+1)(1/5) + (\u22120.25)(4/5) = 0. If you can eliminate even a single wrong option, guessing becomes profitable: (+1)(1/4) + (\u22120.25)(3/4) = +0.0625 per question.</p>' +
           '<div class="g-callout"><strong>Strategic takeaway:</strong> On the CEnT-S, you should answer every question. The break-even point is eliminating 1 of 5 options, which is almost always possible if you have studied the subject at all. The only scenario where blanking is correct is a question where you truly cannot read or parse any of the options (for instance, a physics formula you have never seen). In practice, this means your strategy should be: attempt everything, flag uncertain ones, return to flagged questions within each section\'s time limit.</div>' +
-          '<p>Practice this strategy systematically with <a href="/products/cent-s-ultimate-20-mock-test-bundle-2027">full-length mock tests</a>. After each mock, calculate three numbers: your raw score, your "if I had guessed on all blanks" score, and the difference. Most students find they leave 2\u20135 points on the table by blanking questions where they could have eliminated at least one option.</p>'
+          '<p>Practice this strategy systematically with <a href="/cent-s-ultimate-20-mock-test-bundle-2027">full-length mock tests</a>. After each mock, calculate three numbers: your raw score, your "if I had guessed on all blanks" score, and the difference. Most students find they leave 2\u20135 points on the table by blanking questions where they could have eliminated at least one option.</p>'
       },
       {
         heading: 'University Cutoff Scores: What You Actually Need',
@@ -76,7 +76,7 @@ const GUIDE_PAGES = {
           '<tr><td>20\u201329</td><td>Below average</td><td>Limited options; consider retaking in the next macro-period</td></tr>' +
           '<tr><td>Below 20</td><td>Not competitive</td><td>Retake is strongly recommended; focus study time on weakest sections</td></tr>' +
           '</tbody></table>' +
-          '<p>These ranges are estimates based on early admission data and may shift as the CEnT-S matures. Use the <a href="/products/cent-s-ultimate-20-mock-test-bundle-2027">20-Mock Test Bundle</a> to track where you fall and set realistic targets.</p>'
+          '<p>These ranges are estimates based on early admission data and may shift as the CEnT-S matures. Use the <a href="/cent-s-ultimate-20-mock-test-bundle-2027">20-Mock Test Bundle</a> to track where you fall and set realistic targets.</p>'
       },
       {
         heading: 'The Macro-Period System: Booking, Retakes, and Best-Score Rules',
@@ -125,7 +125,7 @@ const GUIDE_PAGES = {
           '<p>This is the section where native English speakers have the biggest advantage, and it is also the section where non-native speakers can close the gap most efficiently with targeted practice. Reading comprehension is a skill, not knowledge \u2014 it improves with repetition even if you never open a textbook.</p>' +
           '<h3>Preparation Approach</h3>' +
           '<p>Read one long-form English article per day for the entire duration of your preparation. Not social media posts, not short news articles \u2014 pieces of 1,000+ words from publications like Nature, The Economist, The Atlantic, or The Guardian\'s long reads. After each article, write one sentence summarising the author\'s main argument. If you cannot do this, you did not read carefully enough.</p>' +
-          '<p>Then practice with CEnT-S-format passage questions. The <a href="/products/cent-s-2027-complete-theory-book-bundle">Complete Theory Bundle</a> includes passage types modelled on the CISIA format, with worked explanations for why each wrong answer is wrong \u2014 understanding why a plausible answer is incorrect is more valuable than knowing why the right one is right.</p>' +
+          '<p>Then practice with CEnT-S-format passage questions. The <a href="/cent-s-2027-complete-theory-book-bundle">Complete Theory Bundle</a> includes passage types modelled on the CISIA format, with worked explanations for why each wrong answer is wrong \u2014 understanding why a plausible answer is incorrect is more valuable than knowing why the right one is right.</p>' +
           '<div class="g-callout"><strong>Time management tip:</strong> Read the questions <em>before</em> reading the passage. This is counterintuitive but saves significant time. When you know what you are looking for, you read actively instead of passively. Mark or mentally note the relevant paragraph as you encounter it. By the time you finish reading, you already know where most answers are.</div>'
       },
       {
@@ -147,7 +147,7 @@ const GUIDE_PAGES = {
           '<li>Practice reading data tables under time pressure. Set a 2-minute timer per question.</li>' +
           '<li>Study basic statistics: mean, median, mode, percentages, ratios, standard deviation. You do not need advanced statistics, but you need to manipulate these concepts quickly.</li>' +
           '<li>Work through logical reasoning problem sets until conditional statements feel natural. "If P then Q" means "not Q then not P" should be instant recall, not something you work out.</li>' +
-          '<li>Use the <a href="/products/cent-s-pulse-complete-15-mock-test-series">15-Mock Test Series</a> and after each test, review every Reasoning question \u2014 even the ones you got right \u2014 to check if you used the most efficient approach or stumbled into the answer.</li>' +
+          '<li>Use the <a href="/cent-s-pulse-complete-15-mock-test-series">15-Mock Test Series</a> and after each test, review every Reasoning question \u2014 even the ones you got right \u2014 to check if you used the most efficient approach or stumbled into the answer.</li>' +
           '</ul>' +
           '<div class="g-warning">Common mistake: students who score well on the Reading section assume they will score well on Reasoning because "it is also about reading." It is not. Reasoning questions have one objectively correct answer derivable from the given data. Reading questions have a best answer that depends on textual interpretation. They are different skills.</div>'
       },
@@ -168,7 +168,7 @@ const GUIDE_PAGES = {
           '</tbody></table>' +
           '<h3>The Speed Problem</h3>' +
           '<p>Two minutes per maths question is tight. Consider: a question asks you to find the intersection of a line and a parabola. You need to set up the system of equations, substitute, solve the quadratic, find both x values, calculate the corresponding y values, and select the right pair from 5 options. If you work this out step by step on paper, it takes 3\u20134 minutes. You have 2.</p>' +
-          '<p>The fix is not to work faster but to recognise patterns faster. After enough practice, you see "line meets parabola" and immediately know the method. The setup takes 10 seconds instead of 60. The <a href="/products/ItaloStudy-CEnT-S-Mathematics-Theory-Textbook">CEnT-S Mathematics Textbook</a> organises problems by type so you build this pattern recognition \u2014 it covers the full CISIA syllabus with worked examples that show the fastest solution path, not just any valid one.</p>' +
+          '<p>The fix is not to work faster but to recognise patterns faster. After enough practice, you see "line meets parabola" and immediately know the method. The setup takes 10 seconds instead of 60. The <a href="/ItaloStudy-CEnT-S-Mathematics-Theory-Textbook">CEnT-S Mathematics Textbook</a> organises problems by type so you build this pattern recognition \u2014 it covers the full CISIA syllabus with worked examples that show the fastest solution path, not just any valid one.</p>' +
           '<div class="g-callout"><strong>Calculator note:</strong> No calculator is allowed on the CEnT-S. Practice all arithmetic by hand. Students used to calculator-dependent maths courses (common in the UK, US, and many international curricula) need 4\u20136 weeks to rebuild manual calculation speed. Start this early \u2014 there is no shortcut.</div>' +
           '<h3>Preparation Priority</h3>' +
           '<p>If you are coming from a strong maths background (IB Higher Level, A-Level Maths, etc.), this section should be your highest-scoring. Focus your study time on CISIA-specific question formats rather than relearning content. If your maths background is weaker, budget 3\u20134 weeks of dedicated algebra and function study before moving to other topics. Mathematics is the section where preparation time translates most linearly into score improvement.</p>'
@@ -190,7 +190,7 @@ const GUIDE_PAGES = {
           '<li><strong>Human physiology:</strong> Major organ systems (cardiovascular, respiratory, nervous, endocrine, immune). Usually 2\u20133 questions.</li>' +
           '<li><strong>Evolution &amp; ecology:</strong> Natural selection, speciation, population dynamics, food chains. Usually 1\u20132 questions.</li>' +
           '</ul>' +
-          '<p>The <a href="/products/ItaloStudy-CEnT-S-Biology-Theory-Textbook">CEnT-S Biology Textbook</a> covers the full CISIA biology syllabus with diagrams, summary tables, and practice questions after each chapter. It is structured around the actual question distribution, so you spend proportional study time on the topics that appear most frequently.</p>' +
+          '<p>The <a href="/ItaloStudy-CEnT-S-Biology-Theory-Textbook">CEnT-S Biology Textbook</a> covers the full CISIA biology syllabus with diagrams, summary tables, and practice questions after each chapter. It is structured around the actual question distribution, so you spend proportional study time on the topics that appear most frequently.</p>' +
           '<div class="g-callout"><strong>Study hack:</strong> Biology is the science section with the highest return on flashcard investment. Make flashcards for: enzyme names and their functions, hormone names and their target organs, the stages of mitosis/meiosis, and the components of each organ system. 15 minutes of flashcard review per day for 8 weeks will cover the recall component of Biology. Spend the rest of your biology study time on passage-based practice questions.</div>'
       },
       {
@@ -207,7 +207,7 @@ const GUIDE_PAGES = {
           '</tbody></table>' +
           '<h3>The Stoichiometry Bottleneck</h3>' +
           '<p>Stoichiometry is where most students lose the most time per question in the Chemistry section. A typical problem: "25 mL of 0.1 M HCl is mixed with 30 mL of 0.08 M NaOH. What is the pH of the resulting solution?" This requires: (1) calculating moles of each reactant, (2) determining the limiting reagent, (3) calculating excess moles, (4) finding the new concentration, and (5) calculating pH. Without a calculator, each arithmetic step is a potential error point.</p>' +
-          '<p>The fix: drill stoichiometry problems until the setup is automatic. You should be able to look at a neutralisation problem and instantly set up the moles calculation without thinking about it. The <a href="/products/cent-s-2027-complete-theory-book-bundle">Complete Theory Bundle</a> includes dedicated stoichiometry problem sets with mental arithmetic shortcuts (like recognising that 0.1 \u00d7 25 = 2.5 is easier to work with than writing 0.1 \u00d7 0.025 L).</p>' +
+          '<p>The fix: drill stoichiometry problems until the setup is automatic. You should be able to look at a neutralisation problem and instantly set up the moles calculation without thinking about it. The <a href="/cent-s-2027-complete-theory-book-bundle">Complete Theory Bundle</a> includes dedicated stoichiometry problem sets with mental arithmetic shortcuts (like recognising that 0.1 \u00d7 25 = 2.5 is easier to work with than writing 0.1 \u00d7 0.025 L).</p>' +
           '<h3>Organic Chemistry: Know the Functional Groups</h3>' +
           '<p>CEnT-S organic chemistry stays at a foundational level. You need to recognise functional groups (hydroxyl, carbonyl, carboxyl, amine, ester, ether), name simple compounds using IUPAC nomenclature, and understand basic reaction types (substitution, elimination, addition). You do not need to know complex multi-step synthesis or reaction mechanisms beyond the basics.</p>' +
           '<p>If organic chemistry is new to you (it is not taught in many international curricula), budget 2\u20133 weeks of dedicated study. The good news: at the CEnT-S level, organic chemistry is learnable in a short, focused period because the scope is narrow. The bad news: if you skip it entirely, you are giving up 2\u20133 easy questions.</p>' +
@@ -230,7 +230,7 @@ const GUIDE_PAGES = {
           '<p>When you are stuck on a Physics question and cannot remember the right formula, check the units. If the answer is in meters per second, you need a formula that produces m/s. If the answer is in Joules, you need kg\u00b7m\u00b2/s\u00b2. This technique alone can help you eliminate 2\u20133 wrong answer options on questions you would otherwise have to skip.</p>' +
           '<p>Example: a question asks for the kinetic energy of an object. Option A is in Newtons, Option B is in Watts, Option C is in Joules, Options D and E are in Joules with different numerical values. You can immediately eliminate A and B without doing any calculation. You just went from 5 options to 3, making a guess profitable (\u22120.25 penalty with 1/3 chance of +1 = positive expected value of +0.08).</p>' +
           '<div class="g-callout"><strong>For PoliMi applicants:</strong> Physics is one of the three CEnT-S sections that Politecnico di Milano counts toward your admission score (along with Mathematics and Reasoning). If PoliMi is your target, spend extra time here. Getting 8\u201310 out of 10 on Physics makes a significant difference in your converted score.</div>' +
-          '<p>The <a href="/products/cent-s-2027-complete-theory-book-bundle">Complete Theory Bundle</a> includes a Physics textbook with formula sheets, conceptual explanations, and CISIA-calibrated problems. Each chapter starts with the formula you need and immediately applies it to exam-style questions rather than building from first principles \u2014 this is not a university physics course, it is targeted exam preparation.</p>'
+          '<p>The <a href="/cent-s-2027-complete-theory-book-bundle">Complete Theory Bundle</a> includes a Physics textbook with formula sheets, conceptual explanations, and CISIA-calibrated problems. Each chapter starts with the formula you need and immediately applies it to exam-style questions rather than building from first principles \u2014 this is not a university physics course, it is targeted exam preparation.</p>'
       },
       {
         heading: 'CEnT-S Study Plan: 12 Weeks From Zero to Exam Ready',
@@ -264,7 +264,7 @@ const GUIDE_PAGES = {
           '</ul>' +
           '<h3>Weeks 7\u20138: First Mock Tests + Gap Filling</h3>' +
           '<ul>' +
-          '<li>Take your first full mock test under timed conditions using the <a href="/products/cent-s-international-5-mock-test-series-2027">International 5-Mock Series</a></li>' +
+          '<li>Take your first full mock test under timed conditions using the <a href="/cent-s-international-5-mock-test-series-2027">International 5-Mock Series</a></li>' +
           '<li>Score it immediately and identify your weakest 2 sections</li>' +
           '<li>Physics: electromagnetism, waves, thermodynamics</li>' +
           '<li>Fill knowledge gaps from mock test review</li>' +
@@ -277,7 +277,7 @@ const GUIDE_PAGES = {
           '<li>Focus study time on sections where mock scores are lowest</li>' +
           '<li>Drill stoichiometry and manual arithmetic daily</li>' +
           '<li>Review all incorrect answers from previous mocks</li>' +
-          '<li>Switch to the <a href="/products/cent-s-pulse-complete-15-mock-test-series">15-Mock Series</a> for variety and difficulty calibration</li>' +
+          '<li>Switch to the <a href="/cent-s-pulse-complete-15-mock-test-series">15-Mock Series</a> for variety and difficulty calibration</li>' +
           '<li>Time commitment: 3\u20134 hours/day</li>' +
           '</ul>' +
           '<h3>Weeks 11\u201312: Exam Simulation</h3>' +
@@ -289,7 +289,7 @@ const GUIDE_PAGES = {
           '<li>Light study on the day before the exam \u2014 review key formulas and go to bed early</li>' +
           '<li>Time commitment: 3 hours/day (tapering in the final 3 days)</li>' +
           '</ul>' +
-          '<p>This plan is built around the <a href="/products/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)</a> for content and the <a href="/products/cent-s-ultimate-20-mock-test-bundle-2027">20-Mock Test Bundle</a> for practice. Twenty mocks across 6 weeks gives you one every 2\u20133 days in the intensive phase, which is the volume that produces measurable improvement.</p>'
+          '<p>This plan is built around the <a href="/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)</a> for content and the <a href="/cent-s-ultimate-20-mock-test-bundle-2027">20-Mock Test Bundle</a> for practice. Twenty mocks across 6 weeks gives you one every 2\u20133 days in the intensive phase, which is the volume that produces measurable improvement.</p>'
       },
       {
         heading: 'CEnT-S Registration: Step-by-Step Process',
@@ -364,13 +364,13 @@ const GUIDE_PAGES = {
           '<li><strong>Scoring calibrated to +1/\u22120.25/0.</strong> Mock tests scored on the IMAT\'s +1.5/\u22120.4/0 scale give you a misleading picture of your performance.</li>' +
           '</ul>' +
           '<h3>Recommended Materials</h3>' +
-          '<p>The <a href="/products/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)</a> provides one textbook per CEnT-S section, written around the CISIA syllabus with worked examples and practice questions calibrated to the exam\'s actual difficulty level. At EUR 59.99 for all 6 books, it costs about \u20ac10 per subject \u2014 less than a single IMAT prep book that does not even cover the right material.</p>' +
+          '<p>The <a href="/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)</a> provides one textbook per CEnT-S section, written around the CISIA syllabus with worked examples and practice questions calibrated to the exam\'s actual difficulty level. At EUR 59.99 for all 6 books, it costs about \u20ac10 per subject \u2014 less than a single IMAT prep book that does not even cover the right material.</p>' +
           '<p>For mock tests, choose based on how many weeks you have before the exam:</p>' +
           '<table><thead><tr><th>Product</th><th>Tests</th><th>Price</th><th>Best For</th></tr></thead>' +
           '<tbody>' +
-          '<tr><td><a href="/products/cent-s-ultimate-20-mock-test-bundle-2027">Ultimate 20-Mock Bundle</a></td><td>20</td><td>EUR 29.99</td><td>12+ weeks of prep; best value per test (\u20ac1.50 each)</td></tr>' +
-          '<tr><td><a href="/products/cent-s-pulse-complete-15-mock-test-series">Pulse 15-Mock Series</a></td><td>15</td><td>EUR 24.99</td><td>8\u201312 weeks of prep; solid volume without over-committing</td></tr>' +
-          '<tr><td><a href="/products/cent-s-international-5-mock-test-series-2027">International 5-Mock Series</a></td><td>5</td><td>EUR 14.99</td><td>Short prep or supplemental practice; designed for international students</td></tr>' +
+          '<tr><td><a href="/cent-s-ultimate-20-mock-test-bundle-2027">Ultimate 20-Mock Bundle</a></td><td>20</td><td>EUR 29.99</td><td>12+ weeks of prep; best value per test (\u20ac1.50 each)</td></tr>' +
+          '<tr><td><a href="/cent-s-pulse-complete-15-mock-test-series">Pulse 15-Mock Series</a></td><td>15</td><td>EUR 24.99</td><td>8\u201312 weeks of prep; solid volume without over-committing</td></tr>' +
+          '<tr><td><a href="/cent-s-international-5-mock-test-series-2027">International 5-Mock Series</a></td><td>5</td><td>EUR 14.99</td><td>Short prep or supplemental practice; designed for international students</td></tr>' +
           '</tbody></table>' +
           '<div class="g-callout"><strong>Best-value combination:</strong> The Complete Theory Bundle (EUR 59.99) + Ultimate 20-Mock Bundle (EUR 29.99) = EUR 89.98 total. This covers all content learning and gives you 20 full practice exams. For comparison, most in-person CEnT-S prep courses in Italy cost \u20ac800\u2013\u20ac2,000 and include fewer practice tests.</div>'
       },
@@ -563,7 +563,7 @@ const GUIDE_PAGES = {
           '<li><strong>Physiology application</strong> — instead of "what does insulin do," the IMAT asks "a patient has high blood glucose despite high insulin levels; which condition is most consistent?" You need to think like a clinician, not a textbook.</li>' +
           '<li><strong>Ecology calculations</strong> — energy transfer between trophic levels, population growth equations, carrying capacity. These are maths problems disguised as biology.</li>' +
           '</ul>' +
-          '<p>The <a href="/product/imat-2027-biology-book-pdf">IMAT 2027 Biology Book</a> from ItaloStudy covers every topic at IMAT depth — not A-level depth (too shallow) and not university-year-1 depth (wastes your time). Each chapter maps to a past-paper topic cluster and includes practice questions that mirror the application-heavy style the IMAT actually uses.</p>' +
+          '<p>The <a href="/imat-2027-biology-book-pdf">IMAT 2027 Biology Book</a> from ItaloStudy covers every topic at IMAT depth — not A-level depth (too shallow) and not university-year-1 depth (wastes your time). Each chapter maps to a past-paper topic cluster and includes practice questions that mirror the application-heavy style the IMAT actually uses.</p>' +
           '<p>For independent reference, EnterMedSchool recommends Campbell\'s "Biology: A Global Approach" as a comprehensive reference text. It is excellent but far broader than the IMAT requires — treat it as a reference for topics where you need deeper explanation, not as a primary study text. You will spend 400 hours reading Campbell cover to cover; you do not have that time.</p>'
       },
       {
@@ -588,7 +588,7 @@ const GUIDE_PAGES = {
           '<li><strong>Electrochemistry confusion</strong> — anode vs cathode, oxidation vs reduction, which way electrons flow in a galvanic cell vs an electrolytic cell. Draw a diagram once, memorise it, and you will never get these wrong.</li>' +
           '</ul>' +
           '<div class="g-callout"><strong>Study order for Chemistry:</strong> Start with atomic structure and bonding (foundation for everything else), then stoichiometry (reliable exam points), then acid-base and equilibrium, then thermodynamics, and organic chemistry last. This order maximises points per hour because the first topics are higher-frequency and more predictable.</div>' +
-          '<p>The <a href="/product/imat-2027-chemistry-book-pdf">IMAT 2027 Chemistry Book</a> follows this exact progression. Each chapter includes worked calculation examples that mirror IMAT question formats, plus 40\u201350 practice questions per topic. The stoichiometry chapter alone takes you from basic mole calculations to limiting reagent problems in graduated steps.</p>'
+          '<p>The <a href="/imat-2027-chemistry-book-pdf">IMAT 2027 Chemistry Book</a> follows this exact progression. Each chapter includes worked calculation examples that mirror IMAT question formats, plus 40\u201350 practice questions per topic. The stoichiometry chapter alone takes you from basic mole calculations to limiting reagent problems in graduated steps.</p>'
       },
       {
         heading: 'Physics & Mathematics: 8 Questions, the Most Predictable Section',
@@ -609,7 +609,7 @@ const GUIDE_PAGES = {
           '</ul>' +
           '<p><strong>The formula sheet strategy:</strong> Make a one-page formula sheet with every physics formula you encounter during study. Review it daily until you can write it from memory. On exam day, the first thing you do before reading any questions is reconstruct your formula sheet in the margins of your question booklet. This takes 2\u20133 minutes but eliminates the risk of blanking on a formula under pressure.</p>' +
           '<div class="g-callout"><strong>Time investment:</strong> Most students can prepare the entire Physics & Maths section in 3\u20134 weeks of focused study (1 hour/day). Compare that to Biology, which realistically takes 8\u201310 weeks. If you are short on total preparation time, do not sacrifice Biology hours for Physics — learn the formulas, do 100 practice problems, and move on.</div>' +
-          '<p>The <a href="/product/imat-2027-physics-mathematics-book-pdf">IMAT 2027 Physics & Mathematics Book</a> covers exactly what appears on the IMAT — no more. Each section opens with the formulas, followed by worked examples that show the exact calculation steps, then practice problems. The Mathematics section focuses on the algebra and probability topics that actually show up, not a full high-school curriculum review.</p>'
+          '<p>The <a href="/imat-2027-physics-mathematics-book-pdf">IMAT 2027 Physics & Mathematics Book</a> covers exactly what appears on the IMAT — no more. Each section opens with the formulas, followed by worked examples that show the exact calculation steps, then practice problems. The Mathematics section focuses on the algebra and probability topics that actually show up, not a full high-school curriculum review.</p>'
       },
       {
         heading: 'Logical Reasoning & General Knowledge: 22 Questions Most People Waste',
@@ -631,7 +631,7 @@ const GUIDE_PAGES = {
           '<li>Italian/EU culture and institutions: basic awareness of the EU, Italian political structure, healthcare system</li>' +
           '</ul>' +
           '<p><strong>Realistic preparation strategy:</strong> You cannot study for "everything." Instead: (1) Read the science sections of a reputable news source (Nature News, New Scientist, BBC Science) for 20 minutes daily starting 3+ months before the exam. (2) Review a list of Nobel Prize winners in Physiology/Medicine and Chemistry for the past 20 years — the IMAT loves testing these. (3) Know the basics of the Italian healthcare system (SSN, the role of regions, how public university hospitals fit in).</p>' +
-          '<p>The <a href="/product/imat-2027-logical-reasoning-problem-solving-book-pdf">IMAT 2027 Logical Reasoning & Problem Solving Book</a> provides structured drills for every critical thinking and problem-solving question type. The <a href="/product/imat-2027-reading-skills-general-knowledge-book-pdf">IMAT 2027 Reading Skills & General Knowledge Book</a> curates the GK topics most likely to appear based on past paper analysis and includes reading comprehension exercises modelled on actual IMAT passages.</p>'
+          '<p>The <a href="/imat-2027-logical-reasoning-problem-solving-book-pdf">IMAT 2027 Logical Reasoning & Problem Solving Book</a> provides structured drills for every critical thinking and problem-solving question type. The <a href="/imat-2027-reading-skills-general-knowledge-book-pdf">IMAT 2027 Reading Skills & General Knowledge Book</a> curates the GK topics most likely to appear based on past paper analysis and includes reading comprehension exercises modelled on actual IMAT passages.</p>'
       },
       {
         heading: 'Past Paper Analysis: What 8 Years of IMAT Exams Reveal',
@@ -658,22 +658,22 @@ const GUIDE_PAGES = {
         content: '<p>Assuming you start in April 2027 and sit the IMAT in September 2027, here is a week-by-week plan. Adjust start dates proportionally if you begin earlier or later. The plan assumes 2\u20132.5 hours of study per day, 6 days a week.</p>' +
           '<h3>Month 1 (Weeks 1\u20134): Biology + Chemistry Foundations</h3>' +
           '<ul>' +
-          '<li><strong>Biology (1.5 hrs/day):</strong> Cell biology → molecular biology → genetics. Work through the <a href="/product/imat-2027-biology-book-pdf">Biology Book</a> chapters 1\u20138. After each chapter, do the practice questions and check every wrong answer against the explanation.</li>' +
-          '<li><strong>Chemistry (1 hr/day):</strong> Atomic structure → bonding → stoichiometry. <a href="/product/imat-2027-chemistry-book-pdf">Chemistry Book</a> chapters 1\u20134. Focus especially on stoichiometry — drill until you can solve mole calculations without hesitation.</li>' +
+          '<li><strong>Biology (1.5 hrs/day):</strong> Cell biology → molecular biology → genetics. Work through the <a href="/imat-2027-biology-book-pdf">Biology Book</a> chapters 1\u20138. After each chapter, do the practice questions and check every wrong answer against the explanation.</li>' +
+          '<li><strong>Chemistry (1 hr/day):</strong> Atomic structure → bonding → stoichiometry. <a href="/imat-2027-chemistry-book-pdf">Chemistry Book</a> chapters 1\u20134. Focus especially on stoichiometry — drill until you can solve mole calculations without hesitation.</li>' +
           '<li><strong>End of month:</strong> You should be able to answer basic cell biology, molecular biology, Mendelian genetics, and stoichiometry questions without looking anything up.</li>' +
           '</ul>' +
           '<h3>Month 2 (Weeks 5\u20138): Biology + Chemistry Completion, Physics Start</h3>' +
           '<ul>' +
           '<li><strong>Biology (1.5 hrs/day):</strong> Human physiology (all systems) → ecology and evolution. Complete the Biology Book.</li>' +
           '<li><strong>Chemistry (45 min/day):</strong> Equilibrium → acids/bases → thermodynamics → organic chemistry. Complete the Chemistry Book.</li>' +
-          '<li><strong>Physics (30 min/day):</strong> Start <a href="/product/imat-2027-physics-mathematics-book-pdf">Physics & Maths Book</a>. Mechanics and electromagnetism first.</li>' +
+          '<li><strong>Physics (30 min/day):</strong> Start <a href="/imat-2027-physics-mathematics-book-pdf">Physics & Maths Book</a>. Mechanics and electromagnetism first.</li>' +
           '<li><strong>Logical Reasoning (15 min/day):</strong> Begin daily critical thinking practice. Even 2\u20133 questions per day builds the skill.</li>' +
           '</ul>' +
           '<h3>Month 3 (Weeks 9\u201312): Physics/Maths Completion, First Practice Tests</h3>' +
           '<ul>' +
           '<li><strong>Physics & Maths (1 hr/day):</strong> Complete remaining topics (thermo, waves, nuclear, probability, geometry). Build your formula sheet.</li>' +
-          '<li><strong>Logical Reasoning (30 min/day):</strong> Ramp up with the <a href="/product/imat-2027-logical-reasoning-problem-solving-book-pdf">Logical Reasoning Book</a>. Work through all question types.</li>' +
-          '<li><strong>General Knowledge (20 min/day):</strong> Start the <a href="/product/imat-2027-reading-skills-general-knowledge-book-pdf">GK Book</a>. Daily science news reading.</li>' +
+          '<li><strong>Logical Reasoning (30 min/day):</strong> Ramp up with the <a href="/imat-2027-logical-reasoning-problem-solving-book-pdf">Logical Reasoning Book</a>. Work through all question types.</li>' +
+          '<li><strong>General Knowledge (20 min/day):</strong> Start the <a href="/imat-2027-reading-skills-general-knowledge-book-pdf">GK Book</a>. Daily science news reading.</li>' +
           '<li><strong>Week 12:</strong> Take your first full-length practice test under strict conditions: 60 questions, 100 minutes, paper, no breaks. Score with the real formula. This is your baseline.</li>' +
           '</ul>' +
           '<h3>Month 4 (Weeks 13\u201316): Targeted Review + Weekly Practice Tests</h3>' +
@@ -746,7 +746,7 @@ const GUIDE_PAGES = {
         content: '<p>The IMAT preparation market ranges from free YouTube channels to €849 online courses. Here is an honest breakdown of what actually helps and what does not:</p>' +
           '<p><strong>What you need (essentials):</strong></p>' +
           '<ul>' +
-          '<li><strong>IMAT-specific subject books:</strong> One book per subject that covers exactly the IMAT syllabus at the right depth. The <a href="/product/imat-2027-complete-book-bundle">IMAT 2027 Complete Book Bundle</a> (€39.99) includes all 5 subjects — Biology, Chemistry, Physics & Maths, Logical Reasoning, and General Knowledge — in PDF format with practice questions and detailed explanations. This is the most cost-effective way to cover the full exam.</li>' +
+          '<li><strong>IMAT-specific subject books:</strong> One book per subject that covers exactly the IMAT syllabus at the right depth. The <a href="/imat-2027-complete-book-bundle">IMAT 2027 Complete Book Bundle</a> (€39.99) includes all 5 subjects — Biology, Chemistry, Physics & Maths, Logical Reasoning, and General Knowledge — in PDF format with practice questions and detailed explanations. This is the most cost-effective way to cover the full exam.</li>' +
           '<li><strong>Past papers:</strong> Official MUR papers (4 available publicly) plus unofficial compilations. Free. Use these for timed practice tests.</li>' +
           '<li><strong>A formula sheet you build yourself:</strong> More effective than a pre-made one because the act of creating it is part of the learning.</li>' +
           '</ul>' +
@@ -932,7 +932,7 @@ const GUIDE_PAGES = {
     productLinks: [
       { slug: 'ItaloStudy-CEnT-S-Mathematics-Theory-Textbook', label: 'CEnT-S Mathematics Textbook (algebra, geometry, trigonometry overlap)', price: 'EUR 14.99' },
       { slug: 'ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook', label: 'CEnT-S Reasoning Textbook (numerical reasoning overlap)', price: 'EUR 14.99' },
-      { slug: 'ItaloStudy-CEnT-S-Reading-and-Comprehension-Theory-Textbook', label: 'CEnT-S Reading Comprehension Textbook', price: 'EUR 14.99' },
+      { slug: 'ItaloStudy-CEnT-S-2027-Reading-and-Comprehension-Theory-Textbook', label: 'CEnT-S Reading Comprehension Textbook', price: 'EUR 14.99' },
       { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S Complete Theory Bundle (math chapters applicable)', price: 'EUR 59.99' },
     ],
   },
@@ -1250,7 +1250,7 @@ const GUIDE_PAGES = {
       { slug: 'ItaloStudy-CEnT-S-Mathematics-Theory-Textbook', label: 'CEnT-S Mathematics Textbook (core overlap with TIL-I math)', price: 'EUR 14.99' },
       { slug: 'ItaloStudy-CEnT-S-Physics-Theory-Textbook', label: 'CEnT-S Physics Textbook (core overlap with TIL-I physics)', price: 'EUR 14.99' },
       { slug: 'ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook', label: 'CEnT-S Reasoning Textbook', price: 'EUR 14.99' },
-      { slug: 'ItaloStudy-CEnT-S-Reading-and-Comprehension-Theory-Textbook', label: 'CEnT-S Reading Comprehension Textbook', price: 'EUR 14.99' },
+      { slug: 'ItaloStudy-CEnT-S-2027-Reading-and-Comprehension-Theory-Textbook', label: 'CEnT-S Reading Comprehension Textbook', price: 'EUR 14.99' },
       { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S Complete Theory Bundle', price: 'EUR 59.99' },
       { slug: 'cent-s-pulse-mini-5-mock-tests', label: 'CEnT-S Mini 5-Mock Pack (practice reasoning/math)', price: 'EUR 9.99' },
     ],
@@ -1520,8 +1520,8 @@ const GUIDE_PAGES = {
           '<h3>Step 3: You Need Both IMAT and CEnT-S</h3>' +
           '<p>This is more common than you\u2019d expect. A student who wants English-taught medicine at Milan as their first choice but biomedical engineering at PoliMi as a backup needs both exams. Here\u2019s how to manage dual preparation:</p>' +
           '<ol>' +
-          '<li><strong>Start with shared science foundations</strong> (months 1\u20133): Biology, chemistry, and physics are tested on both exams. Use this period to build strong fundamentals in all three. The <a href="https://store.italostudy.com/product/cent-s-2027-complete-theory-book-bundle">CEnT-S Complete Theory Bundle</a> covers all science topics and also prepares you for the maths and reading sections that IMAT doesn\u2019t have.</li>' +
-          '<li><strong>Add IMAT-specific prep</strong> (months 2\u20134): Layer in general knowledge review and practice with IMAT-format questions using the <a href="https://store.italostudy.com/product/imat-2027-complete-book-bundle">IMAT Complete Book Bundle</a>. Practice under single-block 100-minute timing.</li>' +
+          '<li><strong>Start with shared science foundations</strong> (months 1\u20133): Biology, chemistry, and physics are tested on both exams. Use this period to build strong fundamentals in all three. The <a href="/cent-s-2027-complete-theory-book-bundle">CEnT-S Complete Theory Bundle</a> covers all science topics and also prepares you for the maths and reading sections that IMAT doesn\u2019t have.</li>' +
+          '<li><strong>Add IMAT-specific prep</strong> (months 2\u20134): Layer in general knowledge review and practice with IMAT-format questions using the <a href="/imat-2027-complete-book-bundle">IMAT Complete Book Bundle</a>. Practice under single-block 100-minute timing.</li>' +
           '<li><strong>Take CEnT-S early</strong> (months 3\u20134): Sit CEnT-S during an early Macro-Period. Even if your score isn\u2019t perfect, it gives you a baseline. You can retake later.</li>' +
           '<li><strong>Peak for IMAT in September</strong> (months 4\u20136): Since IMAT is one-shot, your September peak matters more than any other date. Time your most intensive prep for the 6\u20138 weeks before IMAT.</li>' +
           '<li><strong>Retake CEnT-S if needed</strong> (after IMAT): If your early CEnT-S score wasn\u2019t competitive enough, sit again in a later Macro-Period with the benefit of months of additional study.</li>' +
@@ -1532,7 +1532,7 @@ const GUIDE_PAGES = {
         heading: 'Subject Overlap: What Transfers Between the Two Exams',
         content: '<p>Students preparing for both exams (or switching from one to the other) need to know exactly which study time carries over and which doesn\u2019t.</p>' +
           '<h3>High Overlap (Study Once, Use Twice)</h3>' +
-          '<p><strong>Biology:</strong> Cell biology, genetics, molecular biology, anatomy, physiology, evolution, ecology \u2014 tested on both exams with similar depth. The <a href="https://store.italostudy.com/product/ItaloStudy-CEnT-S-Biology-Theory-Textbook">CEnT-S Biology Textbook</a> covers all topics that appear on either exam. CEnT-S has 10 questions in a timed section; IMAT has ~18 questions in a free-form block. The content is the same; only the format differs.</p>' +
+          '<p><strong>Biology:</strong> Cell biology, genetics, molecular biology, anatomy, physiology, evolution, ecology \u2014 tested on both exams with similar depth. The <a href="/ItaloStudy-CEnT-S-Biology-Theory-Textbook">CEnT-S Biology Textbook</a> covers all topics that appear on either exam. CEnT-S has 10 questions in a timed section; IMAT has ~18 questions in a free-form block. The content is the same; only the format differs.</p>' +
           '<p><strong>Chemistry:</strong> General chemistry (atomic structure, bonding, stoichiometry, thermodynamics, kinetics, equilibrium) and organic chemistry (functional groups, nomenclature, reactions) appear on both exams at comparable difficulty. 10 questions on CEnT-S; ~12 on IMAT.</p>' +
           '<p><strong>Physics:</strong> Mechanics, thermodynamics, electromagnetism, optics, and waves. Both exams test these at pre-university level. CEnT-S: 10 questions, own section. IMAT: ~4\u20135 questions bundled with maths.</p>' +
           '<h3>Partial Overlap (Some Transfer, Some New)</h3>' +
@@ -1547,18 +1547,18 @@ const GUIDE_PAGES = {
         content: '<h3>If You\u2019re Taking CEnT-S Only</h3>' +
           '<p><strong>Start here:</strong></p>' +
           '<ul>' +
-          '<li><a href="https://store.italostudy.com/product/cent-s-2027-complete-theory-book-bundle"><strong>CEnT-S 2027 Complete Theory Bundle (6 Books)</strong></a> \u2014 \u20AC59.99 \u2014 Covers all 6 sections: Reading &amp; Comprehension, Reasoning, Mathematics, Biology, Chemistry, Physics. Each book matches the CEnT-S syllabus and format with section-specific exercises.</li>' +
-          '<li><a href="https://store.italostudy.com/product/cent-s-ultimate-20-mock-test-bundle-2027"><strong>CEnT-S 20-Mock Test Bundle</strong></a> \u2014 \u20AC29.99 \u2014 20 full-length practice exams with individually timed sections matching the real CEnT-S format. This is where you build section-pacing skills.</li>' +
+          '<li><a href="/cent-s-2027-complete-theory-book-bundle"><strong>CEnT-S 2027 Complete Theory Bundle (6 Books)</strong></a> \u2014 \u20AC59.99 \u2014 Covers all 6 sections: Reading &amp; Comprehension, Reasoning, Mathematics, Biology, Chemistry, Physics. Each book matches the CEnT-S syllabus and format with section-specific exercises.</li>' +
+          '<li><a href="/cent-s-ultimate-20-mock-test-bundle-2027"><strong>CEnT-S 20-Mock Test Bundle</strong></a> \u2014 \u20AC29.99 \u2014 20 full-length practice exams with individually timed sections matching the real CEnT-S format. This is where you build section-pacing skills.</li>' +
           '</ul>' +
           '<p><strong>Strengthen weak areas:</strong></p>' +
           '<ul>' +
-          '<li><a href="https://store.italostudy.com/product/ItaloStudy-CEnT-S-Biology-Theory-Textbook"><strong>CEnT-S Biology Textbook</strong></a> \u2014 \u20AC14.99 \u2014 Deep-dive biology with CEnT-S-format practice questions.</li>' +
-          '<li><a href="https://store.italostudy.com/product/cent-s-international-5-mock-test-series-2027"><strong>CEnT-S International 5-Mock Series</strong></a> \u2014 \u20AC14.99 \u2014 5 additional mocks calibrated for international students. Good for extra timed practice after the 20-mock bundle.</li>' +
+          '<li><a href="/ItaloStudy-CEnT-S-Biology-Theory-Textbook"><strong>CEnT-S Biology Textbook</strong></a> \u2014 \u20AC14.99 \u2014 Deep-dive biology with CEnT-S-format practice questions.</li>' +
+          '<li><a href="/cent-s-international-5-mock-test-series-2027"><strong>CEnT-S International 5-Mock Series</strong></a> \u2014 \u20AC14.99 \u2014 5 additional mocks calibrated for international students. Good for extra timed practice after the 20-mock bundle.</li>' +
           '</ul>' +
           '<h3>If You\u2019re Taking IMAT Only</h3>' +
           '<ul>' +
-          '<li><a href="https://store.italostudy.com/product/imat-2027-complete-book-bundle"><strong>IMAT 2027 Complete Book Bundle</strong></a> \u2014 \u20AC39.99 \u2014 Full preparation: biology, chemistry, physics, maths, logical reasoning, and general knowledge in IMAT question format.</li>' +
-          '<li><a href="https://store.italostudy.com/product/imat-2027-biology-book-pdf"><strong>IMAT Biology Book PDF</strong></a> \u2014 \u20AC14.99 \u2014 Focused biology prep with IMAT-style questions. Biology is the highest-value section on IMAT (18 questions).</li>' +
+          '<li><a href="/imat-2027-complete-book-bundle"><strong>IMAT 2027 Complete Book Bundle</strong></a> \u2014 \u20AC39.99 \u2014 Full preparation: biology, chemistry, physics, maths, logical reasoning, and general knowledge in IMAT question format.</li>' +
+          '<li><a href="/imat-2027-biology-book-pdf"><strong>IMAT Biology Book PDF</strong></a> \u2014 \u20AC14.99 \u2014 Focused biology prep with IMAT-style questions. Biology is the highest-value section on IMAT (18 questions).</li>' +
           '</ul>' +
           '<h3>If You\u2019re Taking Both Exams</h3>' +
           '<p>The most efficient combination:</p>' +
