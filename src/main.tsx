@@ -7,20 +7,26 @@ import App from "./App.tsx";
 import "./index.css";
 
 const rootEl = document.getElementById("root")!;
-const app = (
-    <BrowserRouter>
-        <HelmetProvider>
-            <AuthProvider>
-                <CurrencyProvider>
-                    <App />
-                </CurrencyProvider>
-            </AuthProvider>
-        </HelmetProvider>
-    </BrowserRouter>
-);
+const isGuidePage = window.location.pathname.startsWith('/guide');
 
-if (rootEl.hasChildNodes() && rootEl.querySelector('#ssr-store-content')) {
-    hydrateRoot(rootEl, app);
+if (isGuidePage && rootEl.querySelector('#ssr-store-content')) {
+    // Guide pages are fully server-rendered static content — no React needed
 } else {
-    createRoot(rootEl).render(app);
+    const app = (
+        <BrowserRouter>
+            <HelmetProvider>
+                <AuthProvider>
+                    <CurrencyProvider>
+                        <App />
+                    </CurrencyProvider>
+                </AuthProvider>
+            </HelmetProvider>
+        </BrowserRouter>
+    );
+
+    if (rootEl.hasChildNodes() && rootEl.querySelector('#ssr-store-content')) {
+        hydrateRoot(rootEl, app);
+    } else {
+        createRoot(rootEl).render(app);
+    }
 }
