@@ -29,7 +29,7 @@ const SYMBOL_MAP: Record<string, string> = {
 // Used only until a live or previously saved rate is available.
 const FALLBACK_RATES: Record<string, number> = {
     EUR: 1,
-    INR: 106.6,
+    INR: 99,
 };
 
 const IP_CACHE_KEY = 'userIpCountry_v1';
