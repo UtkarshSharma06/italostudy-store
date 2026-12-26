@@ -33,8 +33,8 @@ export const GUIDE_UI = {
     exam: 'CEnT-S 2027',
     thumb: ['CEnT-S'],
     pill: 'CEnT-S Guide',
-    accent: 'Replaced IMAT',
-    crumb: 'CEnT-S 2027: The Exam That Replaced IMAT',
+    accent: 'Replaced English TOLC',
+    crumb: 'CEnT-S 2027: The Exam That Replaced English TOLC',
     badge: 'Italian University Entrance Exam',
     overview: [
       'Complete CEnT-S 2027 exam format',

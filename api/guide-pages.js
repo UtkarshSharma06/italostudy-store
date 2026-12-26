@@ -1,9 +1,9 @@
 const GUIDE_PAGES = {
   'cent-s-preparation-guide-2027': {
     title: 'CEnT-S Preparation Guide 2027: Format, Scoring, Cutoffs & Study Plan',
-    description: 'The CEnT-S replaced IMAT in November 2026. 65 questions, 140 minutes, 6 sections, €55 fee. Real university cutoff scores, scoring math, macro-period strategy, and section-by-section breakdown with study timelines.',
+    description: 'The CEnT-S replaced the English TOLC, not the IMAT. 65 questions, 140 minutes, 6 sections, €55 fee. Real university cutoff scores, scoring math, macro-period strategy, and section-by-section breakdown with study timelines.',
     canonical: 'https://store.italostudy.com/guide/cent-s-preparation-guide-2027',
-    h1: 'CEnT-S 2027: The Exam That Replaced IMAT (And Why Most Prep Advice Is Already Outdated)',
+    h1: 'CEnT-S 2027: The Exam That Replaced English TOLC (And Why Most Prep Advice Is Outdated)',
     stats: [
       { value: '65', label: 'Questions' },
       { value: '140 min', label: 'Duration' },
@@ -11,13 +11,13 @@ const GUIDE_PAGES = {
       { value: '6', label: 'Sections' },
     ],
     readTime: '19',
-    intro: 'In November 2026, CISIA administered the first CEnT-S sitting and the IMAT officially became history. The problem? Most preparation resources on the internet still describe the old 60-question, 100-minute IMAT format. Some even mix IMAT and CEnT-S details on the same page. If you are reading a guide that says "55 questions in 110 minutes," that is the original CEnT-S specification from early CISIA documents \u2014 the actual exam delivered in November 2026 had 65 questions in 140 minutes across 6 sections, confirmed by Politecnico di Milano\'s official admissions page. This guide uses only the confirmed format, with real university cutoff data, actual scoring calculations, and a preparation timeline built around the macro-period booking system that most students do not understand until it is too late.',
+    intro: 'The CEnT-S is CISIA\'s English-language admission test for engineering, science, economics and pharmacy degrees at Italian universities. It launched in November 2025 to replace the English versions of the TOLC. It did not replace the IMAT: English-taught medicine at public universities still requires the IMAT, so if medicine is your goal, read our IMAT 2027 guide instead. The first CEnT-S had 55 questions in 110 minutes. From November 2026 it has 65 questions in 140 minutes across 6 sections, after CISIA added Reading & Comprehension. Many preparation resources still describe the old version or mix up the CEnT-S and the IMAT. This guide uses the current format, with university cutoff data, scoring calculations, and a preparation timeline built around the macro-period booking system that most students do not understand until it is too late.',
     sections: [
       {
         heading: 'The 55 vs. 65 Question Confusion (And What Actually Happened)',
-        content: '<p>Before the first CEnT-S sitting, CISIA\'s initial documentation described a 55-question exam in 110 minutes. Multiple university websites, prep sites, and even some official ministry communications repeated these numbers. When the actual exam launched in November 2026, it was 65 questions in 140 minutes across 6 sections.</p>' +
-          '<div class="g-warning">If a prep course or study guide still references "55 questions" or "110 minutes," it was written before the exam format was finalised. This matters because a 10-question difference changes your pacing, scoring targets, and time management strategy significantly.</div>' +
-          '<p>Politecnico di Milano\'s admissions page confirms the current format: 65 multiple-choice questions, 6 timed sections, 140 total minutes. CISIA administers the exam at authorised test centres in Italy and at select international locations. It is a computer-based test (CBT), not pen-and-paper like the old IMAT.</p>' +
+        content: '<p>Both numbers are real. When CISIA launched the CEnT-S in November 2025, it had 55 questions in 110 minutes across 5 sections. For tests from November 2026 onward, CISIA added a Reading & Comprehension section, which brings the exam to 65 questions in 140 minutes across 6 sections.</p>' +
+          '<div class="g-warning">If a prep course or study guide still references "55 questions" or "110 minutes," it describes the 2025/26 version of the exam. This matters because a 10-question difference changes your pacing, scoring targets, and time management strategy significantly.</div>' +
+          '<p>CISIA publishes the current format on its website: 65 multiple-choice questions, 6 timed sections, 140 total minutes. CISIA administers the exam at authorised test centres in Italy and at select international locations. It is a computer-based test (CBT), while the IMAT is taken on paper.</p>' +
           '<p>Here is the confirmed exam structure:</p>' +
           '<table><thead><tr><th>Section</th><th>Questions</th><th>Time</th><th>Per Question</th></tr></thead>' +
           '<tbody>' +
@@ -26,12 +26,12 @@ const GUIDE_PAGES = {
           '<tr><td>Mathematics</td><td>15</td><td>30 min</td><td>2.0 min</td></tr>' +
           '<tr><td>Biology</td><td>10</td><td>20 min</td><td>2.0 min</td></tr>' +
           '<tr><td>Chemistry</td><td>10</td><td>20 min</td><td>2.0 min</td></tr>' +
-          '<tr><td>Physics</td><td>10</td><td>20 min</td><td>2.0 min</td></tr>' +
+          '<tr><td>Physics</td><td>5</td><td>10 min</td><td>2.0 min</td></tr>' +
           '</tbody>' +
           '<tfoot><tr><td><strong>Total</strong></td><td><strong>65</strong></td><td><strong>140 min</strong></td><td>\u2014</td></tr></tfoot>' +
           '</table>' +
-          '<p>Two things stand out from this table. First, the reasoning-heavy sections (Reading + Reasoning on Texts &amp; Data) make up 25 of 65 questions and 60 of 140 minutes \u2014 that is 38% of the exam. Students who only study science subjects are giving up more than a third of their potential score. Second, Reading gives you 3 minutes per question while every other section gives you 2. That extra minute per question is not generosity \u2014 Reading passages are long, and you need to read them before answering.</p>' +
-          '<div class="g-callout"><strong>IMAT vs. CEnT-S at a glance:</strong> IMAT was 60 questions in 100 minutes with +1.5/\u22120.4/0 scoring. CEnT-S is 65 questions in 140 minutes with +1/\u22120.25/0 scoring. You get 40 more minutes but the per-question time only increases from 1.67 to 2.15 minutes because there are 5 more questions. The penalty for wrong answers is lighter (\u22120.25 vs. \u22120.4), which changes your guessing calculus significantly.</div>'
+          '<p>Two things stand out from this table. First, the reasoning-heavy sections (Reading + Reasoning on Texts &amp; Data) make up 25 of 65 questions and 60 of 140 minutes — that is 38% of the questions. Students who only study science subjects are giving up more than a third of their potential score. Second, Reading gives you 3 minutes per question while every other section gives you 2. That extra minute per question is not generosity \u2014 Reading passages are long, and you need to read them before answering.</p>' +
+          '<div class="g-callout"><strong>IMAT vs. CEnT-S at a glance:</strong> IMAT is a different exam, used for medicine: 60 questions in 100 minutes with +1.5/\u22120.4/0 scoring. CEnT-S is 65 questions in 140 minutes with +1/\u22120.25/0 scoring. That is 2.15 minutes per question on the CEnT-S against 1.67 on the IMAT, so pacing practised on one does not transfer to the other.</div>'
       },
       {
         heading: 'CEnT-S Scoring: The Math Behind Your Result',
@@ -59,13 +59,13 @@ const GUIDE_PAGES = {
           '<table><thead><tr><th>University</th><th>Programme</th><th>Minimum Cutoff</th><th>Notes</th></tr></thead>' +
           '<tbody>' +
           '<tr><td>Sapienza \u2014 Rome</td><td>Business &amp; Economics</td><td>18/55*</td><td>*Based on the 55-question normalised scale; competitive admits typically need 30+</td></tr>' +
-          '<tr><td>Rome Tor Vergata</td><td>Medicine (English)</td><td>20 + Interview</td><td>CEnT-S score is a first filter; shortlisted candidates do an in-person interview</td></tr>' +
+          '' +
           '<tr><td>Politecnico di Milano</td><td>Engineering</td><td>30/100 converted</td><td>Only Math, Reasoning, and Physics sections count; score is weighted and converted to a 100-point scale</td></tr>' +
-          '<tr><td>Universit\u00e0 di Bologna</td><td>Medicine (English)</td><td>Ranking-based</td><td>No minimum; places awarded by ranking until seats are filled</td></tr>' +
-          '<tr><td>Universit\u00e0 di Pavia</td><td>Medicine (English)</td><td>Ranking-based</td><td>Historically competitive; top admits score 45+ raw</td></tr>' +
+          '' +
+          '' +
           '</tbody></table>' +
           '<div class="g-warning">PoliMi\'s cutoff is especially confusing because they only use 3 of the 6 CEnT-S sections (Mathematics, Reasoning on Texts &amp; Data, Physics) and convert to their own 100-point scale. A "30/100" cutoff at PoliMi is not comparable to a "30/65" raw CEnT-S score. If PoliMi is your target, you need to focus your preparation heavily on those three sections.</div>' +
-          '<p>The practical implication: before you start studying, look up the specific admission criteria for your target universities. Some only count certain CEnT-S sections. Some add interview scores. Some rank purely by CEnT-S result. Your study plan should be shaped by what your target university actually weights, not by some generic "aim for 45+" advice.</p>' +
+          '<p><strong>Applying for medicine?</strong> English-taught medicine at public universities such as Bologna, Pavia and Rome Tor Vergata ranks applicants by IMAT score, not CEnT-S. See the <a href="/guide/imat-preparation-guide-2027">IMAT 2027 guide</a>.</p><p>The practical implication: before you start studying, look up the specific admission criteria for your target universities. Some only count certain CEnT-S sections. Some add interview scores. Some rank purely by CEnT-S result. Your study plan should be shaped by what your target university actually weights, not by some generic "aim for 45+" advice.</p>' +
           '<h3>Score Targets by Competitiveness</h3>' +
           '<p>Based on the first CEnT-S admission cycle, here are rough score bands:</p>' +
           '<table><thead><tr><th>Raw Score Range</th><th>Competitiveness</th><th>Realistic For</th></tr></thead>' +
@@ -82,8 +82,8 @@ const GUIDE_PAGES = {
         heading: 'The Macro-Period System: Booking, Retakes, and Best-Score Rules',
         content: '<p>This is the single most important strategic element of the CEnT-S that most prep guides skip entirely. CISIA organises exam sittings into "macro-periods" \u2014 blocks of time during which multiple test dates are offered. This system fundamentally changes how you should approach the exam.</p>' +
           '<h3>How Macro-Periods Work</h3>' +
-          '<p>CISIA typically offers CEnT-S sittings across spring, summer, and autumn macro-periods. Within each macro-period, there are multiple test dates at various test centres. You can sit the exam more than once across different macro-periods, and your best score is the one that counts for university applications.</p>' +
-          '<div class="g-callout"><strong>This is a major strategic advantage over the old IMAT.</strong> The IMAT was a single annual sitting \u2014 one chance, one score. With CEnT-S, you can take the exam in the spring macro-period as a "practice run," then retake in summer if you need to improve. Your spring score is still valid if it turns out to be your best.</div>' +
+          '<p>CISIA runs five macro-periods for 2027/28 entry: November–January, February–March, April–May, June–July, and August–September. Within each macro-period, there are multiple test dates at various test centres. You can sit the exam more than once across different macro-periods, and your best score is the one that counts for university applications.</p>' +
+          '<div class="g-callout"><strong>This is a major strategic advantage.</strong> The IMAT is a single annual sitting — one chance, one score. With the CEnT-S, you can take the exam in the February–March macro-period as a "practice run," then retake it later if you need to improve. Your earlier score is still valid if it turns out to be your best.</div>' +
           '<p>Key rules of the macro-period system:</p>' +
           '<ul>' +
           '<li>You register and pay (€55) for each sitting separately through the CISIA portal</li>' +
@@ -96,11 +96,11 @@ const GUIDE_PAGES = {
           '<p>Based on the macro-period structure, here is the approach that maximises your chances:</p>' +
           '<table><thead><tr><th>Macro-Period</th><th>Purpose</th><th>Preparation Level</th></tr></thead>' +
           '<tbody>' +
-          '<tr><td>Spring (March\u2013April)</td><td>First real attempt or diagnostic under real conditions</td><td>70\u201380% of syllabus covered; at least 5 mock tests completed</td></tr>' +
-          '<tr><td>Summer (June\u2013July)</td><td>Main attempt \u2014 this is when most students peak</td><td>Full syllabus covered; 10+ mock tests completed; score plateau reached</td></tr>' +
-          '<tr><td>Autumn (September\u2013October)</td><td>Retake if spring/summer scores are below target</td><td>Targeted revision of weak sections; fresh mock test series</td></tr>' +
+          '<tr><td>February–March or April–May</td><td>First real attempt or diagnostic under real conditions</td><td>70\u201380% of syllabus covered; at least 5 mock tests completed</td></tr>' +
+          '<tr><td>June–July</td><td>Main attempt \u2014 this is when most students peak</td><td>Full syllabus covered; 10+ mock tests completed; score plateau reached</td></tr>' +
+          '<tr><td>August–September</td><td>Retake if earlier scores are below target</td><td>Targeted revision of weak sections; fresh mock test series</td></tr>' +
           '</tbody></table>' +
-          '<div class="g-warning">Do not wait for the autumn sitting as your only attempt. University application deadlines vary, and some programmes close enrollment based on summer results. If you only have an autumn score, your university options may be significantly reduced. Treat spring or summer as your primary window.</div>' +
+          '<div class="g-warning">Do not wait for the August–September sitting as your only attempt. University application deadlines vary, and some programmes close before then. If you only have a late score, your university options may be significantly reduced. Treat the macro-periods up to July as your primary window.</div>' +
           '<h3>The CISIA Student Area</h3>' +
           '<p>All your scores, registrations, and test-centre bookings are managed through area.cisiaonline.it. This is where you:</p>' +
           '<ul>' +
@@ -175,7 +175,7 @@ const GUIDE_PAGES = {
       },
       {
         heading: 'Section 4: Biology (10 Questions, 20 Minutes)',
-        content: '<p>Ten questions in 20 minutes means 2 minutes per question for a subject with an enormous potential syllabus. CEnT-S Biology covers cell biology, molecular biology, genetics, human anatomy and physiology, evolution, and ecology. The question style is different from what most students expect: unlike IMAT Biology, which frequently tested pure recall ("What is the function of the Golgi apparatus?"), CEnT-S Biology leans toward reading comprehension applied to biological texts.</p>' +
+        content: '<p>Ten questions in 20 minutes means 2 minutes per question for a subject with an enormous potential syllabus. CEnT-S Biology covers cell biology, molecular biology, genetics, human anatomy and physiology, evolution, and ecology. The question style is different from what most students expect: unlike IMAT Biology, which has often tested pure recall ("What is the function of the Golgi apparatus?"), CEnT-S Biology leans toward reading comprehension applied to biological texts.</p>' +
           '<h3>What "Reading Comprehension Applied to Biology" Means</h3>' +
           '<p>A typical CEnT-S Biology question presents a short passage describing a biological process or experiment, then asks you to draw a conclusion. You still need to know biology to understand the passage, but the answer is usually derivable from the text if you read carefully. This is consistent with CISIA\'s overall emphasis on reasoning and comprehension skills.</p>' +
           '<p>This has two implications for preparation:</p>' +
@@ -214,22 +214,22 @@ const GUIDE_PAGES = {
           '<div class="g-warning">Common error: students mix up oxidation states, particularly for transition metals and in organic redox reactions. If a question involves redox and you are unsure, track the oxidation state of each element explicitly. It takes 20 extra seconds but prevents a 1.25-point swing (\u22120.25 instead of +1).</div>'
       },
       {
-        heading: 'Section 6: Physics (10 Questions, 20 Minutes)',
+        heading: 'Section 6: Physics (5 Questions, 10 Minutes)',
         content: '<p>Physics is the final section of the CEnT-S and, for many students, the most feared. It covers mechanics, thermodynamics, waves and optics, electromagnetism, and modern physics. Almost every Physics question requires quantitative reasoning or calculation, making it the most formula-dependent section of the exam.</p>' +
           '<h3>Topic Weights</h3>' +
           '<table><thead><tr><th>Topic</th><th>Approx. Questions</th><th>Key Formulas</th></tr></thead>' +
           '<tbody>' +
-          '<tr><td>Mechanics</td><td>3\u20134</td><td>F=ma, KE=\u00bdmv\u00b2, W=Fd, p=mv, projectile motion</td></tr>' +
-          '<tr><td>Thermodynamics</td><td>2\u20133</td><td>Q=mc\u0394T, PV=nRT, laws of thermodynamics</td></tr>' +
-          '<tr><td>Electromagnetism</td><td>2\u20133</td><td>Coulomb\'s law, V=IR, P=IV, capacitor and inductor basics</td></tr>' +
-          '<tr><td>Waves &amp; Optics</td><td>1\u20132</td><td>v=f\u03bb, Snell\'s law, lens/mirror equations</td></tr>' +
+          '<tr><td>Mechanics</td><td>1–2</td><td>F=ma, KE=\u00bdmv\u00b2, W=Fd, p=mv, projectile motion</td></tr>' +
+          '<tr><td>Thermodynamics</td><td>1</td><td>Q=mc\u0394T, PV=nRT, laws of thermodynamics</td></tr>' +
+          '<tr><td>Electromagnetism</td><td>1</td><td>Coulomb\'s law, V=IR, P=IV, capacitor and inductor basics</td></tr>' +
+          '<tr><td>Waves &amp; Optics</td><td>0–1</td><td>v=f\u03bb, Snell\'s law, lens/mirror equations</td></tr>' +
           '<tr><td>Modern Physics</td><td>0\u20131</td><td>E=hf, photoelectric effect, nuclear decay basics</td></tr>' +
           '</tbody></table>' +
-          '<p>Mechanics dominates. If your mechanics is solid, you have a strong floor in Physics. If it is weak, nothing else can compensate.</p>' +
+          '<p>This is the shortest section: 5 questions, so the split above is an estimate and not every topic appears in every sitting. Mechanics carries the most weight. If your mechanics is solid, you have a strong floor in Physics. If it is weak, nothing else can compensate.</p>' +
           '<h3>The Unit Analysis Shortcut</h3>' +
           '<p>When you are stuck on a Physics question and cannot remember the right formula, check the units. If the answer is in meters per second, you need a formula that produces m/s. If the answer is in Joules, you need kg\u00b7m\u00b2/s\u00b2. This technique alone can help you eliminate 2\u20133 wrong answer options on questions you would otherwise have to skip.</p>' +
           '<p>Example: a question asks for the kinetic energy of an object. Option A is in Newtons, Option B is in Watts, Option C is in Joules, Options D and E are in Joules with different numerical values. You can immediately eliminate A and B without doing any calculation. You just went from 5 options to 3, making a guess profitable (\u22120.25 penalty with 1/3 chance of +1 = positive expected value of +0.08).</p>' +
-          '<div class="g-callout"><strong>For PoliMi applicants:</strong> Physics is one of the three CEnT-S sections that Politecnico di Milano counts toward your admission score (along with Mathematics and Reasoning). If PoliMi is your target, spend extra time here. Getting 8\u201310 out of 10 on Physics makes a significant difference in your converted score.</div>' +
+          '<div class="g-callout"><strong>For PoliMi applicants:</strong> Physics is one of the three CEnT-S sections that Politecnico di Milano counts toward your admission score (along with Mathematics and Reasoning). If PoliMi is your target, spend extra time here. Getting 4–5 out of 5 on Physics makes a significant difference in your converted score.</div>' +
           '<p>The <a href="/cent-s-2027-complete-theory-book-bundle">Complete Theory Bundle</a> includes a Physics textbook with formula sheets, conceptual explanations, and CISIA-calibrated problems. Each chapter starts with the formula you need and immediately applies it to exam-style questions rather than building from first principles \u2014 this is not a university physics course, it is targeted exam preparation.</p>'
       },
       {
@@ -293,7 +293,7 @@ const GUIDE_PAGES = {
       },
       {
         heading: 'CEnT-S Registration: Step-by-Step Process',
-        content: '<p>Registration happens through CISIA\'s portal, not through individual universities. This is different from the old IMAT system where you registered through the university. Here is the exact process:</p>' +
+        content: '<p>Registration happens through CISIA\'s portal, not through individual universities. The IMAT works differently: you register for it on the Universitaly portal. Here is the exact process:</p>' +
           '<ol>' +
           '<li><strong>Create a CISIA account</strong> at area.cisiaonline.it. You need a valid ID document (passport for non-EU students) and an email address you check regularly.</li>' +
           '<li><strong>Complete identity verification.</strong> CISIA requires document upload and may take 2\u20135 business days to verify. Do not leave this until the last minute.</li>' +
@@ -314,9 +314,9 @@ const GUIDE_PAGES = {
       },
       {
         heading: 'Common Mistakes That Cost Points (And How to Avoid Them)',
-        content: '<p>These are not theoretical risks. They are errors observed in mock test performance data and confirmed by student reports from the November 2026 sitting:</p>' +
+        content: '<p>These are not theoretical risks. They are errors observed in mock test performance data and confirmed by student reports:</p>' +
           '<h3>1. Treating CEnT-S Like the IMAT</h3>' +
-          '<p>The IMAT had 60 questions in 100 minutes (1.67 min/question) with a \u22120.4 penalty. The CEnT-S has 65 questions in 140 minutes (2.15 min/question) with a \u22120.25 penalty. Students who prepare with IMAT materials and IMAT pacing strategies are using the wrong model. The CEnT-S gives you more time per question but has a different section structure with individual time limits. You cannot "borrow" time from an easy section to spend on a hard one \u2014 each section locks when its timer expires.</p>' +
+          '<p>The IMAT has 60 questions in 100 minutes (1.67 min/question) with a \u22120.4 penalty. The CEnT-S has 65 questions in 140 minutes (2.15 min/question) with a \u22120.25 penalty. Students who prepare with IMAT materials and IMAT pacing strategies are using the wrong model. The CEnT-S gives you more time per question but has a different section structure with individual time limits. You cannot "borrow" time from an easy section to spend on a hard one \u2014 each section locks when its timer expires.</p>' +
           '<h3>2. Spending Too Long on One Question</h3>' +
           '<p>In a 10-question, 20-minute section, spending 5 minutes on one hard question means you have 15 minutes for 9 questions (1.67 min each). That one question was worth at most +1. The 9 you rushed through could collectively lose you far more. Flag difficult questions, make your best guess, and move on. Return to flagged questions only if you have time left in that section.</p>' +
           '<h3>3. Blanking Instead of Guessing</h3>' +
@@ -329,33 +329,29 @@ const GUIDE_PAGES = {
           '<p>Popular test centres fill up weeks before the sitting. Milan, Rome, and Bologna are the most in-demand locations. If you register late, you may end up at a test centre in a smaller city, which means travel logistics, unfamiliar surroundings, and additional exam-day stress. Register as soon as your preferred macro-period opens.</p>'
       },
       {
-        heading: 'CEnT-S vs. IMAT: What Changed and Why It Matters',
-        content: '<p>If you have been preparing for the IMAT or reading old IMAT guides, here is exactly what changed with the transition to CEnT-S in November 2026:</p>' +
-          '<table><thead><tr><th>Feature</th><th>IMAT (Pre-2027)</th><th>CEnT-S (2027+)</th></tr></thead>' +
-          '<tbody>' +
-          '<tr><td>Administering body</td><td>Cambridge Assessment / MUR</td><td>CISIA / MUR</td></tr>' +
+        heading: 'CEnT-S vs. IMAT: Two Different Exams for Different Degrees',
+        content: '<div class="g-warning"><strong>The CEnT-S did not replace the IMAT.</strong> It replaced the English versions of CISIA\'s TOLC tests in November 2025. English-taught medicine at Italian public universities still requires the IMAT, which is set by a yearly decree of the Ministry of University and Research (MUR). The 2026 test took place on 29 September 2026.</div>' +
+          '<p>The two are easy to confuse because both are in English and share a lot of science content. Here is how they differ:</p>' +
+          '<table><thead><tr><th>Feature</th><th>IMAT</th><th>CEnT-S</th></tr></thead><tbody>' +
+          '<tr><td>Used for</td><td>English-taught medicine (and dentistry or veterinary medicine where offered in English)</td><td>Engineering, science, economics, pharmacy and related degrees</td></tr>' +
+          '<tr><td>Set by</td><td>MUR, by yearly decree</td><td>CISIA</td></tr>' +
           '<tr><td>Format</td><td>Pen and paper</td><td>Computer-based (CBT)</td></tr>' +
           '<tr><td>Questions</td><td>60</td><td>65</td></tr>' +
           '<tr><td>Duration</td><td>100 minutes (no section timers)</td><td>140 minutes (section timers)</td></tr>' +
-          '<tr><td>Sections</td><td>4 (Logic, Biology, Chemistry, Physics/Maths)</td><td>6 (Reading, Reasoning, Maths, Biology, Chemistry, Physics)</td></tr>' +
-          '<tr><td>Scoring</td><td>+1.5 / \u22120.4 / 0</td><td>+1 / \u22120.25 / 0</td></tr>' +
-          '<tr><td>Retakes</td><td>Once per year</td><td>Multiple per year (across macro-periods)</td></tr>' +
-          '<tr><td>Score normalisation</td><td>No</td><td>Yes \u2014 equalised across dates</td></tr>' +
-          '<tr><td>Fee</td><td>Varied by country</td><td>\u20ac55 flat</td></tr>' +
-          '<tr><td>Registration</td><td>Through universities</td><td>Through CISIA portal</td></tr>' +
+          '<tr><td>Scoring</td><td>+1.5 / −0.4 / 0</td><td>+1 / −0.25 / 0</td></tr>' +
+          '<tr><td>Sittings</td><td>Once per year</td><td>Once per macro-period, several per year</td></tr>' +
+          '<tr><td>Score normalisation</td><td>No</td><td>Yes — equalised across dates</td></tr>' +
+          '<tr><td>Registration</td><td>Universitaly portal</td><td>CISIA portal</td></tr>' +
           '</tbody></table>' +
-          '<p>The most impactful changes:</p>' +
-          '<ul>' +
-          '<li><strong>Retake ability.</strong> The IMAT was one shot per year. CEnT-S allows multiple attempts across macro-periods, with your best score counting. This fundamentally changes the risk calculus \u2014 you can be more aggressive with your first attempt knowing you have another chance.</li>' +
-          '<li><strong>Section timers.</strong> On the IMAT, you could allocate time freely across all 60 questions. On the CEnT-S, each section has a fixed time limit. If you finish a section early, that time does not transfer. This penalises students who are very strong in one area but weak in others.</li>' +
-          '<li><strong>Milder penalty.</strong> IMAT penalised wrong answers at \u22120.4. CEnT-S penalises at \u22120.25. This makes guessing more viable on CEnT-S and changes the optimal strategy from "skip if unsure" to "guess if you can eliminate one option."</li>' +
-          '<li><strong>Separated sections.</strong> IMAT combined Physics and Maths into one section. CEnT-S separates them and adds two dedicated reasoning sections. Reading and reasoning together account for 38% of the exam \u2014 more than any single science subject.</li>' +
-          '</ul>' +
-          '<p>For a detailed comparison including preparation strategies for students who have been preparing for IMAT, see our <a href="/guide/cent-s-vs-imat-comparison-2027">CEnT-S vs. IMAT Comparison Guide</a>.</p>'
+          '<p>What this means for your preparation:</p><ul>' +
+          '<li><strong>Medicine in English at a public university:</strong> prepare for the IMAT. A CEnT-S score will not get you into the medicine ranking.</li>' +
+          '<li><strong>Engineering, science, economics or pharmacy in English:</strong> check the programme page, then prepare for the CEnT-S if it is listed.</li>' +
+          '<li><strong>Medicine with a science or engineering backup:</strong> you need both exams. The science content overlaps, but timing and scoring do not, so practise each format separately.</li></ul>' +
+          '<p>Always confirm the required test on the page of the exact degree programme. The same university can use the CEnT-S for engineering and the IMAT for medicine. For the full breakdown, see our <a href="/guide/cent-s-vs-imat-comparison-2027">CEnT-S vs. IMAT Comparison Guide</a>.</p>'
       },
       {
         heading: 'Choosing the Right CEnT-S Study Materials',
-        content: '<p>The CEnT-S is new enough that most commercially available prep materials are either repurposed IMAT resources or hastily adapted from Italian-language TOLC-MED content. Neither is ideal. The CEnT-S has its own section structure, its own time allocations, and its own question style.</p>' +
+        content: '<p>The CEnT-S is new enough that most commercially available prep materials are either repurposed IMAT resources or hastily adapted from Italian-language TOLC content. Neither is ideal. The CEnT-S has its own section structure, its own time allocations, and its own question style.</p>' +
           '<h3>What to Look For in CEnT-S Prep Materials</h3>' +
           '<ul>' +
           '<li><strong>65-question format with section timers.</strong> If a mock test has 55 or 60 questions, it was not built for the current CEnT-S format.</li>' +
@@ -378,27 +374,27 @@ const GUIDE_PAGES = {
         heading: 'Frequently Asked Questions About the CEnT-S',
         content: '<p>These are real questions from students preparing for the CEnT-S, answered with specific information rather than vague reassurances.</p>' +
           '<h3>Can I still take the IMAT in 2027?</h3>' +
-          '<p>No. The IMAT has been officially discontinued. CEnT-S is the only English-language entrance exam for Italian medical programmes from 2027 onward. Some universities (not medical schools) may still accept IMAT scores from 2026 for deferred entry, but this is rare and university-specific. Do not plan around taking the IMAT.</p>' +
+          '<p>Yes. The IMAT has not been discontinued, and it is still the exam for English-taught medicine at Italian public universities. The CEnT-S replaced the English TOLC tests, not the IMAT. The official date and rules for the 2027 IMAT come from the MUR decree, which was published in August for the 2026 test. Our <a href="/guide/imat-preparation-guide-2027">IMAT 2027 guide</a> covers the preparation.</p>' +
           '<h3>Is the CEnT-S harder than the IMAT?</h3>' +
           '<p>Different, not necessarily harder. The CEnT-S gives you more time per question (2.15 vs. 1.67 min) but has section timers that prevent time redistribution. The penalty for wrong answers is lighter (\u22120.25 vs. \u22120.4). The emphasis on Reading and Reasoning is heavier. Students with strong English and reasoning skills may find CEnT-S easier; students who relied on science knowledge and time management flexibility may find it harder.</p>' +
           '<h3>How many times can I take the CEnT-S?</h3>' +
-          '<p>You can sit the CEnT-S once per macro-period. CISIA typically offers 3 macro-periods per year (spring, summer, autumn), so up to 3 attempts per application cycle. Each attempt costs €55.</p>' +
+          '<p>You can sit the CEnT-S once per macro-period. CISIA has scheduled five macro-periods for 2027/28 entry, so up to 5 attempts, though your university\'s deadline may rule out the later ones. Each attempt costs €55.</p>' +
           '<h3>Do universities see all my CEnT-S scores?</h3>' +
           '<p>Yes, universities can see all your scores. Most consider your highest normalised score for ranking purposes. However, policies vary by university \u2014 check the specific admission rules for your target programme.</p>' +
-          '<h3>What score do I need for Milan/Bologna/Pavia?</h3>' +
-          '<p>There is no universal answer because each university sets its own criteria. See the "University Cutoff Scores" section above for specific examples. As a rough guide, raw scores of 40+ are competitive at most programmes; 50+ puts you in contention for the most selective ones.</p>' +
+          '<h3>What CEnT-S score do I need?</h3>' +
+          '<p>There is no universal answer because each university sets its own criteria. For medicine in Milan, Bologna or Pavia you need an IMAT score instead. See the "University Cutoff Scores" section above for specific examples. As a rough guide, raw scores of 40+ are competitive at most programmes; 50+ puts you in contention for the most selective ones.</p>' +
           '<h3>Can I use a calculator?</h3>' +
           '<p>No. No calculators, no phones, no electronic devices of any kind. Practice all mathematics, stoichiometry, and physics calculations by hand.</p>'
       }
     ],
     faqs: [
       {
-        question: 'What is the CEnT-S exam and when did it replace the IMAT?',
-        answer: 'The CEnT-S (administered by CISIA) replaced the IMAT in November 2026 as the official English-language entrance exam for Italian medical, dental, and veterinary programmes. It is a computer-based test with 65 multiple-choice questions in 140 minutes across 6 sections, with scoring of +1 correct, \u22120.25 wrong, 0 blank.'
+        question: 'What is the CEnT-S exam, and did it replace the IMAT?',
+        answer: 'The CEnT-S is CISIA\'s English-language admission test for engineering, science, economics and pharmacy degrees. It did not replace the IMAT, which is still required for English-taught medicine at Italian public universities. It replaced the English TOLC tests in November 2025. It is a computer-based test with 65 multiple-choice questions in 140 minutes across 6 sections, with scoring of +1 correct, \u22120.25 wrong, 0 blank.'
       },
       {
         question: 'How many questions are on the CEnT-S 2027?',
-        answer: 'The CEnT-S has 65 multiple-choice questions across 6 timed sections: Reading & Comprehension (10, 30 min), Reasoning on Texts & Data (15, 30 min), Mathematics (15, 30 min), Biology (10, 20 min), Chemistry (10, 20 min), and Physics (10, 20 min). Total exam time is 140 minutes. Note: some older sources reference "55 questions in 110 minutes" which was the initial specification before the final format was confirmed.'
+        answer: 'The CEnT-S has 65 multiple-choice questions across 6 timed sections: Reading & Comprehension (10, 30 min), Reasoning on Texts & Data (15, 30 min), Mathematics (15, 30 min), Biology (10, 20 min), Chemistry (10, 20 min), and Physics (5, 10 min). Total exam time is 140 minutes. Note: some older sources reference "55 questions in 110 minutes" which was the 2025/26 format, before CISIA added the reading section in November 2026.'
       },
       {
         question: 'What is the CEnT-S scoring system?',
@@ -410,11 +406,11 @@ const GUIDE_PAGES = {
       },
       {
         question: 'Can I retake the CEnT-S?',
-        answer: 'Yes. CISIA offers multiple exam sittings across macro-periods (typically spring, summer, and autumn). You can sit the exam once per macro-period, so up to 3 times per application cycle. Your best normalised score is typically the one universities use for ranking.'
+        answer: 'Yes. CISIA offers multiple exam sittings across macro-periods (five for 2027/28 entry). You can sit the exam once per macro-period. Your best normalised score is typically the one universities use for ranking.'
       },
       {
         question: 'What is the minimum score to pass the CEnT-S?',
-        answer: 'There is no national pass mark. Each university sets its own minimum score requirement. Examples: Sapienza Business requires 18/55 (normalised scale), Rome Tor Vergata requires 20 plus an interview, PoliMi Engineering requires 30/100 on a converted scale using only Math, Reasoning, and Physics sections. Competitive scores at top programmes typically require 40+ raw.'
+        answer: 'There is no national pass mark. Each university sets its own minimum score requirement. Examples: Sapienza Business requires 18/55 (normalised scale), PoliMi Engineering requires 30/100 on a converted scale using only Math, Reasoning, and Physics sections. Competitive scores at top programmes typically require 40+ raw.'
       },
       {
         question: 'Is the CEnT-S harder than the IMAT?',
@@ -450,42 +446,49 @@ const GUIDE_PAGES = {
       { value: '60', label: 'Questions' },
       { value: '100 min', label: 'Duration' },
       { value: '+1.5/−0.4', label: 'Scoring' },
-      { value: '~10K', label: 'Total Seats' },
+      { value: '~2,050', label: 'Public Seats' },
     ],
     readTime: '16',
-    intro: '<p>The IMAT is shrinking. In 2023, every public English-taught medical programme in Italy used this exam. By 2027, the majority have switched to the CISIA-administered CEnT-S. If you are reading this in December 2026 or January 2027 and planning to apply, the first thing you need to figure out is whether your target university still runs the IMAT at all — because many no longer do.</p>' +
-      '<p>This page gives you the actual list of universities confirmed or expected to use the IMAT in September 2027, their available seat counts, the real exam format and scoring system with worked examples, a topic-by-topic breakdown based on past paper analysis, and a study timeline that accounts for the fact that most of you are juggling school or work at the same time. No motivational filler. Just the information you need to decide if the IMAT is your path, and if it is, how to score high enough to get a seat.</p>' +
-      '<p>If your target university has already moved to CEnT-S, head to our <a href="/guide/cent-s-preparation-guide-2027">CEnT-S 2027 Preparation Guide</a> instead, or read the <a href="/guide/cent-s-vs-imat-comparison-2027">CEnT-S vs IMAT comparison</a> if you are applying to universities that use both formats.</p>',
+    intro: '<p>The IMAT is still the entrance exam for English-taught medicine at Italian public universities, and it is growing: 17 public universities had medicine places for 2026/27, with about 2,050 seats between them. You may have read that the CEnT-S replaced it. It did not. The CEnT-S replaced the English TOLC tests used for engineering, science and economics degrees.</p>' +
+      '<p>This page gives you the list of public universities that used the IMAT for 2026/27, their seat counts, the real exam format and scoring system with worked examples, a topic-by-topic breakdown based on past paper analysis, and a study timeline that accounts for the fact that most of you are juggling school or work at the same time. No motivational filler. Just the information you need to decide if the IMAT is your path, and if it is, how to score high enough to get a seat.</p>' +
+      '<p>If you are applying for engineering, science or economics instead, head to our <a href="/guide/cent-s-preparation-guide-2027">CEnT-S 2027 Preparation Guide</a> instead, or read the <a href="/guide/cent-s-vs-imat-comparison-2027">CEnT-S vs IMAT comparison</a> if you want medicine with a backup in another field.</p>',
     sections: [
       {
-        heading: 'The IMAT in 2027: A Smaller Exam With Higher Stakes',
-        content: '<p>The International Medical Admissions Test was co-developed by Cambridge Assessment and Italy\'s Ministry of University and Research (MUR) starting in 2011. For over a decade, it was the only entrance exam for international students applying to English-taught Medicine and Surgery (Medicina e Chirurgia in lingua inglese) or Dentistry programmes at Italian public universities. At its peak, the IMAT drew over 15,000 candidates competing for roughly 10,000 seats.</p>' +
-          '<p>That changed in 2023 when CISIA launched the CEnT-S, and MUR began encouraging universities to switch. The transition was not mandatory — each university chooses its own admissions process — but the direction is clear. By 2027, the IMAT ecosystem is significantly smaller than it was three years ago.</p>' +
-          '<div class="g-warning"><strong>Critical for 2027 applicants:</strong> Do not assume your university still uses the IMAT because it did last year. Several universities switched to CEnT-S between 2025 and 2026, and more transitions are expected. Check the official Universitaly portal and your target university\'s admissions page <em>after</em> the MUR publishes the annual decree (typically March\u2013April) for the confirmed 2027 exam format.</div>' +
-          '<p>The practical implication: fewer universities using the IMAT means fewer total seats, which can either increase or decrease competition depending on how many candidates also shift to CEnT-S. In recent years, universities that kept the IMAT have seen slightly lower applicant-to-seat ratios compared to the peak years, but the candidates who <em>do</em> sit the IMAT tend to be well-prepared and focused. Casual applicants have largely moved to CEnT-S, where multiple sittings lower the pressure.</p>'
+        heading: 'The IMAT in 2027: Still the Exam for Medicine in English',
+        content: '<p>The International Medical Admissions Test has been the entrance exam for English-taught Medicine and Surgery at Italian public universities since 2011. It is also used for the few dentistry and veterinary programmes taught in English. The Ministry of University and Research (MUR) sets the date, the rules and the seats by decree every year.</p>' +
+          '<p>For 2026/27, that was Ministerial Decree 1005 of 6 August 2026, and the test took place on 29 September 2026. Public universities offered about 2,050 places for medicine in English: 1,207 for EU candidates and non-EU candidates living in Italy, and 845 for non-EU candidates living abroad. In 2025 the first group had 952 places, so the exam is expanding.</p>' +
+          '<div class="g-warning"><strong>The CEnT-S did not replace the IMAT.</strong> CISIA launched the CEnT-S in November 2025 to replace the English versions of its TOLC tests, which are used for engineering, science, economics and pharmacy. A CEnT-S score does not count for the public medicine ranking. If a website tells you to take the CEnT-S for medicine at a public university, check the programme page before you buy anything.</div>' +
+          '<p>The practical implication: if you want to study medicine in English at a public university in Italy, prepare for the IMAT. There is one sitting per year, so your plan has to peak on a single day. The 2027 date and seat numbers are not official until MUR publishes the new decree, so check the Universitaly portal and your target university\'s admissions page during the summer.</p>'
       },
       {
-        heading: 'Which Universities Still Use the IMAT in 2027?',
-        content: '<p>The table below lists universities that have used the IMAT or IMAT-style examinations for English-taught medical programmes. <strong>The 2027 lineup is not yet officially confirmed as of December 2026</strong> — MUR typically publishes the annual admissions decree in spring. This list is based on 2025\u20132026 data and known institutional plans.</p>' +
-          '<table>' +
-          '<thead><tr><th>University</th><th>Programme</th><th>EU Seats (approx.)</th><th>Non-EU Seats (approx.)</th><th>2027 Status</th></tr></thead>' +
-          '<tbody>' +
-          '<tr><td>University of Bologna</td><td>Medicine & Surgery</td><td>140</td><td>60</td><td>IMAT confirmed in recent years</td></tr>' +
-          '<tr><td>University of Bari</td><td>Medicine & Surgery</td><td>80</td><td>40</td><td>IMAT in 2025\u20132026</td></tr>' +
-          '<tr><td>University of Milan (Statale)</td><td>Medicine & Surgery</td><td>120</td><td>50</td><td>Check — large programme, historically IMAT</td></tr>' +
-          '<tr><td>University of Milano-Bicocca</td><td>Medicine & Surgery</td><td>50</td><td>20</td><td>IMAT in 2025\u20132026</td></tr>' +
-          '<tr><td>University of Campania</td><td>Medicine & Surgery</td><td>80</td><td>30</td><td>IMAT in 2025\u20132026</td></tr>' +
-          '<tr><td>University of Messina</td><td>Medicine & Surgery</td><td>60</td><td>25</td><td>IMAT in 2025\u20132026</td></tr>' +
-          '<tr><td>University of Naples Federico II</td><td>Medicine & Surgery</td><td>90</td><td>35</td><td>IMAT in 2025\u20132026</td></tr>' +
-          '<tr><td>University of Catania</td><td>Medicine & Surgery</td><td>50</td><td>20</td><td>IMAT in 2025\u20132026</td></tr>' +
-          '<tr><td>University of Cagliari</td><td>Medicine & Surgery</td><td>30</td><td>15</td><td>IMAT in 2025\u20132026</td></tr>' +
-          '<tr><td>Humanitas University (private)</td><td>Medicine & Surgery</td><td>Varies</td><td>Varies</td><td>Own IMAT-style test</td></tr>' +
-          '<tr><td>UniCamillus (private)</td><td>Medicine & Surgery</td><td>Varies</td><td>Varies</td><td>Own admissions test</td></tr>' +
-          '</tbody>' +
-          '</table>' +
-          '<div class="g-callout"><strong>Florence and Padua MedTech:</strong> Both universities have been pursuing English-taught medical programme accreditation. If accredited for 2027, they may adopt either IMAT or CEnT-S. Watch the MUR decree closely.</div>' +
-          '<p>Private universities (Humanitas, UniCamillus, San Raffaele, Campus Bio-Medico) set their own admissions tests. These are often IMAT-style in format — 60 MCQs covering similar subjects — but with proprietary question banks. The preparation overlap with IMAT is high, but you should also practise with any official sample papers the private university publishes.</p>' +
-          '<p><strong>Seat counts fluctuate annually.</strong> The numbers above are approximations based on recent years. Actual 2027 allocations will be published in the MUR decree. Non-EU seats include both non-EU residents and non-EU citizens residing in Italy.</p>'
+        heading: 'Which Universities Use the IMAT, and How Many Seats Do They Have?',
+        content: '<p>These are the public universities with English-taught medicine places for 2026/27. <strong>The 2027 list is not official yet.</strong> MUR publishes seats with the yearly decree, which came out in August in 2026.</p>' +
+          '<table><thead><tr><th>Public university</th><th>EU + non-EU living in Italy</th><th>Non-EU living abroad</th></tr></thead><tbody>' +
+          '<tr><td>Bari Aldo Moro</td><td>89</td><td>11</td></tr>' +
+          '<tr><td>Bologna</td><td>140</td><td>20</td></tr>' +
+          '<tr><td>Cagliari</td><td>80</td><td>18</td></tr>' +
+          '<tr><td>Campania Luigi Vanvitelli</td><td>70</td><td>50</td></tr>' +
+          '<tr><td>Catania</td><td>40</td><td>40</td></tr>' +
+          '<tr><td>Florence (new)</td><td>50</td><td>0</td></tr>' +
+          '<tr><td>Marche Polytechnic (Ancona)</td><td>30</td><td>50</td></tr>' +
+          '<tr><td>Messina</td><td>55</td><td>61</td></tr>' +
+          '<tr><td>Milan (Statale)</td><td>60</td><td>15</td></tr>' +
+          '<tr><td>Milano-Bicocca</td><td>40</td><td>20</td></tr>' +
+          '<tr><td>Naples Federico II</td><td>35</td><td>45</td></tr>' +
+          '<tr><td>Padua</td><td>75</td><td>25</td></tr>' +
+          '<tr><td>Padua MedTech (new)</td><td>70</td><td>15</td></tr>' +
+          '<tr><td>Parma</td><td>80</td><td>50</td></tr>' +
+          '<tr><td>Pavia</td><td>103</td><td>40</td></tr>' +
+          '<tr><td>Rome Sapienza</td><td>52</td><td>13</td></tr>' +
+          '<tr><td>Rome Tor Vergata</td><td>65</td><td>20</td></tr>' +
+          '<tr><td>Tor Vergata, Tirana campus (Albania)</td><td>0</td><td>320</td></tr>' +
+          '<tr><td>Turin</td><td>73</td><td>32</td></tr>' +
+          '<tr><td><strong>Total</strong></td><td><strong>1,207</strong></td><td><strong>845</strong></td></tr>' +
+          '</tbody></table>' +
+          '<div class="g-callout"><strong>Florence and Padua MedTech</strong> were new for 2026/27 and still going through accreditation when the seats were published. Check their admissions pages before you plan around them.</div>' +
+          '<p><strong>Know which quota you are in.</strong> EU citizens and non-EU citizens who already live in Italy compete for the first column. Non-EU citizens who live abroad compete for the second. The two groups have separate places, so a university that looks large for one group can be small for the other.</p>' +
+          '<p>Private universities (Humanitas, UniCamillus, San Raffaele, Campus Bio-Medico) set their own admissions tests. The preparation overlaps with the IMAT, but you should also practise with any official sample papers the private university publishes.</p>' +
+          '<p><strong>Seat counts change every year.</strong> Use these numbers to compare universities, and confirm the 2027 figures on Universitaly once the decree is out.</p>'
       },
       {
         heading: 'Exam Format: 60 Questions, 100 Minutes, Zero Room for Waste',
@@ -693,7 +696,7 @@ const GUIDE_PAGES = {
       },
       {
         heading: 'IMAT vs CEnT-S: When to Prepare for Both',
-        content: '<p>If you are applying to multiple Italian universities and some use the IMAT while others use CEnT-S, you face a decision: prepare for one or both?</p>' +
+        content: '<p>The IMAT is for medicine. The CEnT-S is for engineering, science, economics and pharmacy degrees. You only need both if you want medicine as your first choice and one of those degrees as a backup.</p>' +
           '<p><strong>What overlaps:</strong></p>' +
           '<ul>' +
           '<li>Biology, Chemistry, Physics, Mathematics — the science syllabus is virtually identical. MUR sets the core topics for both exams. Any IMAT science book works for CEnT-S science content.</li>' +
@@ -704,24 +707,24 @@ const GUIDE_PAGES = {
           '<thead><tr><th>Feature</th><th>IMAT</th><th>CEnT-S</th></tr></thead>' +
           '<tbody>' +
           '<tr><td>Administrator</td><td>Cambridge Assessment / MUR</td><td>CISIA</td></tr>' +
-          '<tr><td>Format</td><td>60 MCQs, 5 options each</td><td>65 questions (post-Nov 2026 format), mix of MCQs and other types</td></tr>' +
+          '<tr><td>Format</td><td>60 MCQs, 5 options each</td><td>65 MCQs, 5 options each (from Nov 2026)</td></tr>' +
           '<tr><td>Duration</td><td>100 minutes</td><td>140 minutes (post-Nov 2026)</td></tr>' +
           '<tr><td>Sittings</td><td>Once per year (September)</td><td>Multiple per year</td></tr>' +
           '<tr><td>Scoring</td><td>+1.5 / −0.4 / 0</td><td>+1 / −0.25 / 0</td></tr>' +
-          '<tr><td>Language</td><td>English</td><td>English and Italian versions</td></tr>' +
+          '<tr><td>Language</td><td>English</td><td>English</td></tr>' +
           '</tbody>' +
           '</table>' +
           '<p>For a detailed comparison including which universities use which exam, see our <a href="/guide/cent-s-vs-imat-comparison-2027">CEnT-S vs IMAT Comparison Guide</a>.</p>' +
-          '<div class="g-callout"><strong>The practical answer:</strong> If you are preparing for IMAT, you are 80% prepared for CEnT-S science content already. The marginal effort to also sit CEnT-S is small — a few weeks of format-specific practice. Since CEnT-S allows multiple sittings, you can sit one early for safety and still take the IMAT in September. Having both scores maximises your options.</div>' +
-          '<p>One advantage CEnT-S has: because you can sit it multiple times, it functions as a safety net. Even if the IMAT is your primary target, registering for one CEnT-S sitting in the spring as a "practice run" gives you a backup score and real exam experience under pressure. The science content is the same, so the preparation transfers.</p>'
+          '<div class="g-callout"><strong>The practical answer:</strong> If you are preparing for IMAT, you are 80% prepared for CEnT-S science content already. If you also want a non-medicine backup, such as biotechnology or biomedical engineering, a few weeks of format-specific practice is enough to add it. The CEnT-S has several sittings a year, so you can take one early and still sit the IMAT in September.</div>' +
+          '<p>Be clear about what that backup covers: a CEnT-S score lets you apply for other degrees, but it cannot get you into English-taught medicine at a public university. If medicine is your only goal, skip the CEnT-S and put the time into the IMAT.</p>'
       },
       {
         heading: 'Registration, Test Day, and What Happens After',
         content: '<p><strong>Registration timeline (typical — check MUR decree for 2027 specifics):</strong></p>' +
           '<ul>' +
-          '<li><strong>March\u2013April:</strong> MUR publishes the annual decree with exam dates, university seat allocations, and registration rules.</li>' +
-          '<li><strong>July\u2013August:</strong> Registration opens on the Universitaly portal (universitaly.it). You must create an account, select your preferred university, upload required documents, and pay the registration fee (typically €50\u2013100).</li>' +
-          '<li><strong>September:</strong> Exam day. Usually the second or third week of September. All test centres administer the same exam on the same day at the same time.</li>' +
+          '<li><strong>Summer:</strong> MUR publishes the annual decree with the exam date, university seat allocations, and registration rules. In 2026 it was dated 6 August.</li>' +
+          '<li><strong>Late August–early September:</strong> Registration opens (26 August to 9 September in 2026) on the Universitaly portal (universitaly.it). You must create an account, select your preferred university, upload required documents, and pay the registration fee (typically €50\u2013100).</li>' +
+          '<li><strong>September:</strong> Exam day. In 2026 it was 29 September. All test centres administer the same exam on the same day at the same time.</li>' +
           '<li><strong>October:</strong> Results published. National ranking released. Seat allocation begins.</li>' +
           '</ul>' +
           '<div class="g-warning"><strong>University preference matters:</strong> When you register on Universitaly, you specify your preferred university. After results are published, a national ranking determines who gets offered a seat and where. If your score is high enough for your first choice, you are offered that seat. If not, you may be offered a seat at a lower-preference university. Choose your preferences strategically based on historical cutoffs and your realistic score estimate.</div>' +
@@ -767,8 +770,8 @@ const GUIDE_PAGES = {
     ],
     faqs: [
       {
-        question: 'Is the IMAT still offered in 2027, or has it been fully replaced by CEnT-S?',
-        answer: 'The IMAT has not been fully replaced. As of December 2026, several universities — including Bologna, Bari, Milan, and others — have used the IMAT in recent admissions cycles. However, the number of IMAT universities is declining as more switch to CEnT-S. The official 2027 exam format for each university is confirmed in the MUR decree, typically published in March\u2013April 2027. Check Universitaly and your target university\'s admissions page for confirmation.'
+        question: 'Is the IMAT still offered in 2027, or has it been replaced by CEnT-S?',
+        answer: 'The IMAT has not been replaced. It is still the entrance exam for English-taught medicine at Italian public universities, and 17 of them had places for 2026/27. The CEnT-S replaced the English TOLC tests, which are used for engineering, science and economics degrees. The 2027 date and rules become official when MUR publishes its decree, which came out in August in 2026.'
       },
       {
         question: 'What IMAT score do I need to get into Bologna or Milan?',
@@ -784,7 +787,7 @@ const GUIDE_PAGES = {
       },
       {
         question: 'Can I prepare for both IMAT and CEnT-S at the same time?',
-        answer: 'Yes, and you should if you are applying to universities that use different exams. The science syllabus is virtually identical — any IMAT Biology, Chemistry, or Physics book works for CEnT-S science content. The differences are in question format, scoring weights, and exam administration. Add 2\u20133 weeks of CEnT-S format-specific practice on top of your IMAT preparation. Since CEnT-S allows multiple sittings, you can take one early as a backup.'
+        answer: 'Yes, but you only need both if you want a non-medicine degree as a backup, because the CEnT-S is not accepted for English-taught medicine at public universities. The science syllabus is virtually identical — any IMAT Biology, Chemistry, or Physics book works for CEnT-S science content. The differences are in question format, scoring weights, and exam administration. Add 2\u20133 weeks of CEnT-S format-specific practice on top of your IMAT preparation. Since CEnT-S allows multiple sittings, you can take one early as a backup.'
       },
       {
         question: 'Which IMAT subject should I prioritise?',
@@ -820,7 +823,7 @@ const GUIDE_PAGES = {
     sections: [
       {
         heading: 'Why Bocconi Runs Its Own Test (And What That Means for You)',
-        content: '<p>Most Italian universities use CEnT-S (the CISIA-administered national exam) or accepted IMAT scores before that. Bocconi has never done this. Since Bocconi is a private university — Italy\'s first to offer an economics degree, founded in 1902 — it has always controlled its own admissions pipeline. The Bocconi entrance test is designed in-house, administered through Bocconi\'s own online testing platform, and scored on Bocconi\'s own scale.</p><p>This matters for three reasons:</p><p><strong>1. No shared question bank.</strong> CEnT-S questions are written by CISIA and used across dozens of Italian universities. Bocconi\'s questions are written specifically for Bocconi applicants. The difficulty curve, topic emphasis, and question style are all different. Practicing exclusively with CEnT-S materials will leave gaps.</p><p><strong>2. The format is unique.</strong> CEnT-S gives you 65 questions in 140 minutes with the ability to skip around within sections. Bocconi gives you 50 questions in 75 minutes with <em>no ability to go back</em>. The pacing, the psychology, and the optimal strategy are fundamentally different. CEnT-S rewards careful reviewing. Bocconi rewards confident first instincts.</p><p><strong>3. The scoring weights are known.</strong> Bocconi publishes that the entrance test counts for exactly 55% of your admission score, with high school grades making up the other 45%. This 55/45 split is unusual — most Italian universities weight the entrance exam far more heavily. At Bocconi, a student with a perfect test score but mediocre grades can be outranked by a student with a good (not great) test score and excellent grades.</p><div class="g-callout"><strong>The 55/45 split is the most underused advantage in Bocconi admissions.</strong> If your school grades are strong (top 10-15% of your class), you are already carrying nearly half the admission score before you sit the test. Conversely, if your grades are weak, even a near-perfect test score may not compensate. Know your starting position before building your prep strategy.</div>'
+        content: '<p>Most Italian public universities use a national exam: CISIA tests such as the CEnT-S for most English-taught degrees, or the IMAT for medicine. Bocconi has never done this. Since Bocconi is a private university — Italy\'s first to offer an economics degree, founded in 1902 — it has always controlled its own admissions pipeline. The Bocconi entrance test is designed in-house, administered through Bocconi\'s own online testing platform, and scored on Bocconi\'s own scale.</p><p>This matters for three reasons:</p><p><strong>1. No shared question bank.</strong> CEnT-S questions are written by CISIA and used across dozens of Italian universities. Bocconi\'s questions are written specifically for Bocconi applicants. The difficulty curve, topic emphasis, and question style are all different. Practicing exclusively with CEnT-S materials will leave gaps.</p><p><strong>2. The format is unique.</strong> CEnT-S gives you 65 questions in 140 minutes with the ability to skip around within sections. Bocconi gives you 50 questions in 75 minutes with <em>no ability to go back</em>. The pacing, the psychology, and the optimal strategy are fundamentally different. CEnT-S rewards careful reviewing. Bocconi rewards confident first instincts.</p><p><strong>3. The scoring weights are known.</strong> Bocconi publishes that the entrance test counts for exactly 55% of your admission score, with high school grades making up the other 45%. This 55/45 split is unusual — most Italian universities weight the entrance exam far more heavily. At Bocconi, a student with a perfect test score but mediocre grades can be outranked by a student with a good (not great) test score and excellent grades.</p><div class="g-callout"><strong>The 55/45 split is the most underused advantage in Bocconi admissions.</strong> If your school grades are strong (top 10-15% of your class), you are already carrying nearly half the admission score before you sit the test. Conversely, if your grades are weak, even a near-perfect test score may not compensate. Know your starting position before building your prep strategy.</div>'
       },
       {
         heading: 'Bocconi Test Format: 50 Questions, 4 Sections, Zero Second Chances',
@@ -1271,9 +1274,9 @@ const GUIDE_PAGES = {
     sections: [
       {
         heading: 'The Biggest Misconception: CEnT-S Did Not Replace IMAT for Medicine',
-        content: '<div class="g-warning"><strong>Critical correction:</strong> Many guides claim CEnT-S replaced IMAT across the board. That\u2019s factually inaccurate. CEnT-S replaced the English-language TOLC (specifically TOLC-I, TOLC-S, TOLC-B, and TOLC-E) for scientific, engineering, and select healthcare bachelor\u2019s degrees. IMAT remains the dedicated entrance exam for English-taught medicine and surgery programs at Italian public universities that offer them. If your goal is an English-taught medical degree in Italy, you still need IMAT at most public universities.</div>' +
-          '<p>This confusion exists because both exams are used by Italian universities for international students, and the timelines overlapped. In November 2026, CISIA launched CEnT-S as the unified English-language admission test for STEM programs \u2014 replacing the fragmented system of TOLC-I (engineering), TOLC-S (science), TOLC-B (biology/biotech), and others. That was a genuine transition: if you\u2019re applying to Politecnico di Milano for aerospace engineering, you now take CEnT-S instead of the old English TOLC-I.</p>' +
-          '<p>But IMAT operates in a completely different administrative pipeline. It\u2019s commissioned by Italy\u2019s Ministry of University and Research (MUR) specifically for English-taught medical degree programmes, and it\u2019s developed by Cambridge Assessment \u2014 not CISIA. The September 2027 IMAT is confirmed for public universities offering medicina e chirurgia in English.</p>' +
+        content: '<div class="g-warning"><strong>Critical correction:</strong> Many guides claim CEnT-S replaced IMAT across the board. That\u2019s factually inaccurate. CEnT-S replaced the English-language TOLC (TOLC-I, TOLC-E, and TOLC-F) for scientific, engineering, and select healthcare bachelor\u2019s degrees. IMAT remains the dedicated entrance exam for English-taught medicine and surgery programs at Italian public universities that offer them. If your goal is an English-taught medical degree in Italy, you still need IMAT at most public universities.</div>' +
+          '<p>This confusion exists because both exams are used by Italian universities for international students, and the timelines overlapped. In November 2025, CISIA launched CEnT-S as the unified English-language admission test for engineering, economics, pharmacy and science programmes — replacing the English versions of TOLC-I (engineering), TOLC-E (economics), and TOLC-F (pharmacy). That was a genuine transition: if you\u2019re applying to Politecnico di Milano for aerospace engineering, you now take CEnT-S instead of the old English TOLC-I.</p>' +
+          '<p>But IMAT operates in a completely different administrative pipeline. It\u2019s commissioned by Italy\u2019s Ministry of University and Research (MUR) specifically for English-taught medical degree programmes, and it\u2019s developed by Cambridge Assessment \u2014 not CISIA. The 2026 IMAT took place on 29 September 2026, and the 2027 date will come with MUR\'s next yearly decree.</p>' +
           '<p>Where the confusion gets dangerous: a student who wants to study medicine at the University of Bologna, sees "CEnT-S is the new test for Italian universities," and spends six months preparing for CEnT-S \u2014 only to discover in August that Bologna\u2019s English-taught medicine programme requires IMAT, not CEnT-S. That student has prepared for the wrong exam. The reverse scenario also happens: an engineering applicant to PoliMi wastes months on IMAT-style prep when they actually need CEnT-S.</p>' +
           '<div class="g-callout"><strong>The rule is simple:</strong> Check your target university\u2019s specific programme page. The exam requirement is listed under the admissions criteria for each degree programme \u2014 not for the university as a whole. The same university can use CEnT-S for engineering and IMAT for medicine.</div>'
       },
@@ -1291,7 +1294,7 @@ const GUIDE_PAGES = {
           '<li>Environmental science, agricultural engineering</li>' +
           '<li>Select healthcare professions (nursing, physiotherapy) at some universities</li>' +
           '</ul>' +
-          '<p>CEnT-S replaced the previous English-language TOLC variants (TOLC-I, TOLC-S, TOLC-B, TOLC-E) starting November 2026. CISIA administers it at test centres worldwide, and students can sit it multiple times across different "Macro-Periods" throughout the year \u2014 keeping their best score.</p>' +
+          '<p>CEnT-S replaced the English-language TOLC tests (TOLC-I, TOLC-E, TOLC-F) in November 2025. CISIA administers it at test centres worldwide, and students can sit it multiple times across different "Macro-Periods" throughout the year \u2014 keeping their best score.</p>' +
           '<h3>IMAT: English-Taught Medicine and Surgery</h3>' +
           '<p>IMAT is the dedicated entrance exam for English-taught medicine and surgery programmes (<em>medicina e chirurgia</em> in Italian) at Italian public universities. It\u2019s also used for English-taught dentistry (<em>odontoiatria</em>) at universities that offer it in English.</p>' +
           '<p>IMAT is a one-shot annual exam. You register for a single university at the time of registration, take the test in September, and your score determines your ranking at that specific university. Unlike CEnT-S, you cannot sit IMAT multiple times per year or submit your best attempt \u2014 the September sitting is it.</p>' +
@@ -1315,7 +1318,7 @@ const GUIDE_PAGES = {
           '<tr><td><strong>Scoring: blank</strong></td><td>0 points</td><td>0 points</td></tr>' +
           '<tr><td><strong>Maximum possible score</strong></td><td>65 (but reported per section, not as a single number)</td><td>90 (60 \u00D7 1.5)</td></tr>' +
           '<tr><td><strong>How universities use scores</strong></td><td>Each university picks which sections count and sets own minimum thresholds</td><td>Single composite score \u2192 national ranking per university</td></tr>' +
-          '<tr><td><strong>Sittings per year</strong></td><td>Multiple \u2014 across Macro-Periods (spring, summer, autumn sessions)</td><td>One \u2014 September only</td></tr>' +
+          '<tr><td><strong>Sittings per year</strong></td><td>Multiple \u2014 one per Macro-Period, five for 2027/28 entry</td><td>One \u2014 September only</td></tr>' +
           '<tr><td><strong>Best-score policy</strong></td><td>Yes \u2014 best score from any sitting within the validity window counts</td><td>No \u2014 single attempt, one score</td></tr>' +
           '<tr><td><strong>University selection</strong></td><td>Apply to multiple universities with the same score after the test</td><td>Register for ONE university before the test</td></tr>' +
           '<tr><td><strong>Registration fee</strong></td><td>\u20AC55 per sitting</td><td>~\u20AC100\u2013\u20AC150 (varies by year)</td></tr>' +
@@ -1334,18 +1337,18 @@ const GUIDE_PAGES = {
           '<thead><tr><th>Section</th><th>Questions</th><th>Time</th><th>Time per Q</th></tr></thead>' +
           '<tbody>' +
           '<tr><td>Reading &amp; Comprehension (English B2)</td><td>10</td><td>30 min</td><td>3.0 min</td></tr>' +
-          '<tr><td>Reasoning on Texts &amp; Data</td><td>10</td><td>25 min</td><td>2.5 min</td></tr>' +
+          '<tr><td>Reasoning on Texts &amp; Data</td><td>15</td><td>30 min</td><td>2.0 min</td></tr>' +
           '<tr><td>Mathematics</td><td>15</td><td>30 min</td><td>2.0 min</td></tr>' +
           '<tr><td>Biology</td><td>10</td><td>20 min</td><td>2.0 min</td></tr>' +
           '<tr><td>Chemistry</td><td>10</td><td>20 min</td><td>2.0 min</td></tr>' +
-          '<tr><td>Physics</td><td>10</td><td>15 min</td><td>1.5 min</td></tr>' +
+          '<tr><td>Physics</td><td>5</td><td>10 min</td><td>2.0 min</td></tr>' +
           '</tbody>' +
           '</table>' +
-          '<div class="g-warning"><strong>Format note:</strong> Some older sources and forums still reference a 55-question / 110-minute CEnT-S format. That was the initial specification published before CISIA\u2019s November 2026 update. The confirmed 2027 format is 65 questions / 140 minutes across 6 sections, as published on CISIA\u2019s official CEnT-S page and confirmed by universities like Politecnico di Milano. If you encounter the old numbers, you\u2019re reading outdated information.</div>' +
+          '<div class="g-warning"><strong>Format note:</strong> Some older sources and forums still reference a 55-question / 110-minute CEnT-S format. That was the 2025/26 version. Since November 2026 the format is 65 questions / 140 minutes across 6 sections, as published on CISIA\'s official CEnT-S page. If you encounter the old numbers, you\u2019re reading outdated information.</div>' +
           '<p><strong>Reading &amp; Comprehension</strong> is the section that catches students off guard. It tests academic reading at CEFR B2 level \u2014 not conversational English. You\u2019ll read dense passages about scientific or social topics and answer questions about the author\u2019s argument structure, implied conclusions, and specific claims. Students who "speak English well" but haven\u2019t practiced structured passage analysis often underperform here. The 3 minutes per question is generous if you\u2019ve practiced; it feels impossibly short if you haven\u2019t.</p>' +
           '<p><strong>Reasoning on Texts &amp; Data</strong> presents you with graphs, tables, and text excerpts, then asks you to draw conclusions. This isn\u2019t pure logic puzzles like IMAT\u2019s reasoning section \u2014 it\u2019s more like data interpretation mixed with critical reading. Students with IELTS or SAT experience often handle this section well.</p>' +
-          '<p><strong>Mathematics</strong> at 15 questions is the heaviest section by question count. Topics include algebra, functions, basic calculus, geometry, probability, and statistics. This is not "solve for x" arithmetic \u2014 questions regularly require multi-step reasoning or combining concepts. If you haven\u2019t taken maths at a pre-university level in the last 2 years, budget serious review time here.</p>' +
-          '<p><strong>Biology, Chemistry, Physics</strong> each get 10 questions in their own timed block. The content is similar to what IMAT tests, but the pacing is different. On IMAT, if you got stuck on a physics question, you could skip it and spend that time on biology instead. On CEnT-S, you\u2019re locked in \u2014 those 10 physics questions get 15 minutes, and no more.</p>'
+          '<p><strong>Mathematics</strong> at 15 questions is tied with Reasoning as the largest section. Topics include algebra, functions, basic calculus, geometry, probability, and statistics. This is not "solve for x" arithmetic \u2014 questions regularly require multi-step reasoning or combining concepts. If you haven\u2019t taken maths at a pre-university level in the last 2 years, budget serious review time here.</p>' +
+          '<p><strong>Biology, Chemistry, Physics</strong> each get their own timed block: 10 questions each for Biology and Chemistry, 5 for Physics. The content is similar to what IMAT tests, but the pacing is different. On IMAT, if you got stuck on a physics question, you could skip it and spend that time on biology instead. On CEnT-S, you\u2019re locked in \u2014 those 5 physics questions get 10 minutes, and no more.</p>'
       },
       {
         heading: 'IMAT Section Breakdown: 60 Questions, 100 Minutes, Free Pacing',
@@ -1373,8 +1376,8 @@ const GUIDE_PAGES = {
           '<ul>' +
           '<li>Biology: 16 of 18 correct (IMAT), 9 of 10 correct (CEnT-S)</li>' +
           '<li>Chemistry: 9 of 12 correct (IMAT), 8 of 10 correct (CEnT-S)</li>' +
-          '<li>Physics/Maths: 3 of 8 correct, 2 wrong, 3 blank (IMAT) / Physics: 4 of 10 correct, 3 wrong, 3 blank; Maths: 6 of 15 correct, 4 wrong, 5 blank (CEnT-S)</li>' +
-          '<li>Reasoning: 7 of 10 correct (IMAT) / Reading: 7 of 10 correct, Reasoning: 7 of 10 correct (CEnT-S)</li>' +
+          '<li>Physics/Maths: 3 of 8 correct, 2 wrong, 3 blank (IMAT) / Physics: 2 of 5 correct, 2 wrong, 1 blank; Maths: 6 of 15 correct, 4 wrong, 5 blank (CEnT-S)</li>' +
+          '<li>Reasoning: 7 of 10 correct (IMAT) / Reading: 7 of 10 correct, Reasoning: 10 of 15 correct (CEnT-S)</li>' +
           '<li>General Knowledge (IMAT only): 5 of 12 correct, 3 wrong, 4 blank</li>' +
           '</ul>' +
           '<h3>IMAT Score Calculation</h3>' +
@@ -1390,15 +1393,15 @@ const GUIDE_PAGES = {
           '<p>Each section produces an independent score:</p>' +
           '<ul>' +
           '<li>Reading: 7 correct, 1 wrong, 2 blank \u2192 7 \u2212 0.25 = <strong>6.75 / 10</strong></li>' +
-          '<li>Reasoning: 7 correct, 2 wrong, 1 blank \u2192 7 \u2212 0.5 = <strong>6.5 / 10</strong></li>' +
+          '<li>Reasoning: 10 correct, 3 wrong, 2 blank → 10 − 0.75 = <strong>9.25 / 15</strong></li>' +
           '<li>Mathematics: 6 correct, 4 wrong, 5 blank \u2192 6 \u2212 1.0 = <strong>5.0 / 15</strong></li>' +
           '<li>Biology: 9 correct, 1 wrong, 0 blank \u2192 9 \u2212 0.25 = <strong>8.75 / 10</strong></li>' +
           '<li>Chemistry: 8 correct, 1 wrong, 1 blank \u2192 8 \u2212 0.25 = <strong>7.75 / 10</strong></li>' +
-          '<li>Physics: 4 correct, 3 wrong, 3 blank \u2192 4 \u2212 0.75 = <strong>3.25 / 10</strong></li>' +
+          '<li>Physics: 2 correct, 2 wrong, 1 blank → 2 − 0.5 = <strong>1.5 / 5</strong></li>' +
           '</ul>' +
           '<p>Now here\u2019s where it gets interesting. This same student\u2019s CEnT-S outcome depends entirely on which university they\u2019re applying to and which sections that university counts:</p>' +
           '<ul>' +
-          '<li><strong>University A</strong> (hypothetical engineering faculty) weights Maths 40%, Physics 30%, Reasoning 30%: This student\u2019s relevant score is poor \u2014 the 5.0/15 in Maths and 3.25/10 in Physics would likely not meet minimum thresholds.</li>' +
+          '<li><strong>University A</strong> (hypothetical engineering faculty) weights Maths 40%, Physics 30%, Reasoning 30%: This student\u2019s relevant score is poor \u2014 the 5.0/15 in Maths and 1.5/5 in Physics would likely not meet minimum thresholds.</li>' +
           '<li><strong>University B</strong> (hypothetical biotech faculty) weights Biology 40%, Chemistry 30%, Reading 30%: This student scores well \u2014 8.75, 7.75, and 6.75 are competitive numbers.</li>' +
           '</ul>' +
           '<div class="g-callout"><strong>This is CEnT-S\u2019s double-edged sword.</strong> The section-based system punishes specialists who are weak in some areas (you can\u2019t hide a bad physics score behind strong biology). But it also creates opportunities: different universities weigh different sections, so the same score profile can be competitive at one university and not at another. Research which sections your target university prioritizes <em>before</em> you start studying.</div>'
@@ -1430,20 +1433,20 @@ const GUIDE_PAGES = {
           '<p>The tactical difference extends to preparation timing. CEnT-S candidates can start taking the test earlier in the year while continuing to study, using early sittings as practice under real conditions. IMAT candidates must time their peak preparation to September \u2014 peaking too early or too late costs them.</p>'
       },
       {
-        heading: 'Universities Still Using IMAT in 2027',
-        content: '<p>IMAT is not a relic. As of 2027, the following Italian public universities use IMAT for admission to English-taught medicine and surgery programmes:</p>' +
+        heading: 'Universities Using IMAT for Medicine',
+        content: '<p>IMAT is not a relic. 17 Italian public universities had IMAT places for English-taught medicine and surgery in 2026/27. These are nine of them, with the seats for EU candidates and non-EU candidates living in Italy. The <a href="/guide/imat-preparation-guide-2027">IMAT 2027 guide</a> has the full list:</p>' +
           '<table>' +
-          '<thead><tr><th>University</th><th>EU-Track Seats (Approx.)</th><th>Notes</th></tr></thead>' +
+          '<thead><tr><th>University</th><th>EU-Track Seats (2026/27)</th><th>Notes</th></tr></thead>' +
           '<tbody>' +
-          '<tr><td>University of Bologna</td><td>~140</td><td>Consistently among the most competitive</td></tr>' +
-          '<tr><td>University of Milan (La Statale)</td><td>~100</td><td>Historically requires 55\u201360+ IMAT score</td></tr>' +
-          '<tr><td>University of Bari</td><td>~80</td><td>Lower cutoffs; popular with Non-EU applicants</td></tr>' +
-          '<tr><td>University of Naples Federico II</td><td>~70</td><td>Large programme, moderate competitiveness</td></tr>' +
-          '<tr><td>University of Catania</td><td>~50</td><td>Smaller programme, variable cutoffs year to year</td></tr>' +
-          '<tr><td>University of Messina</td><td>~40</td><td>Often the lowest cutoff among public IMAT universities</td></tr>' +
-          '<tr><td>University of Cagliari</td><td>~30</td><td>Sardinia; smaller programme</td></tr>' +
-          '<tr><td>Universit\u00E0 della Campania Luigi Vanvitelli</td><td>~60</td><td>Near Naples; moderate competitiveness</td></tr>' +
-          '<tr><td>University of Milano-Bicocca</td><td>~60</td><td>Milan area; competitive due to location</td></tr>' +
+          '<tr><td>University of Bologna</td><td>140</td><td>Consistently among the most competitive</td></tr>' +
+          '<tr><td>University of Milan (La Statale)</td><td>60</td><td>Historically requires 55\u201360+ IMAT score</td></tr>' +
+          '<tr><td>University of Bari</td><td>89</td><td>Lower cutoffs; popular with Non-EU applicants</td></tr>' +
+          '<tr><td>University of Naples Federico II</td><td>35</td><td>Smaller EU quota, moderate competitiveness</td></tr>' +
+          '<tr><td>University of Catania</td><td>40</td><td>Smaller programme, variable cutoffs year to year</td></tr>' +
+          '<tr><td>University of Messina</td><td>55</td><td>Often the lowest cutoff among public IMAT universities</td></tr>' +
+          '<tr><td>University of Cagliari</td><td>80</td><td>Sardinia</td></tr>' +
+          '<tr><td>Università della Campania Luigi Vanvitelli</td><td>70</td><td>Near Naples; moderate competitiveness</td></tr>' +
+          '<tr><td>University of Milano-Bicocca</td><td>40</td><td>Milan area; competitive due to location</td></tr>' +
           '</tbody>' +
           '</table>' +
           '<p><strong>Private universities with IMAT-adjacent exams:</strong></p>' +
@@ -1451,14 +1454,14 @@ const GUIDE_PAGES = {
           '<li><strong>Humanitas University</strong> \u2014 Uses its own test, but the content overlaps with IMAT-style questions (biology-heavy, logical reasoning, general knowledge). Many students prepare for both.</li>' +
           '<li><strong>UniCamillus</strong> \u2014 Similar story: a proprietary test with IMAT-like content. IMAT prep materials transfer well.</li>' +
           '</ul>' +
-          '<p><strong>Florence and Padova:</strong> Both universities have English-taught MedTech (Medicine and Technology) programmes with accreditation pending or recently confirmed. Check directly with these institutions for their 2027 admission test requirements, as the exam format may differ from standard IMAT.</p>' +
-          '<div class="g-callout"><strong>Important:</strong> Seat numbers, cutoffs, and exam requirements change annually. The numbers above are approximations based on recent cycles. Always verify on the specific university\u2019s admissions page and on the MUR\u2019s official decree (usually published in spring/summer).</div>'
+          '<p><strong>Florence and Padova:</strong> Florence\'s programme and Padova\'s MedTech course were new on the 2026/27 IMAT list, with 50 and 70 EU-track seats, and were still going through accreditation when the seats were published. Check with them directly for 2027.</p>' +
+          '<div class="g-callout"><strong>Important:</strong> Seat numbers, cutoffs, and exam requirements change annually. Always verify on the specific university\u2019s admissions page and on the MUR\u2019s official decree (published in August in 2026).</div>'
       },
       {
         heading: 'Universities Using CEnT-S in 2027',
         content: '<p>CEnT-S is now the standard admission test for scientific and engineering bachelor\u2019s degrees taught in English at Italian public universities. This includes major polytechnic and research universities:</p>' +
           '<ul>' +
-          '<li><strong>Politecnico di Milano (PoliMi)</strong> \u2014 All English-taught engineering programmes. PoliMi has confirmed the 65-question / 6-section / 140-minute format. Minimum threshold example: engineering programs require a combined score of 30/100 across Mathematics, Reasoning, and Physics sections only.</li>' +
+          '<li><strong>Politecnico di Milano (PoliMi)</strong> \u2014 All English-taught engineering programmes. Minimum threshold example: engineering programs require a combined score of 30/100 across Mathematics, Reasoning, and Physics sections only.</li>' +
           '<li><strong>Politecnico di Torino (PoliTo)</strong> \u2014 Engineering and architecture programmes. Note: PoliTo is transitioning from TIL-I to CISIA tests for 2027/28 \u2014 check their specific programme requirements.</li>' +
           '<li><strong>University of Bologna</strong> \u2014 Engineering, computer science, and science degrees (the same university uses IMAT for medicine)</li>' +
           '<li><strong>Sapienza University of Rome</strong> \u2014 Engineering, science, and select other bachelor\u2019s programmes. Business programme threshold example: 18/55 overall.</li>' +
@@ -1467,7 +1470,7 @@ const GUIDE_PAGES = {
           '<li><strong>University of Trento</strong> \u2014 International study programmes in engineering and science</li>' +
           '<li><strong>University of Pavia</strong> \u2014 Engineering programmes</li>' +
           '</ul>' +
-          '<p>This is not an exhaustive list. Any Italian public university that previously required an English-language TOLC (TOLC-I, TOLC-S, TOLC-B, or TOLC-E) for its bachelor\u2019s programmes has likely transitioned to CEnT-S. Check the CISIA website for a full list of participating universities.</p>' +
+          '<p>This is not an exhaustive list. Any Italian public university that previously required an English-language TOLC (TOLC-I, TOLC-E, or TOLC-F) for its bachelor\u2019s programmes has likely transitioned to CEnT-S. Check the CISIA website for a full list of participating universities.</p>' +
           '<div class="g-warning"><strong>Same university, different exams.</strong> The University of Bologna uses CEnT-S for engineering applicants and IMAT for medicine applicants. If you see "Bologna requires IMAT" and "Bologna requires CEnT-S" and think one must be wrong \u2014 both are correct. The exam requirement is per-programme, not per-university.</div>'
       },
       {
@@ -1534,7 +1537,7 @@ const GUIDE_PAGES = {
           '<h3>High Overlap (Study Once, Use Twice)</h3>' +
           '<p><strong>Biology:</strong> Cell biology, genetics, molecular biology, anatomy, physiology, evolution, ecology \u2014 tested on both exams with similar depth. The <a href="/ItaloStudy-CEnT-S-Biology-Theory-Textbook">CEnT-S Biology Textbook</a> covers all topics that appear on either exam. CEnT-S has 10 questions in a timed section; IMAT has ~18 questions in a free-form block. The content is the same; only the format differs.</p>' +
           '<p><strong>Chemistry:</strong> General chemistry (atomic structure, bonding, stoichiometry, thermodynamics, kinetics, equilibrium) and organic chemistry (functional groups, nomenclature, reactions) appear on both exams at comparable difficulty. 10 questions on CEnT-S; ~12 on IMAT.</p>' +
-          '<p><strong>Physics:</strong> Mechanics, thermodynamics, electromagnetism, optics, and waves. Both exams test these at pre-university level. CEnT-S: 10 questions, own section. IMAT: ~4\u20135 questions bundled with maths.</p>' +
+          '<p><strong>Physics:</strong> Mechanics, thermodynamics, electromagnetism, optics, and waves. Both exams test these at pre-university level. CEnT-S: 5 questions, own section. IMAT: ~4\u20135 questions bundled with maths.</p>' +
           '<h3>Partial Overlap (Some Transfer, Some New)</h3>' +
           '<p><strong>Logical Reasoning:</strong> Both exams include reasoning questions, but CEnT-S calls it "Reasoning on Texts &amp; Data" and focuses more on data interpretation and passage analysis. IMAT\u2019s reasoning is more traditional logic puzzles and argument analysis. Skills transfer, but the question styles differ enough that you need practice with both formats.</p>' +
           '<p><strong>Mathematics:</strong> CEnT-S treats maths as a major section (15 questions, 30 minutes) covering algebra, functions, calculus basics, geometry, probability, and statistics. IMAT includes only ~3\u20134 maths questions bundled with physics. If you\u2019re moving from IMAT prep to CEnT-S, you need significantly more maths study.</p>' +
@@ -1617,7 +1620,7 @@ const GUIDE_PAGES = {
     faqs: [
       {
         question: 'Is CEnT-S the new IMAT?',
-        answer: 'No. This is the most widespread misconception. CEnT-S replaced the English-language TOLC exams (TOLC-I, TOLC-S, TOLC-B, TOLC-E) for scientific, engineering, and technology bachelor\u2019s degrees. IMAT continues as the entrance exam for English-taught medicine and surgery at Italian public universities. They serve different degree types and are administered by different organizations (CISIA for CEnT-S, Cambridge Assessment/MUR for IMAT).'
+        answer: 'No. This is the most widespread misconception. CEnT-S replaced the English-language TOLC exams (TOLC-I, TOLC-E, TOLC-F) for engineering, economics, pharmacy and science degrees. IMAT continues as the entrance exam for English-taught medicine and surgery at Italian public universities. They serve different degree types and are administered by different organizations (CISIA for CEnT-S, Cambridge Assessment/MUR for IMAT).'
       },
       {
         question: 'Can I use my CEnT-S score to apply for English-taught medicine?',
