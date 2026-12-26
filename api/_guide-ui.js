@@ -21,6 +21,9 @@ const ICON_PATHS = {
   help: '<circle cx="12" cy="12" r="9.5"/><path d="M9 9.3a3 3 0 0 1 5.9.9c0 2-2.9 2.5-2.9 4.3"/><path d="M12 17.5h.01"/>',
   search: '<circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.7-4.7"/>',
   cart: '<circle cx="9" cy="20.5" r="1.2"/><circle cx="18" cy="20.5" r="1.2"/><path d="M2 3h3l2.7 12.5h11L21 7H6"/>',
+  heart: '<path d="M20.4 5.1a5.3 5.3 0 0 0-7.5 0L12 6l-.9-.9a5.3 5.3 0 1 0-7.5 7.5L12 21l8.4-8.4a5.3 5.3 0 0 0 0-7.5z"/>',
+  external: '<path d="M15 3h6v6M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   user: '<circle cx="12" cy="7.5" r="4.5"/><path d="M4 21.5c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/>',
 };
 
@@ -149,15 +152,20 @@ function statIcon(label) {
 const scrollableTables = (html) =>
   html.replace(/<table/g, '<div class="gx-table"><table').replace(/<\/table>/g, '</table></div>');
 
-// Shown until React mounts its own header; same height, so the page does not jump.
+// Shown until React mounts StoreHeader; uses the same classes, so nothing moves when it does.
 function staticHeader(siteUrl) {
-  return `<header class="gx-head" data-guide-static-header>
-  <div class="gx-head__in">
-    <a class="gx-logo" href="${siteUrl}/">${icon('book', 40)}<span>ItaloStudy<em>Store</em></span></a>
-    <nav class="gx-nav" aria-label="Store">
-      <a href="${siteUrl}/products">Books</a><a href="${siteUrl}/products?q=mock">Mock Tests</a><a href="https://italostudy.com/courses">Video Courses</a><a href="${siteUrl}/guide" class="is-active">Guides</a><a href="${siteUrl}/products?q=bundle">Bundles</a><a href="https://italostudy.com/about">About</a>
+  const link = (href, label, active) =>
+    `<a href="${href}" class="px-3.5 py-1.5 rounded-full transition-colors ${active ? 'bg-[#F3EEFF] text-[#6D28D9] font-semibold' : 'hover:text-[#6D28D9]'}">${label}</a>`;
+  const external = (href, label) =>
+    `<a href="${href}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#6D28D9] transition-colors">${label} <span class="text-slate-400">${icon('external', 14)}</span></a>`;
+  const round = 'w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-700 transition-colors';
+  return `<header class="font-sans bg-white/95 backdrop-blur-md border-b border-slate-100 sticky top-0 z-40 shrink-0" data-guide-static-header>
+  <div class="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-16 flex items-center justify-between gap-4">
+    <a href="${siteUrl}/" class="flex items-center shrink-0"><img src="/logo.webp" alt="italostudy" class="h-7 sm:h-8 w-auto object-contain" width="140" height="40"></a>
+    <nav class="hidden lg:flex items-center gap-3 xl:gap-5 text-[13px] xl:text-[13.5px] font-medium text-slate-700 whitespace-nowrap" aria-label="Store">
+      ${link(`${siteUrl}/`, 'Book Store')}${link(`${siteUrl}/products`, 'All Products')}${link(`${siteUrl}/blog`, 'Blog')}${link(`${siteUrl}/guide`, 'Guides', true)}${link(`${siteUrl}/orders`, 'My Orders')}${external('https://app.italostudy.com', 'ItaloStudy Prep')}${external('https://italostudy.com/resources', 'Free Resources')}
     </nav>
-    <div class="gx-head__tools"><span class="gx-round">${icon('search', 21)}</span><span class="gx-round">${icon('cart', 21)}</span><a class="gx-signin" href="${siteUrl}/auth">${icon('user', 18)}<span>Sign In</span></a></div>
+    <div class="flex items-center gap-1.5 sm:gap-3 shrink-0"><span class="${round}">${icon('search', 18)}</span><a href="${siteUrl}/wishlist" aria-label="Wishlist" class="hidden sm:flex w-9 h-9 rounded-full hover:bg-slate-100 items-center justify-center text-slate-700 hover:text-rose-500 transition-colors">${icon('heart', 18)}</a><span class="${round}">${icon('cart', 18)}</span><a href="${siteUrl}/auth" aria-label="Sign in" class="w-9 h-9 rounded-full bg-[#2E294E] hover:bg-[#4C1D95] text-white flex items-center justify-center transition-colors shadow-sm">${icon('user', 16)}</a><span class="lg:hidden p-2 rounded-xl hover:bg-slate-100 text-slate-700">${icon('menu', 20)}</span></div>
   </div>
 </header>`;
 }
@@ -211,12 +219,21 @@ export function renderGuideIndex(guides, siteUrl, footer) {
 }
 
 // Falls back to the price written in guide-pages.js when there is no live one.
-function productPrice(product, livePrices) {
-  const live = livePrices?.get(product.slug);
-  return live > 0 ? `€${live.toFixed(2)}` : product.price.replace(/^EUR\s*/, '€');
+function productPrice(product, live) {
+  return live?.price > 0 ? `€${live.price.toFixed(2)}` : product.price.replace(/^EUR\s*/, '€');
 }
 
-export function renderGuide(slug, guides, siteUrl, footer, livePrices) {
+// Cloudinary originals are full-size covers; ask for a small, compressed copy.
+const coverUrl = (url) =>
+  url.replace(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d+\/)/, '$1f_auto,q_auto:good,w_200,c_limit/');
+
+function productCover(live) {
+  return live?.image
+    ? `<span class="gx-book__i"><img src="${esc(coverUrl(live.image))}" alt="" loading="lazy" decoding="async"></span>`
+    : `<span class="gx-book__i is-empty">${icon('book', 28)}</span>`;
+}
+
+export function renderGuide(slug, guides, siteUrl, footer, liveProducts) {
   const guide = guides[slug];
   const ui = GUIDE_UI[slug];
 
@@ -238,7 +255,10 @@ export function renderGuide(slug, guides, siteUrl, footer, livePrices) {
 
   const books = guide.productLinks
     .map(
-      (p) => `<li><a href="${siteUrl}/${esc(p.slug)}"><span class="gx-book__i">${icon('book', 20)}</span><span class="gx-book__t">${esc(p.label)}<b>${esc(productPrice(p, livePrices))}</b></span>${icon('right', 16)}</a></li>`,
+      (p) => {
+        const live = liveProducts?.get(p.slug);
+        return `<li><a href="${siteUrl}/${esc(p.slug)}">${productCover(live)}<span class="gx-book__t">${esc(p.label)}<b>${esc(productPrice(p, live))}</b></span>${icon('right', 16)}</a></li>`;
+      },
     )
     .join('');
 
