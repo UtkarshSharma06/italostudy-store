@@ -7,26 +7,31 @@ import App from "./App.tsx";
 import "./index.css";
 
 const rootEl = document.getElementById("root")!;
-const isGuidePage = window.location.pathname.startsWith('/guide');
+const isGuidePage = /^\/guide(\/|$)/.test(window.location.pathname);
 
-if (isGuidePage && rootEl.querySelector('#ssr-store-content')) {
-    // Guide pages are fully server-rendered static content — no React needed
+// createRoot clears the server HTML, so keep the guide body for GuidePage to render.
+const ssrGuide = isGuidePage ? rootEl.querySelector('#ssr-store-content.gx') : null;
+if (ssrGuide) {
+    window.__SSR_GUIDE__ = {
+        path: window.location.pathname.replace(/\/+$/, ''),
+        html: ssrGuide.outerHTML,
+    };
+}
+
+const app = (
+    <BrowserRouter>
+        <HelmetProvider>
+            <AuthProvider>
+                <CurrencyProvider>
+                    <App />
+                </CurrencyProvider>
+            </AuthProvider>
+        </HelmetProvider>
+    </BrowserRouter>
+);
+
+if (!isGuidePage && rootEl.hasChildNodes() && rootEl.querySelector('#ssr-store-content')) {
+    hydrateRoot(rootEl, app);
 } else {
-    const app = (
-        <BrowserRouter>
-            <HelmetProvider>
-                <AuthProvider>
-                    <CurrencyProvider>
-                        <App />
-                    </CurrencyProvider>
-                </AuthProvider>
-            </HelmetProvider>
-        </BrowserRouter>
-    );
-
-    if (rootEl.hasChildNodes() && rootEl.querySelector('#ssr-store-content')) {
-        hydrateRoot(rootEl, app);
-    } else {
-        createRoot(rootEl).render(app);
-    }
+    createRoot(rootEl).render(app);
 }
