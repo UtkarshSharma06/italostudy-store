@@ -54,11 +54,11 @@ export const GUIDE_UI = {
     crumb: 'IMAT 2027: Which Universities Still Use It',
     badge: 'Medicine in English Entrance Exam',
     overview: [
-      'Universities still using the IMAT',
+      'Universities and seat numbers',
       'Full 60-question exam format',
       'Scoring math with worked examples',
       'Subject-by-subject breakdown',
-      'Past paper topic analysis',
+      'Which past papers to use',
       '5-month study plan',
     ],
   },
