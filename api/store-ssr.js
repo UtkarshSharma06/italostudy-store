@@ -73,11 +73,16 @@ async function fetchSupabase(endpoint, timeoutMs = 5000) {
   }
 }
 
-// Current price per product slug, or null when the store data can't be reached.
-async function fetchLivePrices() {
-  const products = await fetchSupabase('store_products?is_active=eq.true&select=slug,price', 2000);
+// Current price and cover per product slug, or null when the store data can't be reached.
+async function fetchLiveProducts() {
+  const products = await fetchSupabase('store_products?is_active=eq.true&select=slug,price,images', 2000);
   if (!Array.isArray(products) || products.length === 0) return null;
-  return new Map(products.map((p) => [String(p.slug || '').trim(), Number(p.price)]));
+  return new Map(
+    products.map((p) => {
+      const cover = Array.isArray(p.images) ? String(p.images[0] || '').trim() : '';
+      return [String(p.slug || '').trim(), { price: Number(p.price), image: cover.startsWith('https://') ? cover : '' }];
+    })
+  );
 }
 
 function buildShippingDetails(type) {
@@ -272,7 +277,7 @@ export default async function handler(req, res) {
       const guideSlug = effectiveSegments[1];
       const guide = GUIDE_PAGES[guideSlug];
       if (guide) {
-        const livePrices = await fetchLivePrices();
+        const liveProducts = await fetchLiveProducts();
         const canonical = guide.canonical;
         const jsonLdList = [
           {
@@ -333,12 +338,12 @@ export default async function handler(req, res) {
         });
         html = html
           .replace('</head>', () => `${GUIDE_HEAD}\n</head>`)
-          .replace('<div id="root"></div>', () => renderGuide(guideSlug, GUIDE_PAGES, SITE_URL, renderStoreSsrFooter(), livePrices));
+          .replace('<div id="root"></div>', () => renderGuide(guideSlug, GUIDE_PAGES, SITE_URL, renderStoreSsrFooter(), liveProducts));
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         // Hourly like the product pages, so price changes show up; retry sooner if the lookup failed.
         res.setHeader(
           'Cache-Control',
-          `public, max-age=0, s-maxage=${livePrices ? 3600 : 300}, stale-while-revalidate=86400`
+          `public, max-age=0, s-maxage=${liveProducts ? 3600 : 300}, stale-while-revalidate=86400`
         );
         return res.status(200).send(html);
       }

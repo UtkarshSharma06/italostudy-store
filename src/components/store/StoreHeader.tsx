@@ -31,7 +31,6 @@ interface StoreHeaderProps {
     searchQuery?: string;
     setSearchQuery?: (query: string) => void;
     setIsMobileMenuOpen?: (open: boolean) => void;
-    variant?: 'default' | 'guides';
 }
 
 export default function StoreHeader({
@@ -43,7 +42,6 @@ export default function StoreHeader({
     searchQuery: externalSearchQuery,
     setSearchQuery: externalSetSearchQuery,
     setIsMobileMenuOpen,
-    variant = 'default',
 }: StoreHeaderProps) {
     const location = useLocation();
     const { formatPrice } = useCurrency();
@@ -120,18 +118,10 @@ export default function StoreHeader({
         }
     };
 
-    const isGuides = variant === 'guides';
-
     return (
-        <header className={isGuides ? 'gx-head' : "bg-white/95 backdrop-blur-md border-b border-slate-100 sticky top-0 z-40 shrink-0"}>
-            <div className={isGuides ? 'gx-head__in' : "max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-16 flex items-center justify-between gap-4"}>
+        <header className="bg-white/95 backdrop-blur-md border-b border-slate-100 sticky top-0 z-40 shrink-0">
+            <div className="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-16 flex items-center justify-between gap-4">
                 {/* Brand Logo */}
-                {isGuides ? (
-                    <Link to="/" className="gx-logo">
-                        <BookOpen size={40} />
-                        <span>ItaloStudy<em>Store</em></span>
-                    </Link>
-                ) : (
                 <Link to="/" className="flex items-center shrink-0">
                     <img
                         src="/logo.webp"
@@ -142,19 +132,8 @@ export default function StoreHeader({
                         loading="eager"
                     />
                 </Link>
-                )}
 
                 {/* Center Navigation Links: Book Store pages + ItaloStudy Prep + Free Resources */}
-                {isGuides ? (
-                    <nav className="gx-nav" aria-label="Store">
-                        <Link to="/products">Books</Link>
-                        <Link to="/products?q=mock">Mock Tests</Link>
-                        <a href="https://italostudy.com/courses">Video Courses</a>
-                        <a href="/guide" className="is-active">Guides</a>
-                        <Link to="/products?q=bundle">Bundles</Link>
-                        <a href="https://italostudy.com/about">About</a>
-                    </nav>
-                ) : (
                 <nav className="hidden lg:flex items-center gap-3 xl:gap-5 text-[13px] xl:text-[13.5px] font-medium text-slate-700 whitespace-nowrap">
                     <Link
                         to="/"
@@ -232,10 +211,9 @@ export default function StoreHeader({
                         Free Resources <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
                     </a>
                 </nav>
-                )}
 
                 {/* Right Utility Icons: Search, Wishlist, Cart, Account */}
-                <div className={isGuides ? 'gx-head__tools' : "flex items-center gap-1.5 sm:gap-3 shrink-0"}>
+                <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
                     {/* Search toggle / bar */}
                     <div ref={searchContainerRef} className="relative">
                         {isSearchOpen || query ? (
@@ -269,9 +247,9 @@ export default function StoreHeader({
                                 type="button"
                                 aria-label="Search store"
                                 onClick={() => setIsSearchOpen(true)}
-                                className={isGuides ? 'gx-round' : "w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-700 transition-colors"}
+                                className="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-700 transition-colors"
                             >
-                                <Search className={isGuides ? 'w-[21px] h-[21px]' : "w-[18px] h-[18px]"} />
+                                <Search className="w-[18px] h-[18px]" />
                             </button>
                         )}
 
@@ -328,16 +306,16 @@ export default function StoreHeader({
                     </div>
 
                     {/* Wishlist */}
-                    {!isGuides && <Link
+                    <Link
                         to="/wishlist"
                         aria-label="Wishlist"
                         className="hidden sm:flex w-9 h-9 rounded-full hover:bg-slate-100 items-center justify-center text-slate-700 hover:text-rose-500 transition-colors"
                     >
                         <Heart className="w-[18px] h-[18px]" />
-                    </Link>}
+                    </Link>
 
                     {/* Orders shortcut on tablet/mobile when signed in */}
-                    {user && !isGuides && (
+                    {user && (
                         <Link
                             to="/orders"
                             aria-label="My Orders"
@@ -352,16 +330,12 @@ export default function StoreHeader({
                         type="button"
                         aria-label="Open cart"
                         onClick={() => setIsCartOpen(true)}
-                        className={isGuides ? 'gx-round' : "w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-700 transition-colors relative"}
+                        className="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-700 transition-colors relative"
                     >
-                        <ShoppingCart className={isGuides ? 'w-[21px] h-[21px]' : "w-[18px] h-[18px]"} />
-                        {isGuides ? (
-                            <b>{cartCount > 9 ? '9+' : cartCount}</b>
-                        ) : (
-                            <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#4C1D95] text-white text-[10px] font-bold flex items-center justify-center tabular-nums shadow-sm">
-                                {cartCount > 9 ? '9+' : cartCount}
-                            </span>
-                        )}
+                        <ShoppingCart className="w-[18px] h-[18px]" />
+                        <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#4C1D95] text-white text-[10px] font-bold flex items-center justify-center tabular-nums shadow-sm">
+                            {cartCount > 9 ? '9+' : cartCount}
+                        </span>
                     </button>
 
                     {/* Profile Avatar Circle matching mockup */}
@@ -370,10 +344,9 @@ export default function StoreHeader({
                         aria-label={user ? 'My Orders & Library' : 'Sign in'}
                         title={user ? 'My Orders & Library' : 'Sign in'}
                         onClick={handleAccountClick}
-                        className={isGuides ? 'gx-signin' : "w-9 h-9 rounded-full bg-[#2E294E] hover:bg-[#4C1D95] text-white flex items-center justify-center transition-colors shadow-sm"}
+                        className="w-9 h-9 rounded-full bg-[#2E294E] hover:bg-[#4C1D95] text-white flex items-center justify-center transition-colors shadow-sm"
                     >
-                        <UserIcon className={isGuides ? 'w-[18px] h-[18px]' : "w-4 h-4"} />
-                        {isGuides && <span>{user ? 'My Orders' : 'Sign In'}</span>}
+                        <UserIcon className="w-4 h-4" />
                     </button>
 
                     {/* Mobile Menu Toggle */}
@@ -381,7 +354,7 @@ export default function StoreHeader({
                         type="button"
                         aria-label="Open menu"
                         onClick={openMobileNav}
-                        className={isGuides ? 'gx-round gx-menu' : "lg:hidden p-2 rounded-xl hover:bg-slate-100 text-slate-700"}
+                        className="lg:hidden p-2 rounded-xl hover:bg-slate-100 text-slate-700"
                     >
                         <Menu className="w-5 h-5" />
                     </button>

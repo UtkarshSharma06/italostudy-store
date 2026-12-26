@@ -90,9 +90,8 @@ export default function GuidePage() {
   };
 
   return (
-    <div className="gx-page min-h-screen">
+    <div className="gx-page min-h-screen font-sans">
       <StoreHeader
-        variant="guides"
         user={user}
         session={session}
         cartCount={cartCount}
