@@ -360,15 +360,15 @@ const GUIDE_PAGES = {
           '<li><strong>Scoring calibrated to +1/\u22120.25/0.</strong> Mock tests scored on the IMAT\'s +1.5/\u22120.4/0 scale give you a misleading picture of your performance.</li>' +
           '</ul>' +
           '<h3>Recommended Materials</h3>' +
-          '<p>The <a href="/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)</a> provides one textbook per CEnT-S section, written around the CISIA syllabus with worked examples and practice questions calibrated to the exam\'s actual difficulty level. At EUR 59.99 for all 6 books, it costs about \u20ac10 per subject \u2014 less than a single IMAT prep book that does not even cover the right material.</p>' +
+          '<p>The <a href="/cent-s-2027-complete-theory-book-bundle">CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)</a> provides one textbook per CEnT-S section, written around the CISIA syllabus with worked examples and practice questions calibrated to the exam\'s actual difficulty level. At EUR 35.00 for all 6 books, it costs about €6 per subject, compared with EUR 9.00 for each book bought separately.</p>' +
           '<p>For mock tests, choose based on how many weeks you have before the exam:</p>' +
           '<table><thead><tr><th>Product</th><th>Tests</th><th>Price</th><th>Best For</th></tr></thead>' +
           '<tbody>' +
-          '<tr><td><a href="/cent-s-ultimate-20-mock-test-bundle-2027">Ultimate 20-Mock Bundle</a></td><td>20</td><td>EUR 29.99</td><td>12+ weeks of prep; best value per test (\u20ac1.50 each)</td></tr>' +
-          '<tr><td><a href="/cent-s-pulse-complete-15-mock-test-series">Pulse 15-Mock Series</a></td><td>15</td><td>EUR 24.99</td><td>8\u201312 weeks of prep; solid volume without over-committing</td></tr>' +
-          '<tr><td><a href="/cent-s-international-5-mock-test-series-2027">International 5-Mock Series</a></td><td>5</td><td>EUR 14.99</td><td>Short prep or supplemental practice; designed for international students</td></tr>' +
+          '<tr><td><a href="/cent-s-ultimate-20-mock-test-bundle-2027">Ultimate 20-Mock Bundle</a></td><td>20</td><td>EUR 14.99</td><td>12+ weeks of prep; the most practice, at about €0.75 per test</td></tr>' +
+          '<tr><td><a href="/cent-s-pulse-complete-15-mock-test-series">Pulse 15-Mock Series</a></td><td>15</td><td>EUR 10.99</td><td>8\u201312 weeks of prep; solid volume without over-committing</td></tr>' +
+          '<tr><td><a href="/cent-s-international-5-mock-test-series-2027">International 5-Mock Series</a></td><td>5</td><td>EUR 4.99</td><td>Short prep or supplemental practice; designed for international students</td></tr>' +
           '</tbody></table>' +
-          '<div class="g-callout"><strong>Best-value combination:</strong> The Complete Theory Bundle (EUR 59.99) + Ultimate 20-Mock Bundle (EUR 29.99) = EUR 89.98 total. This covers all content learning and gives you 20 full practice exams. For comparison, most in-person CEnT-S prep courses in Italy cost \u20ac800\u2013\u20ac2,000 and include fewer practice tests.</div>'
+          '<div class="g-callout"><strong>Recommended combination:</strong> The Complete Theory Bundle (EUR 35.00) + Ultimate 20-Mock Bundle (EUR 14.99) = EUR 49.99 total. This covers all content learning and gives you 20 full practice exams. For comparison, most in-person CEnT-S prep courses in Italy cost \u20ac800\u2013\u20ac2,000 and include fewer practice tests.</div>'
       },
       {
         heading: 'Frequently Asked Questions About the CEnT-S',
@@ -430,12 +430,12 @@ const GUIDE_PAGES = {
       }
     ],
     productLinks: [
-      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)', price: 'EUR 59.99' },
-      { slug: 'cent-s-ultimate-20-mock-test-bundle-2027', label: 'CEnT-S Ultimate 20-Mock Test Bundle', price: 'EUR 29.99' },
-      { slug: 'cent-s-pulse-complete-15-mock-test-series', label: 'CEnT-S Pulse 15-Mock Series', price: 'EUR 24.99' },
-      { slug: 'cent-s-international-5-mock-test-series-2027', label: 'CEnT-S International 5-Mock Series', price: 'EUR 14.99' },
-      { slug: 'ItaloStudy-CEnT-S-Biology-Theory-Textbook', label: 'CEnT-S Biology Textbook', price: 'EUR 14.99' },
-      { slug: 'ItaloStudy-CEnT-S-Mathematics-Theory-Textbook', label: 'CEnT-S Mathematics Textbook', price: 'EUR 14.99' },
+      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S 2027 Complete Theory Bundle (6 Books, 707 Pages)', price: 'EUR 35.00' },
+      { slug: 'cent-s-ultimate-20-mock-test-bundle-2027', label: 'CEnT-S Ultimate 20-Mock Test Bundle', price: 'EUR 14.99' },
+      { slug: 'cent-s-pulse-complete-15-mock-test-series', label: 'CEnT-S Pulse 15-Mock Series', price: 'EUR 10.99' },
+      { slug: 'cent-s-international-5-mock-test-series-2027', label: 'CEnT-S International 5-Mock Series', price: 'EUR 4.99' },
+      { slug: 'ItaloStudy-CEnT-S-Biology-Theory-Textbook', label: 'CEnT-S Biology Textbook', price: 'EUR 9.00' },
+      { slug: 'ItaloStudy-CEnT-S-Mathematics-Theory-Textbook', label: 'CEnT-S Mathematics Textbook', price: 'EUR 9.00' },
     ],
   },  'imat-preparation-guide-2027': {
     title: 'IMAT 2027 Preparation Guide: Best Books & Study Materials | ItaloStudy Store',
@@ -761,7 +761,7 @@ const GUIDE_PAGES = {
         content: '<p>The IMAT preparation market ranges from free YouTube channels to €849 online courses. Here is an honest breakdown of what actually helps and what does not:</p>' +
           '<p><strong>What you need (essentials):</strong></p>' +
           '<ul>' +
-          '<li><strong>IMAT-specific subject books:</strong> One book per subject that covers exactly the IMAT syllabus at the right depth. The <a href="/imat-2027-complete-book-bundle">IMAT 2027 Complete Book Bundle</a> (€39.99) includes all 5 subjects — Biology, Chemistry, Physics & Maths, Logical Reasoning, and General Knowledge — in PDF format with practice questions and detailed explanations. This is the most cost-effective way to cover the full exam.</li>' +
+          '<li><strong>IMAT-specific subject books:</strong> One book per subject that covers exactly the IMAT syllabus at the right depth. The <a href="/imat-2027-complete-book-bundle">IMAT 2027 Complete Book Bundle</a> (€49.00) includes all 5 subjects — Biology, Chemistry, Physics & Maths, Logical Reasoning, and General Knowledge — in PDF format with practice questions and detailed explanations. This is the most cost-effective way to cover the full exam.</li>' +
           '<li><strong>Past papers:</strong> Free. Use papers from 2023 onward for timed practice tests, and older ones for topic practice only.</li>' +
           '<li><strong>A formula sheet you build yourself:</strong> More effective than a pre-made one because the act of creating it is part of the learning.</li>' +
           '</ul>' +
@@ -777,7 +777,7 @@ const GUIDE_PAGES = {
           '<li><strong>Generic A-level or AP textbooks:</strong> Too shallow for IMAT Biology and Chemistry. The IMAT expects more depth in genetics, molecular biology, and organic chemistry than A-levels cover.</li>' +
           '<li><strong>University-level textbooks (beyond Campbell):</strong> Too deep. You do not need Lehninger\'s Biochemistry or Atkins\' Physical Chemistry for the IMAT.</li>' +
           '</ul>' +
-          '<div class="g-callout"><strong>Total realistic cost of IMAT preparation materials:</strong> €40\u201380. The ItaloStudy Complete Bundle at €39.99 covers all subjects. Past papers are free. Everything else is optional.</div>'
+          '<div class="g-callout"><strong>Total realistic cost of IMAT preparation materials:</strong> €49–80. The ItaloStudy Complete Bundle at €49.00 covers all subjects. Past papers are free. Everything else is optional.</div>'
       }
     ],
     faqs: [
@@ -807,16 +807,16 @@ const GUIDE_PAGES = {
       },
       {
         question: 'How much do IMAT preparation materials cost?',
-        answer: 'Realistic cost: €40\u201380 total. The ItaloStudy IMAT 2027 Complete Book Bundle covers all 5 subjects for €39.99 (PDF, instant download). Past papers are free. Full online courses run €500\u2013900+ but are not necessary for self-disciplined students who can follow a study plan.'
+        answer: 'Realistic cost: €49–80 total. The ItaloStudy IMAT 2027 Complete Book Bundle covers all 5 subjects for €49.00 (PDF, instant download). Past papers are free. Full online courses run €500\u2013900+ but are not necessary for self-disciplined students who can follow a study plan.'
       }
     ],
     productLinks: [
-      { slug: 'imat-2027-complete-book-bundle', label: 'IMAT 2027 Complete Book Bundle (5 Subjects)', price: 'EUR 39.99' },
-      { slug: 'imat-2027-biology-book-pdf', label: 'IMAT 2027 Biology Book PDF', price: 'EUR 14.99' },
-      { slug: 'imat-2027-chemistry-book-pdf', label: 'IMAT 2027 Chemistry Book PDF', price: 'EUR 14.99' },
-      { slug: 'imat-2027-physics-mathematics-book-pdf', label: 'IMAT Physics & Mathematics PDF', price: 'EUR 14.99' },
-      { slug: 'imat-2027-logical-reasoning-problem-solving-book-pdf', label: 'IMAT Logical Reasoning PDF', price: 'EUR 14.99' },
-      { slug: 'imat-2027-reading-skills-general-knowledge-book-pdf', label: 'IMAT Reading Skills & GK PDF', price: 'EUR 14.99' },
+      { slug: 'imat-2027-complete-book-bundle', label: 'IMAT 2027 Complete Book Bundle (5 Subjects)', price: 'EUR 49.00' },
+      { slug: 'imat-2027-biology-book-pdf', label: 'IMAT 2027 Biology Book PDF', price: 'EUR 12.00' },
+      { slug: 'imat-2027-chemistry-book-pdf', label: 'IMAT 2027 Chemistry Book PDF', price: 'EUR 12.00' },
+      { slug: 'imat-2027-physics-mathematics-book-pdf', label: 'IMAT Physics & Mathematics PDF', price: 'EUR 12.00' },
+      { slug: 'imat-2027-logical-reasoning-problem-solving-book-pdf', label: 'IMAT Logical Reasoning PDF', price: 'EUR 12.00' },
+      { slug: 'imat-2027-reading-skills-general-knowledge-book-pdf', label: 'IMAT Reading Skills & GK PDF', price: 'EUR 12.00' },
     ],
   },
   'bocconi-entrance-exam-guide-2027': {
@@ -945,10 +945,10 @@ const GUIDE_PAGES = {
       },
     ],
     productLinks: [
-      { slug: 'ItaloStudy-CEnT-S-Mathematics-Theory-Textbook', label: 'CEnT-S Mathematics Textbook (algebra, geometry, trigonometry overlap)', price: 'EUR 14.99' },
-      { slug: 'ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook', label: 'CEnT-S Reasoning Textbook (numerical reasoning overlap)', price: 'EUR 14.99' },
-      { slug: 'ItaloStudy-CEnT-S-2027-Reading-and-Comprehension-Theory-Textbook', label: 'CEnT-S Reading Comprehension Textbook', price: 'EUR 14.99' },
-      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S Complete Theory Bundle (math chapters applicable)', price: 'EUR 59.99' },
+      { slug: 'ItaloStudy-CEnT-S-Mathematics-Theory-Textbook', label: 'CEnT-S Mathematics Textbook (algebra, geometry, trigonometry overlap)', price: 'EUR 9.00' },
+      { slug: 'ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook', label: 'CEnT-S Reasoning Textbook (numerical reasoning overlap)', price: 'EUR 9.00' },
+      { slug: 'ItaloStudy-CEnT-S-2027-Reading-and-Comprehension-Theory-Textbook', label: 'CEnT-S Reading Comprehension Textbook', price: 'EUR 9.00' },
+      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S Complete Theory Bundle (math chapters applicable)', price: 'EUR 35.00' },
     ],
   },
   'til-i-exam-preparation-guide-2027': {
@@ -1202,7 +1202,7 @@ const GUIDE_PAGES = {
       {
         heading: 'Common Mistakes That Cost PoliTo Applicants Their Spot',
         content: '<p>These are not generic "study harder" tips. These are specific patterns we see repeatedly in students who score 30–45 (the "almost but not quite" zone) instead of 55+ (comfortable admission for most programmes):</p>' +
-        '<p><strong>1. Spending too long on the first pass.</strong> With 42 questions in 90 minutes, you cannot afford to spend 5 minutes on a question you\'re stuck on during your first pass. The strategy: answer everything you can solve in under 2 minutes first. Mark uncertain ones. Return to marked questions only after completing the first sweep. Students who do this consistently score 10–15% higher than those who grind through sequentially.</p>' +
+        '<p><strong>1. Spending too long on the first pass.</strong> With 42 questions in 90 minutes, you cannot afford to spend 5 minutes on a question you\'re stuck on during your first pass. The strategy: answer everything you can solve in under 2 minutes first. Mark uncertain ones. Return to marked questions only after completing the first sweep. This way a hard question early on never costs you the easy ones at the end.</p>' +
         '<p><strong>2. Guessing when they should skip.</strong> The -0.25 penalty adds up. Five blind guesses (4 options each) have an expected value of about +0.31 points. Five <em>skips</em> have an expected value of 0. The difference is marginal — but five wrong guesses costs you -1.25 points. The variance kills you. Only guess when you can eliminate at least one option.</p>' +
         '<p><strong>3. Ignoring units in physics.</strong> Every year, students get the right number but the wrong answer because they forgot to convert cm to m, or grams to kg. Write units at every step. It takes 3 seconds and saves points.</p>' +
         '<p><strong>4. Not practicing under timed conditions.</strong> You can know every topic perfectly and still score poorly if you have never practiced at exam pace. Take at least 5 full-length timed mocks before the real test. The CEnT-S mock pack gives you exactly this.</p>' +
@@ -1222,7 +1222,7 @@ const GUIDE_PAGES = {
         '<h3>CEnT-S Reading and Comprehension Theory Textbook</h3>' +
         '<p>Calibrated practice passages at the right difficulty and length for TIL-I / CEnT-S / TOLC-I reading sections. The question formats match what you will see on test day. Use alongside your daily technical reading habit for maximum effect.</p>' +
         '<h3>CEnT-S Complete Theory Bundle</h3>' +
-        '<p>All four textbooks in one purchase at a discounted price. If you need comprehensive preparation across all subjects — which most students do — the bundle is the most economical path. It covers every section of every test format PoliTo might use.</p>' +
+        '<p>The four textbooks above plus biology and chemistry, for slightly less than buying the four separately. If you need comprehensive preparation across all subjects — which most students do — the bundle is the most economical path. It covers every section of every test format PoliTo might use.</p>' +
         '<h3>CEnT-S Pulse Mini 5-Mock Pack</h3>' +
         '<p>Five full-length mock exams with detailed answer explanations. Use the maths, physics, reasoning, and reading sections as your timed practice tests. The question difficulty is calibrated to the real exam. Take one per week during your final month of preparation. Each mock teaches you more about your weak spots than 5 hours of passive review.</p>'
       }
@@ -1262,12 +1262,12 @@ const GUIDE_PAGES = {
       }
     ],
     productLinks: [
-      { slug: 'ItaloStudy-CEnT-S-Mathematics-Theory-Textbook', label: 'CEnT-S Mathematics Textbook (core overlap with TIL-I math)', price: 'EUR 14.99' },
-      { slug: 'ItaloStudy-CEnT-S-Physics-Theory-Textbook', label: 'CEnT-S Physics Textbook (core overlap with TIL-I physics)', price: 'EUR 14.99' },
-      { slug: 'ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook', label: 'CEnT-S Reasoning Textbook', price: 'EUR 14.99' },
-      { slug: 'ItaloStudy-CEnT-S-2027-Reading-and-Comprehension-Theory-Textbook', label: 'CEnT-S Reading Comprehension Textbook', price: 'EUR 14.99' },
-      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S Complete Theory Bundle', price: 'EUR 59.99' },
-      { slug: 'cent-s-pulse-mini-5-mock-tests', label: 'CEnT-S Mini 5-Mock Pack (practice reasoning/math)', price: 'EUR 9.99' },
+      { slug: 'ItaloStudy-CEnT-S-Mathematics-Theory-Textbook', label: 'CEnT-S Mathematics Textbook (core overlap with TIL-I math)', price: 'EUR 9.00' },
+      { slug: 'ItaloStudy-CEnT-S-Physics-Theory-Textbook', label: 'CEnT-S Physics Textbook (core overlap with TIL-I physics)', price: 'EUR 9.00' },
+      { slug: 'ItaloStudy-CEnT-S-Reasoning-on-Texts-and-Data-Theory-Textbook', label: 'CEnT-S Reasoning Textbook', price: 'EUR 9.00' },
+      { slug: 'ItaloStudy-CEnT-S-2027-Reading-and-Comprehension-Theory-Textbook', label: 'CEnT-S Reading Comprehension Textbook', price: 'EUR 9.00' },
+      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S Complete Theory Bundle', price: 'EUR 35.00' },
+      { slug: 'cent-s-pulse-mini-5-mock-tests', label: 'CEnT-S Mini 5-Mock Pack (practice reasoning/math)', price: 'EUR 4.99' },
     ],
   },
   'cent-s-vs-imat-comparison-2027': {
@@ -1562,18 +1562,18 @@ const GUIDE_PAGES = {
         content: '<h3>If You\u2019re Taking CEnT-S Only</h3>' +
           '<p><strong>Start here:</strong></p>' +
           '<ul>' +
-          '<li><a href="/cent-s-2027-complete-theory-book-bundle"><strong>CEnT-S 2027 Complete Theory Bundle (6 Books)</strong></a> \u2014 \u20AC59.99 \u2014 Covers all 6 sections: Reading &amp; Comprehension, Reasoning, Mathematics, Biology, Chemistry, Physics. Each book matches the CEnT-S syllabus and format with section-specific exercises.</li>' +
-          '<li><a href="/cent-s-ultimate-20-mock-test-bundle-2027"><strong>CEnT-S 20-Mock Test Bundle</strong></a> \u2014 \u20AC29.99 \u2014 20 full-length practice exams with individually timed sections matching the real CEnT-S format. This is where you build section-pacing skills.</li>' +
+          '<li><a href="/cent-s-2027-complete-theory-book-bundle"><strong>CEnT-S 2027 Complete Theory Bundle (6 Books)</strong></a> — €35.00 — Covers all 6 sections: Reading &amp; Comprehension, Reasoning, Mathematics, Biology, Chemistry, Physics. Each book matches the CEnT-S syllabus and format with section-specific exercises.</li>' +
+          '<li><a href="/cent-s-ultimate-20-mock-test-bundle-2027"><strong>CEnT-S 20-Mock Test Bundle</strong></a> — €14.99 — 20 full-length practice exams with individually timed sections matching the real CEnT-S format. This is where you build section-pacing skills.</li>' +
           '</ul>' +
           '<p><strong>Strengthen weak areas:</strong></p>' +
           '<ul>' +
-          '<li><a href="/ItaloStudy-CEnT-S-Biology-Theory-Textbook"><strong>CEnT-S Biology Textbook</strong></a> \u2014 \u20AC14.99 \u2014 Deep-dive biology with CEnT-S-format practice questions.</li>' +
-          '<li><a href="/cent-s-international-5-mock-test-series-2027"><strong>CEnT-S International 5-Mock Series</strong></a> \u2014 \u20AC14.99 \u2014 5 additional mocks calibrated for international students. Good for extra timed practice after the 20-mock bundle.</li>' +
+          '<li><a href="/ItaloStudy-CEnT-S-Biology-Theory-Textbook"><strong>CEnT-S Biology Textbook</strong></a> — €9.00 — Deep-dive biology with CEnT-S-format practice questions.</li>' +
+          '<li><a href="/cent-s-international-5-mock-test-series-2027"><strong>CEnT-S International 5-Mock Series</strong></a> — €4.99 — 5 additional mocks calibrated for international students. Good for extra timed practice after the 20-mock bundle.</li>' +
           '</ul>' +
           '<h3>If You\u2019re Taking IMAT Only</h3>' +
           '<ul>' +
-          '<li><a href="/imat-2027-complete-book-bundle"><strong>IMAT 2027 Complete Book Bundle</strong></a> \u2014 \u20AC39.99 \u2014 Full preparation: biology, chemistry, physics, maths, logical reasoning, and general knowledge in IMAT question format.</li>' +
-          '<li><a href="/imat-2027-biology-book-pdf"><strong>IMAT Biology Book PDF</strong></a> \u2014 \u20AC14.99 \u2014 Focused biology prep with IMAT-style questions. Biology is the highest-value section on IMAT (23 questions).</li>' +
+          '<li><a href="/imat-2027-complete-book-bundle"><strong>IMAT 2027 Complete Book Bundle</strong></a> — €49.00 — Full preparation: biology, chemistry, physics, maths, logical reasoning, and general knowledge in IMAT question format.</li>' +
+          '<li><a href="/imat-2027-biology-book-pdf"><strong>IMAT Biology Book PDF</strong></a> — €12.00 — Focused biology prep with IMAT-style questions. Biology is the highest-value section on IMAT (23 questions).</li>' +
           '</ul>' +
           '<h3>If You\u2019re Taking Both Exams</h3>' +
           '<p>The most efficient combination:</p>' +
@@ -1582,7 +1582,7 @@ const GUIDE_PAGES = {
           '<li>Add the <strong>IMAT Complete Book Bundle</strong> for IMAT-format question practice.</li>' +
           '<li>Use the <strong>CEnT-S 20-Mock Bundle</strong> for section-timed practice and the IMAT bundle\u2019s practice tests for free-form 100-minute practice.</li>' +
           '</ol>' +
-          '<p>This combination costs \u20AC129.97 total and covers every topic and format across both exams with no gaps.</p>'
+          '<p>This combination costs €98.99 total and covers every topic and format across both exams with no gaps.</p>'
       },
       {
         heading: 'Common Mistakes Students Make When Choosing Between CEnT-S and IMAT',
@@ -1664,12 +1664,12 @@ const GUIDE_PAGES = {
       }
     ],
     productLinks: [
-      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S 2027 Complete Theory Bundle (6 Books)', price: 'EUR 59.99' },
-      { slug: 'imat-2027-complete-book-bundle', label: 'IMAT 2027 Complete Book Bundle', price: 'EUR 39.99' },
-      { slug: 'cent-s-ultimate-20-mock-test-bundle-2027', label: 'CEnT-S 20-Mock Test Bundle', price: 'EUR 29.99' },
-      { slug: 'imat-2027-biology-book-pdf', label: 'IMAT Biology Book PDF', price: 'EUR 14.99' },
-      { slug: 'ItaloStudy-CEnT-S-Biology-Theory-Textbook', label: 'CEnT-S Biology Textbook', price: 'EUR 14.99' },
-      { slug: 'cent-s-international-5-mock-test-series-2027', label: 'CEnT-S International 5-Mock Series', price: 'EUR 14.99' },
+      { slug: 'cent-s-2027-complete-theory-book-bundle', label: 'CEnT-S 2027 Complete Theory Bundle (6 Books)', price: 'EUR 35.00' },
+      { slug: 'imat-2027-complete-book-bundle', label: 'IMAT 2027 Complete Book Bundle', price: 'EUR 49.00' },
+      { slug: 'cent-s-ultimate-20-mock-test-bundle-2027', label: 'CEnT-S 20-Mock Test Bundle', price: 'EUR 14.99' },
+      { slug: 'imat-2027-biology-book-pdf', label: 'IMAT Biology Book PDF', price: 'EUR 12.00' },
+      { slug: 'ItaloStudy-CEnT-S-Biology-Theory-Textbook', label: 'CEnT-S Biology Textbook', price: 'EUR 9.00' },
+      { slug: 'cent-s-international-5-mock-test-series-2027', label: 'CEnT-S International 5-Mock Series', price: 'EUR 4.99' },
     ],
   },
 };
