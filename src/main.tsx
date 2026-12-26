@@ -1,4 +1,4 @@
-import { createRoot, hydrateRoot } from "react-dom/client";
+import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { AuthProvider } from "./lib/auth.tsx";
 import { CurrencyProvider } from "./hooks/useCurrencyContext";
@@ -30,8 +30,6 @@ const app = (
     </BrowserRouter>
 );
 
-if (!isGuidePage && rootEl.hasChildNodes() && rootEl.querySelector('#ssr-store-content')) {
-    hydrateRoot(rootEl, app);
-} else {
-    createRoot(rootEl).render(app);
-}
+// The server HTML is a plain summary for crawlers, not this app's markup, so it is
+// replaced rather than hydrated: hydration can never match and only logs errors.
+createRoot(rootEl).render(app);

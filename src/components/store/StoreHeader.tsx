@@ -65,16 +65,22 @@ export default function StoreHeader({
                 setIsSearchOpen(false);
             }
         };
-        const onClickOutside = (e: MouseEvent) => {
-            if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
-                setIsSearchOpen(false);
-            }
+        // Close on click, not on mousedown: closing moves the menu, and a link that
+        // moves between mousedown and mouseup never receives the click.
+        let pressedOutside = false;
+        const onMouseDown = (e: MouseEvent) => {
+            pressedOutside = !searchContainerRef.current?.contains(e.target as Node);
+        };
+        const onClick = () => {
+            if (pressedOutside) setIsSearchOpen(false);
         };
         window.addEventListener('keydown', onKey);
-        document.addEventListener('mousedown', onClickOutside);
+        document.addEventListener('mousedown', onMouseDown);
+        document.addEventListener('click', onClick, true);
         return () => {
             window.removeEventListener('keydown', onKey);
-            document.removeEventListener('mousedown', onClickOutside);
+            document.removeEventListener('mousedown', onMouseDown);
+            document.removeEventListener('click', onClick, true);
         };
     }, [isSearchOpen]);
 
