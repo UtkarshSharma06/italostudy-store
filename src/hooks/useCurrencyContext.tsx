@@ -26,6 +26,12 @@ const SYMBOL_MAP: Record<string, string> = {
     INR: '₹',
 };
 
+// Used only until a live or previously saved rate is available.
+const FALLBACK_RATES: Record<string, number> = {
+    EUR: 1,
+    INR: 106.6,
+};
+
 const IP_CACHE_KEY = 'userIpCountry_v1';
 const CURRENCY_CACHE_KEY = 'userCurrency_v3';
 
@@ -212,11 +218,10 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
             if (cachedRates) {
                 try {
                     const parsed = JSON.parse(cachedRates);
+                    // An old rate is still closer than the fallback while a new one loads.
+                    if (parsed.data) setRates(parsed.data);
                     const age = Date.now() - parsed.timestamp;
-                    if (age < 1 * 60 * 60 * 1000) {
-                        setRates(parsed.data);
-                        return;
-                    }
+                    if (parsed.data && age < 1 * 60 * 60 * 1000) return;
                 } catch (e) {}
             }
 
@@ -245,11 +250,8 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const getPaymentDetails = useCallback((amountInEUR: number, targetCurrency?: string) => {
-        const fallbackRates: Record<string, number> = {
-            'EUR': 1, 'INR': 106.6
-        };
         const target = targetCurrency || currency.code;
-        const rate = rates[target] || fallbackRates[target] || 1;
+        const rate = rates[target] || FALLBACK_RATES[target] || 1;
         return { amount: amountInEUR * rate, currency: target };
     }, [currency.code, rates]);
 
@@ -259,8 +261,8 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
             let details = fromCurrency === 'EUR' ? getPaymentDetails(amount) : { amount, currency: fromCurrency };
 
             if (forceCurrency && forceCurrency !== details.currency) {
-                const fromRate = rates[fromCurrency] || 1;
-                const toRate = rates[forceCurrency] || 1;
+                const fromRate = rates[fromCurrency] || FALLBACK_RATES[fromCurrency] || 1;
+                const toRate = rates[forceCurrency] || FALLBACK_RATES[forceCurrency] || 1;
                 details.amount = (amount / fromRate) * toRate;
                 details.currency = forceCurrency;
             }
