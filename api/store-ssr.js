@@ -53,9 +53,9 @@ function safeJsonLd(obj) {
   return JSON.stringify(obj).replace(/</g, '\\u003c');
 }
 
-async function fetchSupabase(endpoint) {
+async function fetchSupabase(endpoint, timeoutMs = 5000) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 5000);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${endpoint}`, {
       headers: {
@@ -71,6 +71,13 @@ async function fetchSupabase(endpoint) {
   } finally {
     clearTimeout(timeout);
   }
+}
+
+// Current price per product slug, or null when the store data can't be reached.
+async function fetchLivePrices() {
+  const products = await fetchSupabase('store_products?is_active=eq.true&select=slug,price', 2000);
+  if (!Array.isArray(products) || products.length === 0) return null;
+  return new Map(products.map((p) => [String(p.slug || '').trim(), Number(p.price)]));
 }
 
 function buildShippingDetails(type) {
@@ -265,6 +272,7 @@ export default async function handler(req, res) {
       const guideSlug = effectiveSegments[1];
       const guide = GUIDE_PAGES[guideSlug];
       if (guide) {
+        const livePrices = await fetchLivePrices();
         const canonical = guide.canonical;
         const jsonLdList = [
           {
@@ -325,9 +333,13 @@ export default async function handler(req, res) {
         });
         html = html
           .replace('</head>', () => `${GUIDE_HEAD}\n</head>`)
-          .replace('<div id="root"></div>', () => renderGuide(guideSlug, GUIDE_PAGES, SITE_URL, renderStoreSsrFooter()));
+          .replace('<div id="root"></div>', () => renderGuide(guideSlug, GUIDE_PAGES, SITE_URL, renderStoreSsrFooter(), livePrices));
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
-        res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800');
+        // Hourly like the product pages, so price changes show up; retry sooner if the lookup failed.
+        res.setHeader(
+          'Cache-Control',
+          `public, max-age=0, s-maxage=${livePrices ? 3600 : 300}, stale-while-revalidate=86400`
+        );
         return res.status(200).send(html);
       }
     }

@@ -210,7 +210,13 @@ export function renderGuideIndex(guides, siteUrl, footer) {
   );
 }
 
-export function renderGuide(slug, guides, siteUrl, footer) {
+// Falls back to the price written in guide-pages.js when there is no live one.
+function productPrice(product, livePrices) {
+  const live = livePrices?.get(product.slug);
+  return live > 0 ? `€${live.toFixed(2)}` : product.price.replace(/^EUR\s*/, '€');
+}
+
+export function renderGuide(slug, guides, siteUrl, footer, livePrices) {
   const guide = guides[slug];
   const ui = GUIDE_UI[slug];
 
@@ -232,7 +238,7 @@ export function renderGuide(slug, guides, siteUrl, footer) {
 
   const books = guide.productLinks
     .map(
-      (p) => `<li><a href="${siteUrl}/${esc(p.slug)}"><span class="gx-book__i">${icon('book', 20)}</span><span class="gx-book__t">${esc(p.label)}<b>${esc(p.price.replace(/^EUR\s*/, '€'))}</b></span>${icon('right', 16)}</a></li>`,
+      (p) => `<li><a href="${siteUrl}/${esc(p.slug)}"><span class="gx-book__i">${icon('book', 20)}</span><span class="gx-book__t">${esc(p.label)}<b>${esc(productPrice(p, livePrices))}</b></span>${icon('right', 16)}</a></li>`,
     )
     .join('');
 
