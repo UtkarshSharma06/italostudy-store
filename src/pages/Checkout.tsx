@@ -8,11 +8,12 @@ import { toast } from 'sonner';
 import SEOHead from '@/components/SEOHead';
 import StoreHeader from '@/components/store/StoreHeader';
 import StoreFooter from '@/components/store/StoreFooter';
-import { CartLines, SetOfferBox } from '@/components/store/CartLines';
+import OrderPanel from '@/components/store/OrderPanel';
 import Ready from '@/components/store/Ready';
 import { CountryDialSelect, CountryDropdown, findCountryByPhone } from '@/components/store/CountryPickers';
 import { countries as ALL_COUNTRIES } from '@/lib/countries';
 import { useCart, type CartItem } from '@/lib/cart';
+import { localCharge, withStoreLook } from '@/lib/dodo-look';
 
 type CheckoutStep = 'details' | 'payment' | 'confirm';
 
@@ -60,6 +61,8 @@ export default function Checkout() {
     // Coupon state
     const [couponCode, setCouponCode] = useState('');
     const [codeOpen, setCodeOpen] = useState(false);
+    /** Set when Dodo charges another currency than the euro total. */
+    const [charge, setCharge] = useState<string | null>(null);
     const [isValidating, setIsValidating] = useState(false);
     const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
 
@@ -77,7 +80,7 @@ export default function Checkout() {
         storeMode === 'live' ? (isIndianIp ? 'razorpay' : 'dodo') : 'beta';
 
     // Embedded / inline checkout frame state
-    const [dodoLoading, setDodoLoading] = useState(false);
+    const [, setDodoLoading] = useState(false);
     const [dodoFrameReady, setDodoFrameReady] = useState(false);
     const [dodoError, setDodoError] = useState<string | null>(null);
     const [dodoCheckoutUrl, setDodoCheckoutUrl] = useState<string | null>(null);
@@ -551,7 +554,9 @@ export default function Checkout() {
             if (!edgeData?.checkout_url) throw new Error('Could not initialize Dodo payment session.');
 
             if (mountGen !== dodoMountGenRef.current) return;
-            setDodoCheckoutUrl(edgeData.checkout_url);
+            const checkoutUrl = withStoreLook(edgeData.checkout_url);
+            setDodoCheckoutUrl(checkoutUrl);
+            setCharge(null);
 
             const envModeRaw = edgeData.mode || import.meta.env.VITE_DODO_ENVIRONMENT || 'test';
             const dodoMode: 'live' | 'test' = ['live_mode', 'live', 'production'].includes(envModeRaw)
@@ -605,6 +610,9 @@ export default function Checkout() {
                                 setDodoFrameReady(true);
                             }
                             break;
+                        case 'checkout.breakdown':
+                            setCharge(localCharge(event, total));
+                            break;
                         case 'checkout.status':
                             if (event.data?.status === 'succeeded') {
                                 completeInPage(event.data?.payment_id as string | undefined);
@@ -619,6 +627,8 @@ export default function Checkout() {
                             setDodoError('The payment form timed out. Load it again to go on.');
                             break;
                         case 'checkout.error':
+                            // Only the Apple Pay and Google Pay button is missing (an ad blocker does this). Cards still work.
+                            if (/wallet/i.test(String(event.data?.message || ''))) break;
                             setDodoLoading(false);
                             setDodoError((event.data?.message as string) || 'The payment form didn’t load.');
                             break;
@@ -634,7 +644,7 @@ export default function Checkout() {
             hostEl.innerHTML = '';
 
             await DodoPayments.Checkout.open({
-                checkoutUrl: edgeData.checkout_url,
+                checkoutUrl,
                 elementId: 'dodo-checkout-frame',
                 options: {
                     showTimer: false,
@@ -642,7 +652,7 @@ export default function Checkout() {
                     compactFooter: true,
                     fontSize: 'md',
                     fontWeight: 'medium',
-                    payButtonText: `Pay ${formatPrice(total, 'EUR', 'EUR')}`,
+                    // No payButtonText: Dodo writes "Pay" with the exact amount in the buyer's language and currency.
                 },
             });
 
@@ -779,165 +789,165 @@ export default function Checkout() {
         );
     }
 
-    return (
-        <div className="s s-grey">
-            <SEOHead title="Checkout | ItaloStudy Store" description="Complete your order at ItaloStudy Store." noIndex />
-            <StoreHeader />
-            <main>
-                {cart.length === 0 ? (
-                    <div className="s-w">
-                        <div className="s-empty">
-                            <h1>Your cart is empty</h1>
-                            <p className="s-m">Pick your test and you’ll see the books for it.</p>
-                            <button type="button" className="s-btn" onClick={() => navigate('/')}>See the books</button>
-                        </div>
+    if (cart.length === 0) {
+        return (
+            <div className="s">
+                <SEOHead title="Checkout | ItaloStudy Store" description="Complete your order at ItaloStudy Store." noIndex />
+                <StoreHeader />
+                <main className="s-w">
+                    <div className="s-empty">
+                        <h1>Your cart is empty</h1>
+                        <p className="s-m">Pick your test and you’ll see the books for it.</p>
+                        <button type="button" className="s-btn" onClick={() => navigate('/')}>See the books</button>
                     </div>
-                ) : (
-                    <div className="s-w s-c">
-                        <section className="s-bx">
-                            <h1>{cart.length === 1 ? 'Your order' : 'Your books'}</h1>
-                            <CartLines locked={isPlacing} />
-                            <SetOfferBox />
-                        </section>
+                </main>
+                <StoreFooter />
+            </div>
+        );
+    }
 
-                        <section className="s-bx">
-                            <h2 style={{ fontSize: 28, marginBottom: 20 }}>{hasPhysical && !atPayment ? 'Where should we send it?' : 'Pay'}</h2>
+    const totalText = ratesReady ? formatPrice(total) : '…';
+    const ownButton = Boolean(user) && atPayment && !(useDodo && total > 0);
 
-                            {!user && !authLoading && (
-                                <div style={{ paddingBottom: 8 }}>
-                                    <p className="s-m" style={{ marginBottom: 16 }}>Log in first, so the books go to your account and you can open them on any device.</p>
-                                    <button
-                                        type="button"
-                                        className="s-btn two full"
-                                        onClick={async () => {
-                                            const { error } = await signInWithGoogle(`${window.location.origin}/checkout`);
-                                            if (error) toast.error(error.message);
+    return (
+        <div className="s">
+            <SEOHead title="Checkout | ItaloStudy Store" description="Complete your order at ItaloStudy Store." noIndex />
+            <main className={ownButton ? 's-co haspay' : 's-co'}>
+                <OrderPanel total={totalText} locked={isPlacing}>
+                    {taxAmount > 0.004 && ratesReady && (
+                        <div className="s-row s-n"><span>Tax</span><span>{formatPrice(taxAmount)}</span></div>
+                    )}
+                    {discountAmount > 0 && ratesReady && (
+                        <div className="s-row s-n">
+                            <span>Code {appliedCoupon.code} <button type="button" className="s-ln q" onClick={() => setAppliedCoupon(null)}>Remove</button></span>
+                            <span>−{formatPrice(discountAmount)}</span>
+                        </div>
+                    )}
+                    <div className="total">
+                        <span>
+                            Total
+                            {!appliedCoupon && !codeOpen && (
+                                <button type="button" className="s-ln s-sm" onClick={() => setCodeOpen(true)}>Add a code</button>
+                            )}
+                        </span>
+                        <b className="s-n">{totalText}</b>
+                    </div>
+                    {codeOpen && !appliedCoupon && (
+                        <form className="code" onSubmit={(e) => { e.preventDefault(); validateCoupon(); }}>
+                            <input className="s-in" aria-label="Discount code" autoFocus autoCapitalize="characters" value={couponCode} onChange={(e) => setCouponCode(e.target.value)} />
+                            <button type="submit" className="s-btn two small" disabled={isValidating || !couponCode.trim()}>{isValidating ? '…' : 'Add'}</button>
+                        </form>
+                    )}
+                    {charge && useDodo && <p className="s-sm s-m s-n">You pay in your own currency: {charge}.</p>}
+                </OrderPanel>
+
+                <section className="b" aria-label="Payment">
+                    <div className="top"><h2>{!user && !authLoading ? 'Log in to pay' : hasPhysical && !atPayment ? 'Where should we send it?' : 'Pay'}</h2></div>
+
+                    {!user && !authLoading && (
+                        <>
+                            <p className="s-m" style={{ marginBottom: 20 }}>The books go to your account, so you can open them on any device.</p>
+                            <button
+                                type="button"
+                                className="s-btn full"
+                                onClick={async () => {
+                                    const { error } = await signInWithGoogle(`${window.location.origin}/checkout`);
+                                    if (error) toast.error(error.message);
+                                }}
+                            >Continue with Google</button>
+                            <button
+                                type="button"
+                                className="s-btn two full"
+                                style={{ marginTop: 10 }}
+                                onClick={() => {
+                                    sessionStorage.setItem('post_login_redirect', '/checkout');
+                                    navigate('/auth');
+                                }}
+                            >Use my email</button>
+                        </>
+                    )}
+
+                    {user && hasPhysical && !atPayment && (
+                        <form onSubmit={(e) => { e.preventDefault(); handleContinueToPayment(); }}>
+                            {field('Full name', billingName, setBillingName, { required: true, autoComplete: 'name' })}
+                            <div className="s-f">
+                                <span id="phone-label">Phone, for the courier</span>
+                                <div style={{ display: 'flex', gap: 10, marginTop: 6 }}>
+                                    <CountryDialSelect
+                                        value={billingDialCode}
+                                        selectedCode={billingDialCountryCode}
+                                        onChange={(dial, entry) => {
+                                            setBillingDialCode(dial);
+                                            setBillingDialCountryCode(entry.code);
                                         }}
-                                    >Continue with Google</button>
-                                    <button
-                                        type="button"
-                                        className="s-btn two full"
-                                        style={{ marginTop: 10 }}
-                                        onClick={() => {
-                                            sessionStorage.setItem('post_login_redirect', '/checkout');
-                                            navigate('/auth');
-                                        }}
-                                    >Use my email</button>
+                                    />
+                                    <input className="s-in" style={{ marginTop: 0 }} type="tel" required aria-labelledby="phone-label" autoComplete="tel-national" value={billingPhone} onChange={(e) => setBillingPhone(e.target.value)} />
+                                </div>
+                            </div>
+                            <div className="s-f">
+                                <span style={{ display: 'block', marginBottom: 6 }}>Country</span>
+                                <CountryDropdown value={country} onChange={(name, entry) => handleCountryChange(name, entry)} placeholder="Choose a country" />
+                            </div>
+                            {field('Street and house number', address, setAddress, { required: true, autoComplete: 'address-line1' })}
+                            {field('Apartment, floor (optional)', addressLine2, setAddressLine2, { autoComplete: 'address-line2' })}
+                            {field('City', city, setCity, { required: true, autoComplete: 'address-level2' })}
+                            {field('State or province', stateRegion, setStateRegion, { required: true, autoComplete: 'address-level1' })}
+                            {field('Postcode', pincode, setPincode, { required: true, autoComplete: 'postal-code' })}
+                            <button type="submit" className="s-btn big full">Go to payment</button>
+                        </form>
+                    )}
+
+                    {user && atPayment && (hasPhysical || !useDodo) && (
+                        <p className="s-m" style={{ marginBottom: 20 }}>
+                            {hasPhysical ? `To ${billingName}, ${address}, ${city}. ` : `The books go to ${userProfile.email || user.email}.`}
+                            {hasPhysical && <button type="button" className="s-ln q" onClick={() => setStep('details')}>Change</button>}
+                        </p>
+                    )}
+
+                    {user && atPayment && !ownButton && (
+                        <div ref={dodoFrameContainerRef}>
+                            {isPlacing && <p role="status" style={{ padding: '24px 0' }}>Checking your payment. Please keep this page open.</p>}
+                            {!dodoFrameReady && !dodoError && !isPlacing && !(gateways && !gateways?.dodo?.enabled) && (
+                                <div className="wait" role="status"><span>Loading the payment form…</span><i /><i /><i /><i /><i /></div>
+                            )}
+                            {dodoError && (
+                                <div style={{ padding: '8px 0 16px' }} role="alert">
+                                    <p style={{ marginBottom: 14 }}>{dodoError}</p>
+                                    <button type="button" className="s-btn full" onClick={() => mountDodoInlineFrame(true)}>Load it again</button>
+                                    {dodoCheckoutUrl && <p style={{ marginTop: 14 }}><a className="s-ln" href={dodoCheckoutUrl}>Pay on a separate page</a></p>}
                                 </div>
                             )}
+                            <div id="dodo-checkout-frame" style={{ minHeight: dodoFrameReady && !dodoError ? 420 : 0, display: isPlacing ? 'none' : undefined }} />
+                            {storeMode === 'live' && gateways && !gateways?.dodo?.enabled && <p>Card payment is switched off right now. Write to <a className="s-ln" href="mailto:info@italostudy.com">info@italostudy.com</a> and we’ll help.</p>}
+                        </div>
+                    )}
 
-                            {user && hasPhysical && !atPayment && (
-                                <form onSubmit={(e) => { e.preventDefault(); handleContinueToPayment(); }}>
-                                    {field('Full name', billingName, setBillingName, { required: true, autoComplete: 'name' })}
-                                    <div className="s-f">
-                                        <span id="phone-label">Phone, for the courier</span>
-                                        <div style={{ display: 'flex', gap: 10, marginTop: 6 }}>
-                                            <CountryDialSelect
-                                                value={billingDialCode}
-                                                selectedCode={billingDialCountryCode}
-                                                onChange={(dial, entry) => {
-                                                    setBillingDialCode(dial);
-                                                    setBillingDialCountryCode(entry.code);
-                                                }}
-                                            />
-                                            <input className="s-in" style={{ marginTop: 0 }} type="tel" required aria-labelledby="phone-label" autoComplete="tel-national" value={billingPhone} onChange={(e) => setBillingPhone(e.target.value)} />
-                                        </div>
-                                    </div>
-                                    <div className="s-f">
-                                        <span style={{ display: 'block', marginBottom: 6 }}>Country</span>
-                                        <CountryDropdown value={country} onChange={(name, entry) => handleCountryChange(name, entry)} placeholder="Choose a country" />
-                                    </div>
-                                    {field('Street and house number', address, setAddress, { required: true, autoComplete: 'address-line1' })}
-                                    {field('Apartment, floor (optional)', addressLine2, setAddressLine2, { autoComplete: 'address-line2' })}
-                                    {field('City', city, setCity, { required: true, autoComplete: 'address-level2' })}
-                                    {field('State or province', stateRegion, setStateRegion, { required: true, autoComplete: 'address-level1' })}
-                                    {field('Postcode', pincode, setPincode, { required: true, autoComplete: 'postal-code' })}
-                                    <button type="submit" className="s-btn big full">Go to payment</button>
-                                </form>
-                            )}
+                    {ownButton && (
+                        <div className="payin">
+                            <button
+                                type="button"
+                                className="s-btn big full"
+                                disabled={isPlacing || isCurrencyLoading || !ratesReady || !profileReady}
+                                onClick={placeOrder}
+                            >
+                                {isPlacing ? 'One moment…' : total > 0 ? `Pay ${totalText}` : 'Get it for free'}
+                            </button>
+                            {isIndianUser && total > 0 && <p className="s-sm s-m">UPI, cards and net banking, through Razorpay</p>}
+                        </div>
+                    )}
 
-                            {user && atPayment && (
-                                <p className="s-sm s-m" style={{ marginBottom: 6 }}>
-                                    {hasPhysical ? `To ${billingName}, ${address}, ${city}. ` : `The books go to ${userProfile.email || user.email}. `}
-                                    {hasPhysical && <button type="button" className="s-ln q" onClick={() => setStep('details')}>Change</button>}
-                                </p>
-                            )}
-
-                            {(atPayment || !user) && (
-                                <>
-                                    <hr className="s-hr" />
-                                    {(taxAmount > 0.004 || discountAmount > 0) && ratesReady && (
-                                        <div className="s-n">
-                                            <div className="s-row"><span>Books</span><span>{formatPrice(subtotal)}</span></div>
-                                            {taxAmount > 0.004 && <div className="s-row"><span>Tax</span><span>{formatPrice(taxAmount)}</span></div>}
-                                            {discountAmount > 0 && (
-                                                <div className="s-row">
-                                                    <span>Code {appliedCoupon.code} <button type="button" className="s-ln q" onClick={() => setAppliedCoupon(null)}>Remove</button></span>
-                                                    <span>−{formatPrice(discountAmount)}</span>
-                                                </div>
-                                            )}
-                                        </div>
-                                    )}
-                                    <div className="s-tot">
-                                        <span>
-                                            Total
-                                            {!appliedCoupon && !codeOpen && (
-                                                <button type="button" className="s-ln s-sm" style={{ display: 'block', marginTop: 2 }} onClick={() => setCodeOpen(true)}>Add a code</button>
-                                            )}
-                                        </span>
-                                        <b className="s-n">{ratesReady ? formatPrice(total) : '…'}</b>
-                                    </div>
-                                    {codeOpen && !appliedCoupon && (
-                                        <form
-                                            style={{ display: 'flex', gap: 10, marginBottom: 18 }}
-                                            onSubmit={(e) => { e.preventDefault(); validateCoupon(); }}
-                                        >
-                                            <input className="s-in" style={{ marginTop: 0 }} aria-label="Discount code" autoFocus autoCapitalize="characters" value={couponCode} onChange={(e) => setCouponCode(e.target.value)} />
-                                            <button type="submit" className="s-btn two small" style={{ minHeight: 54 }} disabled={isValidating || !couponCode.trim()}>{isValidating ? '…' : 'Add'}</button>
-                                        </form>
-                                    )}
-                                </>
-                            )}
-
-                            {user && atPayment && (
-                                <>
-                                    {useDodo && total > 0 && !isCurrencyLoading ? (
-                                        <div ref={dodoFrameContainerRef}>
-                                            {isPlacing && <p role="status" style={{ padding: '24px 0' }}>Checking your payment. Please keep this page open.</p>}
-                                            {dodoLoading && !dodoError && !isPlacing && <p className="s-m" role="status" style={{ padding: '24px 0' }}>Loading the payment form…</p>}
-                                            {dodoError && (
-                                                <div style={{ padding: '8px 0 16px' }} role="alert">
-                                                    <p style={{ marginBottom: 14 }}>{dodoError}</p>
-                                                    <button type="button" className="s-btn full" onClick={() => mountDodoInlineFrame(true)}>Load it again</button>
-                                                    {dodoCheckoutUrl && <p style={{ marginTop: 14 }}><a className="s-ln" href={dodoCheckoutUrl}>Pay on a separate page</a></p>}
-                                                </div>
-                                            )}
-                                            <div id="dodo-checkout-frame" style={{ minHeight: dodoFrameReady ? 420 : 0, display: isPlacing ? 'none' : undefined }} />
-                                            {storeMode === 'live' && gateways && !gateways?.dodo?.enabled && <p>Card payment is switched off right now. Write to <a className="s-ln" href="mailto:info@italostudy.com">info@italostudy.com</a> and we’ll help.</p>}
-                                        </div>
-                                    ) : (
-                                        <button
-                                            type="button"
-                                            className="s-btn big full"
-                                            disabled={isPlacing || isCurrencyLoading || !ratesReady || !profileReady}
-                                            onClick={placeOrder}
-                                        >
-                                            {isPlacing ? 'One moment…' : total > 0 ? `Pay ${formatPrice(total)}` : 'Get it for free'}
-                                        </button>
-                                    )}
-                                    {isIndianUser && total > 0 && <p className="s-sm s-m" style={{ marginTop: 14 }}>UPI, cards and net banking, through Razorpay.</p>}
-                                </>
-                            )}
-
-                            <p className="s-sm s-m" style={{ marginTop: 16 }}>
-                                {hasPhysical ? 'One payment, nothing renews.' : 'Everything opens right after you pay. One payment, nothing renews. No refund once a book has been opened or downloaded.'}
-                                {' '}<a className="s-ln q" href="https://italostudy.com/refund" target="_blank" rel="noopener noreferrer">Refund policy</a>
-                            </p>
-                        </section>
-                    </div>
-                )}
+                    <p className="s-sm s-m note">
+                        You pay once and nothing renews.
+                        {!hasPhysical && ' A book can’t be refunded after you open or download it, so read its free pages first.'}
+                        {' '}<a className="s-ln q" href="https://italostudy.com/refund" target="_blank" rel="noopener noreferrer">Refund policy</a>
+                    </p>
+                    <p className="s-sm s-m legal">
+                        <a href="https://italostudy.com/terms" target="_blank" rel="noopener noreferrer">Terms</a>
+                        <a href="https://italostudy.com/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
+                        <a href="mailto:info@italostudy.com">info@italostudy.com</a>
+                    </p>
+                </section>
             </main>
-            <StoreFooter />
         </div>
     );
 }
