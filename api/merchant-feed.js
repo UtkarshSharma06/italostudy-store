@@ -23,7 +23,7 @@ function stripHtml(str) {
 export default async function handler(_req, res) {
   try {
     const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/store_products?is_active=eq.true&select=id,title,slug,description,seo_description,price,discount_price,type,images,stock_quantity,metadata,store_categories(name)&order=created_at.desc`,
+      `${SUPABASE_URL}/rest/v1/store_products?is_active=eq.true&select=id,title,slug,description,seo_description,price,type,images,stock_quantity,metadata,store_categories(name)&order=created_at.desc`,
       {
         headers: {
           apikey: SUPABASE_KEY,
@@ -39,8 +39,6 @@ export default async function handler(_req, res) {
       .map((p) => {
         const cleanSlug = String(p.slug || '').trim();
         const sellingPrice = Number(p.price).toFixed(2);
-        const hasSale = p.discount_price && Number(p.discount_price) > Number(p.price);
-        const basePrice = hasSale ? Number(p.discount_price).toFixed(2) : sellingPrice;
         const images = Array.isArray(p.images) && p.images.length > 0 ? p.images : [`${SITE_URL}/square.png`];
         const desc = stripHtml(p.seo_description || p.description || p.title).slice(0, 4900);
         const availability = p.stock_quantity === 0 ? 'out_of_stock' : 'in_stock';
@@ -59,8 +57,8 @@ export default async function handler(_req, res) {
       <g:link>${escapeXml(`${SITE_URL}/${cleanSlug}`)}</g:link>
       <g:image_link>${escapeXml(images[0])}</g:image_link>
 ${extraImages ? extraImages + '\n' : ''}      <g:availability>${availability}</g:availability>
-      <g:price>${basePrice} EUR</g:price>
-${hasSale ? `      <g:sale_price>${sellingPrice} EUR</g:sale_price>\n` : ''}      <g:brand>ItaloStudy</g:brand>
+      <g:price>${sellingPrice} EUR</g:price>
+      <g:brand>ItaloStudy</g:brand>
       <g:condition>new</g:condition>
       <g:google_product_category>784</g:google_product_category>
       <g:product_type>${escapeXml(`Education > Study Guides & Test Prep > ${category}`)}</g:product_type>

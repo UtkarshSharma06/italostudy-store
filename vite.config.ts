@@ -17,10 +17,10 @@ export default defineConfig(({ mode }) => ({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg'],
       manifest: {
-        name: 'Italostudy Store | Premium Exam Resources',
-        short_name: 'Italostudy Store',
-        description: 'Shop premium study kits, exam resources, and digital guides for your medical and university exams.',
-        theme_color: '#0f172a',
+        name: 'ItaloStudy Store',
+        short_name: 'ItaloStudy Store',
+        description: 'Books and mock tests in English for the CEnT-S, IMAT and Bocconi entrance exams.',
+        theme_color: '#ffffff',
         background_color: '#ffffff',
         display: 'standalone',
         icons: [
@@ -39,8 +39,9 @@ export default defineConfig(({ mode }) => ({
       workbox: {
         // Every page is server-rendered: no cached HTML shell may answer a navigation.
         navigateFallback: null,
-        globPatterns: ['**/*.{js,css,ico,png,svg,webp,woff,woff2}'],
-        globIgnores: ['**/node_modules/**/*', 'guides/**'],
+        // Code and fonts only. Pictures load when a page shows them, not all on the first visit.
+        globPatterns: ['**/*.{js,css,woff2}'],
+        globIgnores: ['**/node_modules/**/*', 'guides/**', 'assets/*pdf*'],
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },

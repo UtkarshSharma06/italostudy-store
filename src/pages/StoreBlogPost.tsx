@@ -1,36 +1,19 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
-import { useAuth } from '@/lib/auth';
 import StoreHeader from '@/components/store/StoreHeader';
 import StoreFooter from '@/components/store/StoreFooter';
-import CartOverlay from '@/components/store/CartOverlay';
+import Cover from '@/components/store/Cover';
+import Faq from '@/components/store/Faq';
 import SEOHead from '@/components/SEOHead';
 import { articleHtml, canonicalUrl } from '@/lib/store-seo';
 import { StoreBlogCTA, type StoreCTAConfig } from '@/components/store/StoreBlogCTA';
 import { useCurrency } from '@/hooks/useCurrencyContext';
 import { optimizeStoreImage } from '@/lib/imageOptimizer';
 import { format } from 'date-fns';
-import { motion } from 'framer-motion';
-import { toast } from 'sonner';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  Calendar,
-  Eye,
-  ShoppingBag,
-  ShoppingCart,
-  BookOpen,
-  MessageCircle,
-  Twitter,
-  Facebook,
-  Link as LinkIcon,
-  ListTree,
-  ArrowRight
-} from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { useCart, type StoreProduct } from '@/lib/cart';
+import { slugOf } from '@/lib/store-books';
 
 interface StoreBlogPost {
   id: string;
@@ -62,10 +45,6 @@ interface TocItem {
   id: string;
   text: string;
   level: 'h2' | 'h3';
-}
-
-function getCart() {
-  try { return JSON.parse(localStorage.getItem('italostudy_cart') || '[]'); } catch { return []; }
 }
 
 function sanitizeHtml(html: string): string {
@@ -205,7 +184,6 @@ function AutoInjectedCTAs({ ctas, rawContent }: { ctas: StoreCTAConfig[]; rawCon
 export default function StoreBlogPost() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const { user, session, syncCart } = useAuth() as any;
   const { formatPrice } = useCurrency();
 
   const [post, setPost] = useState<StoreBlogPost | null>(null);
@@ -213,31 +191,7 @@ export default function StoreBlogPost() {
   const [adCourses, setAdCourses] = useState<any[]>([]);
   const [relatedPosts, setRelatedPosts] = useState<StoreBlogPost[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [activeHeading, setActiveHeading] = useState<string>('');
-
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [cartCount, setCartCount] = useState(0);
-
-  const refreshCartCount = useCallback(() => {
-    setCartCount(getCart().reduce((s: number, i: any) => s + i.quantity, 0));
-  }, []);
-
-  useEffect(() => {
-    refreshCartCount();
-    window.addEventListener('cart-updated', refreshCartCount);
-    return () => window.removeEventListener('cart-updated', refreshCartCount);
-  }, [refreshCartCount]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const top = document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      setScrollProgress(height > 0 ? Math.min(1, top / height) : 0);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const fetchPost = async () => {
@@ -269,7 +223,7 @@ export default function StoreBlogPost() {
 
       if (productIds.length > 0) {
         const { data: prods } = await (supabase.from('store_products' as any) as any)
-          .select('id, title, price, discount_price, images, slug, type, stock_quantity')
+          .select('id, title, price, images, slug, type, stock_quantity, is_bundle, bundle_items, gst_percentage')
           .in('id', productIds);
         if (prods) setAdProducts(prods);
       }
@@ -328,28 +282,11 @@ export default function StoreBlogPost() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [toc]);
 
-  const handleQuickAdd = (product: any) => {
-    const cart = getCart();
-    const existing = cart.find((i: any) => i.id === product.id);
-    if (existing) existing.quantity += 1;
-    else cart.push({ id: product.id, title: product.title, price: product.price, image: product.images?.[0] || '', quantity: 1, type: product.type });
-    localStorage.setItem('italostudy_cart', JSON.stringify(cart));
-    if (user && syncCart) syncCart(cart);
-    else window.dispatchEvent(new Event('cart-updated'));
-    toast.success(`${product.title} added to cart`);
-    setIsCartOpen(true);
-  };
-
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#FAFAFA]">
-        <StoreHeader user={user} session={session} cartCount={cartCount} isCartOpen={isCartOpen} setIsCartOpen={setIsCartOpen} navigate={navigate} />
-        <div className="flex-1 max-w-4xl mx-auto w-full px-4 py-14 animate-pulse space-y-6">
-          <div className="h-4 w-32 bg-slate-200 rounded-full" />
-          <div className="h-12 w-full bg-slate-200 rounded-2xl" />
-          <div className="h-12 w-3/4 bg-slate-200 rounded-2xl" />
-          <div className="aspect-video w-full bg-slate-200 rounded-3xl" />
-        </div>
+      <div className="s">
+        <StoreHeader />
+        <main><div className="s-w s-empty" aria-busy="true"><p className="s-m">Loading the article…</p></div></main>
         <StoreFooter />
       </div>
     );
@@ -428,7 +365,7 @@ export default function StoreBlogPost() {
   const hasSidebarAds = adProducts.length > 0 || adCourses.length > 0;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#0F172A]">
+    <div className="s">
       <SEOHead
         title={post.seo_title || post.title}
         description={post.meta_description || post.excerpt || ''}
@@ -442,411 +379,138 @@ export default function StoreBlogPost() {
         schemas={[articleSchema, breadcrumbSchema, ...productSchemas]}
       />
 
-      {/* Reading Progress Bar */}
-      <div className="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
-        <div
-          className="h-full bg-gradient-to-r from-[#6D28D9] to-[#A855F7] transition-[width] duration-75"
-          style={{ width: `${scrollProgress * 100}%` }}
-        />
-      </div>
-
-      <StoreHeader user={user} session={session} cartCount={cartCount} isCartOpen={isCartOpen} setIsCartOpen={setIsCartOpen} navigate={navigate} />
+      <StoreHeader />
 
       {overlayCtas.map((c, i) => <StoreBlogCTA key={c.id || i} config={c} />)}
 
-      <main className="flex-1">
+      <main>
         {isCustomHtml ? (
-          <div className="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div className="flex flex-col lg:flex-row gap-8 items-start">
+          <div className="s-w" style={{ padding: '32px 0 72px' }}>
+            <div className="flex flex-col lg:flex-row gap-10 items-start">
               <div className="flex-1 min-w-0 w-full relative" id="store-custom-html-wrapper">
                 <div dangerouslySetInnerHTML={{ __html: rawBody }} />
                 <AutoInjectedCTAs ctas={ctas} rawContent={rawBody} />
               </div>
               {hasSidebarAds && (
-                <aside className="w-full lg:w-[280px] shrink-0 lg:sticky lg:top-24 space-y-4">
-                  <FeaturedAdsRail adProducts={adProducts} adCourses={adCourses} formatPrice={formatPrice} onQuickAdd={handleQuickAdd} />
+                <aside className="w-full lg:w-[280px] shrink-0 lg:sticky lg:top-24">
+                  <FeaturedAdsRail adProducts={adProducts} adCourses={adCourses} formatPrice={formatPrice} />
                 </aside>
               )}
             </div>
           </div>
         ) : (
-          <>
-            {/* Editorial Article Header */}
-            <header className="bg-white border-b border-slate-200/80">
-              <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 md:pt-12 md:pb-12">
-                <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-6 flex-wrap">
-                  <Link to="/" className="hover:text-[#6D28D9]">Book Store</Link>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
-                  <Link to="/blog" className="hover:text-[#6D28D9]">Blog</Link>
-                  {post.store_blog_categories && (
-                    <>
-                      <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
-                      <span className="text-[#6D28D9]">{post.store_blog_categories.name}</span>
-                    </>
-                  )}
-                </nav>
-
-                {post.store_blog_categories && (
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#F3EEFF] text-[#6D28D9] text-[11px] font-bold uppercase tracking-wider mb-4">
-                    {post.store_blog_categories.name}
-                  </span>
-                )}
-
-                <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-[#0F172A] leading-[1.12] mb-5">
-                  {post.title}
-                </h1>
-
-                {post.excerpt && (
-                  <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-3xl mb-7">
-                    {post.excerpt}
-                  </p>
-                )}
-
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-100">
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-full bg-[#6D28D9] text-white font-bold text-xs flex items-center justify-center">
-                        {(post.author_name || 'IS').slice(0, 2).toUpperCase()}
-                      </div>
-                      <div>
-                        <p className="font-bold text-[#0F172A] leading-tight">{post.author_name || 'ItaloStudy Editorial'}</p>
-                        <p className="text-[11px] text-slate-400">{post.author_role || 'Academic Publishing Team'}</p>
-                      </div>
-                    </div>
-                    <span className="text-slate-300 hidden sm:inline">|</span>
-                    <span className="inline-flex items-center gap-1.5 font-medium">
-                      <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                      {format(new Date(publishedDate), 'MMMM d, yyyy')}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 font-medium">
-                      <Clock className="w-3.5 h-3.5 text-slate-400" />
-                      {readTime} min read
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 font-medium">
-                      <Eye className="w-3.5 h-3.5 text-slate-400" />
-                      {(post.views || 0).toLocaleString()} views
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      navigator.clipboard.writeText(window.location.href);
-                      toast.success('Article link copied!');
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-purple-50 hover:border-purple-200 text-xs font-bold text-slate-700 hover:text-[#6D28D9] transition-colors"
-                  >
-                    <LinkIcon className="w-3.5 h-3.5" /> Share Link
-                  </button>
-                </div>
-              </div>
+          <div className="s-w" style={{ paddingBottom: 72 }}>
+            <nav className="s-crumb" aria-label="Breadcrumb">
+              <Link to="/">Store</Link><span>/</span><Link to="/blog">Blog</Link>
+            </nav>
+            <header style={{ maxWidth: 820, padding: '28px 0 32px' }}>
+              <h1 style={{ fontSize: 'clamp(36px, 5vw, 58px)', letterSpacing: '-.042em', marginBottom: 18 }}>{post.title}</h1>
+              {post.excerpt && <p className="s-m" style={{ fontSize: 20 }}>{post.excerpt}</p>}
+              <p className="s-sm s-m" style={{ marginTop: 18 }}>
+                {post.author_name || 'ItaloStudy'}, {format(new Date(publishedDate), 'd MMMM yyyy')}, {readTime} min read
+              </p>
             </header>
-
-            {/* Hero Cover Image */}
             {post.featured_image && (
-              <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 md:mt-8">
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="aspect-[16/9] max-h-[500px] w-full rounded-3xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-lg"
-                >
-                  <img
-                    src={optimizeStoreImage(post.featured_image, 1400)}
-                    alt={post.alt_text || post.title}
-                    title={post.image_title || post.title}
-                    className="w-full h-full object-cover"
-                  />
-                </motion.div>
-              </div>
+              <img
+                src={optimizeStoreImage(post.featured_image, 1400)}
+                alt={post.alt_text || post.title}
+                title={post.image_title || post.title}
+                style={{ width: '100%', maxHeight: 560, objectFit: 'cover', borderRadius: 22, marginBottom: 44 }}
+              />
             )}
-
-            {/* 3-Zone Reading Grid: Left TOC | Center Prose | Right Featured Store Rail */}
-            <div className="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-10 md:py-14">
-              <div className="flex flex-col lg:flex-row gap-10 items-start justify-center">
-                {/* Left Table of Contents */}
-                {toc.length > 0 && (
-                  <aside className="hidden xl:block w-60 shrink-0 sticky top-24">
-                    <div className="bg-white rounded-2xl border border-slate-200/80 p-5">
-                      <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-3 flex items-center gap-2">
-                        <ListTree className="w-3.5 h-3.5 text-[#6D28D9]" />
-                        On this page
-                      </p>
-                      <nav className="space-y-1.5">
-                        {toc.map((item) => (
-                          <a
-                            key={item.id}
-                            href={`#${item.id}`}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                            }}
-                            className={cn(
-                              'block text-xs leading-snug py-1 transition-colors border-l-2 pl-3',
-                              item.level === 'h3' ? 'ml-2 text-[11px]' : '',
-                              activeHeading === item.id
-                                ? 'border-[#6D28D9] text-[#6D28D9] font-bold'
-                                : 'border-transparent text-slate-500 hover:text-[#0F172A]'
-                            )}
-                          >
-                            {item.text}
-                          </a>
-                        ))}
-                      </nav>
-                    </div>
-                  </aside>
-                )}
-
-                {/* Center Editorial Column */}
-                <article className="flex-1 min-w-0 max-w-3xl w-full bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 md:p-12 shadow-xs">
-                  {renderInlineCtas('top')}
-
-                  <div
-                    className="prose prose-lg max-w-none prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-[#0F172A] prose-h2:mt-10 prose-h2:mb-4 prose-p:text-slate-700 prose-p:leading-[1.8] prose-li:text-slate-700 prose-a:text-[#6D28D9] prose-a:font-semibold hover:prose-a:text-[#5B21B6] prose-img:rounded-2xl prose-img:shadow-md prose-blockquote:border-l-[#6D28D9] prose-blockquote:bg-[#FAF8FF] prose-blockquote:py-2 prose-blockquote:px-5 prose-blockquote:rounded-r-xl"
-                    dangerouslySetInnerHTML={{ __html: hasMidCta ? contentFirst : processedHtml }}
-                  />
-
-                  {renderInlineCtas('mid')}
-
-                  {hasMidCta && contentSecond && (
-                    <div
-                      className="prose prose-lg max-w-none mt-8 prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-[#0F172A] prose-p:text-slate-700 prose-p:leading-[1.8] prose-li:text-slate-700 prose-a:text-[#6D28D9] prose-a:font-semibold prose-img:rounded-2xl prose-img:shadow-md"
-                      dangerouslySetInnerHTML={{ __html: contentSecond }}
-                    />
-                  )}
-
-                  {renderInlineCtas('bottom')}
-
-                  {/* Interactive FAQs */}
-                  {post.faq_schema && post.faq_schema.length > 0 && (
-                    <section className="mt-14 pt-10 border-t border-slate-100">
-                      <h2 className="text-2xl font-extrabold text-[#0F172A] tracking-tight mb-6">
-                        Frequently Asked Questions
-                      </h2>
-                      <div className="space-y-3">
-                        {post.faq_schema.map((faq, i) => (
-                          <details
-                            key={faq.id || i}
-                            className="group bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden open:bg-white open:border-purple-200 transition-colors"
-                          >
-                            <summary className="cursor-pointer p-5 font-bold text-base text-[#0F172A] flex items-center justify-between list-none">
-                              <span className="pr-4">{faq.question}</span>
-                              <ChevronRight className="w-4 h-4 text-slate-400 group-open:rotate-90 transition-transform shrink-0" />
-                            </summary>
-                            <div className="px-5 pb-5 text-sm text-slate-600 leading-relaxed">
-                              {faq.answer}
-                            </div>
-                          </details>
-                        ))}
-                      </div>
-                    </section>
-                  )}
-
-                  {/* Share Box */}
-                  <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#FAF8FF] border border-[#EDE9FE] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                      <h3 className="text-base font-bold text-[#0F172A]">Share this guide</h3>
-                      <p className="text-xs text-slate-500">Help fellow students preparing for 2027 exams.</p>
-                    </div>
-                    <div className="flex items-center gap-2.5">
-                      {[
-                        {
-                          name: 'WhatsApp',
-                          icon: MessageCircle,
-                          url: `https://api.whatsapp.com/send?text=${encodeURIComponent(post.title + ' ' + window.location.href)}`
-                        },
-                        {
-                          name: 'Twitter',
-                          icon: Twitter,
-                          url: `https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(post.title)}`
-                        },
-                        {
-                          name: 'Facebook',
-                          icon: Facebook,
-                          url: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`
-                        }
-                      ].map((item) => (
-                        <a
-                          key={item.name}
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Share on ${item.name}`}
-                          className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-[#6D28D9] hover:border-purple-300 transition-colors"
-                        >
-                          <item.icon className="w-4 h-4" />
-                        </a>
-                      ))}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          navigator.clipboard.writeText(window.location.href);
-                          toast.success('Link copied!');
-                        }}
-                        aria-label="Copy link"
-                        className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-[#6D28D9] hover:border-purple-300 transition-colors"
-                      >
-                        <LinkIcon className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                </article>
-
-                {/* Right Sticky Commerce & Course Rail */}
-                {hasSidebarAds && (
-                  <aside className="w-full lg:w-[290px] shrink-0 lg:sticky lg:top-24 space-y-6">
-                    <FeaturedAdsRail adProducts={adProducts} adCourses={adCourses} formatPrice={formatPrice} onQuickAdd={handleQuickAdd} />
-                  </aside>
-                )}
-              </div>
-
-              {/* Related Store Blog Posts */}
-              {relatedPosts.length > 0 && (
-                <section className="mt-16 pt-12 border-t border-slate-200/80 max-w-6xl mx-auto">
-                  <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-2xl font-extrabold tracking-tight text-[#0F172A]">Continue Reading</h2>
-                    <Link to="/blog" className="text-xs font-bold text-[#6D28D9] inline-flex items-center gap-1 hover:text-[#5B21B6]">
-                      All Articles <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {relatedPosts.map((rp) => (
-                      <Link
-                        key={rp.id}
-                        to={`/blog/${rp.slug}`}
-                        className="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden hover:shadow-md hover:border-purple-200 transition-all flex flex-col"
-                      >
-                        <div className="aspect-[16/10] bg-slate-100 overflow-hidden">
-                          {rp.featured_image ? (
-                            <img src={optimizeStoreImage(rp.featured_image, 700)} alt={rp.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center text-[#6D28D9]/30 bg-[#FAF8FF]"><BookOpen className="w-8 h-8" /></div>
-                          )}
-                        </div>
-                        <div className="p-5 flex-1 flex flex-col">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#6D28D9] mb-2">
-                            {rp.store_blog_categories?.name || 'Editorial'}
-                          </span>
-                          <h3 className="font-bold text-base text-[#0F172A] group-hover:text-[#6D28D9] line-clamp-2 mb-2">
-                            {rp.title}
-                          </h3>
-                          <p className="text-xs text-slate-400 mt-auto">
-                            {format(new Date(rp.published_at || rp.created_at), 'MMM d, yyyy')}
-                          </p>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </section>
+            <div className="flex flex-col lg:flex-row gap-14 items-start">
+              {toc.length > 1 && (
+                <nav className="hidden xl:block w-56 shrink-0 sticky top-24 s-sm" aria-label="On this page">
+                  {toc.filter((item) => item.level === 'h2').map((item) => (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      style={{ display: 'block', padding: '6px 0', fontWeight: activeHeading === item.id ? 600 : 400, color: activeHeading === item.id ? 'var(--s-ink)' : 'var(--s-mut)' }}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }}
+                    >{item.text}</a>
+                  ))}
+                </nav>
               )}
-
-              <div className="mt-10 text-center">
-                <Link
-                  to="/blog"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-[#6D28D9] px-4 py-2 rounded-full bg-white border border-slate-200"
-                >
-                  <ChevronLeft className="w-4 h-4" /> Back to Store Journal
-                </Link>
-              </div>
+              <article className="flex-1 min-w-0 w-full">
+                {renderInlineCtas('top')}
+                <div className="s-txt" dangerouslySetInnerHTML={{ __html: hasMidCta ? contentFirst : processedHtml }} />
+                {renderInlineCtas('mid')}
+                {hasMidCta && contentSecond && <div className="s-txt" dangerouslySetInnerHTML={{ __html: contentSecond }} />}
+                {renderInlineCtas('bottom')}
+                {post.faq_schema && post.faq_schema.length > 0 && (
+                  <section style={{ marginTop: 56 }}>
+                    <h2 className="s-h3" style={{ marginBottom: 20 }}>Questions people ask</h2>
+                    <Faq items={post.faq_schema} />
+                  </section>
+                )}
+              </article>
+              {hasSidebarAds && (
+                <aside className="w-full lg:w-[280px] shrink-0 lg:sticky lg:top-24">
+                  <FeaturedAdsRail adProducts={adProducts} adCourses={adCourses} formatPrice={formatPrice} />
+                </aside>
+              )}
             </div>
-          </>
+          </div>
+        )}
+        {relatedPosts.length > 0 && (
+          <section className="s-w" style={{ paddingBottom: 96 }}>
+            <h2 className="s-h3" style={{ marginBottom: 20 }}>Read next</h2>
+            <ul className="s-list">
+              {relatedPosts.map((rp) => (
+                <li key={rp.id}>
+                  <div className="mid">
+                    <Link className="nm" to={`/blog/${rp.slug}`}>{rp.title}</Link>
+                    {rp.excerpt && <p className="s-sm s-m">{rp.excerpt}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </main>
-
       <StoreFooter />
-
-      <CartOverlay isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} user={user} syncCart={syncCart} navigate={navigate} />
     </div>
   );
 }
 
-function FeaturedAdsRail({
-  adProducts,
-  adCourses,
-  formatPrice,
-  onQuickAdd
-}: {
-  adProducts: any[];
+function FeaturedAdsRail({ adProducts, adCourses, formatPrice }: {
+  adProducts: StoreProduct[];
   adCourses: any[];
   formatPrice: (n: number) => string;
-  onQuickAdd: (p: any) => void;
 }) {
+  const { add, cart } = useCart();
+  const openCart = () => window.dispatchEvent(new Event('open-cart'));
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-5">
-      <div className="flex items-center gap-2">
-        <ShoppingBag className="w-4 h-4 text-[#6D28D9]" />
-        <h3 className="text-xs font-bold uppercase tracking-widest text-[#0F172A]">Recommended in Store</h3>
-      </div>
-
-      <div className="space-y-4">
+    <section>
+      <h2 style={{ fontSize: 19, marginBottom: 8 }}>Books in this article</h2>
+      <ul className="s-list">
         {adProducts.map((p) => {
-          const finalPrice = p.price;
-          const hasCompareAt = Boolean(p.discount_price && Number(p.discount_price) > Number(p.price));
+          const inCart = cart.some((item) => item.id === p.id);
           return (
-            <div key={p.id} className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 space-y-3 hover:border-purple-200 transition-colors">
-              <Link to={`/${p.slug}`} className="flex gap-3 items-start group">
-                <div className="w-16 h-20 rounded-lg bg-white border border-slate-200/70 overflow-hidden shrink-0 flex items-center justify-center p-1">
-                  {p.images?.[0] ? (
-                    <img src={optimizeStoreImage(p.images[0], 240)} alt={p.title} className="w-full h-full object-contain group-hover:scale-105 transition-transform" />
-                  ) : (
-                    <BookOpen className="w-5 h-5 text-slate-300" />
-                  )}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h4 className="text-sm font-bold text-[#0F172A] group-hover:text-[#6D28D9] line-clamp-2 leading-snug mb-1">
-                    {p.title}
-                  </h4>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-sm font-extrabold text-[#6D28D9]">{formatPrice(finalPrice)}</span>
-                    {hasCompareAt && (
-                      <span className="text-xs text-slate-400 line-through">{formatPrice(p.discount_price)}</span>
-                    )}
-                  </div>
-                </div>
-              </Link>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => onQuickAdd(p)}
-                  className="flex-1 h-8 rounded-lg bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
-                >
-                  <ShoppingCart className="w-3.5 h-3.5" /> Add to Cart
-                </button>
-                <Link
-                  to={`/${p.slug}`}
-                  className="h-8 px-3 rounded-lg border border-slate-200 bg-white hover:border-purple-300 text-[11px] font-bold text-slate-700 inline-flex items-center justify-center"
-                >
-                  View
-                </Link>
+            <li key={p.id}>
+              <Cover product={p} sizes="62px" alt="" />
+              <div className="mid">
+                <Link className="nm s-sm" to={`/${slugOf(p)}`}>{p.title.trim()}</Link>
+                <p className="s-sm" style={{ display: 'flex', gap: 14, marginTop: 4 }}>
+                  <b className="s-n">{formatPrice(p.price)}</b>
+                  <button type="button" className="s-ln" aria-label={`Add ${p.title.trim()}`} onClick={() => (inCart || add([p])) && openCart()}>{inCart ? 'In cart' : 'Add'}</button>
+                </p>
               </div>
-            </div>
+            </li>
           );
         })}
-
         {adCourses.map((c) => (
-          <a
-            key={c.id}
-            href={`https://italostudy.com/courses/${c.slug || c.id}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 hover:border-purple-200 transition-colors group"
-          >
-            <div className="aspect-video rounded-lg bg-slate-900 mb-2.5 overflow-hidden relative flex items-center justify-center">
-              {c.banner_url ? (
-                <img src={c.banner_url} alt={c.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              ) : (
-                <span className="text-white text-xs font-bold px-2 text-center">{c.title}</span>
-              )}
-              <span className="absolute top-2 right-2 bg-[#6D28D9] text-white text-[9px] font-bold uppercase px-2 py-0.5 rounded-full">
-                Course
-              </span>
+          <li key={c.id}>
+            <div className="mid">
+              <a className="nm s-sm" href={`https://italostudy.com/courses/${c.slug || c.id}`} target="_blank" rel="noopener noreferrer">{c.title}</a>
+              <p className="s-sm">Video course{c.price_eur ? `, ${formatPrice(c.discount_price_eur || c.price_eur)}` : ''}</p>
             </div>
-            <h4 className="text-sm font-bold text-[#0F172A] group-hover:text-[#6D28D9] line-clamp-2 mb-1">{c.title}</h4>
-            <span className="text-xs font-extrabold text-[#6D28D9]">
-              {c.price_eur ? formatPrice(c.discount_price_eur || c.price_eur) : 'Explore Course →'}
-            </span>
-          </a>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }

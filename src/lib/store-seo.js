@@ -37,11 +37,11 @@ export const STORE_FAQS = [
   {
     question: 'How do I get my books and mock tests after I pay?',
     answer:
-      'They open in My Orders on store.italostudy.com as soon as the payment goes through. You can read them online or download a PDF with your name on it.',
+      'They are in My books on store.italostudy.com as soon as the payment goes through. You can read them online or download a PDF with your name on it.',
   },
   {
     question: 'Which currencies and payment methods can I use?',
-    answer: 'You can pay in EUR, INR or USD by credit or debit card, UPI, PayPal, Apple Pay or Google Pay.',
+    answer: 'In euros by card, Apple Pay or Google Pay. In India you pay in rupees by UPI, card or net banking.',
   },
   {
     question: 'Do the CEnT-S mock tests come with solutions?',

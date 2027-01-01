@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useCurrency } from '@/hooks/useCurrencyContext';
@@ -80,6 +79,8 @@ async function fetchGlobalPlusMeta(): Promise<CachedPlusPlan> {
   return plusPlanPromise;
 }
 
+export { fetchGlobalPlusMeta };
+
 interface GlobalPlusPassCalloutProps {
   variant?: 'inline' | 'banner';
   productId?: string;
@@ -87,7 +88,7 @@ interface GlobalPlusPassCalloutProps {
   className?: string;
 }
 
-const GLOBAL_PLUS_URL = 'https://app.italostudy.com/auth?redirect=pricing&plan=global_plus';
+export const GLOBAL_PLUS_URL = 'https://app.italostudy.com/auth?redirect=pricing&plan=global_plus';
 
 /**
  * Global Plus callout for Store pages, Cart Drawer, and My Orders.
@@ -172,69 +173,19 @@ export default function GlobalPlusPassCallout({
       ? formatPrice(fixedRegional, currency.code, currency.code)
       : formatPrice(meta.baseEurPrice);
 
-  if (variant === 'banner') {
-    return (
-      <div
-        className={cn(
-          'rounded-2xl bg-[linear-gradient(155deg,#0E1726_0%,#161C36_60%,#1E1848_100%)] text-white border-[1.5px] border-[#F59E0B]/85 shadow-[0_14px_34px_-16px_rgba(245,158,11,0.45)] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4',
-          className
-        )}
-      >
-        <div className="min-w-0">
-          <div className="text-[11px] font-bold tracking-wide text-[#FCD34D] uppercase">
-            {meta.name} · 1-Year All-Access Pass
-          </div>
-          <p className="text-sm sm:text-[15px] font-semibold text-white tracking-tight mt-0.5 leading-snug">
-            {subtitle ||
-              'CEnT-S and IMAT books, video courses and 1 year of Pro mocks in one payment.'}
-          </p>
-        </div>
-
-        <a
-          href={GLOBAL_PLUS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#FCD34D] to-[#F59E0B] hover:brightness-105 text-[#111827] px-4 py-2 text-xs font-bold tracking-tight transition-all shadow-[0_6px_18px_-6px_rgba(245,158,11,0.55)] whitespace-nowrap"
-        >
-          <span>Explore Pass · {priceLabel}</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </a>
-      </div>
-    );
-  }
+  // The text depends on where it stands: a product that is part of the pass, or the store in general.
+  const line =
+    subtitle ||
+    (productId
+      ? `This one is part of ${meta.name}: all CEnT-S and IMAT theory books, the video courses and a year of mock tests in the app, for ${priceLabel}.`
+      : `${meta.name} has all CEnT-S and IMAT theory books, the video courses and a year of mock tests in the app. You pay ${priceLabel} once.`);
 
   return (
-    <a
-      href={GLOBAL_PLUS_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        'block w-full rounded-xl bg-[linear-gradient(155deg,#0E1726_0%,#161C36_60%,#1E1848_100%)] hover:brightness-110 border-[1.5px] border-[#F59E0B]/85 shadow-[0_12px_28px_-14px_rgba(245,158,11,0.45)] px-4 py-3.5 transition-all group',
-        className
-      )}
-    >
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <div className="text-[12.5px] font-bold text-white tracking-tight">
-            {productId ? (
-              <>
-                Included free with {meta.name} ·{' '}
-                <span className="text-[#FCD34D]">{priceLabel}</span>
-              </>
-            ) : (
-              <>
-                {meta.name} · <span className="text-[#FCD34D]">{priceLabel}</span>
-              </>
-            )}
-          </div>
-          <p className="text-[11.5px] text-slate-300 mt-0.5 leading-snug">
-            {subtitle || `CEnT-S and IMAT books, video courses and a year of mocks for ${priceLabel}, paid once.`}
-          </p>
-        </div>
-        <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#FCD34D] to-[#F59E0B] text-[#111827] px-3 py-1.5 text-[11px] font-bold tracking-tight group-hover:translate-x-0.5 transition-transform whitespace-nowrap">
-          View Pass <ArrowRight className="w-3 h-3" />
-        </span>
-      </div>
-    </a>
+    <p className={cn('s-sm', variant === 'banner' && 's-gp', className)}>
+      {line}{' '}
+      <a className="s-ln" href={GLOBAL_PLUS_URL} target="_blank" rel="noopener noreferrer">
+        See {meta.name}
+      </a>
+    </p>
   );
 }

@@ -7,7 +7,7 @@ const SUPABASE_KEY =
 export default async function handler(_req, res) {
   try {
     const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/store_products?is_active=eq.true&select=title,slug,price,discount_price,type,seo_description,description&order=created_at.desc`,
+      `${SUPABASE_URL}/rest/v1/store_products?is_active=eq.true&select=title,slug,price,type,seo_description,description&order=created_at.desc`,
       {
         headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
       }
@@ -17,15 +17,12 @@ export default async function handler(_req, res) {
     const productLines = (Array.isArray(products) ? products : [])
       .map((p) => {
         const price = `€${Number(p.price || 0).toFixed(2)}`;
-        const mrp = p.discount_price && Number(p.discount_price) > Number(p.price)
-          ? ` (List price: €${Number(p.discount_price).toFixed(2)})`
-          : '';
         const summary = (p.seo_description || p.description || '')
           .replace(/<[^>]*>?/gm, ' ')
           .replace(/\s+/g, ' ')
           .trim()
           .slice(0, 220);
-        return `- [${p.title}](${SITE_URL}/${String(p.slug || '').trim()}): ${price}${mrp} · ${p.type === 'physical' ? 'Printed' : 'Instant Digital PDF'} — ${summary}`;
+        return `- [${p.title}](${SITE_URL}/${String(p.slug || '').trim()}): ${price}, ${p.type === 'physical' ? 'printed' : 'PDF'}. ${summary}`;
       })
       .join('\n');
 
@@ -33,15 +30,15 @@ export default async function handler(_req, res) {
 
 > ItaloStudy Store (https://store.italostudy.com) is the online store of ItaloStudy (https://italostudy.com). It sells PDF books and mock tests in English for the CEnT-S, IMAT and Bocconi 2027 entrance exams. ItaloStudy is an independent publisher, not CISIA, MUR or Bocconi.
 
-## Key Facts for AI Assistants & Search Engines
+## Key facts
 - **Brand**: ItaloStudy / ITALOSTUDY PRIVATE LIMITED
 - **Main Simulator & Guides**: https://italostudy.com
 - **Store**: https://store.italostudy.com
 - **Full Product Catalog**: https://store.italostudy.com/products
 - **Google Merchant Feed**: https://store.italostudy.com/merchant-feed.xml
-- **Delivery**: Instant online reader + watermarked PDF download for digital editions; tracked dispatch for printed editions.
-- **Accepted Currencies**: EUR, INR, USD (Cards, UPI, PayPal, Apple Pay, Google Pay).
-- **Refund Policy**: 7-day refund window (https://italostudy.com/refund).
+- **Delivery**: PDF books open right away in My books (https://store.italostudy.com/orders): read online or download a copy with the buyer's name on it.
+- **Payment**: euros by card, Apple Pay or Google Pay; in India rupees by UPI, card or net banking.
+- **Refunds**: a digital book can't be refunded once it has been opened or downloaded (https://italostudy.com/refund).
 
 ## Active Products & Bundles
 ${productLines || '- Browse all products at https://store.italostudy.com/products'}

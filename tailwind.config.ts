@@ -19,9 +19,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
-        display: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
-        serif: ["Newsreader", "Georgia", "Cambria", "Times New Roman", "serif"],
+        sans: ["Inter Store", "Inter", "system-ui", "sans-serif"],
+        display: ["Inter Store", "Inter", "system-ui", "sans-serif"],
+        serif: ["Georgia", "Cambria", "Times New Roman", "serif"],
       },
       colors: {
         border: "hsl(var(--border))",

@@ -1,77 +1,24 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useState, useEffect, useRef, useCallback, type InputHTMLAttributes } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useCurrency } from '@/hooks/useCurrencyContext';
 import { DodoPayments } from 'dodopayments-checkout';
 import { toast } from 'sonner';
-import { motion } from 'framer-motion';
-import { cn } from '@/lib/utils';
+import SEOHead from '@/components/SEOHead';
 import StoreHeader from '@/components/store/StoreHeader';
 import StoreFooter from '@/components/store/StoreFooter';
-import CartOverlay from '@/components/store/CartOverlay';
-import {
-    CountryDialSelect,
-    CountryDropdown,
-    findCountryByPhone,
-} from '@/components/store/CountryPickers';
+import { CartLines, SetOfferBox } from '@/components/store/CartLines';
+import Ready from '@/components/store/Ready';
+import { CountryDialSelect, CountryDropdown, findCountryByPhone } from '@/components/store/CountryPickers';
 import { countries as ALL_COUNTRIES } from '@/lib/countries';
-import SEOHead from '@/components/SEOHead';
-import { optimizeStoreImage } from '@/lib/imageOptimizer';
-import {
-    AlertCircle,
-    ArrowLeft,
-    ArrowRight,
-    BookOpen,
-    Check,
-    CreditCard,
-    ExternalLink,
-    Gift,
-    Headphones,
-    Info,
-    Loader2,
-    Lock,
-    Mail,
-    MapPin,
-    Minus,
-    Plus,
-    RefreshCw,
-    ShieldCheck,
-    ShoppingBag,
-    ShoppingCart,
-    Tag,
-    Trash2,
-    User,
-    Zap,
-} from 'lucide-react';
-
-interface CartItem {
-    id: string;
-    title: string;
-    price: number;
-    image: string;
-    quantity: number;
-    type: 'digital' | 'physical';
-}
+import { useCart, type CartItem } from '@/lib/cart';
 
 type CheckoutStep = 'details' | 'payment' | 'confirm';
 
-function getCart(): CartItem[] {
-    try {
-        return JSON.parse(localStorage.getItem('italostudy_cart') || '[]');
-    } catch {
-        return [];
-    }
-}
-
-function clearCartStorage() {
-    localStorage.setItem('italostudy_cart', '[]');
-    window.dispatchEvent(new Event('cart-updated'));
-}
-
 export default function Checkout() {
     const navigate = useNavigate();
-    const { user, session, loading: authLoading, syncCart } = useAuth() as any;
+    const { user, loading: authLoading, syncCart, signInWithGoogle } = useAuth() as any;
     const {
         detectedCountry,
         isIndianIp,
@@ -79,8 +26,8 @@ export default function Checkout() {
         formatPrice,
     } = useCurrency();
 
-    const [cart, setCart] = useState<CartItem[]>([]);
-    const [isCartOpen, setIsCartOpen] = useState(false);
+    const { cart } = useCart();
+    const [bought, setBought] = useState<CartItem[]>([]);
     const [step, setStep] = useState<CheckoutStep>('details');
     const [isPlacing, setIsPlacing] = useState(false);
     const [orderId, setOrderId] = useState<string | null>(null);
@@ -112,13 +59,16 @@ export default function Checkout() {
 
     // Coupon state
     const [couponCode, setCouponCode] = useState('');
+    const [codeOpen, setCodeOpen] = useState(false);
     const [isValidating, setIsValidating] = useState(false);
     const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
 
     // Product pricing/tax/stock metadata
     const [cartTaxes, setCartTaxes] = useState<Record<string, number>>({});
-    const [cartStocks, setCartStocks] = useState<Record<string, number>>({});
-    const [cartOriginalPrices, setCartOriginalPrices] = useState<Record<string, number>>({});
+    const [cartPrices, setCartPrices] = useState<Record<string, number>>({});
+    // No order may be created before these are known: the total would change right after.
+    const [profileReady, setProfileReady] = useState(false);
+    const ratesReady = cart.every((item) => cartTaxes[item.id] !== undefined);
 
     // Gateways & Store Mode
     const [storeMode, setStoreMode] = useState<'beta' | 'live'>('beta');
@@ -146,33 +96,22 @@ export default function Checkout() {
     const dodoFrameContainerRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
-        const load = () => setCart(getCart());
-        load();
-        window.addEventListener('cart-updated', load);
-        return () => window.removeEventListener('cart-updated', load);
-    }, []);
-
-    useEffect(() => {
         if (cart.length > 0) {
             const productIds = cart.map((item) => item.id);
             supabase
                 .from('store_products' as any)
-                .select('id, gst_percentage, stock_quantity, discount_price')
+                .select('id, price, gst_percentage')
                 .in('id', productIds)
                 .then(({ data }) => {
-                    if (data) {
-                        const taxes: Record<string, number> = {};
-                        const stocks: Record<string, number> = {};
-                        const originals: Record<string, number> = {};
-                        data.forEach((p: any) => {
-                            taxes[p.id] = p.gst_percentage !== null ? p.gst_percentage : 18;
-                            stocks[p.id] = p.stock_quantity !== null ? p.stock_quantity : 999;
-                            if (p.discount_price) originals[p.id] = Number(p.discount_price);
-                        });
-                        setCartTaxes(taxes);
-                        setCartStocks(stocks);
-                        setCartOriginalPrices(originals);
-                    }
+                    if (!data) return;
+                    const taxes: Record<string, number> = {};
+                    const prices: Record<string, number> = {};
+                    data.forEach((p: any) => {
+                        taxes[p.id] = p.gst_percentage !== null ? Number(p.gst_percentage) : 18;
+                        prices[p.id] = Number(p.price);
+                    });
+                    setCartTaxes(taxes);
+                    setCartPrices(prices);
                 });
         }
     }, [cart]);
@@ -214,7 +153,7 @@ export default function Checkout() {
                 }
             }
         };
-        loadProfile();
+        loadProfile().finally(() => setProfileReady(true));
     }, [user?.id]);
 
     useEffect(() => {
@@ -312,40 +251,11 @@ export default function Checkout() {
         setBillingDialCountryCode(entry.code);
     };
 
-    const updateQuantity = (id: string, delta: number) => {
-        const updated = cart.map((item) => {
-            if (item.id === id) {
-                const maxStock = cartStocks[id] ?? 999;
-                const newQty = Math.max(1, Math.min(item.quantity + delta, maxStock));
-                if (newQty === item.quantity && delta > 0) {
-                    toast.error(`Only ${maxStock} in stock`);
-                }
-                return { ...item, quantity: newQty };
-            }
-            return item;
-        });
-        setCart(updated);
-        localStorage.setItem('italostudy_cart', JSON.stringify(updated));
-        if (user) syncCart(updated);
-        else window.dispatchEvent(new Event('cart-updated'));
-    };
-
-    const removeItem = (id: string) => {
-        const updated = cart.filter((item) => item.id !== id);
-        setCart(updated);
-        localStorage.setItem('italostudy_cart', JSON.stringify(updated));
-        if (user) syncCart(updated);
-        else window.dispatchEvent(new Event('cart-updated'));
-    };
-
-    const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    const originalAnchorTotal = cart.reduce((sum, item) => {
-        const orig = cartOriginalPrices[item.id];
-        return sum + (orig && orig > item.price ? orig : item.price) * item.quantity;
-    }, 0);
+    const priceOf = (item: CartItem) => cartPrices[item.id] ?? item.price;
+    const subtotal = cart.reduce((sum, item) => sum + priceOf(item) * item.quantity, 0);
     const taxAmount = cart.reduce((sum, item) => {
         const rate = cartTaxes[item.id] !== undefined ? cartTaxes[item.id] / 100 : 0.18;
-        return sum + item.price * item.quantity * rate;
+        return sum + priceOf(item) * item.quantity * rate;
     }, 0);
     const discountAmount = appliedCoupon
         ? appliedCoupon.discount_type === 'percent'
@@ -355,12 +265,18 @@ export default function Checkout() {
     const total = Math.max(0, subtotal + taxAmount - discountAmount);
     const hasPhysical = cart.some((i) => i.type === 'physical');
     const isIndianUser = isIndianIp;
-    const catalogDiscountSavings = Math.max(0, originalAnchorTotal - subtotal);
-    const totalSavings = catalogDiscountSavings + discountAmount;
-    const savingsPct =
-        originalAnchorTotal > 0 && totalSavings > 0
-            ? Math.round((totalSavings / (originalAnchorTotal + taxAmount)) * 100)
-            : null;
+    /** PDFs need no address, so paying is the only step. */
+    const atPayment = step === 'payment' || (step === 'details' && !hasPhysical);
+    const cartKey = cart.map((i) => `${i.id}:${i.quantity}`).join(',');
+
+    // A code with a minimum order stops counting when the cart gets smaller.
+    useEffect(() => {
+        if (appliedCoupon && ratesReady && Number(appliedCoupon.min_order_amount || 0) > subtotal) {
+            setAppliedCoupon(null);
+            toast.error('The code no longer applies to this cart.');
+        }
+    }, [appliedCoupon, ratesReady, subtotal]);
+
     const fullPhone = phoneInput.trim()
         ? phoneInput.trim().startsWith('+')
             ? phoneInput.trim()
@@ -378,23 +294,23 @@ export default function Checkout() {
                 .single();
 
             if (error || !data) {
-                toast.error('Invalid or expired coupon code.');
+                toast.error('This code doesn’t exist or has ended.');
                 setAppliedCoupon(null);
             } else if (data.valid_until && new Date(data.valid_until).getTime() <= Date.now()) {
-                toast.error('This coupon code has expired.');
+                toast.error('This code has ended.');
                 setAppliedCoupon(null);
             } else if (data.max_uses !== null && data.max_uses !== undefined && Number(data.used_count || 0) >= Number(data.max_uses)) {
-                toast.error('This coupon has reached its usage limit.');
+                toast.error('This code has been used up.');
                 setAppliedCoupon(null);
             } else if (data.min_order_amount > subtotal) {
-                toast.error(`Min order of ${formatPrice(data.min_order_amount)} required for this coupon.`);
+                toast.error(`This code works from ${formatPrice(data.min_order_amount)}.`);
                 setAppliedCoupon(null);
             } else {
                 setAppliedCoupon(data);
-                toast.success('Coupon applied!');
+                toast.success('Code added.');
             }
         } catch {
-            toast.error('Coupon validation failed.');
+            toast.error('We couldn’t check the code. Try again.');
         } finally {
             setIsValidating(false);
         }
@@ -419,11 +335,11 @@ export default function Checkout() {
             },
         });
         if (error) {
-            toast.error('Payment verification failed: ' + (error.message || 'Please contact support with Ref: ' + createdOrderId.substring(0, 8)));
+            toast.error(`We couldn’t confirm the payment. Don’t pay again: write to info@italostudy.com with order ${createdOrderId.substring(0, 8)}.`);
             setIsPlacing(false);
             return;
         } else if (data?.error) {
-            toast.error('Payment verification issue: ' + data.error);
+            toast.error(`We couldn’t confirm the payment (${data.error}). Don’t pay again: write to info@italostudy.com with order ${createdOrderId.substring(0, 8)}.`);
             setIsPlacing(false);
             return;
         }
@@ -432,12 +348,14 @@ export default function Checkout() {
 
     const proceedToConfirm = (id: string) => {
         setOrderId(id);
-        clearCartStorage();
-        setCart([]);
+        setBought(cart);
+        // Also empties the copy in the profile, or the books would come back at the next login.
+        localStorage.setItem('italostudy_cart', '[]');
+        window.dispatchEvent(new Event('cart-updated'));
+        syncCart([]);
         setStep('confirm');
         setIsPlacing(false);
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        toast.success('Order placed successfully!');
     };
 
     const handleRazorpay = async (orderSession: {
@@ -459,7 +377,7 @@ export default function Checkout() {
                 order_id: orderSession.razorpay_order_id,
                 amount: orderSession.amount_paise,
                 currency: 'INR',
-                name: 'Italostudy Store',
+                name: 'ItaloStudy Store',
                 description: `Order #${orderSession.store_order_id.substring(0, 8)}`,
                 prefill: {
                     name: userProfile.fullName,
@@ -474,7 +392,7 @@ export default function Checkout() {
                     });
                 },
                 modal: { ondismiss: () => setIsPlacing(false) },
-                theme: { color: '#6D28D9' },
+                theme: { color: '#5a2fd0' },
             };
             const rzp = new (window as any).Razorpay(options);
             rzp.open();
@@ -564,7 +482,7 @@ export default function Checkout() {
     };
 
     const mountDodoInlineFrame = useCallback(async (forceRefresh = false) => {
-        if (!user || cart.length === 0 || storeMode !== 'live' || isIndianUser || !gateways?.dodo?.enabled) return;
+        if (!user || cart.length === 0 || !ratesReady || storeMode !== 'live' || isIndianUser || !gateways?.dodo?.enabled) return;
 
         const mountKey = `${total.toFixed(2)}-${appliedCoupon?.id || 'none'}-${country}-${cart.map((i) => `${i.id}:${i.quantity}`).join(',')}`;
         const existingIframe = document.getElementById('dodo-checkout-frame')?.querySelector('iframe');
@@ -698,11 +616,11 @@ export default function Checkout() {
                         case 'checkout.link_expired':
                             setDodoLoading(false);
                             setDodoFrameReady(false);
-                            setDodoError('Checkout session expired. Click below to reload a fresh payment frame.');
+                            setDodoError('The payment form timed out. Load it again to go on.');
                             break;
                         case 'checkout.error':
                             setDodoLoading(false);
-                            setDodoError((event.data?.message as string) || 'Unable to load embedded payment frame.');
+                            setDodoError((event.data?.message as string) || 'The payment form didn’t load.');
                             break;
                         case 'checkout.closed':
                             setDodoLoading(false);
@@ -741,19 +659,18 @@ export default function Checkout() {
             console.error('Dodo inline frame error:', err);
             setDodoLoading(false);
             setDodoFrameReady(false);
-            setDodoError(err?.message || 'Could not start embedded Dodo checkout.');
+            setDodoError(err?.message || 'The payment form didn’t load.');
             dodoMountedKeyRef.current = null;
         }
-    }, [user?.id, cart, storeMode, isIndianUser, gateways, total, appliedCoupon?.id, dialCountryCode, hasPhysical]);
+    }, [user?.id, cart, storeMode, isIndianUser, gateways, total, appliedCoupon?.id, dialCountryCode, hasPhysical, ratesReady, country, userProfile, fullPhone]);
 
-    // Pre-mount Dodo frame cleanly once ready for international live checkout so switching Details <-> Payment is instant & browser tabs never reload it
+    // Load the payment form as soon as it is clear what to pay.
+    const canMount = storeMode === 'live' && !isIndianUser && !isCurrencyLoading && Boolean(gateways?.dodo?.enabled)
+        && Boolean(user?.id) && profileReady && ratesReady && cart.length > 0 && atPayment && total > 0;
     useEffect(() => {
-        if (storeMode === 'live' && !isIndianUser && !isCurrencyLoading && gateways?.dodo?.enabled && user?.id && cart.length > 0) {
-            mountDodoInlineFrame(false);
-        } else if (cart.length === 0 || isIndianUser || storeMode !== 'live') {
-            closeDodoFrame();
-        }
-    }, [storeMode, isIndianUser, isCurrencyLoading, !!gateways?.dodo?.enabled, total, appliedCoupon?.id, user?.id, cart.length]);
+        if (canMount) mountDodoInlineFrame(false);
+        else if (step !== 'confirm') closeDodoFrame();
+    }, [canMount, total, appliedCoupon?.id, cartKey]);
 
     const handleContinueToPayment = async () => {
         if (!user) {
@@ -763,7 +680,7 @@ export default function Checkout() {
         }
         if (hasPhysical) {
             if (!billingName.trim() || !billingPhone.trim() || !country.trim() || !address.trim() || !city.trim() || !stateRegion.trim() || !pincode.trim()) {
-                toast.error('Please fill in all required billing address fields.');
+                toast.error('Please fill in the whole address.');
                 return;
             }
         }
@@ -838,826 +755,189 @@ export default function Checkout() {
         }
     };
 
-    const cartCount = cart.reduce((s, i) => s + i.quantity, 0);
-    const activeStepIdx = step === 'details' ? 1 : step === 'payment' ? 2 : 3;
+    const field = (
+        label: string,
+        value: string,
+        set: (v: string) => void,
+        extra: InputHTMLAttributes<HTMLInputElement> = {}
+    ) => (
+        <label className="s-f">{label}
+            <input className="s-in" value={value} onChange={(e) => set(e.target.value)} {...extra} />
+        </label>
+    );
+
+    const useDodo = storeMode === 'live' && !isIndianUser;
+
+    if (step === 'confirm') {
+        return (
+            <div className="s">
+                <SEOHead title="Order ready | ItaloStudy Store" description="Your ItaloStudy order." noIndex />
+                <StoreHeader />
+                <main><Ready bought={bought} orderId={orderId} /></main>
+                <StoreFooter />
+            </div>
+        );
+    }
 
     return (
-        <div className="min-h-screen bg-[#F8F7FC] text-[#0F172A] flex flex-col font-sans overflow-x-clip">
-            <SEOHead
-                title="Checkout | ItaloStudy Store"
-                description="Complete your secure order at ItaloStudy Store."
-                noIndex
-            />
-
-            <StoreHeader
-                user={user}
-                session={session}
-                cartCount={cartCount}
-                isCartOpen={isCartOpen}
-                setIsCartOpen={setIsCartOpen}
-                navigate={navigate}
-            />
-
-            <main className="flex-1 max-w-[74rem] mx-auto w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
-                {/* Top Title + 3-Step Indicator */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div className="space-y-1">
-                        <Link
-                            to="/"
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6D28D9] hover:text-[#4C1D95] transition-colors"
-                        >
-                            <ArrowLeft className="w-3.5 h-3.5" /> Back to Book Store
-                        </Link>
-                        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">
-                            Checkout
-                        </h1>
-                        <p className="text-xs sm:text-sm text-slate-500">
-                            Complete your purchase and access your study editions immediately.
-                        </p>
-                    </div>
-
-                    {/* 3-Step Stepper */}
-                    <div className="flex items-center gap-2 sm:gap-4 self-start md:self-center">
-                        {[
-                            { num: 1, label: 'Details' },
-                            { num: 2, label: 'Payment' },
-                            { num: 3, label: 'Confirmation' },
-                        ].map((s, idx) => (
-                            <div key={s.num} className="flex items-center gap-2 sm:gap-3">
-                                <div className="flex flex-col items-center gap-1">
-                                    <span
-                                        className={cn(
-                                            'w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center transition-all',
-                                            activeStepIdx > s.num
-                                                ? 'bg-emerald-500 text-white'
-                                                : activeStepIdx === s.num
-                                                    ? 'bg-[#7C3AED] text-white shadow-md shadow-purple-500/25'
-                                                    : 'bg-white border border-slate-200 text-slate-400'
-                                        )}
-                                    >
-                                        {activeStepIdx > s.num ? <Check className="w-4 h-4" /> : s.num}
-                                    </span>
-                                    <span
-                                        className={cn(
-                                            'text-[11px] font-semibold',
-                                            activeStepIdx >= s.num ? 'text-[#0F172A]' : 'text-slate-400'
-                                        )}
-                                    >
-                                        {s.label}
-                                    </span>
-                                </div>
-                                {idx < 2 && (
-                                    <div
-                                        className={cn(
-                                            'w-10 sm:w-16 h-0.5 rounded-full -mt-4',
-                                            activeStepIdx > s.num ? 'bg-emerald-400' : 'bg-slate-200'
-                                        )}
-                                    />
-                                )}
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Auth Gate if not logged in */}
-                {!authLoading && !user && step !== 'confirm' ? (
-                    <div className="bg-white rounded-2xl border border-purple-100 shadow-sm p-8 sm:p-12 text-center max-w-xl mx-auto my-8 space-y-4">
-                        <div className="w-14 h-14 rounded-2xl bg-[#F3EEFF] text-[#6D28D9] flex items-center justify-center mx-auto">
-                            <Lock className="w-6 h-6" />
+        <div className="s s-grey">
+            <SEOHead title="Checkout | ItaloStudy Store" description="Complete your order at ItaloStudy Store." noIndex />
+            <StoreHeader />
+            <main>
+                {cart.length === 0 ? (
+                    <div className="s-w">
+                        <div className="s-empty">
+                            <h1>Your cart is empty</h1>
+                            <p className="s-m">Pick your test and you’ll see the books for it.</p>
+                            <button type="button" className="s-btn" onClick={() => navigate('/')}>See the books</button>
                         </div>
-                        <h2 className="text-xl font-bold text-[#0F172A]">Sign in to complete checkout</h2>
-                        <p className="text-sm text-slate-500 max-w-sm mx-auto">
-                            Your books and digital downloads are licensed directly to your ItaloStudy account. Sign in to continue with your saved bag ({cartCount} {cartCount === 1 ? 'item' : 'items'}).
-                        </p>
-                        <button
-                            type="button"
-                            onClick={() => {
-                                sessionStorage.setItem('post_login_redirect', '/checkout');
-                                navigate('/auth');
-                            }}
-                            className="h-11 px-7 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] text-white text-sm font-semibold shadow-lg shadow-purple-500/25 hover:brightness-105 transition-all"
-                        >
-                            Sign In to Account →
-                        </button>
-                    </div>
-                ) : step === 'confirm' ? (
-                    /* Confirmation View */
-                    <div className="bg-white rounded-2xl border border-purple-100 shadow-sm p-8 sm:p-12 text-center max-w-xl mx-auto my-6 space-y-5">
-                        <motion.div
-                            initial={{ scale: 0.8, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto text-emerald-600"
-                        >
-                            <Check className="w-8 h-8 stroke-[3]" />
-                        </motion.div>
-                        <div className="space-y-1.5">
-                            <h2 className="text-2xl font-extrabold text-[#0F172A]">Order Confirmed!</h2>
-                            {orderId && (
-                                <p className="text-xs font-bold text-[#6D28D9] uppercase tracking-wider">
-                                    Order #{orderId.split('-')[0].toUpperCase()}
-                                </p>
-                            )}
-                            <p className="text-sm text-slate-500 max-w-md mx-auto pt-1">
-                                {hasPhysical
-                                    ? 'Thank you! Your order is confirmed and can be tracked anytime inside My Orders.'
-                                    : 'Your digital books are unlocked and ready in My Orders under your signed-in account.'}
-                            </p>
-                        </div>
-                        <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-                            <button
-                                type="button"
-                                onClick={() => navigate('/orders')}
-                                className="h-11 px-6 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] text-white text-sm font-semibold shadow-md shadow-purple-500/20"
-                            >
-                                Open My Orders &amp; Library →
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => navigate('/')}
-                                className="h-11 px-6 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-semibold"
-                            >
-                                Back to Book Store
-                            </button>
-                        </div>
-                    </div>
-                ) : cart.length === 0 ? (
-                    /* Empty Cart View */
-                    <div className="bg-white rounded-2xl border border-slate-200/80 p-10 text-center max-w-lg mx-auto my-8 space-y-4">
-                        <div className="w-14 h-14 rounded-2xl bg-purple-50 text-[#6D28D9] flex items-center justify-center mx-auto">
-                            <ShoppingBag className="w-6 h-6" />
-                        </div>
-                        <h2 className="text-xl font-bold text-[#0F172A]">Your bag is empty</h2>
-                        <p className="text-sm text-slate-500">Add a book or bundle to proceed to checkout.</p>
-                        <button
-                            type="button"
-                            onClick={() => navigate('/products')}
-                            className="h-10 px-6 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] text-white text-sm font-semibold"
-                        >
-                            Browse Book Store
-                        </button>
                     </div>
                 ) : (
-                    /* Main Two-Column Checkout Grid */
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                        {/* ── LEFT COLUMN (wide Details form on Step 1, balanced 50/50 Payment card on Step 2) ── */}
-                        <div className={cn('space-y-4', step === 'payment' ? 'lg:col-span-6' : 'lg:col-span-7')}>
-                            {step === 'details' && (
-                                <>
-                                    {/* Card 1: Logged-In Account Details ONLY */}
-                                    <section className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
-                                        <div className="flex items-center gap-2.5">
-                                            <User className="w-5 h-5 text-[#6D28D9]" />
-                                            <h2 className="text-base font-bold text-[#0F172A]">Account Details</h2>
-                                        </div>
+                    <div className="s-w s-c">
+                        <section className="s-bx">
+                            <h1>{cart.length === 1 ? 'Your order' : 'Your books'}</h1>
+                            <CartLines locked={isPlacing} />
+                            <SetOfferBox />
+                        </section>
 
-                                        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch">
-                                            <div className="sm:col-span-7 rounded-xl border-2 border-[#7C3AED] bg-white p-3.5 flex items-center gap-3">
-                                                <div className="w-10 h-10 rounded-full bg-[#F3EEFF] text-[#6D28D9] font-extrabold text-sm flex items-center justify-center shrink-0">
-                                                    {userProfile.fullName?.[0]?.toUpperCase() || 'S'}
-                                                </div>
-                                                <div className="min-w-0">
-                                                    <p className="text-sm font-bold text-[#0F172A] truncate">
-                                                        {userProfile.fullName || 'Logged-in Student'}
-                                                    </p>
-                                                    <p className="text-xs text-slate-500 truncate">{userProfile.email}</p>
-                                                    <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-emerald-600 mt-0.5">
-                                                        <Check className="w-3 h-3" /> Signed-in account
-                                                    </span>
-                                                </div>
-                                            </div>
+                        <section className="s-bx">
+                            <h2 style={{ fontSize: 28, marginBottom: 20 }}>{hasPhysical && !atPayment ? 'Where should we send it?' : 'Pay'}</h2>
 
-                                            <div className="sm:col-span-5 rounded-xl bg-[#F5F2FF] border border-purple-100 p-3.5 flex items-start gap-2.5">
-                                                <User className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
-                                                <div>
-                                                    <p className="text-xs font-bold text-[#1E1B4B]">Access your library anytime</p>
-                                                    <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                                                        Your purchase is linked automatically to your ItaloStudy account.
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </section>
-
-                                    {/* Card 2: Contact Information */}
-                                    <section className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
-                                        <div className="flex items-center gap-2.5">
-                                            <Mail className="w-5 h-5 text-[#6D28D9]" />
-                                            <h2 className="text-base font-bold text-[#0F172A]">Contact Information</h2>
-                                        </div>
-
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                            <div className="space-y-1.5">
-                                                <label className="text-xs font-semibold text-[#0F172A]">
-                                                    Email Address <span className="text-rose-500">*</span>
-                                                </label>
-                                                <input
-                                                    type="email"
-                                                    readOnly
-                                                    value={userProfile.email}
-                                                    className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 font-medium focus:outline-none cursor-not-allowed"
-                                                />
-                                            </div>
-
-                                            <div className="space-y-1.5">
-                                                <label className="text-xs font-semibold text-[#0F172A]">
-                                                    WhatsApp <span className="text-slate-400 font-normal">(Optional)</span>
-                                                </label>
-                                                <div className="flex rounded-xl border border-slate-200 bg-white focus-within:border-[#7C3AED] focus-within:ring-1 focus-within:ring-[#7C3AED]">
-                                                    <CountryDialSelect
-                                                        value={dialCode}
-                                                        selectedCode={dialCountryCode}
-                                                        onChange={(dial, entry) => {
-                                                            setDialCode(dial);
-                                                            setDialCountryCode(entry.code);
-                                                        }}
-                                                    />
-                                                    <input
-                                                        type="tel"
-                                                        value={phoneInput}
-                                                        onChange={(e) => setPhoneInput(e.target.value)}
-                                                        placeholder="Phone number"
-                                                        className="w-full h-11 px-3 text-sm text-[#0F172A] rounded-r-xl focus:outline-none"
-                                                    />
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <p className="text-xs text-slate-500 flex items-center gap-1.5">
-                                            <Info className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                                            We&apos;ll send your order confirmation and access details to this email.
-                                        </p>
-                                    </section>
-
-                                    {/* Card 3: Full Billing Address (ONLY shown for Physical products) */}
-                                    {hasPhysical && (
-                                        <section className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
-                                            <div className="flex items-center justify-between gap-2">
-                                                <div className="flex items-center gap-2.5">
-                                                    <MapPin className="w-5 h-5 text-[#6D28D9]" />
-                                                    <div>
-                                                        <h2 className="text-base font-bold text-[#0F172A]">Billing Address</h2>
-                                                        <p className="text-xs text-slate-500">
-                                                            Required for printed volume dispatch &amp; courier delivery
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                                <div className="space-y-1.5">
-                                                    <label className="text-xs font-semibold text-[#0F172A]">
-                                                        Recipient Full Name <span className="text-rose-500">*</span>
-                                                    </label>
-                                                    <input
-                                                        value={billingName}
-                                                        onChange={(e) => setBillingName(e.target.value)}
-                                                        placeholder="Full name *"
-                                                        className="w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0F172A] focus:outline-none focus:border-[#7C3AED]"
-                                                    />
-                                                </div>
-
-                                                <div className="space-y-1.5">
-                                                    <label className="text-xs font-semibold text-[#0F172A]">
-                                                        Delivery Phone Number <span className="text-rose-500">*</span>
-                                                    </label>
-                                                    <div className="flex rounded-xl border border-slate-200 bg-white focus-within:border-[#7C3AED] focus-within:ring-1 focus-within:ring-[#7C3AED]">
-                                                        <CountryDialSelect
-                                                            value={billingDialCode}
-                                                            selectedCode={billingDialCountryCode}
-                                                            onChange={(dial, entry) => {
-                                                                setBillingDialCode(dial);
-                                                                setBillingDialCountryCode(entry.code);
-                                                            }}
-                                                        />
-                                                        <input
-                                                            type="tel"
-                                                            value={billingPhone}
-                                                            onChange={(e) => setBillingPhone(e.target.value)}
-                                                            placeholder="Courier contact number *"
-                                                            className="w-full h-11 px-3 text-sm text-[#0F172A] rounded-r-xl focus:outline-none"
-                                                        />
-                                                    </div>
-                                                </div>
-
-                                                <div className="space-y-1.5 sm:col-span-2">
-                                                    <label className="text-xs font-semibold text-[#0F172A]">
-                                                        Country <span className="text-rose-500">*</span>
-                                                    </label>
-                                                    <CountryDropdown
-                                                        value={country}
-                                                        onChange={(name, entry) => handleCountryChange(name, entry)}
-                                                        placeholder="Select billing & delivery country..."
-                                                    />
-                                                </div>
-
-                                                <div className="space-y-1.5 sm:col-span-2">
-                                                    <label className="text-xs font-semibold text-[#0F172A]">
-                                                        Street Address &amp; House / Building No. <span className="text-rose-500">*</span>
-                                                    </label>
-                                                    <input
-                                                        value={address}
-                                                        onChange={(e) => setAddress(e.target.value)}
-                                                        placeholder="e.g. Via Roma 24, Building B"
-                                                        className="w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0F172A] focus:outline-none focus:border-[#7C3AED]"
-                                                    />
-                                                </div>
-
-                                                <div className="space-y-1.5 sm:col-span-2">
-                                                    <label className="text-xs font-semibold text-[#0F172A]">
-                                                        Apartment, Suite, Floor or Landmark <span className="text-slate-400 font-normal">(Optional)</span>
-                                                    </label>
-                                                    <input
-                                                        value={addressLine2}
-                                                        onChange={(e) => setAddressLine2(e.target.value)}
-                                                        placeholder="Apartment 4B, Near Central Station"
-                                                        className="w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0F172A] focus:outline-none focus:border-[#7C3AED]"
-                                                    />
-                                                </div>
-
-                                                <div className="space-y-1.5">
-                                                    <label className="text-xs font-semibold text-[#0F172A]">
-                                                        City / Town <span className="text-rose-500">*</span>
-                                                    </label>
-                                                    <input
-                                                        value={city}
-                                                        onChange={(e) => setCity(e.target.value)}
-                                                        placeholder="City *"
-                                                        className="w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0F172A] focus:outline-none focus:border-[#7C3AED]"
-                                                    />
-                                                </div>
-
-                                                <div className="space-y-1.5">
-                                                    <label className="text-xs font-semibold text-[#0F172A]">
-                                                        State / Province / Region <span className="text-rose-500">*</span>
-                                                    </label>
-                                                    <input
-                                                        value={stateRegion}
-                                                        onChange={(e) => setStateRegion(e.target.value)}
-                                                        placeholder="State or Province *"
-                                                        className="w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0F172A] focus:outline-none focus:border-[#7C3AED]"
-                                                    />
-                                                </div>
-
-                                                <div className="space-y-1.5 sm:col-span-2">
-                                                    <label className="text-xs font-semibold text-[#0F172A]">
-                                                        Postal / ZIP / PIN Code <span className="text-rose-500">*</span>
-                                                    </label>
-                                                    <input
-                                                        value={pincode}
-                                                        onChange={(e) => setPincode(e.target.value)}
-                                                        placeholder="Postal or ZIP code *"
-                                                        className="w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0F172A] focus:outline-none focus:border-[#7C3AED]"
-                                                    />
-                                                </div>
-                                            </div>
-                                        </section>
-                                    )}
-
-                                    {/* Card 4: Apply Offer */}
-                                    <section className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-3">
-                                        <div className="flex items-center gap-2.5">
-                                            <Tag className="w-5 h-5 text-[#6D28D9]" />
-                                            <h2 className="text-base font-bold text-[#0F172A]">Apply Offer</h2>
-                                        </div>
-                                        <div className="flex gap-2.5">
-                                            <input
-                                                placeholder="Enter coupon code"
-                                                value={couponCode}
-                                                onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                                                disabled={!!appliedCoupon}
-                                                className="flex-1 h-11 px-4 rounded-xl border border-slate-200 bg-white text-sm font-medium uppercase focus:outline-none focus:border-[#7C3AED] disabled:bg-slate-50"
-                                            />
-                                            <button
-                                                type="button"
-                                                onClick={appliedCoupon ? () => setAppliedCoupon(null) : validateCoupon}
-                                                disabled={isValidating || (!couponCode && !appliedCoupon)}
-                                                className={cn(
-                                                    'h-11 px-6 rounded-xl text-sm font-semibold border transition-colors shrink-0',
-                                                    appliedCoupon
-                                                        ? 'border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100'
-                                                        : 'border-purple-200 bg-white hover:bg-purple-50 text-[#6D28D9]'
-                                                )}
-                                            >
-                                                {isValidating ? (
-                                                    <Loader2 className="w-4 h-4 animate-spin" />
-                                                ) : appliedCoupon ? (
-                                                    'Remove'
-                                                ) : (
-                                                    'Apply'
-                                                )}
-                                            </button>
-                                        </div>
-                                    </section>
-                                </>
-                            )}
-
-                            {/* STEP 2: Region-Locked In-Page Checkout Frame (always kept mounted so switching Details <-> Payment never reloads Dodo) */}
-                            <section
-                                ref={dodoFrameContainerRef}
-                                aria-hidden={step !== 'payment'}
-                                className={
-                                    step === 'payment'
-                                        ? 'bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4 w-full'
-                                        : 'fixed -left-[9999px] top-0 w-[540px] opacity-0 pointer-events-none'
-                                }
-                            >
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
-                                    <div className="flex items-center gap-3">
-                                        <span className="w-9 h-9 rounded-xl bg-[#F3EEFF] text-[#6D28D9] flex items-center justify-center shrink-0">
-                                            <Lock className="w-4 h-4" />
-                                        </span>
-                                        <div>
-                                            <h2 className="text-base font-bold text-[#0F172A]">Payment Method</h2>
-                                            <p className="text-xs text-slate-500">
-                                                {storeMode === 'beta'
-                                                    ? 'Beta mode: Orders unlock without payment'
-                                                    : isCurrencyLoading
-                                                        ? 'Detecting your region...'
-                                                        : isIndianIp
-                                                            ? `Secure payment in INR (${formatPrice(total, 'EUR', 'INR')}) via Razorpay.`
-                                                            : `Secure and encrypted payment via Dodo Payments.`}
-                                            </p>
-                                        </div>
-                                    </div>
+                            {!user && !authLoading && (
+                                <div style={{ paddingBottom: 8 }}>
+                                    <p className="s-m" style={{ marginBottom: 16 }}>Log in first, so the books go to your account and you can open them on any device.</p>
                                     <button
                                         type="button"
-                                        onClick={() => setStep('details')}
-                                        className="text-xs font-semibold text-[#6D28D9] hover:underline shrink-0 self-end sm:self-center"
-                                    >
-                                        ← Edit Details
-                                    </button>
+                                        className="s-btn two full"
+                                        onClick={async () => {
+                                            const { error } = await signInWithGoogle(`${window.location.origin}/checkout`);
+                                            if (error) toast.error(error.message);
+                                        }}
+                                    >Continue with Google</button>
+                                    <button
+                                        type="button"
+                                        className="s-btn two full"
+                                        style={{ marginTop: 10 }}
+                                        onClick={() => {
+                                            sessionStorage.setItem('post_login_redirect', '/checkout');
+                                            navigate('/auth');
+                                        }}
+                                    >Use my email</button>
                                 </div>
+                            )}
 
-                                {storeMode === 'live' && gateways && !isCurrencyLoading ? (
-                                    <div className="space-y-4">
-                                        {isIndianIp ? (
-                                            gateways.razorpay?.enabled ? (
-                                                <div className="space-y-2">
-                                                    <div className="w-full p-5 rounded-2xl border-2 border-[#7C3AED] bg-[#FAF8FF] flex flex-col items-center justify-center gap-2.5">
-                                                        <img src="/payments/razorpay.webp" alt="Razorpay" className="h-7 w-auto object-contain" />
-                                                        <span className="text-xs font-semibold text-[#0F172A]">
-                                                            Razorpay — UPI · Cards · NetBanking (INR)
-                                                        </span>
-                                                        <span className="text-[11px] font-medium text-slate-500">
-                                                            Selected automatically for India ({detectedCountry})
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            ) : (
-                                                    <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs font-medium text-amber-800">
-                                                        Razorpay is currently unavailable for India checkout. Please try again shortly or contact support.
-                                                    </div>
-                                                )
-                                            ) : gateways.dodo?.enabled ? (
-                                                <div className="space-y-4">
-                                                    {dodoError && (
-                                                        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 space-y-2.5">
-                                                            <div className="flex items-start gap-2 font-medium">
-                                                                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                                                                <span>{dodoError}</span>
-                                                            </div>
-                                                            <div className="flex flex-wrap gap-2">
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => mountDodoInlineFrame(true)}
-                                                                    className="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-700 transition-colors"
-                                                                >
-                                                                    Retry Payment Form
-                                                                </button>
-                                                                {dodoCheckoutUrl && (
-                                                                        <a
-                                                                            href={dodoCheckoutUrl}
-                                                                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-50"
-                                                                        >
-                                                                            Open Secure Checkout <ExternalLink className="w-3.5 h-3.5" />
-                                                                        </a>
-                                                                    )}
-                                                                </div>
-                                                            </div>
-                                                    )}
+                            {user && hasPhysical && !atPayment && (
+                                <form onSubmit={(e) => { e.preventDefault(); handleContinueToPayment(); }}>
+                                    {field('Full name', billingName, setBillingName, { required: true, autoComplete: 'name' })}
+                                    <div className="s-f">
+                                        <span id="phone-label">Phone, for the courier</span>
+                                        <div style={{ display: 'flex', gap: 10, marginTop: 6 }}>
+                                            <CountryDialSelect
+                                                value={billingDialCode}
+                                                selectedCode={billingDialCountryCode}
+                                                onChange={(dial, entry) => {
+                                                    setBillingDialCode(dial);
+                                                    setBillingDialCountryCode(entry.code);
+                                                }}
+                                            />
+                                            <input className="s-in" style={{ marginTop: 0 }} type="tel" required aria-labelledby="phone-label" autoComplete="tel-national" value={billingPhone} onChange={(e) => setBillingPhone(e.target.value)} />
+                                        </div>
+                                    </div>
+                                    <div className="s-f">
+                                        <span style={{ display: 'block', marginBottom: 6 }}>Country</span>
+                                        <CountryDropdown value={country} onChange={(name, entry) => handleCountryChange(name, entry)} placeholder="Choose a country" />
+                                    </div>
+                                    {field('Street and house number', address, setAddress, { required: true, autoComplete: 'address-line1' })}
+                                    {field('Apartment, floor (optional)', addressLine2, setAddressLine2, { autoComplete: 'address-line2' })}
+                                    {field('City', city, setCity, { required: true, autoComplete: 'address-level2' })}
+                                    {field('State or province', stateRegion, setStateRegion, { required: true, autoComplete: 'address-level1' })}
+                                    {field('Postcode', pincode, setPincode, { required: true, autoComplete: 'postal-code' })}
+                                    <button type="submit" className="s-btn big full">Go to payment</button>
+                                </form>
+                            )}
 
-                                                    <div className="relative bg-white overflow-hidden min-h-[380px]" style={{ colorScheme: 'light' }}>
-                                                        {(dodoLoading || !dodoFrameReady) && !dodoError && (
-                                                            <div className="relative z-10 py-2 bg-white space-y-3.5">
-                                                                <div className="flex items-center justify-between">
-                                                                    <span className="text-sm font-bold text-[#0F172A]">Pay with</span>
-                                                                    <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#6D28D9]">
-                                                                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                                                                        <span>Loading secure checkout...</span>
-                                                                    </div>
-                                                                </div>
+                            {user && atPayment && (
+                                <p className="s-sm s-m" style={{ marginBottom: 6 }}>
+                                    {hasPhysical ? `To ${billingName}, ${address}, ${city}. ` : `The books go to ${userProfile.email || user.email}. `}
+                                    {hasPhysical && <button type="button" className="s-ln q" onClick={() => setStep('details')}>Change</button>}
+                                </p>
+                            )}
 
-                                                                {/* Stripe-style crisp white loader matching Card | Google Pay */}
-                                                                <div className="grid grid-cols-2 gap-2.5">
-                                                                    <div className="h-11 rounded-xl border-2 border-[#7C3AED] bg-white flex items-center justify-center gap-2 text-xs font-semibold text-[#4C1D95]">
-                                                                        <CreditCard className="w-4 h-4" /> Card
-                                                                    </div>
-                                                                    <div className="h-11 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-xs font-semibold text-slate-600">
-                                                                        Google Pay
-                                                                    </div>
-                                                                </div>
-                                                                <div className="space-y-2.5">
-                                                                    <div className="h-10 rounded-xl border border-slate-200 bg-slate-50/60 animate-pulse" />
-                                                                    <div className="grid grid-cols-2 gap-2.5">
-                                                                        <div className="h-10 rounded-xl border border-slate-200 bg-slate-50/60 animate-pulse" />
-                                                                        <div className="h-10 rounded-xl border border-slate-200 bg-slate-50/60 animate-pulse" />
-                                                                    </div>
-                                                                    <div className="h-10 rounded-xl border border-slate-200 bg-slate-50/60 animate-pulse" />
-                                                                </div>
-                                                                <div className="h-11 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white text-xs font-bold flex items-center justify-center gap-2 opacity-80">
-                                                                    <Lock className="w-3.5 h-3.5" /> Pay {formatPrice(total, 'EUR', 'EUR')}
-                                                                </div>
-                                                            </div>
-                                                        )}
-                                                        <div
-                                                            id="dodo-checkout-frame"
-                                                            style={{ colorScheme: 'light' }}
-                                                            className={cn(
-                                                                'w-full bg-white transition-opacity duration-150',
-                                                                dodoFrameReady
-                                                                    ? 'relative opacity-100'
-                                                                    : 'absolute inset-x-0 top-0 z-0 opacity-0 pointer-events-none'
-                                                            )}
-                                                        />
-                                                    </div>
-                                                </div>
-                                            ) : (
-                                                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs font-medium text-amber-800">
-                                                    Dodo Payments is currently unavailable for international checkout. Please try again shortly or contact support.
+                            {(atPayment || !user) && (
+                                <>
+                                    <hr className="s-hr" />
+                                    {(taxAmount > 0.004 || discountAmount > 0) && ratesReady && (
+                                        <div className="s-n">
+                                            <div className="s-row"><span>Books</span><span>{formatPrice(subtotal)}</span></div>
+                                            {taxAmount > 0.004 && <div className="s-row"><span>Tax</span><span>{formatPrice(taxAmount)}</span></div>}
+                                            {discountAmount > 0 && (
+                                                <div className="s-row">
+                                                    <span>Code {appliedCoupon.code} <button type="button" className="s-ln q" onClick={() => setAppliedCoupon(null)}>Remove</button></span>
+                                                    <span>−{formatPrice(discountAmount)}</span>
                                                 </div>
                                             )}
                                         </div>
-                                    ) : storeMode === 'live' ? (
-                                        <div className="p-6 flex items-center justify-center gap-2 text-xs text-slate-500">
-                                            <Loader2 className="w-5 h-5 animate-spin text-[#6D28D9]" />
-                                            <span>Loading regional payment gateway...</span>
+                                    )}
+                                    <div className="s-tot">
+                                        <span>
+                                            Total
+                                            {!appliedCoupon && !codeOpen && (
+                                                <button type="button" className="s-ln s-sm" style={{ display: 'block', marginTop: 2 }} onClick={() => setCodeOpen(true)}>Add a code</button>
+                                            )}
+                                        </span>
+                                        <b className="s-n">{ratesReady ? formatPrice(total) : '…'}</b>
+                                    </div>
+                                    {codeOpen && !appliedCoupon && (
+                                        <form
+                                            style={{ display: 'flex', gap: 10, marginBottom: 18 }}
+                                            onSubmit={(e) => { e.preventDefault(); validateCoupon(); }}
+                                        >
+                                            <input className="s-in" style={{ marginTop: 0 }} aria-label="Discount code" autoFocus autoCapitalize="characters" value={couponCode} onChange={(e) => setCouponCode(e.target.value)} />
+                                            <button type="submit" className="s-btn two small" style={{ minHeight: 54 }} disabled={isValidating || !couponCode.trim()}>{isValidating ? '…' : 'Add'}</button>
+                                        </form>
+                                    )}
+                                </>
+                            )}
+
+                            {user && atPayment && (
+                                <>
+                                    {useDodo && total > 0 && !isCurrencyLoading ? (
+                                        <div ref={dodoFrameContainerRef}>
+                                            {isPlacing && <p role="status" style={{ padding: '24px 0' }}>Checking your payment. Please keep this page open.</p>}
+                                            {dodoLoading && !dodoError && !isPlacing && <p className="s-m" role="status" style={{ padding: '24px 0' }}>Loading the payment form…</p>}
+                                            {dodoError && (
+                                                <div style={{ padding: '8px 0 16px' }} role="alert">
+                                                    <p style={{ marginBottom: 14 }}>{dodoError}</p>
+                                                    <button type="button" className="s-btn full" onClick={() => mountDodoInlineFrame(true)}>Load it again</button>
+                                                    {dodoCheckoutUrl && <p style={{ marginTop: 14 }}><a className="s-ln" href={dodoCheckoutUrl}>Pay on a separate page</a></p>}
+                                                </div>
+                                            )}
+                                            <div id="dodo-checkout-frame" style={{ minHeight: dodoFrameReady ? 420 : 0, display: isPlacing ? 'none' : undefined }} />
+                                            {storeMode === 'live' && gateways && !gateways?.dodo?.enabled && <p>Card payment is switched off right now. Write to <a className="s-ln" href="mailto:info@italostudy.com">info@italostudy.com</a> and we’ll help.</p>}
                                         </div>
                                     ) : (
-                                        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-3">
-                                            <Check className="w-5 h-5 text-emerald-600 shrink-0" />
-                                            <p className="text-xs font-semibold text-emerald-800">
-                                                Beta Mode Active — click below to confirm and unlock your order immediately.
-                                            </p>
-                                        </div>
+                                        <button
+                                            type="button"
+                                            className="s-btn big full"
+                                            disabled={isPlacing || isCurrencyLoading || !ratesReady || !profileReady}
+                                            onClick={placeOrder}
+                                        >
+                                            {isPlacing ? 'One moment…' : total > 0 ? `Pay ${formatPrice(total)}` : 'Get it for free'}
+                                        </button>
                                     )}
-                                </section>
-                            {step === 'payment' ? (
-                                <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm px-4 py-3.5 grid grid-cols-3 gap-3 w-full">
-                                    <div className="flex items-start gap-2">
-                                        <Zap className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
-                                        <div className="min-w-0">
-                                            <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Instant Access</p>
-                                            <p className="text-[10px] text-slate-500 leading-tight mt-0.5">Get your books immediately after payment</p>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-start gap-2">
-                                        <ShieldCheck className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
-                                        <div className="min-w-0">
-                                            <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Secure Payment</p>
-                                            <p className="text-[10px] text-slate-500 leading-tight mt-0.5">PCI DSS compliant and encrypted</p>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-start gap-2">
-                                        <Headphones className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
-                                        <div className="min-w-0">
-                                            <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Need Help?</p>
-                                            <p className="text-[10px] text-slate-500 leading-tight mt-0.5">Our support team is here for you</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            ) : (
-                                <div className="bg-white rounded-2xl border border-purple-100 shadow-sm p-4 sm:p-5 relative overflow-hidden w-full">
-                                    <div className="flex items-center gap-2 mb-2.5">
-                                        <ShieldCheck className="w-4 h-4 text-[#6D28D9]" />
-                                        <h3 className="text-sm font-bold text-[#0F172A]">Why Buy from italostudy?</h3>
-                                    </div>
-                                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-slate-600 relative z-10 pr-4 sm:pr-24">
-                                        {[
-                                            'Exam-aligned study books & mock packs',
-                                            'Detailed solutions and explanations',
-                                            'Instant library access in My Orders',
-                                            'Regular updates and improvements',
-                                            'Trusted by 12,000+ aspirants',
-                                        ].map((line, i) => (
-                                            <li key={i} className="flex items-start gap-2">
-                                                <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                                                    <Check className="w-2.5 h-2.5 stroke-[3]" />
-                                                </span>
-                                                <span>{line}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-
-                                    <div className="hidden sm:flex absolute right-4 bottom-4 w-20 h-14 rounded-lg bg-gradient-to-br from-[#6D28D9] to-[#4C1D95] border-2 border-purple-200 items-center justify-center shadow-lg -rotate-3 pointer-events-none">
-                                        <span className="w-7 h-7 rounded-full bg-white text-[#6D28D9] flex items-center justify-center">
-                                            <Check className="w-4 h-4 stroke-[3]" />
-                                        </span>
-                                    </div>
-                                </div>
+                                    {isIndianUser && total > 0 && <p className="s-sm s-m" style={{ marginTop: 14 }}>UPI, cards and net banking, through Razorpay.</p>}
+                                </>
                             )}
-                        </div>
 
-                        {/* ── RIGHT COLUMN: Balanced 50/50 Order Summary (Step 2) ── */}
-                        <aside className={cn('lg:sticky lg:top-20', step === 'payment' ? 'lg:col-span-6' : 'lg:col-span-5')}>
-                            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
-                                <div className="flex items-center justify-between gap-2 pb-1">
-                                    <div className="flex items-center gap-2">
-                                        <ShoppingCart className="w-4 h-4 text-[#6D28D9]" />
-                                        <h2 className="text-lg font-bold text-[#0F172A]">Order Summary</h2>
-                                    </div>
-                                    <span className="px-2.5 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D28D9] text-xs font-bold tabular-nums">
-                                        {cartCount} {cartCount === 1 ? 'item' : 'items'}
-                                    </span>
-                                </div>
-
-                                {/* Cart Items — compact rows so full list displays cleanly without scrolling */}
-                                <div className="divide-y divide-slate-100">
-                                    {cart.map((item) => (
-                                        <div key={item.id} className="py-2.5 first:pt-0 flex items-center gap-3">
-                                            <div className="w-12 h-12 rounded-xl bg-[#FAF8FF] border border-purple-100 overflow-hidden shrink-0 flex items-center justify-center p-1">
-                                                <img
-                                                    src={optimizeStoreImage(item.image, 160) || `https://placehold.co/80x80/F3EEFF/6D28D9?text=B`}
-                                                    alt={item.title}
-                                                    loading="lazy"
-                                                    decoding="async"
-                                                    className="max-w-full max-h-full object-contain"
-                                                />
-                                            </div>
-                                            <div className="flex-1 min-w-0">
-                                                <div className="flex items-start justify-between gap-3">
-                                                    <h3 className="text-[13px] font-bold text-[#0F172A] leading-snug line-clamp-2">
-                                                        {item.title}
-                                                    </h3>
-                                                    <span className="text-sm font-extrabold text-[#0F172A] tabular-nums shrink-0">
-                                                        {formatPrice(item.price * item.quantity)}
-                                                    </span>
-                                                </div>
-                                                <div className="flex items-center gap-2.5 mt-1">
-                                                    <span className="text-[11px] text-slate-500">
-                                                        {item.type === 'digital' ? 'Digital PDF Edition' : 'Printed Edition'}
-                                                    </span>
-                                                    <span className="text-slate-300">·</span>
-                                                    <div className="inline-flex items-center rounded-md bg-[#F3EEFF] border border-purple-100 px-1 py-0.5 text-[10.5px] font-semibold text-[#6D28D9]">
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => updateQuantity(item.id, -1)}
-                                                            className="p-0.5 hover:bg-purple-200/50 rounded"
-                                                        >
-                                                            <Minus className="w-2.5 h-2.5" />
-                                                        </button>
-                                                        <span className="px-1.5 tabular-nums">{item.quantity}</span>
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => updateQuantity(item.id, 1)}
-                                                            className="p-0.5 hover:bg-purple-200/50 rounded"
-                                                        >
-                                                            <Plus className="w-2.5 h-2.5" />
-                                                        </button>
-                                                    </div>
-                                                    <button
-                                                        type="button"
-                                                        aria-label="Remove item"
-                                                        onClick={() => removeItem(item.id)}
-                                                        className="text-slate-400 hover:text-rose-500 p-0.5"
-                                                    >
-                                                        <Trash2 className="w-3 h-3" />
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                {/* Price Breakdown */}
-                                <div className="pt-3 border-t border-slate-100 space-y-2 text-sm tabular-nums">
-                                    <div className="flex justify-between text-slate-600">
-                                        <span>Subtotal ({cartCount} {cartCount === 1 ? 'item' : 'items'})</span>
-                                        <span className="font-semibold text-[#0F172A]">{formatPrice(subtotal)}</span>
-                                    </div>
-                                    <div className="flex justify-between text-slate-600">
-                                        <span>Taxes (GST / VAT)</span>
-                                        <span className="font-semibold text-[#0F172A]">{formatPrice(taxAmount)}</span>
-                                    </div>
-                                    {appliedCoupon && (
-                                        <div className="flex justify-between text-emerald-600 font-semibold">
-                                            <span>Discount ({appliedCoupon.code})</span>
-                                            <span>−{formatPrice(discountAmount)}</span>
-                                        </div>
-                                    )}
-                                </div>
-
-                                {/* Total Payable */}
-                                <div className="pt-3 border-t border-slate-200/80 flex items-baseline justify-between">
-                                    <span className="text-base font-bold text-[#0F172A]">Total Payable</span>
-                                    <span className="text-2xl font-extrabold text-[#6D28D9] tabular-nums">
-                                        {isIndianUser
-                                            ? formatPrice(total, 'EUR', 'INR')
-                                            : formatPrice(total, 'EUR', 'EUR')}
-                                    </span>
-                                </div>
-
-                                {totalSavings > 0 && (
-                                    <div className="rounded-xl bg-emerald-50 border border-emerald-200/80 px-3.5 py-2.5 flex items-center gap-2 text-xs font-semibold text-emerald-700">
-                                        <Gift className="w-4 h-4 shrink-0" />
-                                        <span>
-                                            You&apos;re saving {savingsPct ? `${savingsPct}% (` : ''}
-                                            {formatPrice(totalSavings)}
-                                            {savingsPct ? ')' : ''} with this order!
-                                        </span>
-                                    </div>
-                                )}
-
-                                {/* Primary Action Button (hidden/clean info strip on Step 2 when Dodo inline owns the Pay button) */}
-                                {step === 'details' ? (
-                                    <button
-                                        type="button"
-                                        onClick={handleContinueToPayment}
-                                        className="w-full h-12 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] hover:brightness-105 text-white font-semibold text-sm shadow-lg shadow-purple-500/25 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
-                                    >
-                                        <Lock className="w-4 h-4" />
-                                        <span>Proceed to Payment</span>
-                                        <ArrowRight className="w-4 h-4" />
-                                    </button>
-                                ) : storeMode === 'live' && !isIndianUser && dodoFrameReady && !dodoError ? (
-                                    <div className="rounded-xl bg-[#F3EEFF]/80 border border-purple-200/80 px-4 py-3 flex items-center gap-3">
-                                        <span className="w-9 h-9 rounded-xl bg-white border border-purple-100 text-[#6D28D9] flex items-center justify-center shrink-0">
-                                            <BookOpen className="w-4 h-4" />
-                                        </span>
-                                        <div className="min-w-0">
-                                            <p className="text-xs font-bold text-[#4C1D95]">ItaloStudy Instant Access</p>
-                                            <p className="text-[11px] text-slate-600">
-                                                {cartCount} {cartCount === 1 ? 'Item' : 'Items'} · Instant PDF &amp; library unlock after payment
-                                            </p>
-                                        </div>
-                                    </div>
-                                ) : (
-                                    <button
-                                        type="button"
-                                        onClick={placeOrder}
-                                        disabled={isPlacing || (storeMode === 'live' && !isIndianUser && dodoLoading)}
-                                        className="w-full h-12 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] hover:brightness-105 text-white font-semibold text-sm shadow-lg shadow-purple-500/25 flex items-center justify-center gap-2 transition-all active:scale-[0.98] disabled:opacity-60"
-                                    >
-                                        {isPlacing || (storeMode === 'live' && !isIndianUser && dodoLoading) ? (
-                                            <>
-                                                <Loader2 className="w-4 h-4 animate-spin" /> Processing...
-                                            </>
-                                        ) : isIndianUser && storeMode === 'live' ? (
-                                            <>
-                                                <Lock className="w-4 h-4" /> Pay {formatPrice(total, 'EUR', 'INR')} with Razorpay
-                                            </>
-                                        ) : !isIndianUser && storeMode === 'live' ? (
-                                            <>
-                                                <Lock className="w-4 h-4" /> Load Dodo Payment Frame
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Lock className="w-4 h-4" /> Pay{' '}
-                                                {formatPrice(
-                                                    total,
-                                                    'EUR',
-                                                    storeMode === 'live' ? (isIndianIp ? 'INR' : 'EUR') : undefined
-                                                )}{' '}
-                                                Now
-                                            </>
-                                        )}
-                                    </button>
-                                )}
-
-                                {step === 'details' && (
-                                    <div className="pt-2 grid grid-cols-3 gap-2 border-t border-slate-100">
-                                        <div className="flex items-start gap-1.5">
-                                            <Zap className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                                            <div>
-                                                <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Instant Access</p>
-                                                <p className="text-[10px] text-slate-400 leading-tight">after payment</p>
-                                            </div>
-                                        </div>
-                                        <div className="flex items-start gap-1.5">
-                                            <ShieldCheck className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
-                                            <div>
-                                                <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Secure Payment</p>
-                                                <p className="text-[10px] text-slate-400 leading-tight">
-                                                    {isIndianUser ? 'INR · UPI · Cards' : 'EUR · Cards · Apple Pay'}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div className="flex items-start gap-1.5">
-                                            <RefreshCw className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
-                                            <div>
-                                                <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Watermarked PDF</p>
-                                                <p className="text-[10px] text-slate-400 leading-tight">personal license</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-                        </aside>
+                            <p className="s-sm s-m" style={{ marginTop: 16 }}>
+                                {hasPhysical ? 'One payment, nothing renews.' : 'Everything opens right after you pay. One payment, nothing renews. No refund once a book has been opened or downloaded.'}
+                                {' '}<a className="s-ln q" href="https://italostudy.com/refund" target="_blank" rel="noopener noreferrer">Refund policy</a>
+                            </p>
+                        </section>
                     </div>
                 )}
             </main>
-
             <StoreFooter />
-            <CartOverlay isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
-        </div >
+        </div>
     );
 }

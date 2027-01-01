@@ -101,8 +101,8 @@ export function CountryDialSelect({
                     setOpen(false);
                 }}
                 className={cn(
-                    'w-full px-3 py-2 text-left text-xs flex items-center gap-2.5 hover:bg-purple-50 transition-colors',
-                    isSelected && 'bg-[#F3EEFF] text-[#6D28D9] font-semibold'
+                    'w-full px-3 py-2.5 text-left text-sm flex items-center gap-2.5 hover:bg-[#f5f4f7] transition-colors',
+                    isSelected && 'bg-[#f5f4f7] text-[#5a2fd0] font-semibold'
                 )}
             >
                 <img
@@ -111,9 +111,9 @@ export function CountryDialSelect({
                     className="w-5 h-3.5 rounded-[2px] object-cover shrink-0 border border-slate-200/70"
                     loading="lazy"
                 />
-                <span className="flex-1 truncate text-[#0F172A]">{c.name}</span>
+                <span className="flex-1 truncate text-[#17131f]">{c.name}</span>
                 <span className="text-slate-500 font-medium tabular-nums shrink-0">{c.dial}</span>
-                {isSelected && <Check className="w-3.5 h-3.5 text-[#6D28D9] shrink-0" />}
+                {isSelected && <Check className="w-3.5 h-3.5 text-[#5a2fd0] shrink-0" />}
             </button>
         );
     };
@@ -123,7 +123,7 @@ export function CountryDialSelect({
             <button
                 type="button"
                 onClick={() => setOpen((v) => !v)}
-                className="h-11 px-2.5 bg-slate-50 hover:bg-slate-100 border-r border-slate-200 flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] transition-colors"
+                className="h-[52px] px-3.5 bg-white border-r border-[#c9c5d3] flex items-center gap-2 text-base font-medium text-[#17131f] transition-colors"
             >
                 <img
                     src={`https://flagcdn.com/w40/${activeCountry.code.toLowerCase()}.png`}
@@ -135,7 +135,7 @@ export function CountryDialSelect({
             </button>
 
             {open && (
-                <div className="absolute left-0 top-full mt-1.5 w-72 bg-white rounded-xl border border-purple-100 shadow-2xl z-50 overflow-hidden">
+                <div className="absolute left-0 top-full mt-1.5 w-72 bg-white rounded-xl border border-[#e3e1e8] shadow-2xl z-50 overflow-hidden">
                     <div className="p-2 border-b border-slate-100 relative">
                         <Search className="w-3.5 h-3.5 text-slate-400 absolute left-4.5 top-1/2 -translate-y-1/2 ml-0.5" />
                         <input
@@ -144,13 +144,13 @@ export function CountryDialSelect({
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder="Search country or +code..."
-                            className="w-full h-8 pl-8 pr-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-[#7C3AED]"
+                            className="w-full h-10 pl-8 pr-2.5 rounded-lg bg-slate-50 border border-slate-200 text-base focus:outline-none focus:border-[#5a2fd0]"
                         />
                     </div>
                     <div className="max-h-60 overflow-y-auto divide-y divide-slate-50">
                         {suggested.length > 0 && (
                             <div>
-                                <p className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50/70">
+                                <p className="px-3 py-1.5 text-xs text-[#64606d] bg-[#f5f4f7]">
                                     Suggested
                                 </p>
                                 {suggested.map(renderOption)}
@@ -158,8 +158,8 @@ export function CountryDialSelect({
                         )}
                         <div>
                             {suggested.length > 0 && (
-                                <p className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50/70">
-                                    All Countries
+                                <p className="px-3 py-1.5 text-xs text-[#64606d] bg-[#f5f4f7]">
+                                    All countries
                                 </p>
                             )}
                             {all.length > 0 ? (
@@ -223,8 +223,8 @@ export function CountryDropdown({ value, onChange, placeholder = 'Select country
                     setOpen(false);
                 }}
                 className={cn(
-                    'w-full px-3.5 py-2 text-left text-xs flex items-center gap-2.5 hover:bg-purple-50 transition-colors',
-                    isSelected && 'bg-[#F3EEFF] text-[#6D28D9] font-semibold'
+                    'w-full px-3.5 py-2 text-left text-xs flex items-center gap-2.5 hover:bg-[#f5f4f7] transition-colors',
+                    isSelected && 'bg-[#f5f4f7] text-[#5a2fd0] font-semibold'
                 )}
             >
                 <img
@@ -233,8 +233,8 @@ export function CountryDropdown({ value, onChange, placeholder = 'Select country
                     className="w-5 h-3.5 rounded-[2px] object-cover shrink-0 border border-slate-200/70"
                     loading="lazy"
                 />
-                <span className="flex-1 truncate text-[#0F172A]">{c.name}</span>
-                {isSelected && <Check className="w-3.5 h-3.5 text-[#6D28D9] shrink-0" />}
+                <span className="flex-1 truncate text-[#17131f]">{c.name}</span>
+                {isSelected && <Check className="w-3.5 h-3.5 text-[#5a2fd0] shrink-0" />}
             </button>
         );
     };
@@ -244,7 +244,7 @@ export function CountryDropdown({ value, onChange, placeholder = 'Select country
             <button
                 type="button"
                 onClick={() => setOpen((v) => !v)}
-                className="w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 flex items-center justify-between gap-2 text-sm transition-colors"
+                className="w-full h-[54px] px-4 rounded-[12px] border border-[#c9c5d3] bg-white hover:border-[#17131f] flex items-center justify-between gap-2 text-base transition-colors"
             >
                 {activeCountry ? (
                     <span className="flex items-center gap-2.5 min-w-0">
@@ -253,7 +253,7 @@ export function CountryDropdown({ value, onChange, placeholder = 'Select country
                             alt={activeCountry.code}
                             className="w-5 h-3.5 rounded-[2px] object-cover border border-slate-200/80 shrink-0"
                         />
-                        <span className="truncate font-medium text-[#0F172A]">{activeCountry.name}</span>
+                        <span className="truncate font-medium text-[#17131f]">{activeCountry.name}</span>
                     </span>
                 ) : (
                     <span className="text-slate-400 truncate">{placeholder}</span>
@@ -262,7 +262,7 @@ export function CountryDropdown({ value, onChange, placeholder = 'Select country
             </button>
 
             {open && (
-                <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-xl border border-purple-100 shadow-2xl z-50 overflow-hidden">
+                <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-xl border border-[#e3e1e8] shadow-2xl z-50 overflow-hidden">
                     <div className="p-2 border-b border-slate-100 relative">
                         <Search className="w-3.5 h-3.5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 ml-0.5" />
                         <input
@@ -271,13 +271,13 @@ export function CountryDropdown({ value, onChange, placeholder = 'Select country
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder="Search country..."
-                            className="w-full h-8 pl-8 pr-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-[#7C3AED]"
+                            className="w-full h-10 pl-8 pr-2.5 rounded-lg bg-slate-50 border border-slate-200 text-base focus:outline-none focus:border-[#5a2fd0]"
                         />
                     </div>
                     <div className="max-h-60 overflow-y-auto divide-y divide-slate-50">
                         {suggested.length > 0 && (
                             <div>
-                                <p className="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50/70">
+                                <p className="px-3.5 py-1.5 text-xs text-[#64606d] bg-[#f5f4f7]">
                                     Suggested
                                 </p>
                                 {suggested.map(renderOption)}
@@ -285,8 +285,8 @@ export function CountryDropdown({ value, onChange, placeholder = 'Select country
                         )}
                         <div>
                             {suggested.length > 0 && (
-                                <p className="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50/70">
-                                    All Countries
+                                <p className="px-3.5 py-1.5 text-xs text-[#64606d] bg-[#f5f4f7]">
+                                    All countries
                                 </p>
                             )}
                             {all.length > 0 ? (

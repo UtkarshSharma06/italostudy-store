@@ -1,215 +1,27 @@
-import { useState, useEffect, useCallback } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
-import { supabase } from '@/integrations/supabase/client';
-import {
-    ShoppingCart,
-    Check,
-    ShieldCheck,
-    CheckCircle2,
-    ChevronRight,
-    ChevronLeft,
-    ChevronDown,
-    Zap,
-    Pencil,
-    Share2,
-    Download,
-    Star,
-    X,
-    ZoomIn,
-    ZoomOut,
-    Users,
-    Infinity as InfinityIcon,
-    Gift,
-    Target,
-    BarChart3,
-    BookOpen,
-    RefreshCw,
-    Home,
-    Package,
-    Truck,
-    Gem,
-    ExternalLink,
-    Plus,
-    Award,
-    Clock,
-    Crown,
-    Flame,
-    Sparkles,
-} from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
-import { motion, AnimatePresence } from 'framer-motion';
-import { cn } from '@/lib/utils';
-import { useAuth } from '@/lib/auth';
-import { optimizeStoreImage } from '@/lib/imageOptimizer';
-import CartOverlay from '@/components/store/CartOverlay';
-
-import { StoreDetailSkeleton } from '@/components/SkeletonLoader';
+import { supabase } from '@/integrations/supabase/client';
+import SEOHead from '@/components/SEOHead';
+import Keep from '@/components/store/Keep';
+import StoreHeader from '@/components/store/StoreHeader';
 import StoreFooter from '@/components/store/StoreFooter';
 import GlobalPlusPassCallout from '@/components/store/GlobalPlusPassCallout';
-import StoreHeader from '@/components/store/StoreHeader';
 import { BookCard } from '@/components/store/BookCard';
+import Cover from '@/components/store/Cover';
+import Description from '@/components/store/Description';
+import Faq from '@/components/store/Faq';
+import Gallery from '@/components/store/Gallery';
+import Reviews, { type Review } from '@/components/store/Reviews';
 import { useCurrency } from '@/hooks/useCurrencyContext';
-import SEOHead from '@/components/SEOHead';
-import { canonicalUrl, relatedProducts as sameExamProducts } from '@/lib/store-seo';
+import { taxRate, useCart, useProducts, type StoreProduct } from '@/lib/cart';
+import { useWishlist } from '@/lib/wishlist';
+import { canonicalUrl, examOf, relatedProducts as sameExamProducts } from '@/lib/store-seo';
+import {
+    BOOKS, EXAMS, bookOf, isMock, packOf, practiceText, productFaqs, productHeading, sampleUrl, separatePrice, setExamOf, slugOf,
+} from '@/lib/store-books';
 
-const BADGE_STYLE_MAP: Record<string, { label: string; cls: string; iconCls?: string; icon: typeof Star }> = {
-    most_popular: {
-        label: 'Most Popular',
-        cls: 'bg-[#6D28D9] text-white',
-        iconCls: 'text-amber-300',
-        icon: Crown,
-    },
-    best_value: {
-        label: 'Best Value',
-        cls: 'bg-[#1E1B4B] text-[#FDE68A]',
-        iconCls: 'text-[#FBBF24]',
-        icon: Gem,
-    },
-    most_rated: {
-        label: 'Top Rated',
-        cls: 'bg-[#047857] text-white',
-        iconCls: 'text-amber-300 fill-amber-300',
-        icon: Star,
-    },
-    bestseller: {
-        label: 'Bestseller',
-        cls: 'bg-[#B91C1C] text-white',
-        iconCls: 'text-amber-200',
-        icon: Flame,
-    },
-    new_release: {
-        label: 'New Release',
-        cls: 'bg-[#0F172A] text-white',
-        iconCls: 'text-purple-300',
-        icon: Sparkles,
-    },
-};
-
-/* Product JSON-LD is rendered cleanly inside <SEOHead productData={...} /> */
-
-function sanitizeHtml(html: string): string {
-    return html
-        .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
-        .replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, '')
-        .replace(/<iframe[\s\S]*?>[\s\S]*?<\/iframe>/gi, '')
-        .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
-}
-
-function renderInlineMarkdown(text: string) {
-    const parts = text.split(/(\*\*[^*]+\*\*)/g);
-    return parts.map((part, idx) => {
-        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-            return (
-                <strong key={idx} className="font-semibold text-[#0F172A]">
-                    {part.slice(2, -2)}
-                </strong>
-            );
-        }
-        return <span key={idx}>{part}</span>;
-    });
-}
-
-function FormattedProductDescription({ raw, fallback }: { raw?: string | null; fallback: string }) {
-    const source = (raw || '').trim();
-    if (!source) {
-        return <p className="text-sm text-slate-600 leading-relaxed">{fallback}</p>;
-    }
-
-    if (/<(p|div|ul|ol|li|h[1-6]|strong|b|em|br)\b/i.test(source)) {
-        return (
-            <div
-                className="prose prose-sm prose-slate max-w-none text-slate-600 leading-relaxed prose-headings:text-[#0F172A] prose-headings:font-bold prose-headings:mt-4 prose-headings:mb-1.5 prose-p:my-2 prose-ul:my-2 prose-ol:my-2 prose-li:my-0.5 prose-strong:text-[#0F172A]"
-                dangerouslySetInnerHTML={{ __html: sanitizeHtml(source) }}
-            />
-        );
-    }
-
-    const blocks = source.replace(/\r\n?/g, '\n').split(/\n\s*\n/);
-
-    return (
-        <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
-            {blocks.map((block, bIdx) => {
-                const lines = block
-                    .split('\n')
-                    .map((l) => l.trim())
-                    .filter(Boolean);
-                if (!lines.length) return null;
-
-                const isBulletLine = (l: string) => /^([•\-*✓✅]|\d+[.)])\s+/.test(l);
-                const allBullets = lines.every(isBulletLine);
-
-                if (allBullets) {
-                    return (
-                        <ul key={bIdx} className="space-y-1.5 pl-1">
-                            {lines.map((line, lIdx) => (
-                                <li key={lIdx} className="flex items-start gap-2">
-                                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#7C3AED] shrink-0" />
-                                    <span>{renderInlineMarkdown(line.replace(/^([•\-*✓✅]|\d+[.)])\s+/, ''))}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    );
-                }
-
-                if (lines.length === 1 && /^#{1,4}\s+/.test(lines[0])) {
-                    return (
-                        <h3 key={bIdx} className="text-sm font-bold text-[#0F172A] pt-1">
-                            {lines[0].replace(/^#{1,4}\s+/, '')}
-                        </h3>
-                    );
-                }
-
-                const hasBullets = lines.some(isBulletLine);
-                if (hasBullets) {
-                    return (
-                        <div key={bIdx} className="space-y-1.5">
-                            {lines.map((line, lIdx) =>
-                                isBulletLine(line) ? (
-                                    <div key={lIdx} className="flex items-start gap-2 pl-1">
-                                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#7C3AED] shrink-0" />
-                                        <span>{renderInlineMarkdown(line.replace(/^([•\-*✓✅]|\d+[.)])\s+/, ''))}</span>
-                                    </div>
-                                ) : (
-                                    <p key={lIdx} className={line.endsWith(':') && line.length < 70 ? 'font-bold text-[#0F172A]' : ''}>
-                                        {renderInlineMarkdown(line)}
-                                    </p>
-                                )
-                            )}
-                        </div>
-                    );
-                }
-
-                const singleHeadingLike = lines.length === 1 && lines[0].endsWith(':') && lines[0].length < 70;
-                if (singleHeadingLike) {
-                    return (
-                        <h3 key={bIdx} className="text-sm font-bold text-[#0F172A] pt-1">
-                            {lines[0]}
-                        </h3>
-                    );
-                }
-
-                return (
-                    <p key={bIdx} className="leading-relaxed">
-                        {renderInlineMarkdown(lines.join(' '))}
-                    </p>
-                );
-            })}
-        </div>
-    );
-}
-
-interface Product {
-    id: string;
-    title: string;
-    slug: string;
-    description: string;
-    price: number;
-    discount_price: number | null;
-    type: 'digital' | 'physical';
-    images: string[];
-    category_id: string | null;
-    is_bundle?: boolean;
-    bundle_items?: string[];
+interface Product extends StoreProduct {
     whats_included?: string[];
     seo_title?: string;
     seo_description?: string;
@@ -217,1751 +29,419 @@ interface Product {
     faqs?: { question: string; answer: string }[];
     canonical_url?: string;
     sale_ends_at?: string | null;
-    sample_url?: string | null;
-    stock_quantity?: number;
-    badge_label?: string | null;
-    metadata?: Record<string, any> | null;
 }
 
-function getCart() {
-    try {
-        return JSON.parse(localStorage.getItem('italostudy_cart') || '[]');
-    } catch {
-        return [];
-    }
-}
-
-type DetailTab = 'overview' | 'details' | 'reviews' | 'faqs';
+const NUMBER = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+const ORDER = Object.keys(BOOKS);
 
 export default function ProductDetail({ isMobileView: _isMobileView = false }: { isMobileView?: boolean }) {
     const { slug } = useParams();
     const navigate = useNavigate();
-    const { user, session, syncCart } = useAuth() as any;
-    const { formatPrice, currency } = useCurrency();
+    const { formatPrice } = useCurrency();
+    const { cart, add, switchToSet } = useCart();
+    const { has, toggle } = useWishlist();
+    const all = useProducts();
 
     const [product, setProduct] = useState<Product | null>(null);
-    const [categoryName, setCategoryName] = useState<string>('');
-    const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
-    const [addonProducts, setAddonProducts] = useState<Product[]>([]);
+    const [categoryName, setCategoryName] = useState('');
     const [isLoading, setIsLoading] = useState(true);
-    const [isCartOpen, setIsCartOpen] = useState(false);
-    const [activeImage, setActiveImage] = useState(0);
-    const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-    const [addedToCart, setAddedToCart] = useState(false);
-    const [cartCount, setCartCount] = useState(0);
-    const [visibleReviews, setVisibleReviews] = useState(6);
-    const [timeLeft, setTimeLeft] = useState<{ d: number; h: number; m: number; s: number } | null>(null);
-    const [reviews, setReviews] = useState<any[]>([]);
-    const [isSubmittingReview, setIsSubmittingReview] = useState(false);
-    const [reviewForm, setReviewForm] = useState({ rating: 5, title: '', body: '' });
-    const [showReviewForm, setShowReviewForm] = useState(false);
-    const [openFaq, setOpenFaq] = useState<number | null>(0);
-    const [activeTab, setActiveTab] = useState<DetailTab>('overview');
-    const [isHovering, setIsHovering] = useState(false);
-    const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
-    const [selectedAddonIds, setSelectedAddonIds] = useState<string[]>([]);
-    const [matchingBundles, setMatchingBundles] = useState<Product[]>([]);
-    const [bundleChildProducts, setBundleChildProducts] = useState<Product[]>([]);
-    const [lightboxZoom, setLightboxZoom] = useState(1);
+    const [reviews, setReviews] = useState<Review[]>([]);
+    /** What the Buy button buys: this page's product, its set, or one book of the set. */
+    const [pick, setPick] = useState<string | null>(null);
 
     useEffect(() => {
-        if (!isLightboxOpen) {
-            setLightboxZoom(1);
-            return;
-        }
-        const totalImages = Math.max(1, product?.images?.length || 1);
-        const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') {
-                setIsLightboxOpen(false);
-            } else if (e.key === 'ArrowLeft') {
-                setActiveImage((prev) => (prev > 0 ? prev - 1 : totalImages - 1));
-            } else if (e.key === 'ArrowRight') {
-                setActiveImage((prev) => (prev < totalImages - 1 ? prev + 1 : 0));
-            } else if (e.key === '+' || e.key === '=') {
-                setLightboxZoom((z) => Math.min(2.5, Number((z + 0.5).toFixed(1))));
-            } else if (e.key === '-') {
-                setLightboxZoom((z) => Math.max(1, Number((z - 0.5).toFixed(1))));
-            }
-        };
-        window.addEventListener('keydown', onKeyDown);
-        document.body.style.overflow = 'hidden';
-        return () => {
-            window.removeEventListener('keydown', onKeyDown);
-            document.body.style.overflow = '';
-        };
-    }, [isLightboxOpen, product?.images?.length]);
-
-    useEffect(() => {
-        if (!product?.images || product.images.length <= 1) return;
-        const preloaded: HTMLImageElement[] = [];
-        const timer = window.setTimeout(() => {
-            product.images.slice(1, 6).forEach((rawUrl) => {
-                const optimized = optimizeStoreImage(rawUrl, 960, 'auto:best');
-                if (!optimized) return;
-                const img = new Image();
-                img.src = optimized;
-                preloaded.push(img);
-            });
-        }, 250);
-        return () => {
-            window.clearTimeout(timer);
-            preloaded.length = 0;
-        };
-    }, [product?.id]);
-
-    useEffect(() => {
-        if (!product || !product.sale_ends_at) {
-            setTimeLeft(null);
-            return;
-        }
-        const endTime = new Date(product.sale_ends_at).getTime();
-
-        const updateTimer = () => {
-            const now = Date.now();
-            const distance = endTime - now;
-            if (distance < 0) {
-                setTimeLeft(null);
-            } else {
-                setTimeLeft({
-                    d: Math.floor(distance / (1000 * 60 * 60 * 24)),
-                    h: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-                    m: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-                    s: Math.floor((distance % (1000 * 60)) / 1000),
-                });
-            }
-        };
-
-        updateTimer();
-        const timer = setInterval(updateTimer, 1000);
-        return () => clearInterval(timer);
-    }, [product]);
-
-    const refreshCartCount = useCallback(() => {
-        setCartCount(getCart().reduce((s: number, i: any) => s + i.quantity, 0));
-    }, []);
-
-    useEffect(() => {
-        refreshCartCount();
-        window.addEventListener('cart-updated', refreshCartCount);
-        return () => window.removeEventListener('cart-updated', refreshCartCount);
-    }, [refreshCartCount]);
-
-    useEffect(() => {
-        fetchProduct();
-    }, [slug]);
-
-    const fetchProduct = async () => {
-        setIsLoading(true);
-        setActiveImage(0);
-        setActiveTab('overview');
-        setSelectedAddonIds([]);
-        setMatchingBundles([]);
-        setBundleChildProducts([]);
-        setAddonProducts([]);
-        const cleanSlug = decodeURIComponent(slug || '').trim();
-        const { data, error } = await (supabase.from('store_products' as any) as any)
-            .select('*, store_categories(name)')
-            .in('slug', [cleanSlug, ` ${cleanSlug}`])
-            .limit(1)
-            .maybeSingle();
-
-        if (error || !data) {
-            navigate('/');
-        } else {
-            setProduct(data as any);
-            setCategoryName(data.store_categories?.name || '');
-
-            // Books for the same exam, so an IMAT page never suggests Bocconi books
-            const { data: activeProducts } = await (supabase.from('store_products' as any) as any)
-                .select('*')
-                .eq('is_active', true)
-                .order('created_at', { ascending: false });
-            const sameExam: Product[] = sameExamProducts(data, activeProducts, 100);
-            setRelatedProducts(sameExam.slice(0, 8));
-
-            // Resolve Admin-Controlled "Build Your Study Bundle" add-on items
-            const meta = (data.metadata && typeof data.metadata === 'object') ? data.metadata : {};
-            const addonsMode = meta.show_bundle_addons || 'auto';
-            const customUpsellIds: string[] = Array.isArray(meta.upsell_product_ids) ? meta.upsell_product_ids : [];
-            const bundledIds = new Set<string>(Array.isArray(data.bundle_items) ? data.bundle_items : []);
-
-            if (addonsMode === 'disabled') {
-                setAddonProducts([]);
-            } else if (customUpsellIds.length > 0) {
-                const { data: customAddons } = await (supabase.from('store_products' as any) as any)
-                    .select('*')
-                    .in('id', customUpsellIds)
-                    .eq('is_active', true);
-                if (customAddons) {
-                    const ordered = customUpsellIds
-                        .map((cid) => (customAddons as Product[]).find((item) => item.id === cid))
-                        .filter((item): item is Product => !!item && item.id !== data.id);
-                    setAddonProducts(ordered);
-                }
-            } else {
-                // Auto mode: never suggest books already included inside this bundle
-                const filteredAuto = sameExam
-                    .filter((item) => !item.is_bundle && !bundledIds.has(item.id))
-                    .slice(0, 4);
-                setAddonProducts(filteredAuto);
-            }
-
-            // Fetch admin-created bundles that include this product (for 1-click Best Value upsell)
-            if (!data.is_bundle) {
-                const { data: bundles } = await (supabase.from('store_products' as any) as any)
-                    .select('*')
-                    .eq('is_active', true)
-                    .eq('is_bundle', true)
-                    .contains('bundle_items', [data.id])
-                    .limit(2);
-                if (bundles) setMatchingBundles(bundles as any);
-            } else if (Array.isArray(data.bundle_items) && data.bundle_items.length > 0) {
-                const { data: children } = await (supabase.from('store_products' as any) as any)
-                    .select('*')
-                    .in('id', data.bundle_items)
-                    .eq('is_active', true);
-                if (children) setBundleChildProducts(children as any);
-            }
+        let active = true;
+        const load = async () => {
+            setIsLoading(true);
+            setReviews([]);
+            const cleanSlug = decodeURIComponent(slug || '').trim();
+            const { data } = await (supabase.from('store_products' as any) as any)
+                .select('*, store_categories(name)')
+                .in('slug', [cleanSlug, ` ${cleanSlug}`])
+                .limit(1)
+                .maybeSingle();
+            if (!active) return;
+            setProduct(data || null);
+            setCategoryName(data?.store_categories?.name || '');
+            setPick(data?.id || null);
+            setIsLoading(false);
+            window.scrollTo(0, 0);
+            if (!data) return;
 
             try {
                 const viewed = JSON.parse(localStorage.getItem('italostudy_recently_viewed') || '[]');
-                const updatedViewed = [data.id, ...viewed.filter((id: string) => id !== data.id)].slice(0, 6);
-                localStorage.setItem('italostudy_recently_viewed', JSON.stringify(updatedViewed));
+                localStorage.setItem(
+                    'italostudy_recently_viewed',
+                    JSON.stringify([data.id, ...viewed.filter((id: string) => id !== data.id)].slice(0, 6))
+                );
             } catch {
-                // ignore storage errors
+                // storage can be blocked
             }
-        }
-        setIsLoading(false);
-        window.scrollTo(0, 0);
-        fetchReviews();
-    };
 
-    const fetchReviews = async () => {
-        if (!slug) return;
-        const { data: p } = await (supabase.from('store_products' as any) as any)
-            .select('id')
-            .eq('slug', slug)
-            .single();
-        if (!p) return;
+            const { data: approved } = await (supabase.from('store_reviews' as any) as any)
+                .select('*')
+                .eq('product_id', data.id)
+                .eq('is_approved', true)
+                .order('created_at', { ascending: false });
+            if (active && approved) setReviews(approved);
+        };
+        load();
+        return () => {
+            active = false;
+        };
+    }, [slug]);
 
-        const { data } = await (supabase.from('store_reviews' as any) as any)
-            .select('*')
-            .eq('product_id', p.id)
-            .eq('is_approved', true)
-            .order('created_at', { ascending: false });
-
-        if (data) setReviews(data);
-    };
-
-    const handleSubmitReview = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!user || !product) return;
-
-        setIsSubmittingReview(true);
-        try {
-            const { error } = await (supabase.from('store_reviews' as any) as any).insert({
-                product_id: product.id,
-                user_id: user.id,
-                user_name: user.user_metadata?.full_name || 'Student',
-                rating: reviewForm.rating,
-                title: reviewForm.title,
-                body: reviewForm.body,
-                is_approved: false,
-            });
-
-            if (error) throw error;
-            toast.success('Review submitted! It will appear once approved by an admin.');
-            setShowReviewForm(false);
-            setReviewForm({ rating: 5, title: '', body: '' });
-        } catch (err: any) {
-            toast.error(err.message);
-        } finally {
-            setIsSubmittingReview(false);
-        }
-    };
-
-    const avgRating =
-        reviews.length > 0
-            ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
-            : null;
-
-    const handleShare = async () => {
-        if (navigator.share) {
-            try {
-                await navigator.share({
-                    title: product?.title,
-                    text: product?.seo_description || product?.description,
-                    url: window.location.href,
-                });
-            } catch {
-                // cancelled
-            }
-        } else {
-            navigator.clipboard.writeText(window.location.href);
-            toast.success('Link copied to clipboard!');
-        }
-    };
-
-    const pushItemsToCart = (targets: Product[], openCart = false) => {
-        const cart = getCart();
-        const updated = [...cart];
-        let addedCount = 0;
-
-        for (const target of targets) {
-            const maxStock =
-                !target.stock_quantity && target.stock_quantity !== 0 ? 999 : Number(target.stock_quantity);
-            if (maxStock < 1) {
-                toast.error(`${target.title} is out of stock`);
-                continue;
-            }
-            const existingIdx = updated.findIndex((i: any) => i.id === target.id);
-            if (existingIdx !== -1) {
-                if (updated[existingIdx].quantity >= maxStock) {
-                    toast.error(`Only ${maxStock} in stock available for ${target.title}`);
-                    continue;
-                }
-                updated[existingIdx].quantity += 1;
-            } else {
-                updated.push({
-                    id: target.id,
-                    title: target.title,
-                    price: target.price,
-                    image: target.images?.[0] || '',
-                    quantity: 1,
-                    type: target.type,
-                });
-            }
-            addedCount += 1;
-        }
-
-        if (addedCount === 0) return false;
-
-        if (user) {
-            syncCart(updated);
-        } else {
-            localStorage.setItem('italostudy_cart', JSON.stringify(updated));
-            window.dispatchEvent(new Event('cart-updated'));
-        }
-
-        setAddedToCart(true);
-        setTimeout(() => setAddedToCart(false), 2000);
-        if (!openCart && targets.length > 1) {
-            toast.success(`${targets.length} books bundled into your cart!`);
-        } else if (!openCart && targets.length === 1 && targets[0].id !== product?.id) {
-            toast.success(`${targets[0].title} added to cart`);
-        }
-
-        if (openCart) setIsCartOpen(true);
-        return true;
-    };
-
-    const pushItemToCart = (target: Product, openCart = false) => pushItemsToCart([target], openCart);
-
-    const toggleAddon = (id: string) => {
-        setSelectedAddonIds((prev) =>
-            prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-        );
-    };
-
-    const selectableAddons = addonProducts.filter((r) => r.stock_quantity !== 0);
-    const customBundleTitle = product?.metadata?.bundle_section_title || 'Build Your Study Bundle';
-    const allAddonsSelected =
-        selectableAddons.length > 0 && selectableAddons.every((r) => selectedAddonIds.includes(r.id));
-
-    const toggleAllAddons = () => {
-        if (allAddonsSelected) {
-            setSelectedAddonIds([]);
-        } else {
-            setSelectedAddonIds(selectableAddons.map((r) => r.id));
-        }
-    };
-
-    const selectedAddonsList = selectableAddons.filter((r) => selectedAddonIds.includes(r.id));
-    const selectedBundleTargets = product ? [product, ...selectedAddonsList] : [];
-    const bundleItemsCount = selectedBundleTargets.length;
-    const bundleTotalPrice = selectedBundleTargets.reduce((sum, item) => sum + Number(item.price || 0), 0);
-    const bundleAnchorTotal = selectedBundleTargets.reduce(
-        (sum, item) => sum + Number(item.discount_price && item.discount_price > item.price ? item.discount_price : item.price || 0),
-        0
-    );
-    const bundleSavePct =
-        bundleAnchorTotal > bundleTotalPrice
-            ? Math.round((1 - bundleTotalPrice / bundleAnchorTotal) * 100)
-            : null;
-    const bundleTotalCompanion =
-        bundleTotalPrice > 0
-            ? currency.code === 'EUR'
-                ? formatPrice(bundleTotalPrice, 'EUR', 'INR')
-                : formatPrice(bundleTotalPrice, 'EUR', 'EUR')
-            : null;
-
-    const handleAddToCart = () => {
-        if (!product) return;
-        pushItemsToCart(selectedBundleTargets, false);
-    };
-
-    const handleCardAddToCart = (p: Product, e: React.MouseEvent) => {
-        e.stopPropagation();
-        pushItemToCart(p, false);
-    };
-
-    if (isLoading) {
+    if (isLoading || !product) {
         return (
-            <div className="min-h-screen bg-[#F8F7FC] flex flex-col">
-                <StoreHeader
-                    user={user}
-                    session={session}
-                    cartCount={cartCount}
-                    isCartOpen={isCartOpen}
-                    setIsCartOpen={setIsCartOpen}
-                    navigate={navigate}
-                />
-                <StoreDetailSkeleton />
+            <div className="s">
+                <StoreHeader />
+                <main>
+                    <div className="s-w" style={{ minHeight: '80vh' }}>
+                        {isLoading ? (
+                            <div className="s-p" aria-busy="true">
+                                <div className="s-gal" style={{ cursor: 'default' }} />
+                                <p className="s-m">Loading…</p>
+                            </div>
+                        ) : (
+                            <div className="s-empty">
+                                <SEOHead title="Product Not Found | ItaloStudy Store" description="The requested study material could not be found." noIndex />
+                                <h1>We couldn’t find this book</h1>
+                                <p className="s-m">The link may be old, or the book is no longer sold.</p>
+                                <Link className="s-btn" to="/">See all books</Link>
+                            </div>
+                        )}
+                    </div>
+                </main>
                 <StoreFooter />
             </div>
         );
     }
 
-    if (!product) return null;
+    const list = (all || []) as Product[];
+    const title = product.title.replace(/\s+/g, ' ').trim();
+    const key = examOf(product) as keyof typeof EXAMS | null;
+    const exam = key ? EXAMS[key] : null;
+    const book = bookOf(product);
+    const setOfExam = setExamOf(product);
+    const sample = sampleUrl(product);
+    const soldOut = product.stock_quantity === 0;
+    const images = product.images?.length ? product.images : ['https://store.italostudy.com/square.png'];
+    const plainDescription = (product.description || '').replace(/<[^>]*>?/gm, '').trim();
+    const faqs = productFaqs(product);
+    const averageRating = reviews.length ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1) : null;
 
-    const discountPct =
-        product.discount_price && product.price < product.discount_price
-            ? Math.round((1 - product.price / product.discount_price) * 100)
-            : null;
-    const isSoldOut = product.stock_quantity === 0;
-    const isLowStock =
-        product.stock_quantity !== undefined && product.stock_quantity > 0 && product.stock_quantity <= 5;
-    const badgeKey = product.badge_label || product.metadata?.badge_label || '';
-    const highlightBadge = badgeKey ? BADGE_STYLE_MAP[badgeKey] : null;
-    const images = Array.isArray(product.images) && product.images.length > 0
-        ? product.images
-        : [`https://placehold.co/640x480/F3EEFF/6D28D9?text=${encodeURIComponent(product.title.slice(0, 14))}`];
-    const cleanDescription = (product.description || '').replace(/<[^>]*>?/gm, '').trim();
+    // Everything inside this product, if it is a set, in the order of the test.
+    const inside = (product.bundle_items || [])
+        .map((id) => list.find((p) => p.id === id))
+        .filter((p): p is Product => !!p)
+        .sort((a, b) => ORDER.indexOf(slugOf(a)) - ORDER.indexOf(slugOf(b)));
+    const apart = separatePrice(product, list);
+    const saving = apart - Number(product.price);
 
-    const companionPrice =
-        product.price > 0
-            ? currency.code === 'EUR'
-                ? formatPrice(product.price, 'EUR', 'INR')
-                : formatPrice(product.price, 'EUR', 'EUR')
-            : null;
-    const companionDiscountPrice =
-        product.discount_price && product.discount_price > 0
-            ? currency.code === 'EUR'
-                ? formatPrice(product.discount_price, 'EUR', 'INR')
-                : formatPrice(product.discount_price, 'EUR', 'EUR')
-            : null;
+    // The set this book belongs to. The complete set of the exam comes first.
+    const bigger = product.is_bundle
+        ? null
+        : list
+            .filter((p) => p.is_bundle && p.stock_quantity !== 0 && p.bundle_items?.includes(product.id))
+            .sort((a, b) => (b.bundle_items?.length || 0) - (a.bundle_items?.length || 0))[0] || null;
+    const biggerApart = separatePrice(bigger, list);
+    const biggerExam = setExamOf(bigger);
+    const biggerName = biggerExam?.setName || (bigger && packOf(bigger) ? `CEnT-S ${packOf(bigger)!.name}` : bigger?.title.trim()) || '';
+    const biggerCount = bigger?.bundle_items?.length || 0;
 
-    const includedItems =
-        product.whats_included && product.whats_included.length > 0
-            ? product.whats_included
-            : product.type === 'digital'
-                ? [
-                      'Instant digital library access after purchase',
-                      'Complete syllabus-aligned exam preparation',
-                      'Clear step-by-step explanations & solutions',
-                      'Personally licensed watermarked PDF reader',
-                      'Compatible across desktop, tablet & mobile',
-                      'Free future edition updates',
-                  ]
-                : [
-                      'Professionally printed & bound study volume',
-                      'Complete syllabus-aligned curriculum',
-                      'Worked examples & practice exercises',
-                      'Tracked European & international dispatch',
-                      'Protective packaging for safe delivery',
-                  ];
+    const canPickOne = Boolean(setOfExam) && inside.length > 1;
+    const onePrices = inside.map((p) => Number(p.price));
+    const single = canPickOne ? inside.find((p) => p.id === pick) : undefined;
+    const chosen: Product = single || (bigger && pick === bigger.id ? bigger : product);
+    const chosenInCart = cart.some((item) => item.id === chosen.id);
+    const tax = taxRate(chosen);
 
-    const faqsList =
-        product.faqs && product.faqs.length > 0
-            ? product.faqs
-            : [
-                  {
-                      question: `Is ${product.title} updated for the current syllabus?`,
-                      answer: 'Yes. ItaloStudy books and practice materials follow the current exam syllabus.',
-                  },
-                  {
-                      question: 'How do I access a digital book or study guide after purchase?',
-                      answer: 'Digital editions unlock immediately inside My Orders, where you can read online in the protected viewer or download your personally licensed watermarked PDF.',
-                  },
-                  {
-                      question: 'Which payment methods and currencies are supported?',
-                      answer: 'You can pay securely in EUR, INR, or USD via cards, UPI, PayPal, Apple Pay, Google Pay, and international checkout partners.',
-                  },
-              ];
+    const openCart = () => window.dispatchEvent(new Event('open-cart'));
+    const putInCart = () => {
+        if (chosenInCart) return true;
+        if (chosen.stock_quantity === 0) {
+            toast.error('This one is sold out at the moment.');
+            return false;
+        }
+        if (chosen.is_bundle) {
+            switchToSet(chosen);
+            return true;
+        }
+        return add([chosen]);
+    };
+    const buyNow = () => putInCart() && navigate('/checkout');
+
+    // Suggestions follow the settings of the product in the admin panel.
+    const meta = product.metadata || {};
+    const wanted: string[] = Array.isArray(meta.upsell_product_ids) ? meta.upsell_product_ids : [];
+    const insideIds = new Set(product.bundle_items || []);
+    const others = meta.show_bundle_addons === 'disabled'
+        ? []
+        : wanted.length
+            ? wanted.map((id) => list.find((p) => p.id === id)).filter((p): p is Product => !!p && p.id !== product.id)
+            : (sameExamProducts(product, list, 100) as Product[]).filter((p) => !insideIds.has(p.id)).slice(0, 8);
+
+    const page = book?.page || (inside.length ? bookOf(inside[0])?.page : undefined);
+    const heading = productHeading(product);
+    const lead = setOfExam
+        ? setOfExam.setText
+        : book && exam
+            ? `${book.inTest} of the ${exam.total} questions in the ${exam.name} are on this part. ${book.pages} pages, ${practiceText(book)}, every answer explained.`
+            : packOf(product)
+                ? `${packOf(product)!.text}, with answers and explanations.`
+                : '';
+    const perQuestion = setOfExam?.practice ? (Number(product.price) / setOfExam.practice) * 100 : 0;
+    const saleEnds = product.sale_ends_at && new Date(product.sale_ends_at).getTime() > Date.now() ? new Date(product.sale_ends_at) : null;
 
     return (
-        <div className="min-h-screen bg-[#F8F7FC] text-[#0F172A] flex flex-col font-sans pb-20 lg:pb-0 overflow-x-clip">
+        <div className="s s-haspad">
             <SEOHead
                 title={product.seo_title || product.title}
-                description={
-                    product.seo_description ||
-                    cleanDescription ||
-                    `Buy ${product.title} at ItaloStudy Store. Instant access and syllabus-aligned study resources.`
-                }
+                description={product.seo_description || plainDescription || `Buy ${title} on ItaloStudy Store.`}
                 image={images[0]}
                 type="product"
-                canonicalUrl={canonicalUrl(product.canonical_url, `/${String(product.slug || '').trim()}`)}
-                keywords={[
-                    ...(product.seo_keywords || []),
-                    product.title,
-                    'italostudy store',
-                    'study guide pdf',
-                ]}
+                canonicalUrl={canonicalUrl(product.canonical_url, `/${slugOf(product)}`)}
+                keywords={[...(product.seo_keywords || []), product.title, 'italostudy store', 'study guide pdf']}
                 breadcrumbs={[
                     { name: 'ItaloStudy Store', item: '/' },
                     { name: 'All Products', item: '/products' },
-                    { name: product.title, item: `/${String(product.slug || '').trim()}` },
+                    { name: product.title, item: `/${slugOf(product)}` },
                 ]}
-                faqs={faqsList}
+                faqs={faqs}
                 productData={{
                     name: product.title,
-                    description: product.seo_description || cleanDescription || product.title,
+                    description: product.seo_description || plainDescription || product.title,
                     image: images,
                     price: product.price,
-                    discountPrice: product.discount_price,
                     currency: 'EUR',
-                    availability: isSoldOut ? 'out_of_stock' : 'in_stock',
+                    availability: soldOut ? 'out_of_stock' : 'in_stock',
                     sku: product.id,
-                    mpn: String(product.slug || '').trim(),
+                    mpn: slugOf(product),
                     category: categoryName || 'Exam Preparation Books',
                     productType: product.type,
                     saleEndsAt: product.sale_ends_at,
-                    avgRating,
-                    reviews,
+                    avgRating: averageRating,
+                    reviews: reviews as any,
                 }}
             />
-
-            <StoreHeader
-                user={user}
-                session={session}
-                cartCount={cartCount}
-                isCartOpen={isCartOpen}
-                setIsCartOpen={setIsCartOpen}
-                navigate={navigate}
-            />
-
-            {/* Breadcrumb Bar */}
-            <div className="bg-[#F8F7FC] border-b border-purple-100/70">
-                <div className="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between h-11 text-xs font-medium">
-                    <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-slate-500 overflow-hidden">
-                        <Link to="/" className="hover:text-[#6D28D9] transition-colors shrink-0" aria-label="Home">
-                            <Home className="w-3.5 h-3.5" />
-                        </Link>
-                        <ChevronRight className="w-3.5 h-3.5 text-slate-300 shrink-0" />
-                        <Link to="/" className="hover:text-[#6D28D9] transition-colors whitespace-nowrap shrink-0">
-                            Book Store
-                        </Link>
-                        {categoryName && (
-                            <>
-                                <ChevronRight className="w-3.5 h-3.5 text-slate-300 shrink-0 hidden sm:block" />
-                                <Link
-                                    to={`/products?cat=${product.category_id}`}
-                                    className="hover:text-[#6D28D9] transition-colors whitespace-nowrap hidden sm:block truncate max-w-[160px]"
-                                >
-                                    {categoryName}
-                                </Link>
-                            </>
-                        )}
-                        <ChevronRight className="w-3.5 h-3.5 text-slate-300 shrink-0" />
-                        <span className="text-[#0F172A] font-semibold truncate max-w-[160px] sm:max-w-[260px]">
-                            {product.title}
-                        </span>
+            <StoreHeader />
+            <main>
+                <div className="s-w">
+                    <nav className="s-crumb" aria-label="Breadcrumb">
+                        <Link to="/">Store</Link><span>/</span>
+                        {exam ? <Link to={`/#${exam.key}`}>{exam.name} books</Link> : <Link to="/products">All books</Link>}
+                        <span className="last">/</span><span className="last">{title}</span>
                     </nav>
 
-                    <button
-                        type="button"
-                        onClick={handleShare}
-                        className="flex items-center gap-1.5 text-slate-600 font-semibold hover:text-[#6D28D9] transition-colors shrink-0 pl-3"
-                    >
-                        <Share2 className="w-3.5 h-3.5" />
-                        <span className="hidden xs:inline">Share</span>
-                    </button>
-                </div>
-            </div>
+                    <div className="s-p">
+                        <Gallery product={product} page={page} coverOf={book ? product : inside[0]} />
+                        <div>
+                            {exam && <p className="s-sm s-m">{exam.name} 2027</p>}
+                            <h1><Keep>{heading}</Keep></h1>
+                            {lead && <p className="lead">{lead}</p>}
 
-            {/* ── Main 3-Column Product Hero Area ──────────────────── */}
-            <main className="flex-1 max-w-[92rem] mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-5 pb-10 sm:py-8 space-y-10">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8 items-start">
-                    {/* ── LEFT COLUMN (5/12): Showcase Image + Bottom Thumbnails ── */}
-                    <div className="lg:col-span-5 space-y-3 lg:sticky lg:top-24 lg:self-start min-w-0">
-                        <div
-                            onClick={() => setIsLightboxOpen(true)}
-                            onMouseMove={(e) => {
-                                const rect = e.currentTarget.getBoundingClientRect();
-                                const x = ((e.clientX - rect.left) / rect.width) * 100;
-                                const y = ((e.clientY - rect.top) / rect.height) * 100;
-                                setZoomPos({ x, y });
-                            }}
-                            onMouseEnter={() => setIsHovering(true)}
-                            onMouseLeave={() => setIsHovering(false)}
-                            className="relative cursor-zoom-in rounded-2xl overflow-hidden bg-gradient-to-br from-[#19113C] via-[#2F1D68] to-[#5627B0] border border-purple-200/60 shadow-[0_18px_45px_-16px_rgba(30,27,75,0.3)] aspect-[4/3.3] sm:aspect-[4/3.1] flex items-center justify-center p-4 sm:p-6"
-                        >
-                            {/* Top-Left Flush Editorial Ribbon */}
-                            {highlightBadge ? (() => {
-                                const BadgeIcon = highlightBadge.icon;
-                                return (
-                                    <span
-                                        className={cn(
-                                            'is-badge-sheen absolute top-0 left-0 z-20 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-br-xl text-[11px] font-bold uppercase tracking-wider shadow-md',
-                                            highlightBadge.cls
-                                        )}
-                                    >
-                                        <BadgeIcon className={cn('w-3.5 h-3.5 shrink-0', highlightBadge.iconCls)} />
-                                        <span>{highlightBadge.label}</span>
-                                    </span>
-                                );
-                            })() : discountPct ? (
-                                <span className="is-badge-sheen absolute top-0 left-0 z-20 whitespace-nowrap px-3.5 py-1.5 rounded-br-xl bg-[#B91C1C] text-white text-[11px] font-bold uppercase tracking-wider shadow-md">
-                                    Save {discountPct}%
-                                </span>
-                            ) : null}
-
-                            {/* Image Counter on Mobile */}
-                            {images.length > 1 && (
-                                <span className="lg:hidden absolute top-3.5 right-3.5 z-20 px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md text-white text-[10px] font-semibold">
-                                    {activeImage + 1} / {images.length}
-                                </span>
+                            {canPickOne && (
+                                <div role="radiogroup" aria-label="What do you want to buy?">
+                                    <button type="button" role="radio" aria-checked={!single} className="s-op" onClick={() => setPick(product.id)}>
+                                        <i />
+                                        <span>
+                                            <b>The set of {NUMBER[inside.length] || inside.length}</b>
+                                            {saving > 0 && <span className="s-sm s-m">{formatPrice(apart)} one at a time. You save {formatPrice(saving)}.</span>}
+                                        </span>
+                                        <span className="e"><b className="s-n">{formatPrice(product.price)}</b></span>
+                                    </button>
+                                    <button type="button" role="radio" aria-checked={Boolean(single)} className="s-op" onClick={() => !single && setPick(inside[0].id)}>
+                                        <i />
+                                        <span>
+                                            <b>Just one book</b>
+                                            <span className="s-sm s-m">{single ? bookOf(single)?.name : 'For one weak subject'}</span>
+                                        </span>
+                                        <span className="e"><b className="s-n">{formatPrice(single ? single.price : Math.min(...onePrices))}</b></span>
+                                    </button>
+                                    {single && (
+                                        <label className="s-f">Which one?
+                                            <select className="s-in" value={single.id} onChange={(e) => setPick(e.target.value)}>
+                                                {inside.map((p) => <option key={p.id} value={p.id}>{bookOf(p)?.name || p.title.trim()}</option>)}
+                                            </select>
+                                        </label>
+                                    )}
+                                </div>
                             )}
 
-                            <img
-                                src={optimizeStoreImage(images[activeImage], 960, 'auto:best')}
-                                alt={product.title}
-                                loading="eager"
-                                decoding="sync"
-                                className="max-h-full max-w-full w-auto h-auto object-contain rounded-lg drop-shadow-[0_18px_36px_rgba(0,0,0,0.45)] transition-transform duration-300"
-                                style={{
-                                    transform: isHovering ? 'scale(1.22)' : 'scale(1)',
-                                    transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
-                                }}
-                            />
-
-                            {/* Bottom Info Overlay Bar */}
-                            <div className="pointer-events-none absolute bottom-3 inset-x-3 flex items-center justify-between gap-2">
-                                <div className="px-3 py-1.5 rounded-xl bg-black/35 border border-white/15 backdrop-blur-md text-[10.5px] sm:text-[11px] font-medium text-white/95 flex items-center gap-2 sm:gap-3 truncate">
-                                    <span>{product.type === 'digital' ? 'Digital PDF' : 'Print Volume'}</span>
-                                    <span className="text-white/40">|</span>
-                                    <span>Syllabus Aligned</span>
-                                    <span className="hidden xs:inline text-white/40">|</span>
-                                    <span className="hidden xs:inline">
-                                        {isSoldOut ? 'Out of Stock' : product.type === 'digital' ? 'Instant Access' : 'Global Dispatch'}
-                                    </span>
-                                </div>
-
-                                {product.sample_url && (
-                                    <button
-                                        type="button"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            window.open(product.sample_url!, '_blank', 'noopener,noreferrer');
-                                        }}
-                                        className="pointer-events-auto shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-purple-50 text-[#6D28D9] text-[10.5px] font-bold flex items-center gap-1.5 shadow-md transition-colors"
-                                    >
-                                        <Download className="w-3.5 h-3.5" />
-                                        <span>Sample</span>
+                            {bigger && (
+                                <div role="radiogroup" aria-label="What do you want to buy?">
+                                    <button type="button" role="radio" aria-checked={chosen === product} className="s-op" onClick={() => setPick(product.id)}>
+                                        <i />
+                                        <span><b>{book ? 'This book' : 'This pack'}</b><span className="s-sm s-m">{book ? book.name : packOf(product)?.text || title}</span></span>
+                                        <span className="e"><b className="s-n">{formatPrice(product.price)}</b></span>
                                     </button>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* Horizontal Scrollable Thumbnail Strip Below Main Image */}
-                        {images.length > 1 && (
-                            <div className="flex gap-2.5 overflow-x-auto scrollbar-none pb-1">
-                                {images.map((img, idx) => (
-                                    <button
-                                        type="button"
-                                        key={idx}
-                                        onClick={() => setActiveImage(idx)}
-                                        className={cn(
-                                            'w-16 sm:w-[70px] aspect-[4/3.2] shrink-0 rounded-xl bg-white p-1.5 border-2 overflow-hidden transition-all flex items-center justify-center',
-                                            activeImage === idx
-                                                ? 'border-[#7C3AED] shadow-md shadow-purple-500/15'
-                                                : 'border-slate-200/80 opacity-75 hover:opacity-100 hover:border-purple-200'
-                                        )}
-                                    >
-                                        <img src={optimizeStoreImage(img, 200)} alt="" loading="lazy" decoding="async" className="max-h-full max-w-full object-contain" />
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                    </div>
-
-                    {/* ── CENTER COLUMN (4/12): Title, Options, Pricing & CTAs ── */}
-                    <div className="lg:col-span-4 space-y-5 min-w-0">
-                        {/* Flash Sale Banner if active */}
-                        {timeLeft && (
-                            <div className="bg-gradient-to-r from-[#F5F2FF] to-rose-50 border border-purple-200 rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
-                                <div className="flex items-center gap-2.5">
-                                    <span className="w-8 h-8 rounded-xl bg-[#7C3AED] text-white flex items-center justify-center shrink-0">
-                                        <Zap className="w-4 h-4 fill-white" />
-                                    </span>
-                                    <div>
-                                        <p className="text-[10px] font-bold uppercase tracking-wider text-[#6D28D9]">
-                                            Limited Offer
-                                        </p>
-                                        <p className="text-xs font-bold text-[#0F172A]">Ends Soon</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-1.5 tabular-nums">
-                                    {[
-                                        { l: 'd', v: timeLeft.d },
-                                        { l: 'h', v: timeLeft.h },
-                                        { l: 'm', v: timeLeft.m },
-                                        { l: 's', v: timeLeft.s },
-                                    ].map((u) => (
-                                        <span
-                                            key={u.l}
-                                            className="px-2 py-1 rounded-lg bg-white border border-purple-200 text-xs font-bold text-[#6D28D9]"
-                                        >
-                                            {String(u.v).padStart(2, '0')}
-                                            {u.l}
+                                    <button type="button" role="radio" aria-checked={chosen === bigger} className="s-op" onClick={() => setPick(bigger.id)}>
+                                        <i />
+                                        <span>
+                                            <b>{biggerName}</b>
+                                            <span className="s-sm s-m">
+                                                {biggerApart > Number(bigger.price)
+                                                    ? `${formatPrice(biggerApart)} one at a time. You save ${formatPrice(biggerApart - Number(bigger.price))}.`
+                                                    : `${biggerCount} products in one`}
+                                            </span>
                                         </span>
-                                    ))}
+                                        <span className="e"><b className="s-n">{formatPrice(bigger.price)}</b></span>
+                                    </button>
                                 </div>
-                            </div>
-                        )}
+                            )}
 
-                        <div className="space-y-2.5">
-                            <div className="flex flex-wrap items-center gap-2">
-                                <span className="px-3 py-1 rounded-full bg-[#F3EEFF] text-[#6D28D9] text-xs font-semibold">
-                                    {categoryName || (product.type === 'digital' ? 'Digital Study Edition' : 'Printed Study Book')}
-                                </span>
-                                {isLowStock && (
-                                    <span className="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">
-                                        Only {product.stock_quantity} left
-                                    </span>
+                            {!canPickOne && !bigger && (
+                                <p className="s-price s-n" style={{ marginBottom: 14 }}>
+                                    {formatPrice(product.price)}
+                                    {saving > 0 && <span className="s-sm s-m" style={{ display: 'block', fontWeight: 400, letterSpacing: 0, marginTop: 4 }}>{formatPrice(apart)} if you buy the packs one at a time. You save {formatPrice(saving)}.</span>}
+                                </p>
+                            )}
+
+                            {tax > 0 && <p className="s-sm s-m" style={{ margin: '4px 0 12px' }}>Plus {tax}% tax at checkout: {formatPrice(Number(chosen.price) * (1 + tax / 100))} in total.</p>}
+                            {saleEnds && <p className="s-sm s-m" style={{ margin: '4px 0 12px' }}>This price ends on {saleEnds.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}.</p>}
+
+                            <button type="button" className="s-btn big full" disabled={chosen.stock_quantity === 0} onClick={buyNow}>
+                                {chosen.stock_quantity === 0 ? 'Sold out' : `Buy now for ${formatPrice(chosen.price)}`}
+                            </button>
+                            {sample ? (
+                                <a className="s-btn two full" style={{ marginTop: 10 }} href={sample} target="_blank" rel="noopener noreferrer">Read free pages first</a>
+                            ) : null}
+                            <p style={{ display: 'flex', gap: 24, marginTop: 16, flexWrap: 'wrap' }}>
+                                {chosen.stock_quantity !== 0 && (
+                                    <button type="button" className="s-ln" onClick={() => putInCart() && openCart()}>{chosenInCart ? 'In your cart' : 'Add to cart'}</button>
                                 )}
-                                {isSoldOut && (
-                                    <span className="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-semibold">
-                                        Out of Stock
-                                    </span>
-                                )}
-                            </div>
-
-                            <h1 className="text-2xl sm:text-[28px] font-extrabold text-[#0F172A] tracking-tight leading-[1.16]">
-                                {product.title}
-                            </h1>
-
-                            <p className="text-sm text-slate-600 leading-relaxed line-clamp-2">
-                                {cleanDescription ||
-                                    'ItaloStudy study material for your entrance exam, in English.'}
+                                <button type="button" className="s-ln q" onClick={() => toggle(product)}>{has(product.id) ? 'Saved for later' : 'Save for later'}</button>
                             </p>
 
-                            {/* Rating & Student Proof Row */}
-                            <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-medium text-slate-600">
-                                {avgRating ? (
-                                    <button
-                                        type="button"
-                                        onClick={() => setActiveTab('reviews')}
-                                        className="flex items-center gap-1.5 hover:text-[#6D28D9] transition-colors"
-                                    >
-                                        <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
-                                        <span className="font-bold text-[#0F172A]">{avgRating}/5</span>
-                                        <span className="text-slate-400">({reviews.length} reviews)</span>
-                                    </button>
-                                ) : (
-                                    <span className="flex items-center gap-1.5">
-                                        <Star className="w-4 h-4 text-slate-300" />
-                                        <span className="text-slate-500">No reviews yet</span>
-                                    </span>
-                                )}
-                                <span className="text-slate-300">|</span>
-                                <span className="flex items-center gap-1.5">
-                                    <Users className="w-3.5 h-3.5 text-[#6D28D9]" />
-                                    <strong className="text-[#0F172A]">12,000+</strong> students
-                                </span>
-                            </div>
-                        </div>
-
-                        {/* Official Pre-made Bundle Upsell (if admin configured a bundle containing this book) */}
-                        {matchingBundles.length > 0 && (
-                            <div
-                                onClick={() => navigate(`/${matchingBundles[0].slug}`)}
-                                className="cursor-pointer rounded-2xl border-2 border-amber-300/90 bg-gradient-to-r from-amber-50 via-[#FFFBF0] to-purple-50 p-3.5 shadow-sm hover:shadow-md transition-all space-y-2"
-                            >
-                                <div className="flex items-center justify-between gap-2">
-                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-900 text-[10px] font-bold">
-                                        <Gem className="w-3 h-3" /> Complete Bundle · Best Value
-                                    </span>
-                                    <span className="text-xs font-extrabold text-[#6D28D9] tabular-nums">
-                                        {formatPrice(matchingBundles[0].price)}
-                                    </span>
-                                </div>
-                                <div className="flex items-center justify-between gap-3">
-                                    <div className="min-w-0">
-                                        <p className="text-xs sm:text-[13px] font-bold text-[#0F172A] truncate">
-                                            {matchingBundles[0].title}
-                                        </p>
-                                        <p className="text-[11px] text-slate-600 truncate">
-                                            Includes this book + companion volumes at a bundle discount
-                                        </p>
-                                    </div>
-                                    <button
-                                        type="button"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            if (pushItemToCart(matchingBundles[0], false)) navigate('/checkout');
-                                        }}
-                                        className="shrink-0 h-8 px-3 rounded-lg bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-[11px] font-semibold transition-colors"
-                                    >
-                                        Get Bundle
-                                    </button>
-                                </div>
-                            </div>
-                        )}
-
-                        {/* Interactive Build-Your-Bundle Selector Stack */}
-                        <div className="space-y-2">
-                            {selectableAddons.length > 0 && (
-                                <div className="flex items-center justify-between gap-2 px-0.5">
-                                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                                        {selectedAddonIds.length > 0
-                                            ? `Your Bundle (${bundleItemsCount} Selected)`
-                                            : customBundleTitle}
-                                    </span>
-                                    <button
-                                        type="button"
-                                        onClick={toggleAllAddons}
-                                        className={cn(
-                                            'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all',
-                                            allAddonsSelected
-                                                ? 'bg-[#7C3AED] text-white shadow-sm'
-                                                : 'bg-[#F3EEFF] hover:bg-purple-100 text-[#6D28D9]'
-                                        )}
-                                    >
-                                        {allAddonsSelected ? (
-                                            <>
-                                                <Check className="w-3 h-3" /> All {1 + selectableAddons.length} Selected
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Plus className="w-3 h-3" /> Bundle All {1 + selectableAddons.length}
-                                            </>
-                                        )}
-                                    </button>
-                                </div>
+                            <p className="s-sm s-m" style={{ marginTop: 18 }}>
+                                {product.type === 'physical'
+                                    ? 'A printed book, sent by post with a tracking number.'
+                                    : `You pay once and it opens right away in My books. Digital books can’t be refunded after you open or download them${sample ? ', so have a look at the free pages first' : ''}.`}
+                            </p>
+                            {perQuestion > 0 && perQuestion < 10 && !single && (
+                                <p className="s-sm" style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--s-line)' }}>
+                                    That is less than {formatPrice(Math.ceil(perQuestion) / 100)} for each explained question.
+                                </p>
                             )}
-
-                            {/* Current Selected Primary Product */}
-                            <div className="rounded-2xl border-2 border-[#7C3AED] bg-white p-3.5 shadow-[0_6px_22px_-8px_rgba(124,58,237,0.22)] flex items-center justify-between gap-3">
-                                <div className="flex items-center gap-3 min-w-0">
-                                    <span className="w-5 h-5 rounded-md bg-[#7C3AED] text-white flex items-center justify-center shrink-0">
-                                        <Check className="w-3.5 h-3.5 stroke-[3]" />
-                                    </span>
-                                    <div className="min-w-0">
-                                        <p className="text-sm font-bold text-[#0F172A] truncate">{product.title}</p>
-                                        <p className="text-[11px] text-slate-500 truncate">
-                                            {product.type === 'digital' ? 'Digital Edition · Instant PDF Access' : 'Physical Edition · Tracked Delivery'}
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className="flex items-center gap-2.5 shrink-0">
-                                    {discountPct && (
-                                        <span className="hidden xs:inline-block px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">
-                                            Save {discountPct}%
-                                        </span>
-                                    )}
-                                    <div className="text-right tabular-nums">
-                                        <div className="flex items-baseline justify-end gap-1.5">
-                                            <span className="text-base font-extrabold text-[#0F172A]">
-                                                {formatPrice(product.price)}
-                                            </span>
-                                            {product.discount_price && (
-                                                <span className="text-[11px] text-slate-400 line-through">
-                                                    {formatPrice(product.discount_price)}
-                                                </span>
-                                            )}
-                                        </div>
-                                        {companionPrice && (
-                                            <div className="flex items-baseline justify-end gap-1 text-[11px] text-slate-500">
-                                                <span>{companionPrice}</span>
-                                                {companionDiscountPrice && (
-                                                    <span className="text-[10px] text-slate-400 line-through">
-                                                        {companionDiscountPrice}
-                                                    </span>
-                                                )}
-                                            </div>
-                                        )}
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Multi-Select Companion Add-on Cards */}
-                            {addonProducts.map((rp) => {
-                                const isChecked = selectedAddonIds.includes(rp.id);
-                                const rpDisabled = rp.stock_quantity === 0;
-                                const rpCompanion =
-                                    rp.price > 0
-                                        ? currency.code === 'EUR'
-                                            ? formatPrice(rp.price, 'EUR', 'INR')
-                                            : formatPrice(rp.price, 'EUR', 'EUR')
-                                        : null;
-                                return (
-                                    <div
-                                        key={rp.id}
-                                        onClick={() => !rpDisabled && toggleAddon(rp.id)}
-                                        className={cn(
-                                            'w-full rounded-2xl border px-3.5 py-2.5 flex items-center justify-between gap-2.5 transition-all select-none',
-                                            rpDisabled
-                                                ? 'border-slate-100 bg-slate-50 opacity-60 cursor-not-allowed'
-                                                : isChecked
-                                                    ? 'border-2 border-[#7C3AED] bg-[#FAF8FF] cursor-pointer shadow-sm'
-                                                    : 'border-slate-200/90 hover:border-purple-300 bg-white cursor-pointer hover:bg-purple-50/20'
-                                        )}
-                                    >
-                                        <div className="flex items-center gap-3 min-w-0">
-                                            <span
-                                                className={cn(
-                                                    'w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors',
-                                                    isChecked
-                                                        ? 'bg-[#7C3AED] border-[#7C3AED] text-white'
-                                                        : 'bg-white border-slate-300'
-                                                )}
-                                            >
-                                                {isChecked && <Check className="w-3.5 h-3.5 stroke-[3]" />}
-                                            </span>
-                                            <div className="min-w-0">
-                                                <p className="text-xs sm:text-[13px] font-bold text-[#0F172A] truncate">
-                                                    + {rp.title}
-                                                </p>
-                                                <p className="text-[11px] text-slate-500 truncate">
-                                                    {rp.type === 'digital' ? 'Digital Edition' : 'Printed Volume'}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div className="flex items-center gap-2 shrink-0">
-                                            <div className="text-right tabular-nums">
-                                                <p className="text-sm font-extrabold text-[#0F172A]">
-                                                    +{formatPrice(rp.price)}
-                                                </p>
-                                                {rpCompanion && (
-                                                    <p className="text-[10.5px] text-slate-400">{rpCompanion}</p>
-                                                )}
-                                            </div>
-                                            <button
-                                                type="button"
-                                                title={`Open ${rp.title}`}
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    navigate(`/${rp.slug}`);
-                                                }}
-                                                className="p-1.5 rounded-lg text-slate-400 hover:text-[#6D28D9] hover:bg-purple-50 transition-colors"
-                                            >
-                                                <ExternalLink className="w-3.5 h-3.5" />
-                                            </button>
-                                        </div>
-                                    </div>
-                                );
-                            })}
-
-                            {/* Live Bundle Total Summary Strip when 2+ items selected */}
-                            {selectedAddonIds.length > 0 && (
-                                <div className="rounded-xl bg-[#F3EEFF] border border-purple-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
-                                    <div className="min-w-0">
-                                        <p className="text-xs font-bold text-[#4C1D95]">
-                                            Bundle Total ({bundleItemsCount} Items)
-                                        </p>
-                                        {bundleTotalCompanion && (
-                                            <p className="text-[11px] text-[#6D28D9]/80 tabular-nums">
-                                                Approx. {bundleTotalCompanion}
-                                            </p>
-                                        )}
-                                    </div>
-                                    <div className="flex items-center gap-2 shrink-0 tabular-nums">
-                                        {bundleSavePct && (
-                                            <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">
-                                                Save {bundleSavePct}%
-                                            </span>
-                                        )}
-                                        <div className="text-right">
-                                            <span className="text-base font-extrabold text-[#0F172A]">
-                                                {formatPrice(bundleTotalPrice)}
-                                            </span>
-                                            {bundleAnchorTotal > bundleTotalPrice && (
-                                                <span className="ml-1.5 text-xs text-slate-400 line-through">
-                                                    {formatPrice(bundleAnchorTotal)}
-                                                </span>
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-
-                        {/* Primary Actions */}
-                        <div className="space-y-3 pt-1">
-                            <div className="grid grid-cols-2 gap-3">
-                                <button
-                                    type="button"
-                                    onClick={handleAddToCart}
-                                    disabled={isSoldOut}
-                                    className={cn(
-                                        'h-11 px-3 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]',
-                                        isSoldOut
-                                            ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                                            : addedToCart
-                                                ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/20'
-                                                : 'bg-[#7C3AED] hover:bg-[#1E1B4B] text-white shadow-lg shadow-purple-500/20 hover:shadow-indigo-950/20 transition-colors duration-200'
-                                    )}
-                                >
-                                    {isSoldOut ? (
-                                        'Sold Out'
-                                    ) : addedToCart ? (
-                                        <>
-                                            <Check className="w-4 h-4 shrink-0" /> Added!
-                                        </>
-                                    ) : selectedAddonIds.length > 0 ? (
-                                        <>
-                                            <ShoppingCart className="w-4 h-4 shrink-0" />
-                                            <span className="truncate">Add Bundle ({bundleItemsCount})</span>
-                                        </>
-                                    ) : (
-                                        <>
-                                            <ShoppingCart className="w-4 h-4 shrink-0" /> Add to Cart
-                                        </>
-                                    )}
-                                </button>
-
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        if (pushItemsToCart(selectedBundleTargets, false)) navigate('/checkout');
-                                    }}
-                                    disabled={isSoldOut}
-                                    className={cn(
-                                        'h-11 px-3 rounded-xl font-semibold text-xs sm:text-sm border flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]',
-                                        isSoldOut
-                                            ? 'border-slate-200 text-slate-300 cursor-not-allowed'
-                                            : 'border-purple-200 bg-white hover:bg-purple-50 text-[#1E1B4B]'
-                                    )}
-                                >
-                                    <Zap className="w-4 h-4 text-[#7C3AED] fill-[#7C3AED] shrink-0" />
-                                    <span className="truncate">
-                                        {selectedAddonIds.length > 0 ? `Buy ${bundleItemsCount} Books` : 'Buy Now'}
-                                    </span>
-                                </button>
-                            </div>
-
-                            {product.sample_url && (
-                                <button
-                                    type="button"
-                                    onClick={() => window.open(product.sample_url!, '_blank', 'noopener,noreferrer')}
-                                    className="w-full h-10 rounded-xl border border-purple-200 bg-purple-50/50 hover:bg-purple-50 text-[#6D28D9] text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
-                                >
-                                    <Download className="w-3.5 h-3.5" /> Download / Preview Free Sample
-                                </button>
-                            )}
-
-                            {/* Apple-minimal Global Plus alternative for linked Store items */}
-                            <GlobalPlusPassCallout variant="inline" productId={product.id} />
-
-                            {/* Micro-Trust Row */}
-                            <div className="pt-2 grid grid-cols-3 gap-2 border-t border-slate-200/70">
-                                <div className="flex items-start gap-1.5">
-                                    <ShieldCheck className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
-                                    <div>
-                                        <p className="text-[11px] font-bold text-[#0F172A] leading-tight">Secure Payment</p>
-                                        <p className="text-[10px] text-slate-400 leading-tight">INR · EUR · USD</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-start gap-1.5">
-                                    {product.type === 'digital' ? (
-                                        <Zap className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                                    ) : (
-                                        <Truck className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                                    )}
-                                    <div>
-                                        <p className="text-[11px] font-bold text-[#0F172A] leading-tight">
-                                            {product.type === 'digital' ? 'Instant Access' : 'Fast Dispatch'}
-                                        </p>
-                                        <p className="text-[10px] text-slate-400 leading-tight">
-                                            {product.type === 'digital' ? 'Unlocked immediately' : 'Tracked courier'}
-                                        </p>
-                                    </div>
-                                </div>
-                                <div className="flex items-start gap-1.5">
-                                    <InfinityIcon className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
-                                    <div>
-                                        <p className="text-[11px] font-bold text-[#0F172A] leading-tight">One-Time Buy</p>
-                                        <p className="text-[10px] text-slate-400 leading-tight">No recurring fees</p>
-                                    </div>
-                                </div>
-                            </div>
+                            <GlobalPlusPassCallout productId={product.id} className="mt-4 pt-4 border-t border-[#e3e1e8]" />
                         </div>
                     </div>
 
-                    {/* ── RIGHT SIDEBAR COLUMN (3/12): What's Included + Bundle Items + Offer Box ── */}
-                    <aside className="lg:col-span-3 space-y-4 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto scrollbar-none min-w-0">
-                        {product.is_bundle && bundleChildProducts.length > 0 && (
-                            <div className="bg-white rounded-2xl border border-purple-200/80 p-5 shadow-sm space-y-3">
-                                <div className="flex items-center justify-between gap-2">
-                                    <h2 className="text-sm font-bold text-[#0F172A]">Bundle Contents</h2>
-                                    <span className="px-2 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D28D9] text-[10px] font-bold">
-                                        {bundleChildProducts.length} Books
-                                    </span>
-                                </div>
-                                <ul className="space-y-2">
-                                    {bundleChildProducts.map((child) => (
-                                        <li key={child.id}>
-                                            <Link
-                                                to={`/${child.slug}`}
-                                                className="flex items-center gap-2.5 text-xs text-slate-700 hover:text-[#6D28D9] transition-colors"
-                                            >
-                                                <span className="w-4 h-4 rounded-full bg-purple-100 text-[#6D28D9] flex items-center justify-center shrink-0">
-                                                    <Check className="w-2.5 h-2.5 stroke-[3]" />
-                                                </span>
-                                                <span className="truncate font-medium">{child.title}</span>
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        )}
+                    {setOfExam && inside.length > 0 && (
+                        <section>
+                            <h2 className="s-h3" style={{ marginBottom: 22 }}>What’s in the set</h2>
+                            <table className="s-tbl">
+                                <thead>
+                                    <tr><td style={{ width: 68 }} /><td>Book</td><td>In the test</td><td className="hide">Pages</td><td className="hide">Practice</td><td /></tr>
+                                </thead>
+                                <tbody>
+                                    {inside.map((p) => {
+                                        const facts = bookOf(p);
+                                        const free = sampleUrl(p);
+                                        return (
+                                            <tr key={p.id}>
+                                                <td><span style={{ display: 'block', width: 46 }}><Cover product={p} sizes="46px" alt="" /></span></td>
+                                                <th scope="row"><Link className="nm" to={`/${slugOf(p)}`}>{facts?.name || p.title.trim()}</Link></th>
+                                                <td>{facts ? `${facts.inTest} of ${setOfExam.total}` : ''}</td>
+                                                <td className="hide">{facts?.pages}</td>
+                                                <td className="hide">{facts ? practiceText(facts).replace(' practice questions', '') : ''}</td>
+                                                <td>{free && <a className="s-ln" href={free} target="_blank" rel="noopener noreferrer" aria-label={`Free pages of ${facts?.name || p.title}`}>Sample</a>}</td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </section>
+                    )}
 
-                        {/* What's Included Card */}
-                        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-3.5">
-                            <h2 className="text-sm font-bold text-[#0F172A]">What&apos;s Included?</h2>
-                            <ul className="space-y-2.5">
-                                {includedItems.map((item, i) => (
-                                    <li key={i} className="flex items-start gap-2.5 text-xs text-slate-600 leading-snug">
-                                        <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                                            <Check className="w-2.5 h-2.5 stroke-[3]" />
-                                        </span>
-                                        <span>{item}</span>
+                    {!setOfExam && inside.length > 0 && (
+                        <section>
+                            <h2 className="s-h3" style={{ marginBottom: 22 }}>What’s in it</h2>
+                            <ul className="s-list">
+                                {inside.map((p) => (
+                                    <li key={p.id}>
+                                        <Cover product={p} sizes="62px" alt="" />
+                                        <div className="mid">
+                                            <Link className="nm" to={`/${slugOf(p)}`}>{packOf(p) ? `CEnT-S ${packOf(p)!.name}` : p.title.trim()}</Link>
+                                            {packOf(p) && <p className="s-sm s-m">{packOf(p)!.text}</p>}
+                                        </div>
+                                        <div className="end"><b className="s-n">{formatPrice(p.price)}</b></div>
                                     </li>
                                 ))}
                             </ul>
-                        </div>
+                        </section>
+                    )}
 
-                        {/* Special Offer / Coupon Callout */}
-                        <div className="bg-[#F3EEFF] border border-purple-200/80 rounded-2xl p-5 space-y-2.5">
-                            <div className="flex items-center justify-between gap-2 text-[#6D28D9]">
-                                <div className="flex items-center gap-2">
-                                    <Gift className="w-4 h-4" />
-                                    <h3 className="text-sm font-bold">Launch Offer · 20% OFF</h3>
-                                </div>
-                                <span className="px-2 py-0.5 rounded-full bg-amber-300/90 text-[#0E0A2B] text-[10px] font-extrabold uppercase tracking-wider">
-                                    Storewide
-                                </span>
+                    {!inside.length && Boolean(product.whats_included?.length) && (
+                        <section>
+                            <h2 className="s-h3" style={{ marginBottom: 22 }}>{isMock(product) ? 'What’s in the pack' : 'What’s in the book'}</h2>
+                            <ul className="s-list">
+                                {product.whats_included!.map((item) => <li key={item}>{item.replace(/^[•✓✅\-*]\s*/, '')}</li>)}
+                            </ul>
+                        </section>
+                    )}
+
+                    {exam && (setOfExam || book) && (
+                        <div className="s-fit">
+                            <div>
+                                <h2>{setOfExam ? 'Get the set if' : 'Get this book if'}</h2>
+                                <ul>
+                                    {setOfExam && exam.key !== 'bocconi' && <li>You’re starting from zero, or it’s been years since you did science.</li>}
+                                    {setOfExam && exam.key === 'bocconi' && <li>You haven’t seen this kind of test before.</li>}
+                                    {setOfExam && <li>You want one source for each part and not ten websites.</li>}
+                                    {book && <li>{book.name} is where you lose most of your points.</li>}
+                                    {book && <li>You want to learn a topic and practise it on the next page.</li>}
+                                    {setOfExam && <li>You need theory and practice in the same place.</li>}
+                                    {book && <li>Your other subjects are already fine.</li>}
+                                </ul>
                             </div>
-                            <p className="text-xs text-slate-600 leading-relaxed">
-                                {discountPct ? (
-                                    <>
-                                        Save <strong className="text-[#0F172A]">{discountPct}%</strong> on{' '}
-                                        <strong className="text-[#0F172A]">{product.title}</strong>, plus get an extra{' '}
-                                        <strong className="text-[#6D28D9]">20% OFF</strong> at checkout with coupon code:
-                                    </>
-                                ) : (
-                                    <>
-                                        Get an extra <strong className="text-[#6D28D9]">20% OFF</strong> on{' '}
-                                        <strong className="text-[#0F172A]">{product.title}</strong> for a limited time using code:
-                                    </>
-                                )}
-                            </p>
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    navigator.clipboard?.writeText('LAUNCH20');
-                                    toast.success('LAUNCH20 copied! Paste it at checkout for 20% OFF.');
-                                }}
-                                className="w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-white border border-purple-200 hover:border-[#6D28D9] transition-colors group"
-                            >
-                                <span className="font-mono font-extrabold text-sm tracking-widest text-[#0E0A2B]">
-                                    LAUNCH20
-                                </span>
-                                <span className="px-2.5 py-1 rounded-lg bg-[#6D28D9] group-hover:bg-[#1E1B4B] text-white text-[10.5px] font-bold uppercase tracking-wider transition-colors">
-                                    Copy Code
-                                </span>
-                            </button>
-                        </div>
-                    </aside>
-                </div>
-
-                {/* ── Tabbed Information Bar ───────────────────────────── */}
-                <section className="pt-2 space-y-6">
-                    <div className="border-b border-slate-200 flex items-center gap-6 sm:gap-8 overflow-x-auto scrollbar-none">
-                        {(
-                            [
-                                { id: 'overview', label: 'Overview' },
-                                { id: 'details', label: 'Specs & Delivery' },
-                                { id: 'reviews', label: `Reviews (${reviews.length})` },
-                                { id: 'faqs', label: `FAQs (${faqsList.length})` },
-                            ] as const
-                        ).map((tab) => (
-                            <button
-                                key={tab.id}
-                                type="button"
-                                onClick={() => setActiveTab(tab.id)}
-                                className={cn(
-                                    'pb-3 text-sm whitespace-nowrap border-b-2 transition-colors',
-                                    activeTab === tab.id
-                                        ? 'border-[#7C3AED] text-[#6D28D9] font-bold'
-                                        : 'border-transparent text-slate-500 hover:text-[#0F172A] font-medium'
-                                )}
-                            >
-                                {tab.label}
-                            </button>
-                        ))}
-                    </div>
-
-                    {/* TAB 1: Overview */}
-                    {activeTab === 'overview' && (
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                            <div className="lg:col-span-5 space-y-3 min-w-0">
-                                <h2 className="text-lg font-bold text-[#0F172A]">About This Product</h2>
-                                <FormattedProductDescription
-                                    raw={product.description}
-                                    fallback={`${product.title} is an ItaloStudy book for students preparing for an Italian university entrance exam in English.`}
-                                />
-                            </div>
-
-                            <div className="lg:col-span-7 lg:sticky lg:top-24 lg:self-start min-w-0 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-                                {[
-                                    { icon: Target, label: 'Exam-Aligned Content', sub: 'Real syllabus match' },
-                                    { icon: BarChart3, label: 'Structured Practice', sub: 'Progressive mastery' },
-                                    { icon: BookOpen, label: 'Detailed Solutions', sub: 'Step-by-step keys' },
-                                    { icon: RefreshCw, label: 'Regular Updates', sub: 'Latest revisions' },
-                                    product.type === 'digital'
-                                        ? { icon: Zap, label: 'Instant Access', sub: 'Start immediately' }
-                                        : { icon: Truck, label: 'Tracked Delivery', sub: 'Fast EU & global post' },
-                                    { icon: ShieldCheck, label: 'Licensed Edition', sub: 'Account-linked copy' },
-                                    { icon: Clock, label: 'Exam Pacing', sub: 'Build speed & timing' },
-                                    { icon: Award, label: '12,000+ Students', sub: 'Trusted prep series' },
-                                ].map((tile, i) => (
-                                    <div
-                                        key={i}
-                                        className="bg-[#F5F2FF] border border-purple-100/90 hover:border-purple-200 rounded-2xl p-3.5 sm:p-4 flex flex-col items-center justify-center text-center gap-2 min-h-[118px] transition-colors"
-                                    >
-                                        <div className="w-10 h-10 rounded-xl bg-white border border-purple-100 flex items-center justify-center text-[#6D28D9] shadow-sm">
-                                            <tile.icon className="w-5 h-5" />
-                                        </div>
-                                        <div>
-                                            <p className="text-xs font-bold text-[#1E1B4B] leading-snug">{tile.label}</p>
-                                            <p className="text-[10.5px] text-slate-500 mt-0.5 leading-tight">{tile.sub}</p>
-                                        </div>
-                                    </div>
-                                ))}
+                            <div>
+                                <h2>Don’t get it if</h2>
+                                <ul>
+                                    {setOfExam && <li>Only one subject is weak. Buy that book on its own.</li>}
+                                    {book && bigger && <li>Most subjects are weak. <Link className="s-ln" to={`/${slugOf(bigger)}`}>The set</Link> is the better deal then.</li>}
+                                    <li>You already have good books. Start with what’s free: <a className="s-ln" href={exam.free.href}>{exam.free.text}</a>.</li>
+                                    <li>You want a printed book. {setOfExam ? 'These are PDFs.' : 'This is a PDF.'}</li>
+                                </ul>
                             </div>
                         </div>
                     )}
 
-                    {/* TAB 2: Specs & Delivery */}
-                    {activeTab === 'details' && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-4">
-                                <div className="flex items-center gap-2.5">
-                                    <Package className="w-5 h-5 text-[#6D28D9]" />
-                                    <h3 className="text-base font-bold text-[#0F172A]">Edition Specifications</h3>
-                                </div>
-                                <dl className="divide-y divide-slate-100 text-sm">
-                                    <div className="py-2.5 flex justify-between gap-4">
-                                        <dt className="text-slate-500">Format</dt>
-                                        <dd className="font-semibold text-[#0F172A]">
-                                            {product.type === 'digital' ? 'Digital PDF & Online Reader' : 'Printed Volume'}
-                                        </dd>
-                                    </div>
-                                    {categoryName && (
-                                        <div className="py-2.5 flex justify-between gap-4">
-                                            <dt className="text-slate-500">Series / Category</dt>
-                                            <dd className="font-semibold text-[#0F172A]">{categoryName}</dd>
-                                        </div>
-                                    )}
-                                    <div className="py-2.5 flex justify-between gap-4">
-                                        <dt className="text-slate-500">Availability</dt>
-                                        <dd className="font-semibold text-emerald-600">
-                                            {isSoldOut ? 'Out of Stock' : 'In Stock'}
-                                        </dd>
-                                    </div>
-                                    <div className="py-2.5 flex justify-between gap-4">
-                                        <dt className="text-slate-500">Bundle</dt>
-                                        <dd className="font-semibold text-[#0F172A]">
-                                            {product.is_bundle ? 'Multi-Item Bundle' : 'Single Edition'}
-                                        </dd>
-                                    </div>
-                                </dl>
-                            </div>
-
-                            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-4">
-                                <div className="flex items-center gap-2.5">
-                                    <ShieldCheck className="w-5 h-5 text-[#6D28D9]" />
-                                    <h3 className="text-base font-bold text-[#0F172A]">
-                                        {product.type === 'digital' ? 'Instant Digital Delivery' : 'Shipping & Dispatch'}
-                                    </h3>
-                                </div>
-                                <p className="text-sm text-slate-600 leading-relaxed">
-                                    {product.type === 'digital'
-                                        ? 'Your purchase is unlocked immediately in My Orders. Read directly inside our protected viewer or download a watermarked personal PDF copy licensed to your account.'
-                                        : 'Printed orders are packed carefully and dispatched via tracked courier across Europe and worldwide. Tracking numbers appear directly in My Orders.'}
-                                </p>
-                                {product.type === 'digital' && (
-                                    <p className="text-xs text-slate-400 italic">
-                                        Note: Digital products are non-refundable once accessed or downloaded.
-                                    </p>
-                                )}
-                            </div>
-                        </div>
-                    )}
-
-                    {/* TAB 3: Reviews */}
-                    {activeTab === 'reviews' && (
-                        <div className="space-y-6">
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6">
-                                <div className="flex items-center gap-4">
-                                    <div className="text-center px-3">
-                                        <div className="text-3xl font-extrabold text-[#0F172A]">
-                                            {reviews.length > 0 ? avgRating : '—'}
-                                        </div>
-                                        <div className="text-[11px] font-semibold text-slate-400">{reviews.length > 0 ? 'out of 5' : 'no ratings yet'}</div>
-                                    </div>
-                                    <div className="h-10 w-px bg-slate-200" />
-                                    <div>
-                                        <div className="flex gap-0.5 mb-1">
-                                            {[1, 2, 3, 4, 5].map((s) => (
-                                                <Star
-                                                    key={s}
-                                                    className={cn(
-                                                        'w-4 h-4',
-                                                        reviews.length > 0 && s <= Math.round(Number(avgRating || 0))
-                                                            ? 'text-amber-400 fill-amber-400'
-                                                            : 'text-slate-200'
-                                                    )}
-                                                />
-                                            ))}
-                                        </div>
-                                        <p className="text-xs font-medium text-slate-500">
-                                            {reviews.length === 0
-                                                ? 'Be the first verified student to review'
-                                                : `Based on ${reviews.length} verified reviews`}
-                                        </p>
-                                    </div>
-                                </div>
-
-                                {!showReviewForm && (
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            if (!user) navigate('/auth');
-                                            else setShowReviewForm(true);
-                                        }}
-                                        className="h-10 px-5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] text-white text-xs font-semibold flex items-center gap-2 self-start sm:self-center shadow-md shadow-purple-500/20"
-                                    >
-                                        <Pencil className="w-3.5 h-3.5" /> Write Review
-                                    </button>
-                                )}
-                            </div>
-
-                            <AnimatePresence>
-                                {showReviewForm && (
-                                    <motion.form
-                                        onSubmit={handleSubmitReview}
-                                        initial={{ opacity: 0, height: 0 }}
-                                        animate={{ opacity: 1, height: 'auto' }}
-                                        exit={{ opacity: 0, height: 0 }}
-                                        className="bg-white rounded-2xl border-2 border-purple-300 p-6 space-y-4 overflow-hidden"
-                                    >
-                                        <div className="flex items-center justify-between">
-                                            <h3 className="font-bold text-base text-[#0F172A]">Share Your Experience</h3>
-                                            <button
-                                                type="button"
-                                                onClick={() => setShowReviewForm(false)}
-                                                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"
-                                            >
-                                                <X className="w-4 h-4" />
-                                            </button>
-                                        </div>
-                                        <div className="flex items-center gap-1.5">
-                                            {[1, 2, 3, 4, 5].map((star) => (
-                                                <button
-                                                    key={star}
-                                                    type="button"
-                                                    onClick={() => setReviewForm({ ...reviewForm, rating: star })}
-                                                >
-                                                    <Star
-                                                        className={cn(
-                                                            'w-7 h-7',
-                                                            star <= reviewForm.rating
-                                                                ? 'text-amber-400 fill-amber-400'
-                                                                : 'text-slate-200'
-                                                        )}
-                                                    />
-                                                </button>
-                                            ))}
-                                        </div>
-                                        <input
-                                            required
-                                            placeholder="Review headline"
-                                            value={reviewForm.title}
-                                            onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })}
-                                            className="w-full h-11 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#7C3AED]"
-                                        />
-                                        <textarea
-                                            required
-                                            placeholder="How did this book or resource help your preparation?"
-                                            value={reviewForm.body}
-                                            onChange={(e) => setReviewForm({ ...reviewForm, body: e.target.value })}
-                                            className="w-full h-28 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#7C3AED] resize-none"
-                                        />
-                                        <div className="flex justify-end">
-                                            <button
-                                                type="submit"
-                                                disabled={isSubmittingReview}
-                                                className="h-10 px-6 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-semibold disabled:opacity-50"
-                                            >
-                                                {isSubmittingReview ? 'Submitting...' : 'Submit Review'}
-                                            </button>
-                                        </div>
-                                    </motion.form>
-                                )}
-                            </AnimatePresence>
-
-                            {reviews.length === 0 ? (
-                                <div className="py-16 text-center bg-white rounded-2xl border border-slate-200/80">
-                                    <Star className="w-10 h-10 mx-auto mb-2 text-slate-200" />
-                                    <p className="text-sm font-semibold text-slate-500">No reviews yet.</p>
-                                </div>
-                            ) : (
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    {reviews.slice(0, visibleReviews).map((r, i) => (
-                                        <div
-                                            key={r.id || i}
-                                            className="bg-white rounded-2xl p-5 border border-slate-200/80 space-y-3"
-                                        >
-                                            <div className="flex items-center justify-between gap-3">
-                                                <div className="flex gap-0.5">
-                                                    {[...Array(5)].map((_, idx) => (
-                                                        <Star
-                                                            key={idx}
-                                                            className={cn(
-                                                                'w-3.5 h-3.5',
-                                                                idx < r.rating
-                                                                    ? 'text-amber-400 fill-amber-400'
-                                                                    : 'text-slate-200'
-                                                            )}
-                                                        />
-                                                    ))}
-                                                </div>
-                                                <span className="text-[11px] text-slate-400">
-                                                    {new Date(r.created_at).toLocaleDateString()}
-                                                </span>
-                                            </div>
-                                            <h4 className="font-bold text-sm text-[#0F172A]">{r.title}</h4>
-                                            <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                                                {r.body}
-                                            </p>
-                                            <div className="pt-2 border-t border-slate-100 flex items-center gap-2 text-xs">
-                                                <span className="font-semibold text-[#0F172A]">{r.user_name}</span>
-                                                <span className="text-emerald-600 font-medium flex items-center gap-1 text-[11px]">
-                                                    <CheckCircle2 className="w-3 h-3" /> Verified Student
-                                                </span>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
+                    {plainDescription && (
+                        <section className="s-sec">
+                            <h2 className="s-h3">{setOfExam ? 'About the books' : isMock(product) ? 'About the tests' : 'About the book'}</h2>
+                            {heading !== title && <p style={{ fontWeight: 600, marginBottom: 6 }}>{title}</p>}
+                            <Description raw={product.description} />
+                            {!setOfExam && inside.length > 0 && Boolean(product.whats_included?.length) && (
+                                <div className="s-txt"><ul>{product.whats_included!.map((item) => <li key={item}>{item.replace(/^[•✓✅\-*]\s*/, '')}</li>)}</ul></div>
                             )}
-
-                            {visibleReviews < reviews.length && (
-                                <button
-                                    type="button"
-                                    onClick={() => setVisibleReviews((v) => v + 6)}
-                                    className="w-full py-3 rounded-xl border border-dashed border-purple-200 text-[#6D28D9] text-xs font-semibold hover:bg-purple-50 transition-colors"
-                                >
-                                    Load More Reviews ({reviews.length - visibleReviews} remaining)
-                                </button>
-                            )}
-                        </div>
+                        </section>
                     )}
 
-                    {/* TAB 4: FAQs */}
-                    {activeTab === 'faqs' && (
-                        <div className="space-y-3">
-                            {faqsList.map((faq, idx) => (
-                                <div key={idx} className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-                                    <button
-                                        type="button"
-                                        onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                                        className="w-full px-5 py-4 flex items-center justify-between text-left gap-4"
-                                    >
-                                        <span className="text-sm font-bold text-[#0F172A]">{faq.question}</span>
-                                        <ChevronDown
-                                            className={cn(
-                                                'w-4 h-4 text-slate-400 transition-transform shrink-0',
-                                                openFaq === idx && 'rotate-180 text-[#6D28D9]'
-                                            )}
-                                        />
-                                    </button>
-                                    <AnimatePresence>
-                                        {openFaq === idx && (
-                                            <motion.div
-                                                initial={{ height: 0, opacity: 0 }}
-                                                animate={{ height: 'auto', opacity: 1 }}
-                                                exit={{ height: 0, opacity: 0 }}
-                                                className="overflow-hidden"
-                                            >
-                                                <div className="px-5 pb-4 pt-2 border-t border-slate-100 text-sm text-slate-600 leading-relaxed">
-                                                    {faq.answer}
-                                                </div>
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                </section>
-
-                {/* ── Related Products ───────────────────────────────── */}
-                {relatedProducts.length > 0 && (
-                    <section className="pt-4 border-t border-slate-200/70 space-y-5">
-                        <div className="flex items-center justify-between">
-                            <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
-                                You Might Also Like
-                            </h2>
-                            <Link
-                                to="/products"
-                                className="text-xs font-semibold text-[#6D28D9] hover:text-[#4C1D95] flex items-center gap-1"
-                            >
-                                View Catalogue <ChevronRight className="w-3.5 h-3.5" />
-                            </Link>
-                        </div>
-
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 pt-2">
-                            {relatedProducts.map((rp) => (
-                                <BookCard
-                                    key={rp.id}
-                                    product={rp}
-                                    navigate={navigate}
-                                    addedId={null}
-                                    onAddToCart={handleCardAddToCart}
-                                    categoryName={categoryName}
-                                />
-                            ))}
-                        </div>
+                    <section className="s-sec">
+                        <h2 className="s-h3">Before you buy</h2>
+                        <Faq items={faqs} />
                     </section>
-                )}
-            </main>
 
-            {/* ── Sticky Mobile Bottom Action Bar ───────────────────── */}
-            <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-purple-100 px-4 py-3 shadow-[0_-8px_24px_-8px_rgba(30,27,75,0.12)]">
-                <div className="flex items-center justify-between gap-3 max-w-xl mx-auto">
-                    <div className="min-w-0 tabular-nums">
-                        <div className="flex items-baseline gap-1.5">
-                            <span className="text-lg font-extrabold text-[#0F172A]">
-                                {formatPrice(bundleTotalPrice)}
-                            </span>
-                            {bundleAnchorTotal > bundleTotalPrice && (
-                                <span className="text-xs text-slate-400 line-through">
-                                    {formatPrice(bundleAnchorTotal)}
-                                </span>
-                            )}
-                        </div>
-                        <p className="text-[10.5px] text-slate-500 truncate">
-                            {selectedAddonIds.length > 0
-                                ? `Bundle · ${bundleItemsCount} Books Selected`
-                                : product.title}
-                        </p>
-                    </div>
+                    <Reviews productId={product.id} reviews={reviews} />
 
-                    <div className="flex items-center gap-2 shrink-0">
-                        <button
-                            type="button"
-                            onClick={handleAddToCart}
-                            disabled={isSoldOut}
-                            className="h-10 px-4 rounded-xl bg-[#7C3AED] hover:bg-[#1E1B4B] text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-purple-500/20 transition-colors duration-200 disabled:bg-slate-200 disabled:text-slate-400"
-                        >
-                            {isSoldOut ? (
-                                'Sold Out'
-                            ) : addedToCart ? (
-                                <>
-                                    <Check className="w-3.5 h-3.5" /> Added
-                                </>
-                            ) : selectedAddonIds.length > 0 ? (
-                                <>
-                                    <ShoppingCart className="w-3.5 h-3.5" /> Add ({bundleItemsCount})
-                                </>
-                            ) : (
-                                <>
-                                    <ShoppingCart className="w-3.5 h-3.5" /> Add
-                                </>
-                            )}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => {
-                                if (pushItemsToCart(selectedBundleTargets, false)) navigate('/checkout');
-                            }}
-                            disabled={isSoldOut}
-                            className="h-10 px-3.5 rounded-xl border border-purple-200 bg-white text-[#1E1B4B] text-xs font-semibold disabled:opacity-40"
-                        >
-                            {selectedAddonIds.length > 0 ? 'Buy Bundle' : 'Buy Now'}
-                        </button>
-                    </div>
+                    {others.length > 0 && (
+                        <section className="s-sec">
+                            <h2 className="s-h3">{wanted.length && meta.bundle_section_title ? meta.bundle_section_title : exam ? `More for the ${exam.name}` : 'More from the store'}</h2>
+                            <div className="s-grid" style={{ marginTop: 28 }}>
+                                {others.map((p) => <BookCard key={p.id} product={p} />)}
+                            </div>
+                        </section>
+                    )}
                 </div>
-            </div>
-
-            {/* ── Studio Gallery Lightbox ───────────────────────────── */}
-            <AnimatePresence>
-                {isLightboxOpen && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.18 }}
-                        className="fixed inset-0 z-[200] bg-[#0B0D14]/95 backdrop-blur-md text-white flex flex-col select-none"
-                    >
-                        {/* Minimal Studio Top Bar */}
-                        <div className="h-14 px-4 sm:px-6 border-b border-white/10 bg-[#0F121B]/90 flex items-center justify-between gap-4 shrink-0">
-                            <div className="flex items-center gap-3 min-w-0">
-                                <span className="text-xs font-medium tabular-nums px-2 py-0.5 rounded bg-white/10 text-white/90 shrink-0">
-                                    {activeImage + 1} / {images.length}
-                                </span>
-                                <h4 className="text-xs sm:text-sm font-semibold text-white/90 truncate">
-                                    {product.title}
-                                </h4>
-                            </div>
-
-                            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                                {/* Zoom Controls */}
-                                <div className="flex items-center bg-white/[0.07] border border-white/10 rounded-lg p-0.5">
-                                    <button
-                                        type="button"
-                                        aria-label="Zoom out"
-                                        disabled={lightboxZoom <= 1}
-                                        onClick={() => setLightboxZoom((z) => Math.max(1, Number((z - 0.5).toFixed(1))))}
-                                        className="w-7 h-7 rounded-md flex items-center justify-center text-white/80 hover:bg-white/10 disabled:opacity-30 transition-colors"
-                                    >
-                                        <ZoomOut className="w-3.5 h-3.5" />
-                                    </button>
-                                    <span className="px-2 text-[11px] font-medium tabular-nums text-white/80 min-w-[44px] text-center">
-                                        {Math.round(lightboxZoom * 100)}%
-                                    </span>
-                                    <button
-                                        type="button"
-                                        aria-label="Zoom in"
-                                        disabled={lightboxZoom >= 2.5}
-                                        onClick={() => setLightboxZoom((z) => Math.min(2.5, Number((z + 0.5).toFixed(1))))}
-                                        className="w-7 h-7 rounded-md flex items-center justify-center text-white/80 hover:bg-white/10 disabled:opacity-30 transition-colors"
-                                    >
-                                        <ZoomIn className="w-3.5 h-3.5" />
-                                    </button>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    aria-label="Close gallery"
-                                    onClick={() => setIsLightboxOpen(false)}
-                                    className="h-8 px-2.5 sm:px-3 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center gap-1.5 text-xs font-medium transition-colors"
-                                >
-                                    <X className="w-4 h-4" />
-                                    <span className="hidden sm:inline">Close</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        {/* Stage Area (Click backdrop to close, swipe/keys to navigate) */}
-                        <div
-                            onClick={(e) => {
-                                if (e.target === e.currentTarget) setIsLightboxOpen(false);
-                            }}
-                            className="flex-1 relative flex items-center justify-center p-4 sm:p-8 overflow-auto"
-                        >
-                            {images.length > 1 && (
-                                <>
-                                    <button
-                                        type="button"
-                                        aria-label="Previous image"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            setLightboxZoom(1);
-                                            setActiveImage((prev) => (prev > 0 ? prev - 1 : images.length - 1));
-                                        }}
-                                        className="hidden sm:flex fixed left-4 md:left-7 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[#181C28]/90 hover:bg-[#23293A] border border-white/15 text-white items-center justify-center shadow-xl transition-all"
-                                    >
-                                        <ChevronLeft className="w-5 h-5" />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        aria-label="Next image"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            setLightboxZoom(1);
-                                            setActiveImage((prev) => (prev < images.length - 1 ? prev + 1 : 0));
-                                        }}
-                                        className="hidden sm:flex fixed right-4 md:right-7 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[#181C28]/90 hover:bg-[#23293A] border border-white/15 text-white items-center justify-center shadow-xl transition-all"
-                                    >
-                                        <ChevronRight className="w-5 h-5" />
-                                    </button>
-                                </>
-                            )}
-
-                            <motion.div
-                                key={activeImage}
-                                initial={{ opacity: 0, scale: 0.98 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 0.16 }}
-                                drag={images.length > 1 && lightboxZoom === 1 ? 'x' : false}
-                                dragConstraints={{ left: 0, right: 0 }}
-                                onDragEnd={(_, info) => {
-                                    if (info.offset.x < -50) {
-                                        setActiveImage((prev) => (prev < images.length - 1 ? prev + 1 : 0));
-                                    } else if (info.offset.x > 50) {
-                                        setActiveImage((prev) => (prev > 0 ? prev - 1 : images.length - 1));
-                                    }
-                                }}
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    setLightboxZoom((z) => (z === 1 ? 1.5 : 1));
-                                }}
-                                className={cn(
-                                    'relative flex items-center justify-center transition-transform duration-200',
-                                    lightboxZoom === 1 ? 'cursor-zoom-in max-h-full max-w-full' : 'cursor-zoom-out'
-                                )}
-                                style={{
-                                    transform: `scale(${lightboxZoom})`,
-                                    transformOrigin: 'center center',
-                                }}
-                            >
-                                <img
-                                    src={optimizeStoreImage(images[activeImage], 1600, 'auto:best')}
-                                    alt={product.title}
-                                    loading="eager"
-                                    decoding="async"
-                                    className="max-h-[calc(100vh-180px)] max-w-[92vw] sm:max-w-[82vw] w-auto h-auto object-contain rounded-lg shadow-[0_24px_70px_rgba(0,0,0,0.75)] ring-1 ring-white/10 bg-white"
-                                />
-                            </motion.div>
-                        </div>
-
-                        {/* Dark Studio Filmstrip Dock */}
-                        {images.length > 1 && (
-                            <div className="py-3 px-4 border-t border-white/10 bg-[#0F121B]/95 shrink-0">
-                                <div className="flex items-center justify-center gap-2 overflow-x-auto scrollbar-none max-w-4xl mx-auto">
-                                    {images.map((img, idx) => (
-                                        <button
-                                            type="button"
-                                            key={idx}
-                                            onClick={() => {
-                                                setLightboxZoom(1);
-                                                setActiveImage(idx);
-                                            }}
-                                            className={cn(
-                                                'w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden transition-all shrink-0 bg-white p-0.5',
-                                                activeImage === idx
-                                                    ? 'ring-2 ring-[#8B5CF6] opacity-100 scale-105'
-                                                    : 'opacity-45 hover:opacity-85 ring-1 ring-white/15'
-                                            )}
-                                        >
-                                            <img src={optimizeStoreImage(img, 200)} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain rounded-[4px]" />
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
+            </main>
             <StoreFooter />
-            <CartOverlay isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
-
+            <div className="s-stick">
+                <button type="button" className="s-btn full" disabled={chosen.stock_quantity === 0} onClick={buyNow}>
+                    {chosen.stock_quantity === 0 ? 'Sold out' : `Buy now for ${formatPrice(chosen.price)}`}
+                </button>
+                <p className="s-m">{tax > 0 ? `Plus ${tax}% tax. ` : ''}One payment.{product.type === 'digital' ? ' Opens right away.' : ''}</p>
+            </div>
         </div>
     );
 }

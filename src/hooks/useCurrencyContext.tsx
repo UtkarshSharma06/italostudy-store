@@ -270,7 +270,8 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
             return new Intl.NumberFormat('en-IN', {
                 style: 'currency',
                 currency: details.currency,
-                minimumFractionDigits: details.currency === 'INR' ? 0 : 2,
+                // Whole prices are shown as €12, not €12.00.
+                minimumFractionDigits: details.currency === 'INR' || Number.isInteger(Math.round(details.amount * 100) / 100) ? 0 : 2,
                 maximumFractionDigits: 2
             }).format(details.amount);
         } catch (e) {

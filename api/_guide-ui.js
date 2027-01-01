@@ -1,3 +1,5 @@
+import { storeFooter, storeHeader } from './_store-html.js';
+
 const ICON_PATHS = {
   home: '<path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
   cap: '<path d="M22 9.5 12 5 2 9.5 12 14z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9.5V15"/>',
@@ -152,32 +154,17 @@ function statIcon(label) {
 const scrollableTables = (html) =>
   html.replace(/<table/g, '<div class="gx-table"><table').replace(/<\/table>/g, '</table></div>');
 
-// Shown until React mounts StoreHeader; uses the same classes, so nothing moves when it does.
-function staticHeader(siteUrl) {
-  const link = (href, label, active) =>
-    `<a href="${href}" class="px-3.5 py-1.5 rounded-full transition-colors ${active ? 'bg-[#F3EEFF] text-[#6D28D9] font-semibold' : 'hover:text-[#6D28D9]'}">${label}</a>`;
-  const external = (href, label) =>
-    `<a href="${href}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#6D28D9] transition-colors">${label} <span class="text-slate-400">${icon('external', 14)}</span></a>`;
-  const round = 'w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-700 transition-colors';
-  return `<header class="font-sans bg-white/95 backdrop-blur-md border-b border-slate-100 sticky top-0 z-40 shrink-0" data-guide-static-header>
-  <div class="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-16 flex items-center justify-between gap-4">
-    <a href="${siteUrl}/" class="flex items-center shrink-0"><img src="/logo.webp" alt="italostudy" class="h-7 sm:h-8 w-auto object-contain" width="140" height="40"></a>
-    <nav class="hidden lg:flex items-center gap-3 xl:gap-5 text-[13px] xl:text-[13.5px] font-medium text-slate-700 whitespace-nowrap" aria-label="Store">
-      ${link(`${siteUrl}/`, 'Book Store')}${link(`${siteUrl}/products`, 'All Products')}${link(`${siteUrl}/blog`, 'Blog')}${link(`${siteUrl}/guide`, 'Guides', true)}${link(`${siteUrl}/orders`, 'My Orders')}${external('https://app.italostudy.com', 'ItaloStudy Prep')}${external('https://italostudy.com/resources', 'Free Resources')}
-    </nav>
-    <div class="flex items-center gap-1.5 sm:gap-3 shrink-0"><span class="${round}">${icon('search', 18)}</span><a href="${siteUrl}/wishlist" aria-label="Wishlist" class="hidden sm:flex w-9 h-9 rounded-full hover:bg-slate-100 items-center justify-center text-slate-700 hover:text-rose-500 transition-colors">${icon('heart', 18)}</a><span class="${round}">${icon('cart', 18)}</span><a href="${siteUrl}/auth" aria-label="Sign in" class="w-9 h-9 rounded-full bg-[#2E294E] hover:bg-[#4C1D95] text-white flex items-center justify-center transition-colors shadow-sm">${icon('user', 16)}</a><span class="lg:hidden p-2 rounded-xl hover:bg-slate-100 text-slate-700">${icon('menu', 20)}</span></div>
-  </div>
-</header>`;
-}
-
 export const GUIDE_HEAD = `<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/guides/guide.css">`;
 
-function wrap(siteUrl, inner, footer) {
-  return `<div id="root">${staticHeader(siteUrl)}<div id="ssr-store-content" class="gx">${inner}</div>${footer}</div>`;
+// The store look sits only on the header and the footer; the guide keeps its own styles.
+const inStoreLook = (html) => `<div class="s" style="display:contents">${html}</div>`;
+
+function wrap(inner) {
+  return `<div id="root">${inStoreLook(storeHeader())}<div id="ssr-store-content" class="gx">${inner}</div>${inStoreLook(storeFooter())}</div>`;
 }
 
-export function renderGuideIndex(guides, siteUrl, footer) {
+export function renderGuideIndex(guides, siteUrl) {
   const cards = Object.entries(guides)
     .map(([slug, g]) => {
       const ui = GUIDE_UI[slug];
@@ -202,7 +189,6 @@ export function renderGuideIndex(guides, siteUrl, footer) {
     `<li><span class="gx-feature__i">${icon(name, 32)}</span><span><b>${title}</b>${text}</span></li>`;
 
   return wrap(
-    siteUrl,
     `<main class="gx-index">
   <span class="gx-pill gx-pill--ring">${icon('shield', 21)}Authority Guides</span>
   <h1>Italian University Entrance <span class="gx-accent">Exam Guides</span></h1>
@@ -214,7 +200,6 @@ export function renderGuideIndex(guides, siteUrl, footer) {
   </ul>
   <div class="gx-cards">${cards}</div>
 </main>`,
-    footer,
   );
 }
 
@@ -233,7 +218,7 @@ function productCover(live) {
     : `<span class="gx-book__i is-empty">${icon('book', 28)}</span>`;
 }
 
-export function renderGuide(slug, guides, siteUrl, footer, liveProducts) {
+export function renderGuide(slug, guides, siteUrl, liveProducts) {
   const guide = guides[slug];
   const ui = GUIDE_UI[slug];
 
@@ -277,7 +262,6 @@ export function renderGuide(slug, guides, siteUrl, footer, liveProducts) {
     .join('');
 
   return wrap(
-    siteUrl,
     `<article>
   <header class="gx-hero">
     <div class="gx-hero__pic gx-hero__pic--${ui.key}"><img src="/guides/${ui.key}-hero.webp" alt="" width="1660" height="790" fetchpriority="high"><span class="gx-badge"><span>${icon('landmark', 32)}</span><span><b>${esc(ui.exam)}</b>${esc(ui.badge)}</span></span></div>
@@ -315,6 +299,5 @@ export function renderGuide(slug, guides, siteUrl, footer, liveProducts) {
     <section class="gx-more"><h2>More Guides</h2><div>${others}</div></section>
   </div>
 </article>`,
-    footer,
   );
 }

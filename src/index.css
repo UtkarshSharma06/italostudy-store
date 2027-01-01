@@ -119,7 +119,7 @@
 
     body {
         @apply bg-background text-foreground transition-colors duration-500 ease-in-out antialiased tracking-tight;
-        font-family: 'Outfit', 'Inter', sans-serif;
+        font-family: 'Inter Store', 'Inter', system-ui, sans-serif;
         font-feature-settings: "rlig" 1, "calt" 1;
         -webkit-tap-highlight-color: transparent;
         touch-action: manipulation;

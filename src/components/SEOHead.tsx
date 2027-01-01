@@ -32,7 +32,6 @@ interface SEOProps {
     description: string;
     image: string | string[];
     price: number;
-    discountPrice?: number | null;
     currency: string;
     availability: string;
     sku?: string;
@@ -79,11 +78,6 @@ const SEOHead = ({
   const combinedKeywords = [...new Set([...defaultKeywords, ...keywords.filter(Boolean)])].join(', ');
 
   const sellingPrice = productData ? Number(productData.price || 0) : 0;
-  const listPrice =
-    productData?.discountPrice && Number(productData.discountPrice) > sellingPrice
-      ? Number(productData.discountPrice)
-      : null;
-
   const validUntil = productData?.saleEndsAt
     ? new Date(productData.saleEndsAt).toISOString().split('T')[0]
     : new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
@@ -150,24 +144,6 @@ const SEOHead = ({
             name: 'ItaloStudy Store',
             url: 'https://store.italostudy.com',
           },
-          ...(listPrice
-            ? {
-                priceSpecification: [
-                  {
-                    '@type': 'UnitPriceSpecification',
-                    priceType: 'https://schema.org/SalePrice',
-                    price: sellingPrice.toFixed(2),
-                    priceCurrency: productData.currency || 'EUR',
-                  },
-                  {
-                    '@type': 'UnitPriceSpecification',
-                    priceType: 'https://schema.org/ListPrice',
-                    price: listPrice.toFixed(2),
-                    priceCurrency: productData.currency || 'EUR',
-                  },
-                ],
-              }
-            : {}),
           shippingDetails: {
             '@type': 'OfferShippingDetails',
             shippingRate: {

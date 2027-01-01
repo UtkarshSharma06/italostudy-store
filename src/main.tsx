@@ -5,6 +5,7 @@ import { CurrencyProvider } from "./hooks/useCurrencyContext";
 import { HelmetProvider } from "react-helmet-async";
 import App from "./App.tsx";
 import "./index.css";
+import "./styles/store.css";
 
 const rootEl = document.getElementById("root")!;
 const isGuidePage = /^\/guide(\/|$)/.test(window.location.pathname);

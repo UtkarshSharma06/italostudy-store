@@ -273,10 +273,10 @@ export default function SecurePdfReaderModal({
             type="button"
             onClick={onClose}
             className="h-9 px-2.5 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors inline-flex items-center gap-1.5 text-xs font-semibold shrink-0"
-            title="Back to My Orders"
+            title="Back to my books"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span className="hidden md:inline">Orders</span>
+            <span className="hidden md:inline">My books</span>
           </button>
 
           <div className="h-4 w-px bg-slate-200 hidden sm:block shrink-0" />
@@ -371,7 +371,7 @@ export default function SecurePdfReaderModal({
             type="button"
             onClick={handleDownloadWatermarkedPdf}
             disabled={!pdfBytes || isLoadingDoc || isDownloading}
-            className="h-9 px-3.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 disabled:bg-slate-300 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-xs"
+            className="h-9 px-3.5 rounded-lg bg-[#5a2fd0] hover:bg-[#4a24b3] disabled:bg-slate-300 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-xs"
             title="Download your licensed watermarked PDF"
           >
             {isDownloading ? (
@@ -401,7 +401,7 @@ export default function SecurePdfReaderModal({
       >
         {(isFetching || isLoadingDoc) ? (
           <div className="m-auto flex flex-col items-center gap-3 text-slate-600">
-            <Loader2 className="w-7 h-7 animate-spin text-[#6D28D9]" />
+            <Loader2 className="w-7 h-7 animate-spin text-[#5a2fd0]" />
             <p className="text-xs font-semibold tracking-wide text-slate-600">
               {isFetching ? 'Preparing your watermarked copy…' : 'Rendering pages…'}
             </p>
@@ -413,9 +413,9 @@ export default function SecurePdfReaderModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold"
+              className="px-4 py-2 rounded-lg bg-[#5a2fd0] hover:bg-[#4a24b3] text-white text-xs font-semibold"
             >
-              Back to My Orders
+              Back to my books
             </button>
           </div>
         ) : (
