@@ -1,6 +1,7 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import LaunchAnnouncementBar from "./components/store/LaunchAnnouncementBar";
 import { Toaster } from "sonner";
+import { Analytics } from "@vercel/analytics/react";
 import Store from "./pages/Store";
 import AllProducts from "./pages/AllProducts";
 import MyOrders from "./pages/MyOrders";
@@ -92,6 +93,7 @@ function App() {
         <Route path="/store/:slug" element={<ProductDetail />} />
       </Routes>
       <Toaster position="top-center" richColors />
+      <Analytics />
     </>
   );
 }
