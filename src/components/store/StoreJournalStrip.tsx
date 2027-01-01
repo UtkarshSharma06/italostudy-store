@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Clock } from 'lucide-react';
+import { ArrowRight, BookOpen } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { optimizeStoreImage } from '@/lib/imageOptimizer';
 
@@ -10,7 +10,6 @@ interface JournalTeaserPost {
     slug: string;
     excerpt: string | null;
     featured_image: string | null;
-    reading_time_minutes: number | null;
     published_at: string | null;
     category?: { name: string } | null;
 }
@@ -24,7 +23,7 @@ export default function StoreJournalStrip() {
             try {
                 const { data } = await (supabase as any)
                     .from('store_blog_posts')
-                    .select('id, title, slug, excerpt, featured_image, reading_time_minutes, published_at, category:store_blog_categories(name)')
+                    .select('id, title, slug, excerpt, featured_image, published_at, category:store_blog_categories(name)')
                     .eq('status', 'published')
                     .order('published_at', { ascending: false })
                     .limit(3);
@@ -89,11 +88,6 @@ export default function StoreJournalStrip() {
                                 <div className="space-y-1.5">
                                     <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                                         <span className="text-[#6D28D9]">{post.category?.name || 'Study Guide'}</span>
-                                        <span>·</span>
-                                        <span className="inline-flex items-center gap-1">
-                                            <Clock className="w-3 h-3" />
-                                            {post.reading_time_minutes || 5} min
-                                        </span>
                                     </div>
                                     <h3 className="text-sm font-black text-slate-900 group-hover:text-[#6D28D9] transition-colors line-clamp-2 leading-snug">
                                         {post.title}

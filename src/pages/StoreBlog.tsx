@@ -7,6 +7,7 @@ import StoreFooter from '@/components/store/StoreFooter';
 import CartOverlay from '@/components/store/CartOverlay';
 
 import SEOHead from '@/components/SEOHead';
+import { PAGE_META } from '@/lib/store-seo';
 import { BookCard } from '@/components/store/BookCard';
 import { useCurrency } from '@/hooks/useCurrencyContext';
 import { optimizeStoreImage } from '@/lib/imageOptimizer';
@@ -303,8 +304,8 @@ export default function StoreBlog() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F9FC] text-[#0F172A]">
       <SEOHead
-        title="Italostudy Store Blog — CEnT-S, IMAT, Study Guides & Book Resources"
-        description="Official guides, 2027 exam book breakdowns, preparation strategies, and study resources from the ItaloStudy Store editorial team."
+        title={PAGE_META.blog.title}
+        description={PAGE_META.blog.description}
         url="https://store.italostudy.com/blog"
       />
 
@@ -494,7 +495,7 @@ export default function StoreBlog() {
                         Explore full-length solved question banks, flashcards, and university admission guides in the Store.
                       </p>
                       <div className="pt-2 flex items-center justify-between">
-                        <span className="text-xs font-semibold text-purple-200">Official 2027 Editions</span>
+                        <span className="text-xs font-semibold text-purple-200">2027 editions</span>
                         <span className="w-10 h-10 rounded-full bg-white text-[#6D28D9] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                           <ArrowRight className="w-4 h-4" />
                         </span>

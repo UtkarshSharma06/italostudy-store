@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { PAGE_META, metaDescription as shortDescription, pageTitle } from '@/lib/store-seo';
 
 interface ProductReviewData {
   rating: number;
@@ -63,14 +64,8 @@ const SEOHead = ({
 }: SEOProps) => {
   const siteName = 'ItaloStudy Store';
   const resolvedCanonical = canonicalUrl || url;
-  const fullTitle = title
-    ? title.includes(siteName) || title.includes('Italostudy')
-      ? title
-      : `${title} | ${siteName}`
-    : 'ItaloStudy Store | Official CEnT-S & IMAT 2027 Books, PDFs & Mock Tests';
-  const metaDescription =
-    description ||
-    'Official ItaloStudy Store for CEnT-S 2027 Theory Textbooks, Pulse & International mock test bundles, and IMAT preparation study kits.';
+  const fullTitle = pageTitle(title || PAGE_META.home.title);
+  const metaDescription = shortDescription(description || PAGE_META.home.description);
 
   const defaultKeywords = [
     'cent-s exam preparation book pdf',

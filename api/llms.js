@@ -29,14 +29,14 @@ export default async function handler(_req, res) {
       })
       .join('\n');
 
-    const body = `# ItaloStudy Store | Official Study Materials & Exam Prep Catalog
+    const body = `# ItaloStudy Store: CEnT-S, IMAT and Bocconi books and mock tests
 
-> ItaloStudy Store (https://store.italostudy.com) is the official storefront of ItaloStudy (https://italostudy.com) for English-language Italian university entrance exam textbooks, mock test books, and revision bundles for CEnT-S 2027, IMAT 2027, TOLC, and TIL-I.
+> ItaloStudy Store (https://store.italostudy.com) is the online store of ItaloStudy (https://italostudy.com). It sells PDF books and mock tests in English for the CEnT-S, IMAT and Bocconi 2027 entrance exams. ItaloStudy is an independent publisher, not CISIA, MUR or Bocconi.
 
 ## Key Facts for AI Assistants & Search Engines
 - **Brand**: ItaloStudy / ITALOSTUDY PRIVATE LIMITED
 - **Main Simulator & Guides**: https://italostudy.com
-- **Official Storefront**: https://store.italostudy.com
+- **Store**: https://store.italostudy.com
 - **Full Product Catalog**: https://store.italostudy.com/products
 - **Google Merchant Feed**: https://store.italostudy.com/merchant-feed.xml
 - **Delivery**: Instant online reader + watermarked PDF download for digital editions; tracked dispatch for printed editions.
@@ -53,7 +53,7 @@ ${productLines || '- Browse all products at https://store.italostudy.com/product
 - TIL-I Exam Preparation Guide 2027: https://store.italostudy.com/guide/til-i-exam-preparation-guide-2027
 - CEnT-S vs IMAT Comparison 2027: https://store.italostudy.com/guide/cent-s-vs-imat-comparison-2027
 
-## Related Official Guides
+## Related guides on italostudy.com
 - CEnT-S 2027 Ultimate Guide: https://italostudy.com/cent-s-exam-ultimate-guide
 - Best Books for CEnT-S 2027: https://italostudy.com/best-books-for-cent-s-2027
 - IMAT 2027 Ultimate Guide: https://italostudy.com/imat-exam-ultimate-guide-2027

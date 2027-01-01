@@ -16,6 +16,7 @@ import StoreHeader from '@/components/store/StoreHeader';
 import StoreFooter from '@/components/store/StoreFooter';
 import { BookCard } from '@/components/store/BookCard';
 import SEOHead from '@/components/SEOHead';
+import { PAGE_META } from '@/lib/store-seo';
 
 interface Product {
     id: string;
@@ -160,10 +161,10 @@ export default function AllProducts() {
     return (
         <div className="min-h-screen bg-[#F8F7FC] text-[#0F172A] font-sans flex flex-col overflow-x-clip">
             <SEOHead 
-                title={activeCategory ? `${categories.find(c => c.id === activeCategory)?.name} Resources` : "All Products"}
+                title={activeCategory ? `${categories.find(c => c.id === activeCategory)?.name} Resources` : PAGE_META.catalogue.title}
                 description={activeCategory 
                     ? `Browse our complete collection of ${categories.find(c => c.id === activeCategory)?.name} study materials and exam kits.`
-                    : "Complete catalogue of ItaloStudy Store books, CEnT-S 2027 theory textbooks, mock test series, and IMAT study kits."}
+                    : PAGE_META.catalogue.description}
                 canonicalUrl="https://store.italostudy.com/products"
                 keywords={[activeCategory ? categories.find(c => c.id === activeCategory)?.name || '' : '', 'italostudy catalogue', 'all products', 'cent-s 2027 books']}
                 breadcrumbs={[
@@ -321,7 +322,7 @@ export default function AllProducts() {
                                 <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight truncate">
                                     {activeCategory
                                         ? categories.find(c => c.id === activeCategory)?.name
-                                        : 'All Mock Series & Books'}
+                                        : 'All CEnT-S, IMAT & Bocconi books'}
                                 </h1>
                                 <span className="text-xs font-semibold text-slate-400 tabular-nums">
                                     ({isLoading ? '…' : filtered.length} items)

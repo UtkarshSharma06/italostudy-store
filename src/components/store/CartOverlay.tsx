@@ -600,7 +600,7 @@ export default function CartOverlay({ isOpen, onClose }: { isOpen: boolean; onCl
                                         {(subtotal >= 30 || cart.length >= 2) && (
                                             <GlobalPlusPassCallout
                                                 variant="inline"
-                                                subtitle="Buying multiple resources? Get all Store books, courses & 1-year mocks together."
+                                                subtitle="Buying several books? Global Plus has the CEnT-S and IMAT books, video courses and a year of mocks."
                                             />
                                         )}
                                         <div className="flex justify-between items-center px-1">

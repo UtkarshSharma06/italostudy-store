@@ -50,6 +50,7 @@ import StoreHeader from '@/components/store/StoreHeader';
 import { BookCard } from '@/components/store/BookCard';
 import { useCurrency } from '@/hooks/useCurrencyContext';
 import SEOHead from '@/components/SEOHead';
+import { canonicalUrl, relatedProducts as sameExamProducts } from '@/lib/store-seo';
 
 const BADGE_STYLE_MAP: Record<string, { label: string; cls: string; iconCls?: string; icon: typeof Star }> = {
     most_popular: {
@@ -370,28 +371,13 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
             setProduct(data as any);
             setCategoryName(data.store_categories?.name || '');
 
-            // Fetch related / sibling items (same category first, fallback to active store products)
-            let relatedList: Product[] = [];
-            if (data.category_id) {
-                const { data: related } = await (supabase.from('store_products' as any) as any)
-                    .select('*')
-                    .eq('category_id', data.category_id)
-                    .neq('id', data.id)
-                    .eq('is_active', true)
-                    .eq('is_bundle', false)
-                    .limit(6);
-                if (related) relatedList = related as any;
-            }
-            if (relatedList.length === 0) {
-                const { data: fallbackRelated } = await (supabase.from('store_products' as any) as any)
-                    .select('*')
-                    .neq('id', data.id)
-                    .eq('is_active', true)
-                    .eq('is_bundle', false)
-                    .limit(6);
-                if (fallbackRelated) relatedList = fallbackRelated as any;
-            }
-            setRelatedProducts(relatedList);
+            // Books for the same exam, so an IMAT page never suggests Bocconi books
+            const { data: activeProducts } = await (supabase.from('store_products' as any) as any)
+                .select('*')
+                .eq('is_active', true)
+                .order('created_at', { ascending: false });
+            const sameExam: Product[] = sameExamProducts(data, activeProducts, 100);
+            setRelatedProducts(sameExam.slice(0, 8));
 
             // Resolve Admin-Controlled "Build Your Study Bundle" add-on items
             const meta = (data.metadata && typeof data.metadata === 'object') ? data.metadata : {};
@@ -414,8 +400,8 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                 }
             } else {
                 // Auto mode: never suggest books already included inside this bundle
-                const filteredAuto = relatedList
-                    .filter((item) => !bundledIds.has(item.id))
+                const filteredAuto = sameExam
+                    .filter((item) => !item.is_bundle && !bundledIds.has(item.id))
                     .slice(0, 4);
                 setAddonProducts(filteredAuto);
             }
@@ -691,7 +677,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
             : [
                   {
                       question: `Is ${product.title} updated for the current syllabus?`,
-                      answer: 'Yes. All ItaloStudy books and practice materials are continuously reviewed and updated to match the latest official exam guidelines.',
+                      answer: 'Yes. ItaloStudy books and practice materials follow the current exam syllabus.',
                   },
                   {
                       question: 'How do I access a digital book or study guide after purchase?',
@@ -706,20 +692,15 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
     return (
         <div className="min-h-screen bg-[#F8F7FC] text-[#0F172A] flex flex-col font-sans pb-20 lg:pb-0 overflow-x-clip">
             <SEOHead
-                title={
-                    product.seo_title ||
-                    (product.title.includes('CENT-S') || product.title.includes('CEnT-S') || product.title.includes('IMAT')
-                        ? `${product.title} | Prep Book & Mock Tests`
-                        : product.title)
-                }
+                title={product.seo_title || product.title}
                 description={
                     product.seo_description ||
-                    cleanDescription.slice(0, 160) ||
+                    cleanDescription ||
                     `Buy ${product.title} at ItaloStudy Store. Instant access and syllabus-aligned study resources.`
                 }
                 image={images[0]}
                 type="product"
-                canonicalUrl={product.canonical_url || `https://store.italostudy.com/${String(product.slug || '').trim()}`}
+                canonicalUrl={canonicalUrl(product.canonical_url, `/${String(product.slug || '').trim()}`)}
                 keywords={[
                     ...(product.seo_keywords || []),
                     product.title,
@@ -962,7 +943,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
 
                             <p className="text-sm text-slate-600 leading-relaxed line-clamp-2">
                                 {cleanDescription ||
-                                    'Official ItaloStudy resource designed for focused, exam-ready preparation.'}
+                                    'ItaloStudy study material for your entrance exam, in English.'}
                             </p>
 
                             {/* Rating & Student Proof Row */}
@@ -1430,7 +1411,7 @@ export default function ProductDetail({ isMobileView: _isMobileView = false }: {
                                 <h2 className="text-lg font-bold text-[#0F172A]">About This Product</h2>
                                 <FormattedProductDescription
                                     raw={product.description}
-                                    fallback={`${product.title} is an official ItaloStudy resource crafted to help students master key concepts and succeed with confidence.`}
+                                    fallback={`${product.title} is an ItaloStudy book for students preparing for an Italian university entrance exam in English.`}
                                 />
                             </div>
 

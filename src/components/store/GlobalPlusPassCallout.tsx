@@ -186,7 +186,7 @@ export default function GlobalPlusPassCallout({
           </div>
           <p className="text-sm sm:text-[15px] font-semibold text-white tracking-tight mt-0.5 leading-snug">
             {subtitle ||
-              'Unlock every Store book, all video courses, and 1 year of Pro mocks in one payment.'}
+              'CEnT-S and IMAT books, video courses and 1 year of Pro mocks in one payment.'}
           </p>
         </div>
 
@@ -228,7 +228,7 @@ export default function GlobalPlusPassCallout({
             )}
           </div>
           <p className="text-[11.5px] text-slate-300 mt-0.5 leading-snug">
-            {subtitle || `All books, video courses & 1-year mocks for ${priceLabel} (one-time).`}
+            {subtitle || `CEnT-S and IMAT books, video courses and a year of mocks for ${priceLabel}, paid once.`}
           </p>
         </div>
         <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#FCD34D] to-[#F59E0B] text-[#111827] px-3 py-1.5 text-[11px] font-bold tracking-tight group-hover:translate-x-0.5 transition-transform whitespace-nowrap">

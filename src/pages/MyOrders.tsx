@@ -683,7 +683,7 @@ export default function MyOrders({ isMobileView: _isMobileView = false }: { isMo
                 {user && !isLoading && !orders.some((o) => o.is_plan_order) && (
                     <GlobalPlusPassCallout
                         variant="banner"
-                        subtitle="Unlock all Store prep books, video batches, and unlimited mocks in a single 1-year pass."
+                        subtitle="Get the CEnT-S and IMAT books, video courses and a year of Pro mocks in one pass."
                     />
                 )}
 

@@ -7,6 +7,7 @@ import StoreHeader from '@/components/store/StoreHeader';
 import StoreFooter from '@/components/store/StoreFooter';
 import CartOverlay from '@/components/store/CartOverlay';
 import SEOHead from '@/components/SEOHead';
+import { articleHtml, canonicalUrl } from '@/lib/store-seo';
 import { StoreBlogCTA, type StoreCTAConfig } from '@/components/store/StoreBlogCTA';
 import { useCurrency } from '@/hooks/useCurrencyContext';
 import { optimizeStoreImage } from '@/lib/imageOptimizer';
@@ -300,7 +301,7 @@ export default function StoreBlogPost() {
   }, [slug, navigate]);
 
   const rawBody = useMemo(() => {
-    const body = unwrapBody(post?.content);
+    const body = articleHtml(unwrapBody(post?.content));
     return body.includes('<') ? body : body.replace(/\n/g, '<br />');
   }, [post?.content]);
 
@@ -365,7 +366,7 @@ export default function StoreBlogPost() {
   const [contentFirst, contentSecond] = hasMidCta ? splitContentAtMidpoint(processedHtml) : [processedHtml, ''];
 
   const publishedDate = post.published_at || post.created_at;
-  const postUrl = post.canonical_url || `https://store.italostudy.com/blog/${post.slug}`;
+  const postUrl = canonicalUrl(post.canonical_url, `/blog/${post.slug}`);
 
   const articleSchema = {
     '@context': 'https://schema.org',

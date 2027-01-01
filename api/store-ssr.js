@@ -2,36 +2,23 @@ import fs from 'fs';
 import path from 'path';
 import GUIDE_PAGES from './guide-pages.js';
 import { GUIDE_HEAD, renderGuide, renderGuideIndex } from './_guide-ui.js';
+import {
+  PAGE_META,
+  SITE_URL,
+  STORE_FAQS,
+  articleHtml,
+  canonicalUrl,
+  examOf,
+  metaDescription,
+  pageTitle,
+  relatedProducts as sameExamProducts,
+} from '../src/lib/store-seo.js';
 
-const SITE_URL = 'https://store.italostudy.com';
 const MAIN_SITE_URL = 'https://italostudy.com';
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://jyjhpqtqbwtxxgijxetq.supabase.co';
 const SUPABASE_KEY =
   process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp5amhwcXRxYnd0eHhnaWp4ZXRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc2MTgyNjUsImV4cCI6MjA4MzE5NDI2NX0.5HaHhfgPQbIRKmHZE61ggrtj-lKi5JlBU9tsOfQ_d3c';
-
-const STORE_HOME_FAQS = [
-  {
-    question: 'What study materials are available in the ItaloStudy Store?',
-    answer:
-      'ItaloStudy Store offers official English-language CEnT-S 2027 Theory Textbooks across all 6 CISIA subjects (Reading & Comprehension, Reasoning on Texts & Data, Mathematics, Biology, Chemistry, Physics), 20-mock Pulse + International test series, and IMAT 2027 preparation books.',
-  },
-  {
-    question: 'How do I receive digital books and mock test packs after purchase?',
-    answer:
-      'Digital books and mock bundles unlock immediately in My Orders on store.italostudy.com, where you can read online in the protected viewer or download your personally licensed watermarked PDF.',
-  },
-  {
-    question: 'What currencies and payment methods does ItaloStudy Store accept?',
-    answer:
-      'You can pay securely in EUR, INR, or USD using major credit/debit cards, UPI, PayPal, Apple Pay, and Google Pay.',
-  },
-  {
-    question: 'Do ItaloStudy CEnT-S mock test books include step-by-step solutions?',
-    answer:
-      'Yes. Every CEnT-S Pulse and International mock book includes complete answer keys plus QR-linked step-by-step worked solutions.',
-  },
-];
 
 function escapeHtml(str) {
   if (!str) return '';
@@ -206,25 +193,34 @@ function injectHeadTags(html, { title, description, canonical, ogType = 'website
   const safeImage = escapeHtml(image || `${SITE_URL}/square.png`);
   const safeRobots = robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
-  let out = html;
-  out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`);
-  out = out.replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${safeDesc}" />`);
-  out = out.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, `<meta name="robots" content="${safeRobots}" />`);
-  out = out.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${safeCanonical}" />`);
-  out = out.replace(/<meta property="og:type" content="[^"]*"\s*\/?>/, `<meta property="og:type" content="${escapeHtml(ogType)}" />`);
-  out = out.replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${safeCanonical}" />`);
-  out = out.replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${safeTitle}" />`);
-  out = out.replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${safeDesc}" />`);
-  out = out.replace(/<meta property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${safeImage}" />`);
-  out = out.replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${safeTitle}" />`);
-  out = out.replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${safeDesc}" />`);
-  out = out.replace(/<meta name="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${safeImage}" />`);
+  // data-rh hands these tags to react-helmet, which then updates them instead of adding a second set.
+  const metaTags = [
+    ['name', 'description', safeDesc],
+    ['name', 'robots', safeRobots],
+    ['property', 'og:type', escapeHtml(ogType)],
+    ['property', 'og:url', safeCanonical],
+    ['property', 'og:title', safeTitle],
+    ['property', 'og:description', safeDesc],
+    ['property', 'og:image', safeImage],
+    ['name', 'twitter:title', safeTitle],
+    ['name', 'twitter:description', safeDesc],
+    ['name', 'twitter:image', safeImage],
+  ];
+  let out = html
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${safeTitle}</title>`)
+    .replace(/<link rel="canonical"[^>]*>/, () => `<link rel="canonical" href="${safeCanonical}" data-rh="true" />`);
+  for (const [attr, name, content] of metaTags) {
+    out = out.replace(
+      new RegExp(`<meta ${attr}="${name}"[^>]*>`),
+      () => `<meta ${attr}="${name}" content="${content}" data-rh="true" />`
+    );
+  }
 
   if (jsonLdList.length > 0) {
     const scripts = jsonLdList
       .map(({ key, data }) => `  <script data-ssr-schema="${escapeHtml(key)}" type="application/ld+json">${safeJsonLd(data)}</script>`)
       .join('\n');
-    out = out.replace('</head>', `${scripts}\n</head>`);
+    out = out.replace('</head>', () => `${scripts}\n</head>`);
   }
   return out;
 }
@@ -360,12 +356,7 @@ export default async function handler(req, res) {
       const catList = Array.isArray(categories) ? categories : [];
 
       const canonical = isCatalogue ? `${SITE_URL}/products` : `${SITE_URL}/`;
-      const title = isCatalogue
-        ? 'All CEnT-S & IMAT 2027 Books, PDFs & Mock Test Bundles | ItaloStudy Store'
-        : 'ItaloStudy Store | Official CEnT-S & IMAT 2027 Books, PDFs & Mock Tests';
-      const description = isCatalogue
-        ? 'Browse the complete ItaloStudy Store catalog of CEnT-S 2027 Theory Textbooks, Pulse & International mock test bundles, and IMAT preparation guides.'
-        : 'Official ItaloStudy Store for CEnT-S 2027 Theory Textbooks (6 subjects, 707 pages), 20-mock Pulse & International test bundles, and IMAT study kits with instant digital access.';
+      const { title, description, h1 } = isCatalogue ? PAGE_META.catalogue : PAGE_META.home;
 
       const itemListSchema = {
         '@context': 'https://schema.org',
@@ -393,7 +384,7 @@ export default async function handler(req, res) {
       const faqSchema = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: STORE_HOME_FAQS.map((f) => ({
+        mainEntity: STORE_FAQS.map((f) => ({
           '@type': 'Question',
           name: f.question,
           acceptedAnswer: { '@type': 'Answer', text: f.answer },
@@ -418,13 +409,13 @@ export default async function handler(req, res) {
             .join('')}</ul></section>`
         : '';
 
-      const faqsHtml = `<section class="ssr-faq-list"><h2>Frequently Asked Questions</h2><dl>${STORE_HOME_FAQS.map(
+      const faqsHtml = `<section class="ssr-faq-list"><h2>Frequently Asked Questions</h2><dl>${STORE_FAQS.map(
         (f) => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`
       ).join('')}</dl></section>`;
 
       const ssrShell = `<div id="root">
   <main id="ssr-store-content" class="ssr-page-shell">
-    <h1>${escapeHtml(isCatalogue ? 'All CEnT-S & IMAT 2027 Preparation Books & Mock Packs' : 'ItaloStudy Store — Official CEnT-S & IMAT 2027 Study Materials')}</h1>
+    <h1>${escapeHtml(h1)}</h1>
     <p>${escapeHtml(description)}</p>
     ${catsHtml}
     <section class="ssr-related-pages">
@@ -445,10 +436,12 @@ export default async function handler(req, res) {
       </ul>
     </nav>
     <nav class="ssr-related-pages" aria-label="ItaloStudy Ecosystem">
-      <h2>Official ItaloStudy Platform</h2>
+      <h2>More from ItaloStudy</h2>
       <ul>
-        <li><a href="${MAIN_SITE_URL}/">ItaloStudy Free Mock Simulator</a></li>
-        <li><a href="${MAIN_SITE_URL}/best-books-for-cent-s-2027">Best Books for CEnT-S 2027 Guide</a></li>
+        <li><a href="${MAIN_SITE_URL}/">ItaloStudy free mock tests</a></li>
+        <li><a href="${MAIN_SITE_URL}/best-books-for-cent-s-2027">Best books for the CEnT-S 2027</a></li>
+        <li><a href="${MAIN_SITE_URL}/imat-preparation-books">Best books for the IMAT 2027</a></li>
+        <li><a href="${MAIN_SITE_URL}/bocconi">Bocconi entrance exam 2027</a></li>
         <li><a href="${SITE_URL}/blog">ItaloStudy Store Blog</a></li>
       </ul>
     </nav>
@@ -468,7 +461,7 @@ export default async function handler(req, res) {
           { key: 'faq', data: faqSchema },
         ],
       });
-      html = html.replace('<div id="root"></div>', ssrShell);
+      html = html.replace('<div id="root"></div>', () => ssrShell);
 
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=1800, stale-while-revalidate=86400');
@@ -481,10 +474,12 @@ export default async function handler(req, res) {
       if (!blogSlug) {
         const posts = await fetchSupabase('store_blog_posts?status=eq.published&select=title,slug,excerpt,published_at&order=published_at.desc&limit=30');
         const list = Array.isArray(posts) ? posts : [];
-        const title = 'ItaloStudy Store Blog | CEnT-S & IMAT Book Guides 2027';
-        const description = 'Guides, syllabus breakdowns, and book preparation strategies from the ItaloStudy Store editorial team.';
+        const { title, description, h1 } = PAGE_META.blog;
         const listHtml = list
-          .map((p) => `<li><a href="${SITE_URL}/blog/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></li>`)
+          .map(
+            (p) =>
+              `<li><a href="${SITE_URL}/blog/${escapeHtml(p.slug)}"><strong>${escapeHtml(p.title)}</strong></a>${p.excerpt ? `<p>${escapeHtml(stripHtml(p.excerpt))}</p>` : ''}</li>`
+          )
           .join('');
         let html = injectHeadTags(template, {
           title,
@@ -507,7 +502,7 @@ export default async function handler(req, res) {
         });
         html = html.replace(
           '<div id="root"></div>',
-          `<div id="root"><main id="ssr-store-content" class="ssr-page-shell"><h1>ItaloStudy Store Journal</h1><p>${escapeHtml(description)}</p><ul class="ssr-related-pages">${listHtml}</ul>${renderStoreSsrFooter()}</main></div>`
+          () => `<div id="root"><main id="ssr-store-content" class="ssr-page-shell"><h1>${escapeHtml(h1)}</h1><p>${escapeHtml(description)}</p><section class="ssr-related-pages"><h2>Articles</h2><ul>${listHtml}</ul></section>${renderStoreSsrFooter()}</main></div>`
         );
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=1800, stale-while-revalidate=86400');
@@ -529,9 +524,11 @@ export default async function handler(req, res) {
         return res.status(404).send(html404);
       }
 
-      const canonical = post.canonical_url || `${SITE_URL}/blog/${post.slug}`;
-      const title = post.seo_title || `${post.title} | ItaloStudy Store`;
-      const description = stripHtml(post.meta_description || post.excerpt || post.title).slice(0, 160);
+      const canonical = canonicalUrl(post.canonical_url, `/blog/${post.slug}`);
+      const title = pageTitle(post.seo_title || post.title);
+      const description = metaDescription(post.meta_description || post.excerpt || post.title);
+      const body = articleHtml(typeof post.content === 'object' ? post.content?.body || post.content?.html : post.content);
+      const heading = /<h1\b/i.test(body) ? '' : `<h1>${escapeHtml(post.title)}</h1>`;
       const image = post.featured_image || `${SITE_URL}/square.png`;
       const jsonLdList = [
         {
@@ -593,7 +590,7 @@ export default async function handler(req, res) {
       });
       html = html.replace(
         '<div id="root"></div>',
-        `<div id="root"><article id="ssr-store-content" class="ssr-page-shell"><h1>${escapeHtml(post.title)}</h1><p style="font-size:0.875rem;color:#64748b;">By ${escapeHtml(post.author_name || 'ItaloStudy Editorial Team')} · ${post.published_at ? new Date(post.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}</p><p>${escapeHtml(description)}</p><div>${typeof post.content === 'object' ? (post.content?.body || post.content?.html || '') : (post.content || '')}</div>${renderStoreSsrFooter()}</article></div>`
+        () => `<div id="root"><article id="ssr-store-content" class="ssr-page-shell">${heading}<p style="font-size:0.875rem;color:#64748b;">By ${escapeHtml(post.author_name || 'ItaloStudy Editorial Team')} · ${post.published_at ? new Date(post.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}</p><p>${escapeHtml(description)}</p><div>${body}</div>${renderStoreSsrFooter()}</article></div>`
       );
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
@@ -630,22 +627,23 @@ export default async function handler(req, res) {
         `store_reviews?product_id=eq.${encodeURIComponent(product.id)}&is_approved=eq.true&select=rating,user_name,body,created_at&order=created_at.desc&limit=10`
       ),
       fetchSupabase(
-        `store_products?is_active=eq.true&id=neq.${encodeURIComponent(product.id)}&select=title,slug,price,type&order=created_at.desc&limit=4`
+        'store_products?is_active=eq.true&select=id,title,slug,price,category_id,is_bundle,bundle_items&order=created_at.desc&limit=100'
       ),
     ]);
     const reviews = Array.isArray(reviewsRaw) ? reviewsRaw : [];
-    const relatedProducts = Array.isArray(relatedRaw) ? relatedRaw : [];
+    const relatedProducts = sameExamProducts(product, relatedRaw);
+    const exam = { 'cent-s': 'CEnT-S', imat: 'IMAT', bocconi: 'Bocconi' }[examOf(product)];
     const avgRating =
       reviews.length > 0
         ? (reviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / reviews.length).toFixed(1)
         : null;
 
     const cleanProductSlug = String(product.slug || slug).trim();
-    const canonical = product.canonical_url || `${SITE_URL}/${cleanProductSlug}`;
+    const canonical = canonicalUrl(product.canonical_url, `/${cleanProductSlug}`);
     const images = Array.isArray(product.images) && product.images.length > 0 ? product.images : [`${SITE_URL}/square.png`];
     const cleanDesc = stripHtml(product.description);
-    const seoTitle = product.seo_title || `${product.title} | ItaloStudy Store`;
-    const seoDesc = (product.seo_description || cleanDesc || `Buy ${product.title} on ItaloStudy Store.`).slice(0, 160);
+    const seoTitle = pageTitle(product.seo_title || product.title);
+    const seoDesc = metaDescription(product.seo_description || cleanDesc || `Buy ${product.title} on ItaloStudy Store.`);
     const categoryName = product.store_categories?.name || 'Exam Preparation Books';
 
     const productSchema = {
@@ -699,7 +697,7 @@ export default async function handler(req, res) {
             {
               question: `Is ${product.title} updated for the 2027 exam cycle?`,
               answer:
-                'Yes. All ItaloStudy books and practice materials are aligned with the latest official CISIA and MUR exam syllabi.',
+                'Yes. ItaloStudy books and practice materials follow the current exam syllabus.',
             },
             {
               question: 'How do I access my digital book or mock pack after purchase?',
@@ -734,7 +732,7 @@ export default async function handler(req, res) {
       .join('')}</dl></section>`;
 
     const relatedHtml = relatedProducts.length > 0
-      ? `<section class="ssr-related-pages"><h2>Related Study Materials</h2><ul>${relatedProducts
+      ? `<section class="ssr-related-pages"><h2>${exam ? `More ${exam} books and mock tests` : 'More books and mock tests'}</h2><ul>${relatedProducts
           .map((rp) => `<li><a href="${SITE_URL}/${escapeHtml(String(rp.slug || '').trim())}"><strong>${escapeHtml(rp.title)}</strong> — €${Number(rp.price || 0).toFixed(2)}</a></li>`)
           .join('')}</ul></section>`
       : '';
@@ -766,7 +764,7 @@ export default async function handler(req, res) {
         { key: 'faq', data: faqSchema },
       ],
     });
-    html = html.replace('<div id="root"></div>', ssrProductShell);
+    html = html.replace('<div id="root"></div>', () => ssrProductShell);
 
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');

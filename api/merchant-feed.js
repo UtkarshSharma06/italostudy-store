@@ -75,9 +75,9 @@ ${gtin ? `      <g:gtin>${escapeXml(gtin)}</g:gtin>` : '      <g:identifier_exis
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
   <channel>
-    <title>ItaloStudy Store — Official Product Feed</title>
+    <title>ItaloStudy Store product feed</title>
     <link>${SITE_URL}/</link>
-    <description>Official ItaloStudy Store catalog of CEnT-S 2027 Theory Textbooks, Pulse &amp; International Mock Test Series, and IMAT study guides.</description>
+    <description>Books and mock tests from the ItaloStudy Store for the CEnT-S, IMAT and Bocconi 2027 exams.</description>
 ${itemsXml}
   </channel>
 </rss>`;

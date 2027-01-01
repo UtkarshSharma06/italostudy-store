@@ -40,6 +40,7 @@ import StoreJournalStrip from '@/components/store/StoreJournalStrip';
 import { BookCard } from '@/components/store/BookCard';
 import { useCurrency } from '@/hooks/useCurrencyContext';
 import SEOHead from '@/components/SEOHead';
+import { PAGE_META, STORE_FAQS } from '@/lib/store-seo';
 import { StoreItemSkeleton, StoreMediaShimmer } from '@/components/SkeletonLoader';
 import { optimizeStoreImage, buildCloudinarySrcSet } from '@/lib/imageOptimizer';
 
@@ -277,20 +278,11 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
     return (
         <Layout showHeader={false} showFooter={false} showAnnouncement={false}>
             <SEOHead 
-                title="ItaloStudy Store | Official CEnT-S & IMAT 2027 Books, PDFs & Mock Tests"
-                description="Official ItaloStudy Store for CEnT-S 2027 Theory Textbooks (6 subjects, 707 pages), 20-mock Pulse & International test bundles, and IMAT study kits with instant digital access."
+                title={PAGE_META.home.title}
+                description={PAGE_META.home.description}
                 canonicalUrl="https://store.italostudy.com/"
                 keywords={['cent-s 2027 books', 'cent-s mock test book', 'imat 2027 preparation books', 'cisia english test science books', 'italostudy store']}
-                faqs={[
-                    {
-                        question: 'What study materials are available in the ItaloStudy Store?',
-                        answer: 'ItaloStudy Store offers official English-language CEnT-S 2027 Theory Textbooks across all 6 CISIA subjects, 20-mock Pulse & International test series, and IMAT 2027 preparation books.'
-                    },
-                    {
-                        question: 'How do I receive digital books and mock packs after purchase?',
-                        answer: 'Digital editions unlock immediately inside My Orders on store.italostudy.com with online reading and personally licensed watermarked PDF download.'
-                    }
-                ]}
+                faqs={STORE_FAQS}
                 schemas={products.length > 0 ? [{
                     '@context': 'https://schema.org',
                     '@type': 'ItemList',
@@ -422,9 +414,9 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                                                                     </span>
                                                                 )}
                                                                 {banner.title && (
-                                                                    <h1 className="text-xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight max-w-2xl drop-shadow-lg">
+                                                                    <h2 className="text-xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight max-w-2xl drop-shadow-lg">
                                                                         {banner.title}
-                                                                    </h1>
+                                                                    </h2>
                                                                 )}
                                                                 {banner.subtitle && (
                                                                     <p className="text-xs sm:text-base text-purple-100/95 max-w-xl">
@@ -503,9 +495,9 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                                                     <span>italostudy Book Store</span>
                                                 </div>
 
-                                                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
+                                                <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
                                                     CEnT-S <span className="text-[#FBBF24]">Mock</span> Test Series
-                                                </h1>
+                                                </h2>
 
                                                 <p className="text-sm sm:text-base text-purple-100/90 leading-relaxed max-w-lg">
                                                     Exam-like practice, detailed solutions, and real CEnT-S level questions — all in one place.
@@ -566,7 +558,7 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                                                         <div className="flex items-center justify-between gap-2">
                                                             <span className="text-xs font-extrabold tracking-tight text-white">italostudy</span>
                                                             <span className="px-1.5 py-0.5 rounded bg-white/15 border border-white/25 text-[8px] font-bold uppercase tracking-wider text-white">
-                                                                Official Mock
+                                                                Full Mock
                                                             </span>
                                                         </div>
 
@@ -608,7 +600,7 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                                                         <div className="flex items-center justify-between gap-2">
                                                             <span className="text-xs font-extrabold tracking-tight text-white">italostudy</span>
                                                             <span className="px-1.5 py-0.5 rounded bg-white/15 border border-white/25 text-[7.5px] font-bold uppercase tracking-wider text-white">
-                                                                Official Mock
+                                                                Full Mock
                                                             </span>
                                                         </div>
 
@@ -713,9 +705,20 @@ export default function Store({ isMobileView: _isMobileView = false }: { isMobil
                         {/* ─── Page Body ───────────────────────────────────── */}
                         <main id="store-catalogue" className="flex-1 max-w-[92rem] mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 space-y-12">
                             {!isSearching && (
+                                <header className="space-y-2">
+                                    <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
+                                        {PAGE_META.home.h1}
+                                    </h1>
+                                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                        Written in English, sold as PDFs. Your book opens in My Orders as soon as you pay.
+                                    </p>
+                                </header>
+                            )}
+
+                            {!isSearching && (
                                 <GlobalPlusPassCallout
                                     variant="banner"
-                                    subtitle="Need multiple books? Get all Store books, video courses, and 1-year Pro mocks in one pass."
+                                    subtitle="Need several books? Get the CEnT-S and IMAT books, video courses and a year of Pro mocks in one pass."
                                 />
                             )}
 
